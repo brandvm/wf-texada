@@ -263,11 +263,11 @@
   "w": 268,
   "h": 118,
   "seconds": 6.5,
-  "v": "6f0cd7eb",
+  "v": "11d9d28f",
   "dark": false,
   "alt": "Three team members and the Texada mark",
-  "kb": 31.5,
-  "gz": 22.3
+  "kb": 31.7,
+  "gz": 22.4
  },
  {
   "id": "h19-hub",
@@ -278,11 +278,11 @@
   "w": 976,
   "h": 436,
   "seconds": 8,
-  "v": "0bfec052",
+  "v": "9c12d58c",
   "dark": true,
   "alt": "Six tools connected to Texada, with data flowing in and out",
-  "kb": 49.3,
-  "gz": 15.1
+  "kb": 49.4,
+  "gz": 15.2
  },
  {
   "id": "s1-contract-tour",
@@ -338,11 +338,11 @@
   "w": 465,
   "h": 380,
   "seconds": 7,
-  "v": "dc0aa192",
+  "v": "95a10704",
   "dark": false,
   "alt": "Two customer account cards fanning out",
-  "kb": 22.4,
-  "gz": 5.7
+  "kb": 25.3,
+  "gz": 6.4
  },
  {
   "id": "s5-contract",
@@ -353,11 +353,11 @@
   "w": 285,
   "h": 280,
   "seconds": 7,
-  "v": "43d41830",
+  "v": "2cb42cb6",
   "dark": false,
   "alt": "Contract lines added one by one, with a total",
-  "kb": 49.7,
-  "gz": 9
+  "kb": 50.3,
+  "gz": 9.1
  },
  {
   "id": "s6-swap",
@@ -518,11 +518,11 @@
   "w": 527,
   "h": 527,
   "seconds": 8,
-  "v": "49fc5778",
+  "v": "36e57c62",
   "dark": true,
   "alt": "Partner tools around the Texada mark",
-  "kb": 50.7,
-  "gz": 30.2
+  "kb": 50.8,
+  "gz": 30.3
  },
  {
   "id": "i2-checklist",

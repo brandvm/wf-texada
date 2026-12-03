@@ -7,6 +7,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import * as fontkit from 'fontkit';
 import wawoff from 'wawoff2';
+import { WEDGE, ARROW, LETTERS } from './logo.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const req = createRequire(import.meta.url);
@@ -89,7 +90,9 @@ export class Drawing {
   mask(shape, s) { const id = this.uid('m'); this.defs += `<mask id="${id}" maskUnits="userSpaceOnUse" x="-100" y="-100" width="${this.w + 200}" height="${this.h + 200}">${shape}</mask>`; return `<g mask="url(#${id})">${s}</g>`; }
   tick(x, y, w, color, sw) { return this.p(`M${n(x)} ${n(y + w * 0.35)}L${n(x + w * 0.34)} ${n(y + w * 0.69)}L${n(x + w)} ${n(y)}`, { s: color, sw }); }
   pill(x, y, w, h, dot, label, size, color, bg, o = {}) { return this.r(x, y, w, h, bg, { rx: h / 2 }) + (o.blink === false ? this.c(x + o.dx, y + h / 2, dot, color) : this.loop('blink', 1.8, this.c(x + o.dx, y + h / 2, dot, color))) + this.t(x + o.tx, y + h / 2 - size * 0.61, label, size, 600, color); }
-  mark(x, y, h, a = YEL, b = '#fff') { return this.at(x - 11 * (h / 159), y - 21 * (h / 159), `<path d="M13 21H66C77 40 79 68 64 92L12 25C10 23 11 21 13 21Z" fill="${a}"/><path d="M91 48L130 97Q133 100 130 104L72 178Q71 180 69 180H13Q10 178 12 176L72 100C86 82 91 68 91 48Z" fill="${b}"/>`, h / 159); }
+  // The official mark and logo: x and y are the top left corner, h the height.
+  mark(x, y, h, color = '#fff') { const k = h / 159; return this.at(x - 11.63 * k, y - 21 * k, `<path d="${WEDGE}" fill="${YEL}"/><path d="${ARROW}" fill="${color}"/>`, k); }
+  logo(x, y, h, color = '#fff') { const k = h / 159; return this.at(x - 11.63 * k, y - 21 * k, `<path d="${WEDGE}" fill="${YEL}"/><path d="${ARROW}${LETTERS}" fill="${color}"/>`, k); }
 
   // Motion. Every timed effect shares the loop length T and ends with a fade,
   // so the drawing resets quietly.
