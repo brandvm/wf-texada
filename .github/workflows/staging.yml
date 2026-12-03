@@ -37,6 +37,7 @@ jobs:
         working-directory: site
       - run: node scripts/pages-site.mjs
       - run: node site/tests/browser.mjs
+      - run: node site/tests/illustrations.mjs
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with: { path: _site }

@@ -14,3 +14,15 @@ bundles. Prototype pages come later at `/prototype/`.
 - `pnpm dev` runs it locally at http://127.0.0.1:5318/wf-texada/list-of-pages/.
 - `pnpm check`, `pnpm test`, `pnpm build`. Then, from the repo root,
   `node scripts/pages-site.mjs` and `node site/tests/browser.mjs`.
+
+# Proof of concepts
+
+The animated drawings, at https://brandvm.github.io/wf-texada/proof-of-concepts/.
+
+- `illustrations/drawings.mjs` draws and animates them from the Figma numbers.
+  `illustrations/lib.mjs` holds the shapes, text and motion.
+- `node illustrations/build.mjs` writes `public/proof-of-concepts/` and
+  `src/data/illustrations.json`. Both are committed: run it after every change.
+- With motion off (the visitor's setting, or the Still file) each drawing is
+  the finished design.
+- Test: `node site/tests/illustrations.mjs`, after `node scripts/pages-site.mjs`.

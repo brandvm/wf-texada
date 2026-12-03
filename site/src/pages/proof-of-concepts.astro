@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import rows from '../data/illustrations.json';
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/proof-of-concepts`;
+const pages = [...new Set(rows.map((r) => r.page))];
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
+const btn = 'inline-flex min-h-9 items-center justify-center rounded-md border px-3 text-sm font-medium hover:bg-accent cursor-pointer';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Texada: proof of concepts</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2312171c'/><path d='M11 8l8 8-8 8' fill='none' stroke='%23fccb30' stroke-width='4'/></svg>" />
+  </head>
+  <body>
+    <main class="mx-auto max-w-[1280px] px-5 py-10 md:px-8">
+      <h1 class="text-3xl font-bold">Proof of concepts</h1>
+      <p class="mt-2 max-w-2xl text-muted-foreground">{rows.length} animated drawings from the Texada design. Each one is a single SVG file: no player and no extra code. The text inside is drawn as shapes, so no font is needed.</p>
+      <div class="top-0 z-10 -mx-5 mt-6 flex flex-wrap items-center gap-2 border-b bg-background px-5 py-3 md:sticky md:-mx-8 md:px-8">
+        <button id="pause" type="button" aria-pressed="false" class={btn}>Pause all</button>
+        <a class={btn} href={`${base}/texada-illustrations.zip`} download>Download all (zip)</a>
+        <nav aria-label="Pages" class="flex flex-wrap gap-1 md:ml-auto">{pages.map((p) => <a class="inline-flex min-h-9 items-center rounded-md px-2.5 text-sm hover:bg-accent" href={`#${slug(p)}`}>{p}</a>)}</nav>
+      </div>
+      <p id="said" class="sr-only" aria-live="polite"></p>
+      {pages.map((p) => (
+        <section id={slug(p)} class="scroll-mt-32 pt-10">
+          <h2 class="text-xl font-bold">{p}</h2>
+          <div class="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {rows.filter((r) => r.page === p).map((r) => (
+              <article data-card={r.id} class:list={['flex min-w-0 flex-col overflow-hidden rounded-xl border', r.w > 1000 && r.h < 200 && 'md:col-span-2 xl:col-span-3']}>
+                <div class="grid place-items-center p-5" style={`background:${r.dark ? '#12171c' : '#f4f5f7'};height:${r.h < 100 && r.w > 500 ? 120 : 320}px`}>
+                  <img src={`${base}/${r.id}.svg?v=${r.v}`} data-still={`${base}/still/${r.id}.svg?v=${r.v}`} width={Math.round(r.w)} height={Math.round(r.h)} alt={r.alt} loading="lazy" decoding="async" style="max-width:100%;max-height:100%;width:auto;height:auto;min-height:0" />
+                </div>
+                <div class="flex flex-1 flex-col gap-3 border-t p-4">
+                  <div>
+                    <h3 class="font-semibold">{r.code}. {r.name}</h3>
+                    <p class="mt-1 text-sm text-muted-foreground">{r.gz} KB compressed · {r.seconds} second loop · Figma {r.figma}</p>
+                  </div>
+                  <div class="mt-auto flex flex-wrap gap-2">
+                    <a class={btn} href={`${base}/${r.id}.svg`} download aria-label={`Download ${r.name} as SVG`}>Download</a>
+                    <button type="button" class={btn} data-copy aria-label={`Copy the code of ${r.name}`}>Copy code</button>
+                    <button type="button" class={btn} data-replay aria-label={`Replay ${r.name}`}>Replay</button>
+                    <a class={btn} href={`${base}/still/${r.id}.svg`} download={`${r.id}-still.svg`} aria-label={`Download ${r.name} without motion`}>Still</a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </main>
+    <script>
+      const said = document.getElementById('said')!;
+      const imgs = [...document.querySelectorAll<HTMLImageElement>('[data-card] img')];
+      const live = new Map(imgs.map((i) => [i, i.getAttribute('src')!]));
+      const pause = document.getElementById('pause') as HTMLButtonElement;
+      let runs = 0;
+      const play = (i: HTMLImageElement) => { i.src = `${live.get(i)}&run=${++runs}`; };
+      // Pausing shows the still copies, so nothing moves.
+      const setPaused = (on: boolean) => {
+        pause.setAttribute('aria-pressed', String(on));
+        pause.textContent = on ? 'Play all' : 'Pause all';
+        imgs.forEach((i) => (on ? (i.src = i.dataset.still!) : play(i)));
+      };
+      pause.addEventListener('click', () => setPaused(pause.getAttribute('aria-pressed') !== 'true'));
+      // An SVG inside an image does not always follow the visitor's motion setting.
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) setPaused(true);
+      document.querySelectorAll<HTMLElement>('[data-card]').forEach((card) => {
+        const img = card.querySelector('img')!;
+        card.querySelector('[data-replay]')!.addEventListener('click', () => play(img));
+        const copy = card.querySelector<HTMLButtonElement>('[data-copy]')!;
+        copy.addEventListener('click', async () => {
+          let text = 'Copied';
+          try { await navigator.clipboard.writeText(await (await fetch(live.get(img)!)).text()); } catch { text = 'Could not copy'; }
+          copy.textContent = said.textContent = text;
+          setTimeout(() => { copy.textContent = 'Copy code'; }, 1800);
+        });
+      });
+    </script>
+  </body>
+</html>
