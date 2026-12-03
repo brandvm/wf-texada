@@ -1,3 +1,4 @@
+@docs/rules/PROJECT-RULES.md
 @AGENTS.md
 @GOTCHAS.md
 

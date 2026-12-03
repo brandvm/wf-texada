@@ -1,3 +1,11 @@
 {
-  "version": "1.0.1"
+  "version": "1.2.0",
+  "created": "2026-12-03",
+  "template": "brandvm/wf-template",
+  "skills": {
+    "version": "v1.3.0",
+    "commit": "b7d1d3ec40e4c8bd60da2388b6c2630cc4a62b02",
+    "updated": "2026-12-03",
+    "workflowSeeded": true
+  }
 }

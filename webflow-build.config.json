@@ -1,0 +1,14 @@
+{
+  "prototypeUrl": "http://127.0.0.1:5317",
+  "prototypeDir": "prototype",
+  "stagingUrl": "https://wf-texada.webflow.io",
+  "repoDir": ".",
+  "bundlePattern": "brandvm\\.github\\.io/wf-texada/(index\\.js|styles\\.css)",
+  "widths": [
+    [1440, 900],
+    [820, 1180],
+    [667, 375],
+    [390, 844]
+  ],
+  "pages": ["/"]
+}

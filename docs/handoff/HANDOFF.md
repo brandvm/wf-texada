@@ -1,4 +1,4 @@
-# <CLIENT> — design handoff → Webflow build
+# Texada — design handoff → Webflow build
 
 The brief every build session starts from. Written when the design is
 approved (by the designer, or at the end of the prototype phase) and kept
@@ -6,34 +6,37 @@ current during the build. Agents read it after `AGENTS.md` and `GOTCHAS.md`.
 
 ## Read first
 
+0. `docs/rules/PROJECT-RULES.md`: it wins over everything else.
 1. `AGENTS.md`, `GOTCHAS.md`, and the skill's `conventions.md`.
 2. This file, then `MANUAL-TODO.md` and `BUILD-NOTES.md` in this folder;
    after the build handoff, `REVIEW.md` (feedback rounds until launch) and
    `SEO-PLAN.md`.
-3. The approved design: <prototype folder and its URL>, built from <Figma file link>.
+3. The approved design: `prototype/` (http://127.0.0.1:5317), built from https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=699-12265.
 
 ## Status
 
-<Date> — <what is approved, what is built, what is next.>
+2026-12-03 — Project set up. Nothing is built or approved yet, in the prototype or in Webflow. Next: answer the open decisions below, then the Webflow snapshot and the style guide page of the prototype.
 
 ## Ground rules for this project
 
-- <Who gives the go-ahead for Webflow writes, and how.>
-- <Anything that differs from conventions.md, agreed with the designer.>
-- <Which repo or folders are read-only, if any.>
+- All in `docs/rules/PROJECT-RULES.md`. The project owner gives every go-ahead.
+- Webflow work starts in a new session.
 
 ## Pages
 
 | URL | Design source | Webflow page | Notes |
 | --- | --- | --- | --- |
-| `/` | <prototype file> · <Figma frame link> | Home | |
-| `/<page>` | | | |
-| `/<collection>/<item>` | | <Collection> template | CMS template |
+| `/` | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=726-13874 | Home | 16 sections |
+| Rental Management (URL open) | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=699-12267 | Solutions template | one layout for all solution pages |
+| Integrations & APIs (URL open) | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=764-1389 | Solutions template | 44 of 155 text layers are still placeholder text |
+| Mega menu, 5 menus | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=775-6906 | Nav component | |
+| Loading screen, 2 options | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=726-15376 | | pick one |
+| Design system | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=775-7263 | Style guide | 12 colours, 15 text styles, 16 buttons |
 | `/design/style-guide` | | Style guide (folder `design`) | first page built; excluded from search |
 | `/design/media` | | Media (folder `design`) | only when a page plays a video; excluded from search |
 
 Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
-<widths>.
+1440, 820, 667 and 390. Figma has desktop 1440 only: tablet and phone are designed in the prototype.
 
 ## Variables and classes
 

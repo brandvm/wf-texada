@@ -1,21 +1,24 @@
-# <CLIENT> — Webflow custom code
+# Texada — Webflow custom code
 
 Agent instructions for this repository. Codex, Cursor and similar tools read
 this file directly; Claude Code reads it through `CLAUDE.md`. It is the single
 source of agent rules — edit this file, never a copy of it.
 
+> **Read [docs/rules/PROJECT-RULES.md](docs/rules/PROJECT-RULES.md) first.** It wins over this file
+> and the skills. Breaking a rule in it needs three separate confirmations.
+
 ## Project facts
 
-Fill these in when the repo is created from the template (`pnpm new-project`).
+Filled in by `pnpm new-project` on 2026-12-03.
 
-- Client / site: `<CLIENT>`
-- GitHub: `<ORG>/<REPO>`, default branch `master`
-- Webflow site ID: `<SITE_ID>`
-- Webflow MCP server: `webflow-<SLUG>` (`.mcp.json`)
-- Staging site: `https://<SLUG>.webflow.io`
-- Staging bundles: `https://<ORG>.github.io/<REPO>/`
-- Production domain: `<DOMAIN or "not attached yet">`
-- Production release: `<RELEASE in the head snippet, or "none yet">`
+- Client / site: `Texada`
+- GitHub: `brandvm/wf-texada`, default branch `master`
+- Webflow site ID: `6b1192ef5bc0cdce619539b5`
+- Webflow MCP server: `webflow-wf-texada` (`.mcp.json`)
+- Staging site: `https://wf-texada.webflow.io`
+- Staging bundles: `https://brandvm.github.io/wf-texada/`
+- Production domain: `not attached yet`
+- Production release: `none yet`
 
 ## Who owns what
 
