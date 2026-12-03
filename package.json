@@ -11,6 +11,7 @@
     "new-project": "node scripts/new-project.mjs",
     "update-skills": "node scripts/update-skills.mjs",
     "phosphor": "node scripts/phosphor.mjs",
+    "icons": "node scripts/icons.mjs",
     "progress": "node scripts/progress.mjs",
     "wf:compare": "node .claude/skills/webflow-build/scripts/compare.mjs",
     "wf:pass": "node .claude/skills/webflow-build/scripts/pass.mjs",
@@ -37,7 +38,10 @@
     "@playwright/test": "1.63.0",
     "axe-core": "4.10.3",
     "esbuild": "^0.28.2",
+    "pathkit-wasm": "1.0.0",
     "subset-font": "2.9.0",
-    "typescript": "^7.0.2"
+    "svg2ttf": "6.1.0",
+    "typescript": "^7.0.2",
+    "wawoff2": "2.0.1"
   }
 }

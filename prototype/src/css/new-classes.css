@@ -17,3 +17,64 @@
    A library's own CSS (Lenis, Swiper…) goes in repo.css, not here: its
    classes are never Webflow classes, and the style guide check would ask
    for them.  */
+
+/* Text roles — the Figma text styles the starter has no class for. Each
+   binds one mode of Typography Styles, like D1 or Body L. */
+.d0-m { --_typography-styles---family: var(--_typography-role---family--display-m); --_typography-styles---size: var(--_typography-role---size--display-m); --_typography-styles---weight: var(--_typography-role---weight--display-m); --_typography-styles---line-height: var(--_typography-role---line-height--display-m); --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--display-m); font-family: var(--_typography-styles---family); font-size: var(--_typography-styles---size); line-height: var(--_typography-styles---line-height); font-weight: var(--_typography-styles---weight); letter-spacing: var(--_typography-styles---letter-spacing); }
+.d0-s { --_typography-styles---family: var(--_typography-role---family--display-s); --_typography-styles---size: var(--_typography-role---size--display-s); --_typography-styles---weight: var(--_typography-role---weight--display-s); --_typography-styles---line-height: var(--_typography-role---line-height--display-s); --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--display-s); font-family: var(--_typography-styles---family); font-size: var(--_typography-styles---size); line-height: var(--_typography-styles---line-height); font-weight: var(--_typography-styles---weight); letter-spacing: var(--_typography-styles---letter-spacing); }
+.body-m { --_typography-styles---family: var(--_typography-role---family--body); --_typography-styles---size: var(--_typography-role---size--body); --_typography-styles---weight: var(--_typography-role---weight--body); --_typography-styles---line-height: var(--_typography-role---line-height--body); --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--body); font-family: var(--_typography-styles---family); font-size: var(--_typography-styles---size); line-height: var(--_typography-styles---line-height); font-weight: var(--_typography-styles---weight); letter-spacing: var(--_typography-styles---letter-spacing); }
+.body-xs { --_typography-styles---family: var(--_typography-role---family--body-extra-small); --_typography-styles---size: var(--_typography-role---size--body-extra-small); --_typography-styles---weight: var(--_typography-role---weight--body-extra-small); --_typography-styles---line-height: var(--_typography-role---line-height--body-extra-small); --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--body-extra-small); font-family: var(--_typography-styles---family); font-size: var(--_typography-styles---size); line-height: var(--_typography-styles---line-height); font-weight: var(--_typography-styles---weight); letter-spacing: var(--_typography-styles---letter-spacing); }
+.button-text-small { --_typography-styles---family: var(--_typography-role---family--button-small); --_typography-styles---size: var(--_typography-role---size--button-small); --_typography-styles---weight: var(--_typography-role---weight--button-small); --_typography-styles---line-height: var(--_typography-role---line-height--button-small); --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--button-small); font-family: var(--_typography-styles---family); font-size: var(--_typography-styles---size); line-height: var(--_typography-styles---line-height); font-weight: var(--_typography-styles---weight); letter-spacing: var(--_typography-styles---letter-spacing); }
+.mono-text { --_typography-styles---family: var(--_typography-role---family--mono); --_typography-styles---size: var(--_typography-role---size--mono); --_typography-styles---weight: var(--_typography-role---weight--mono); --_typography-styles---line-height: var(--_typography-role---line-height--mono); --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--mono); font-family: var(--_typography-styles---family); font-size: var(--_typography-styles---size); line-height: var(--_typography-styles---line-height); font-weight: var(--_typography-styles---weight); letter-spacing: var(--_typography-styles---letter-spacing); }
+
+/* Text Combos — another weight, or the line height of text that stays on one
+   line, on any body size. Medium is the normal weight, so it has no combo.
+   A combo, not a Weight class: a class made later than a Weight class would
+   beat it, a combo never loses. One combo per element, right after the text
+   class; the pair Body S uses for menus and footers is a chain of its own.
+   In a component, an element a variant changes can't carry a combo. */
+.body-l.is-regular { font-weight: var(--_typography-scale---weight--regular); }
+.body-l.is-semibold { font-weight: var(--_typography-scale---weight--semibold); }
+.body-l.is-bold { font-weight: var(--_typography-scale---weight--bold); }
+.body-l.is-one-line { line-height: var(--_typography-scale---line-height--auto); }
+.body-m.is-regular { font-weight: var(--_typography-scale---weight--regular); }
+.body-m.is-semibold { font-weight: var(--_typography-scale---weight--semibold); }
+.body-m.is-bold { font-weight: var(--_typography-scale---weight--bold); }
+.body-m.is-one-line { line-height: var(--_typography-scale---line-height--auto); }
+.body-s.is-regular { font-weight: var(--_typography-scale---weight--regular); }
+.body-s.is-semibold { font-weight: var(--_typography-scale---weight--semibold); }
+.body-s.is-bold { font-weight: var(--_typography-scale---weight--bold); }
+.body-s.is-one-line { line-height: var(--_typography-scale---line-height--auto); }
+.body-xs.is-regular { font-weight: var(--_typography-scale---weight--regular); }
+.body-xs.is-semibold { font-weight: var(--_typography-scale---weight--semibold); }
+.body-xs.is-bold { font-weight: var(--_typography-scale---weight--bold); }
+.body-xs.is-one-line { line-height: var(--_typography-scale---line-height--auto); }
+.body-s.is-regular.is-one-line { font-weight: var(--_typography-scale---weight--regular); line-height: var(--_typography-scale---line-height--auto); }
+
+/* Button Icon — its sizes: Is Calculator is 18px; Is Small keeps the arrow
+   at 16px on the 13px button. In Webflow these are variants of Button Icon. */
+.button-content.is-small { grid-row-gap: 0.6154em; grid-column-gap: 0.6154em; }
+.button-icon.is-calculator { font-size: 1.2em; }
+.button-icon.is-small { font-size: 1.2308em; }
+.button-icon.is-calculator-small { font-size: 1.3846em; }
+
+/* G | Grid W — the layout grid over the whole page: 12 columns inside the
+   1200px container with a 20px gap (8 on tablet, 4 on phones), and the
+   edges of the 1440 design frame as dashed lines. A design aid: it never
+   takes clicks. Is Visible shows it (js-state, Shift + G). */
+.g-grid-w { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100000; display: none; padding: 0 var(--_layout---section--padding-h); pointer-events: none; }
+.g-grid-w.is-visible { display: block; }
+.g-grid-w.is-still { position: relative; z-index: 0; display: block; height: 30em; padding: 0; }
+.g-grid { display: grid; width: 100%; max-width: var(--_layout---container--max-width); height: 100%; margin: 0 auto; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 100%; grid-column-gap: var(--_layout---grid--gap); grid-row-gap: 0; }
+.g-grid-col { height: 100%; padding: 0; border-right: 1px solid #e5484d40; border-left: 1px solid #e5484d40; background-color: #e5484d14; font-size: inherit; }
+.g-grid-frame { position: absolute; top: 0; bottom: 0; left: 50%; width: 100%; max-width: var(--_layout---frame--width); padding: 0; border-right: 1px dashed #3e63dd99; border-left: 1px dashed #3e63dd99; transform: translate(-50%, 0); font-size: inherit; }
+@media screen and (max-width: 991px) {
+  .g-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 767px) {
+  .g-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* repo-css: designer-cant — :nth-child: the columns a smaller screen drops */
+@media screen and (max-width: 991px) { .g-grid-col:nth-child(n + 9) { display: none; } }
+@media screen and (max-width: 767px) { .g-grid-col:nth-child(n + 5) { display: none; } }

@@ -14,6 +14,16 @@ export function initStyleGuideNav() {
     targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= line) current = i; });
     links.forEach((a, i) => a.classList.toggle('w--current', i === current));
   };
+  // On small screens the list scrolls sideways: bring a focused link, and its
+  // focus ring, fully into view.
+  nav.addEventListener('focusin', (e) => {
+    const a = (e.target as Element).closest<HTMLElement>('a');
+    const box = a?.parentElement;
+    if (!a || !box || box.scrollWidth <= box.clientWidth) return;
+    const r = a.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (r.left < b.left + 16) box.scrollLeft -= b.left + 16 - r.left;
+    else if (r.right > b.right - 16) box.scrollLeft += r.right - b.right + 16;
+  });
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
   update();

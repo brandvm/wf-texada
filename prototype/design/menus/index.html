@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- The menus, each shown open and alone. In Webflow: /design/menus, excluded
+     from search. The same components are in the navbar, so an edit here is an
+     edit there. -->
+<html lang="en" class="is-loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Menus</title>
+<!-- @include partials/head.html -->
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<div class="g-page-w">
+  <!-- @include partials/nav.html -->
+  <main class="g-main-w" id="main">
+    <section class="section menu-page">
+      <div class="s-wrapper">
+        <div class="menu-page-head">
+          <h1 class="d2">Menus</h1>
+          <p class="body-l text-secondary">The same menus as in the navbar, shown open so they are easy to see and edit.</p>
+        </div>
+        <div class="menu-steps">
+          <div class="menu-step"><div class="d6">1. Edit</div><div class="body-s text-secondary">Double-click a menu and change a link’s icon, text or address.</div></div>
+          <div class="menu-step"><div class="d6">2. Add or remove</div><div class="body-s text-secondary">Copy a link inside the menu and paste it, or delete one.</div></div>
+          <div class="menu-step"><div class="d6">3. Done everywhere</div><div class="body-s text-secondary">The navbar changes with it, on desktop and on phones.</div></div>
+        </div>
+        <div class="menu-preview-list">
+        <div id="menu-solutions">
+          <div class="menu-preview-head"><h2 class="d4">Solutions</h2><div class="body-s text-secondary">Component: Menu | Solutions</div></div>
+          <div class="menu-preview"><!-- @include partials/menus/solutions.html --></div>
+        </div>
+        <div id="menu-industries">
+          <div class="menu-preview-head"><h2 class="d4">Industries</h2><div class="body-s text-secondary">Component: Menu | Industries</div></div>
+          <div class="menu-preview"><!-- @include partials/menus/industries.html --></div>
+        </div>
+        <div id="menu-partners">
+          <div class="menu-preview-head"><h2 class="d4">Partners &amp; Integrations</h2><div class="body-s text-secondary">Component: Menu | Partners</div></div>
+          <div class="menu-preview"><!-- @include partials/menus/partners.html --></div>
+        </div>
+        <div id="menu-resources">
+          <div class="menu-preview-head"><h2 class="d4">Resources</h2><div class="body-s text-secondary">Component: Menu | Resources</div></div>
+          <div class="menu-preview"><!-- @include partials/menus/resources.html --></div>
+        </div>
+        <div id="menu-about">
+          <div class="menu-preview-head"><h2 class="d4">About</h2><div class="body-s text-secondary">Component: Menu | About</div></div>
+          <div class="menu-preview"><!-- @include partials/menus/about.html --></div>
+        </div>
+        </div>
+      </div>
+    </section>
+    <!-- @include partials/footer.html -->
+  </main>
+</div>
+</body>
+</html>

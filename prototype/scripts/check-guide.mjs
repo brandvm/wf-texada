@@ -1,0 +1,239 @@
+// The style guide can be used without affecting the page: pnpm check:guide
+// Needs the dev server (pnpm dev). Takes Playwright from the repo.
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const { chromium } = createRequire(path.join(root, 'package.json'))('@playwright/test');
+const { source: axe } = createRequire(path.join(root, 'package.json'))('axe-core');
+const url = 'http://127.0.0.1:5317/design/style-guide';
+const browser = await chromium.launch();
+const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] });
+const p = await c.newPage();
+const errors = [];
+const left = [];
+p.on('pageerror', (e) => errors.push(e.message));
+p.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+p.on('framenavigated', (f) => f === p.mainFrame() && left.push(f.url()));
+p.on('popup', (x) => left.push(`popup ${x.url()}`));
+await p.goto(url);
+await p.waitForTimeout(1500);
+left.length = 0;
+let n = 0;
+const ok = (t) => { n++; console.log(`  ok  ${t}`); };
+const here = () => p.evaluate(() => ({ y: Math.round(scrollY), h: document.documentElement.scrollHeight, hash: location.hash, hist: history.length, path: location.pathname }));
+
+try {
+  // every link inside the content: click it, nothing moves
+  const links = p.locator('.sg-content a');
+  const total = await links.count();
+  let used = 0;
+  for (let i = 0; i < total; i++) {
+    const a = links.nth(i);
+    if (!(await a.isVisible())) continue;
+    await a.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+    await p.waitForTimeout(20);
+    const before = await here();
+    await a.evaluate((e) => e.click());
+    await p.waitForTimeout(15);
+    assert.deepEqual(await here(), before, `link ${i} "${(await a.textContent()).trim().slice(0, 30)}" changed the page`);
+    used++;
+  }
+  assert.deepEqual(left, []);
+  ok(`${used} links clicked: no jump, no new address, no page opened`);
+
+  const buttons = p.locator('.sg-content button:not([data-live-start]):not([data-live-stop])');
+  for (let i = 0; i < await buttons.count(); i++) {
+    const b = buttons.nth(i);
+    if (!(await b.isVisible())) continue;
+    await b.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+    await p.waitForTimeout(15);
+    const before = await here();
+    await b.evaluate((e) => e.click());
+    await p.waitForTimeout(15);
+    const after = await here();
+    // Sending an empty form shows messages under its fields: the page may grow there, and nothing else.
+    if (await b.evaluate((e) => e.type === 'submit' && !!e.form?.querySelector('[required]'))) { assert.deepEqual([after.y, after.hist], [before.y, before.hist], `button ${i} moved the page`); await b.evaluate((e) => e.form.reset()); await p.waitForTimeout(40); assert.equal((await here()).h, before.h, 'the messages did not go away'); continue; }
+    assert.deepEqual([after.y, after.h, after.hist], [before.y, before.h, before.hist], `button ${i} moved the page`);
+  }
+  ok(`${await buttons.count()} buttons clicked: the page keeps its place and its height`);
+
+  await p.locator('[data-copy="#FCCB30"]').first().click();
+  assert.equal(await p.evaluate(() => navigator.clipboard.readText()), '#FCCB30');
+  ok('a color copies');
+
+  // the logo: copy the code, copy the picture, download three kinds
+  await p.locator('[data-copy-file$="logo-on-light.svg"]').click(); await p.waitForTimeout(400);
+  assert.match(await p.evaluate(() => navigator.clipboard.readText()), /^<svg[^>]*viewBox="0 0 1200 200"/);
+  await p.locator('[data-copy-file$="logo-on-dark.png"]').click(); await p.waitForTimeout(900);
+  assert.deepEqual(await p.evaluate(async () => { const i = (await navigator.clipboard.read())[0]; const b = await createImageBitmap(await i.getType('image/png')); return [b.width, b.height]; }), [4800, 800]);
+  for (const e of ['svg', 'webp', 'png']) { const [d] = await Promise.all([p.waitForEvent('download'), p.locator(`a[download="texada-logo-on-light.${e}"]`).click()]); assert.equal(d.suggestedFilename(), `texada-logo-on-light.${e}`); }
+  const files = await p.evaluate(() => Promise.all([...document.querySelectorAll('.sg-asset-bar a[download], [data-copy-file]')].map(async (e) => { const u = e.getAttribute('href') ?? e.dataset.copyFile; const r = await fetch(u); return [u, r.ok && /image\//.test(r.headers.get('content-type') ?? '')]; })));
+  assert.equal(files.length, 30); assert.deepEqual(files.filter((f) => !f[1]), []);
+  ok('the logo, favicon and webclip copy (SVG, PNG) and download (SVG, WebP, PNG)');
+
+  const form = p.locator('.sg-content form').first();
+  if (await form.count()) {
+    await form.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+    const field = form.locator('input:not([type=submit]), textarea').first();
+    await field.fill('Test');
+    const before = await here();
+    await form.evaluate((f) => { f.noValidate = true; f.requestSubmit(); });
+    await p.waitForTimeout(100);
+    assert.deepEqual(await here(), before);
+    assert.equal(await field.inputValue(), 'Test');
+    ok('a form can be filled in, and sends nothing');
+  }
+
+  const t = p.locator('[data-type-text]');
+  await t.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  const h1 = await here();
+  await p.locator('[data-type-class=d0]').click();
+  await t.click(); await p.keyboard.press('ControlOrMeta+A'); await p.keyboard.type('A very long line of text that has to wrap more than once in the box'); await p.keyboard.press('Enter');
+  assert.equal((await here()).h, h1.h);
+  for (const s of await p.locator('[data-type-class]').evaluateAll((l) => l.map((e) => e.dataset.typeClass))) {
+    await p.locator(`[data-type-class=${s}]`).click();
+    const r = await t.evaluate((e) => { const b = e.parentElement; b.scrollTop = 0; const top = e.getBoundingClientRect().top - b.getBoundingClientRect().top; b.scrollTop = b.scrollHeight; const bottom = b.getBoundingClientRect().bottom - e.getBoundingClientRect().bottom; b.scrollTop = 0; return [top, bottom]; });
+    assert.ok(r[0] >= 0 && r[1] >= -1, `${s}: text out of reach (${r})`);
+  }
+  ok('the type tester shows all its text in every style, and never changes the page’s height');
+
+  // rings: never for a mouse, always for the keyboard
+  const ring = () => p.evaluate(() => { const e = document.activeElement; const c = getComputedStyle(e); return c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0; });
+  for (const s of ['.sg-content form input:not([type=submit])', '.sg-content form textarea', '[data-type-class=d2]', '#buttons .sg-demo a.button', '[data-sg-nav] a[href="#colors"]']) {
+    const e = p.locator(s).first(); await e.scrollIntoViewIfNeeded(); await e.click(); await p.waitForTimeout(60);
+    assert.equal(await ring(), false, `${s}: a ring after a mouse click`);
+  }
+  await p.locator('.sg-content form input:not([type=submit])').first().click(); await p.keyboard.type('abc'); assert.equal(await ring(), false, 'typing brings a ring back');
+  await p.keyboard.press('Tab'); await p.waitForTimeout(60); assert.equal(await ring(), true, 'no ring after Tab');
+  left.length = 0; // the section link above changed the address on purpose
+  ok('focus rings show for the keyboard, never for a mouse');
+
+  const frame = p.locator('[data-live]').first();
+  await frame.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  await p.waitForTimeout(1500);
+  let before = await here();
+  const box = await frame.boundingBox();
+  await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await p.mouse.wheel(0, 300); await p.waitForTimeout(1000); // Lenis is at rest
+  assert.ok((await here()).y > before.y, 'the page did not scroll over an idle frame');
+  ok('an idle frame does not catch the page’s scroll');
+  await frame.evaluate((e) => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(400);
+  await frame.locator('[data-live-start]').click();
+  before = await here();
+  const inner = p.frameLocator('[data-live] >> nth=0 >> iframe');
+  await inner.locator('[data-nav-trigger=solutions]').click(); await p.waitForTimeout(1200);
+  assert.equal(await inner.locator('.nav-panel.is-open').count(), 1);
+  await inner.locator('.nav-item').first().click(); await p.waitForTimeout(400);
+  await p.keyboard.press('Escape'); await p.waitForTimeout(1200);
+  assert.deepEqual(await here(), before); assert.deepEqual(left, []);
+  await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+  assert.equal(await frame.evaluate((e) => e.classList.contains('is-on')), false);
+  ok('a frame works after a click, its links stay put, and Escape gives the page back');
+
+  const y0 = (await here()).hist;
+  for (const id of ['colors', 'buttons', 'editing']) { await p.locator(`[data-sg-nav] a[href="#${id}"]`).click(); let was = -1; for (let i = 0; i < 40; i++) { await p.waitForTimeout(150); const y = (await here()).y; if (y === was) break; was = y; } }
+  assert.equal((await here()).hist, y0); assert.equal((await here()).hash, '#editing');
+  const top = await p.evaluate(() => document.getElementById('editing').getBoundingClientRect().top);
+  assert.ok(top >= 0 && top < 220, `section lands at ${top}`);
+  ok('the list of sections lands right and leaves Back alone');
+  await p.locator('.sg-back').click(); await p.waitForTimeout(700);
+  assert.equal(new URL(p.url()).pathname, '/');
+  ok('Back to home goes home');
+
+  // Lenis: as far as the browser's own scroll, at rest soon, no jump after a pause
+  await p.goto(url); await p.waitForTimeout(2000); await p.mouse.move(900, 500);
+  assert.ok(await p.evaluate(() => document.documentElement.classList.contains('lenis')), 'Lenis is off');
+  for (const pause of [0, 4000]) {
+    await p.waitForTimeout(pause);
+    await p.evaluate(() => { const s = (window.__s = []); const t0 = performance.now(); const f = () => { s.push([performance.now() - t0, scrollY]); if (performance.now() - t0 < 1800) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    await p.mouse.wheel(0, 400); await p.waitForTimeout(1900);
+    const s = await p.evaluate(() => window.__s);
+    const [from, to] = [s[0][1], s.at(-1)[1]];
+    assert.equal(Math.round(to - from), 400, 'a wheel tick moves another distance');
+    const rest = s.find((x) => Math.abs(x[1] - to) < 1)[0];
+    assert.ok(rest < 900, `at rest after ${Math.round(rest)}ms`);
+    const step = Math.max(...s.slice(1).map((x, i) => x[1] - s[i][1]));
+    assert.ok(step < 220, `a jump of ${Math.round(step)}px in one frame`);
+  }
+  await p.locator('.sg-table').first().evaluate((e) => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(300);
+  const tb = await p.locator('.sg-table').first().boundingBox(); const ty = (await here()).y;
+  await p.mouse.move(tb.x + 60, tb.y + Math.min(60, tb.height / 2)); await p.mouse.wheel(0, 200); await p.waitForTimeout(900);
+  assert.equal((await here()).y, ty + 200, 'a table caught the page’s scroll');
+  ok('Lenis: same distance as the browser, at rest in under 0.9 s, no jump after a pause');
+
+  // Live values: same as typed at load; a change, a new and a deleted variable all show
+  const drift = await p.evaluate(async () => {
+    const d = new DOMParser().parseFromString(await (await fetch(location.href)).text(), 'text/html');
+    const get = (r) => [...r.querySelectorAll('.sg-content .sg-swatch-value, .sg-content .sg-table-cell, .sg-content [data-var], .sg-content [data-contrast]')].map((e) => e.textContent.replace(/\s+/g, ' ').trim());
+    const [a, b] = [get(d), get(document)];
+    return { n: a.length, bad: a.filter((x, i) => x !== b[i]), counts: a.length === b.length };
+  });
+  assert.ok(drift.counts && drift.n > 500); assert.deepEqual(drift.bad, []);
+  const shown = await p.evaluate(() => {
+    const set = (name, fn) => { for (const s of document.styleSheets) { let l; try { l = s.cssRules; } catch { continue; } for (const r of l) if (r.style && /(^|,)\s*(:root|body)/.test(r.selectorText) && r.style.getPropertyValue(name)) fn(r.style); } };
+    const add = document.createElement('style'); add.textContent = ':root { --_colors---brand--accent: #ff0000; --_spacing---24: 2em; --_spacing---9001: 1em; }'; document.head.append(add);
+    const gone = document.querySelector('[data-sg-modes] [data-sg-var^="--_radius"], .sg-swatch[data-sg-var^="--_radius"]').dataset.sgVar;
+    set(gone, (st) => st.removeProperty(gone));
+    dispatchEvent(new Event('sg-refresh'));
+    const text = (s) => document.querySelector(s)?.textContent.trim() ?? null;
+    return {
+      swatch: text('.sg-swatch[data-sg-var="--_colors---brand--accent"] .sg-swatch-value'),
+      hex: text('[data-var="--_colors---brand--accent"][data-fmt="hex"]'), copy: document.querySelector('[data-var="--_colors---brand--accent"][data-fmt="hex"]').dataset.copy,
+      contrast: text('[data-contrast="--_colors---brand--accent --_colors---brand--paper"]'),
+      spacing: text('[data-sg-var="--_spacing---24"] .sg-table-cell'),
+      added: text('[data-sg-var="--_spacing---9001"] .sg-flag'), gone: text(`[data-sg-var="${gone}"] .sg-flag`),
+    };
+  });
+  assert.equal(shown.swatch, '#ff0000'); assert.equal(shown.hex, '#FF0000'); assert.equal(shown.copy, '#FF0000');
+  assert.match(shown.contrast, /^4\.0/); assert.match(shown.spacing, /32px/); assert.equal(shown.added, 'New'); assert.equal(shown.gone, 'Renamed or deleted');
+  ok(`live values: ${drift.n} match at load; a changed, a new and a deleted variable show`);
+
+  await p.goto(url); await p.waitForTimeout(1200); await p.evaluate(axe);
+  const r = await p.evaluate(() => window.axe.run({ exclude: [['iframe'], ['.sg-do.is-dont'], ['.sg-tiles']] }, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] }));
+  const bad = r.violations.map((v) => `${v.id}: ${v.nodes.slice(0, 4).map((x) => x.target.join(' ')).join(' | ')} (${v.nodes.length})`);
+  assert.deepEqual(bad, []);
+  ok('accessibility: no automatic failures');
+  for (const w of [1200, 1440, 1680]) {
+    await p.setViewportSize({ width: w, height: 900 }); await p.waitForTimeout(300);
+    const g = await p.evaluate(() => {
+      const o = document.querySelector('[data-grid-overlay]'); o.classList.add('is-visible');
+      const c = [...o.querySelectorAll('.g-grid-col')].map((e) => e.getBoundingClientRect()); o.classList.remove('is-visible');
+      const r = (s) => document.querySelector(s).getBoundingClientRect();
+      const row = document.querySelector('#themes .sg-row:not(.is-wide)');
+      return { col: [c[0].left, c[3].left, c[6].left, c[11].right], page: [r('.sg-sidebar').left, r('.sg-content').left, row.querySelector('.sg-row-demo').getBoundingClientRect().left, r('.sg-content').right], hero: r('.sg-hero-title').left, nav: r('.nav-strip-w').left };
+    });
+    g.col.forEach((x, i) => assert.ok(Math.abs(x - g.page[i]) < 1, `${w}: edge ${i} is ${g.page[i]}, the grid says ${x}`));
+    assert.ok(Math.abs(g.hero - g.col[0]) < 1 && Math.abs(g.nav - g.col[0]) < 1, `${w}: hero or nav off the grid`);
+  }
+  ok('the page sits on the 12 columns of the 1200 container, with the hero and the navbar');
+  // Our own icons: drawn by our font, in Phosphor's box, none empty
+  await p.evaluate(() => document.fonts.ready);
+  const ic = await p.evaluate(() => {
+    const ink = (cls) => { const e = document.createElement('i'); e.className = cls; e.style.cssText = 'position:fixed;top:0;left:0;font-size:64px'; document.body.append(e); const s = getComputedStyle(e, '::before'); const r = e.getBoundingClientRect(); const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.font = `64px ${getComputedStyle(e).fontFamily}`; g.textBaseline = 'alphabetic'; g.fillText(s.content.replace(/"/g, ''), 0, 60); const d = g.getImageData(0, 0, 64, 64).data; let n = 0; for (let q = 3; q < d.length; q += 4) n += d[q] / 255; const o = { cls, font: getComputedStyle(e).fontFamily, w: r.width, h: r.height, ink: n / 4096 }; e.remove(); return o; };
+    const own = [...document.querySelectorAll('#icons .sg-icon[data-copy]')].map((b) => b.dataset.copy).filter((x) => /forklift|excavator|loader|steer|-lift|-ai|texada/.test(x));
+    return { own: own.map(ink), truck: ink('ph ph-truck') };
+  });
+  assert.ok(ic.own.length >= 16, `${ic.own.length} own icons on the page`);
+  for (const o of ic.own) { assert.match(o.font, /Texada Icons/, o.cls); assert.deepEqual([o.w, o.h], [ic.truck.w, ic.truck.h], o.cls); assert.ok(o.ink > 0.1 && o.ink < 0.55, `${o.cls}: ${o.ink.toFixed(2)} of its box is drawn`); }
+  for (const n of ['forklift', 'excavator', 'boom-lift']) { const l = ic.own.find((o) => o.cls === `ph ph-${n}`), f = ic.own.find((o) => o.cls === `ph-fill ph-${n}`); assert.ok(f.ink > l.ink * 1.05, `${n}: the filled icon is not fuller`); }
+  ok(`${ic.own.length} own icons: our font, Phosphor's box, none empty or filled in by mistake`);
+  // Type: every heading is smaller than the one before, on every screen; combos work
+  for (const w of [1440, 820, 600, 390]) {
+    await p.setViewportSize({ width: w, height: 900 }); await p.waitForTimeout(300);
+    const type = await p.evaluate(() => {
+      const read = (c) => { const e = document.createElement('div'); e.className = c; e.textContent = 'x'; document.body.append(e); const s = getComputedStyle(e); const r = { size: parseFloat(s.fontSize), weight: s.fontWeight, line: parseFloat(s.lineHeight) / parseFloat(s.fontSize) }; e.remove(); return r; };
+      return { heads: ['d0', 'd0-m', 'd0-s', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6'].map((c) => read(c).size), body: ['body-l', 'body-m', 'body-s', 'body-xs'].map((c) => ({ c, base: read(c), regular: read(`${c} is-regular`).weight, semibold: read(`${c} is-semibold`).weight, bold: read(`${c} is-bold`).weight, line: read(`${c} is-one-line`).line })), pair: read('body-s is-regular is-one-line') };
+    });
+    type.heads.forEach((x, i) => assert.ok(!i || x < type.heads[i - 1], `${w}: heading ${i} is not smaller than the one before (${type.heads})`));
+    type.body.forEach((b) => { assert.deepEqual([b.base.weight, b.regular, b.semibold, b.bold], ['500', '400', '600', '700'], `${w}: ${b.c}`); assert.ok(Math.abs(b.line - 1.22) < 0.01 && b.line < b.base.line); });
+    assert.ok(type.pair.weight === '400' && Math.abs(type.pair.line - 1.22) < 0.01);
+  }
+  ok('9 heading sizes step down on every screen; weight and one-line combos work on every body size');
+  for (const w of [1680, 820, 390]) { await p.setViewportSize({ width: w, height: 900 }); await p.waitForTimeout(300); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${w}: sideways scroll`); }
+  ok('no sideways scroll at 1680, 820 and 390');
+  assert.deepEqual(errors, []);
+  console.log(`${n} style guide checks passed`);
+} finally { await browser.close(); }

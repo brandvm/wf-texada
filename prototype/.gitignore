@@ -3,3 +3,9 @@ design/fig/
 
 # Screenshots and crops from pnpm screens and pnpm check:states.
 .screens/
+
+# The merged snapshot the style guide scripts read (scripts/proposed.mjs)
+.proposed/
+
+# The build for GitHub Pages (pnpm build:pages)
+dist/

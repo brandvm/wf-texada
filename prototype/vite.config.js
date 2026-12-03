@@ -10,16 +10,20 @@ const root = import.meta.dirname;
 const pages = {
   home: 'index.html',
   styleGuide: 'design/style-guide/index.html',
+  navbar: 'design/navbar/index.html',
+  menus: 'design/menus/index.html',
+  start: 'start.html', // the start page on GitHub Pages (scripts/build-pages.mjs)
 };
 
 // <!-- @include partials/nav.html --> → that file's markup. Nav and Footer
-// are one Webflow Component each; here they are one file each.
+// are one Webflow Component each; here they are one file each. A file may
+// include others.
+const expand = (html) => html.replace(/<!-- @include ([\w/.-]+) -->/g, (_, file) => expand(readFileSync(resolve(root, file), 'utf8')));
 const includes = () => ({
   name: 'html-includes',
   transformIndexHtml: {
     order: 'pre',
-    handler: (html) =>
-      html.replace(/<!-- @include ([\w/.-]+) -->/g, (_, file) => readFileSync(resolve(root, file), 'utf8')),
+    handler: expand,
   },
 });
 
@@ -38,6 +42,8 @@ const cleanUrls = () => ({
 });
 
 export default defineConfig({
+  // liquid-gl is loaded on demand (src/modules/nav-glass.ts).
+  optimizeDeps: { include: ['liquid-gl'] },
   plugins: [includes(), cleanUrls()],
   build: {
     rollupOptions: {

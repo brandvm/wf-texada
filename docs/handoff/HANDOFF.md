@@ -15,7 +15,7 @@ current during the build. Agents read it after `AGENTS.md` and `GOTCHAS.md`.
 
 ## Status
 
-2026-12-03 — Project set up. Nothing is built or approved yet, in the prototype or in Webflow. Next: answer the open decisions below, then the Webflow snapshot and the style guide page of the prototype.
+2026-12-03 — The style guide is built in the prototype (http://127.0.0.1:5317/design/style-guide) and waits for approval. The snapshot matches staging (`pnpm check:drift`). Nothing is changed in Webflow. Next: approval and the two font files, then the Home page.
 
 ## Ground rules for this project
 
@@ -33,6 +33,7 @@ current during the build. Agents read it after `AGENTS.md` and `GOTCHAS.md`.
 | Loading screen, 2 options | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=726-15376 | | pick one |
 | Design system | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=775-7263 | Style guide | 12 colours, 15 text styles, 16 buttons |
 | `/design/style-guide` | | Style guide (folder `design`) | first page built; excluded from search |
+| `/design/menus` | | Menus (folder `design`) | the five menus, open, to see and edit; excluded from search |
 | `/design/media` | | Media (folder `design`) | only when a page plays a video; excluded from search |
 
 Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
@@ -40,9 +41,9 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 
 ## Variables and classes
 
-- Variable changes, as old → new, grouped for approval: <file or list>.
-- New classes, with what each is for: <CLASSES.md or list>.
-- Approval state: <approved / pending, by whom, when>.
+- Variable changes, as old → new, grouped for approval: `prototype/scripts/proposed.mjs` (P1 to P10).
+- New classes, with what each is for: `prototype/CLASSES.md`.
+- Approval state: pending.
 
 ## CMS
 
@@ -54,6 +55,10 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 
 | Component | Used on | Props | Behaviour inside |
 | --- | --- | --- | --- |
+| Menu \| Solutions, Industries, Partners, Resources, About | inside Nav, and on `/design/menus` | none: edited in the component | one list each, for desktop and phone; no state of its own |
+| Menu \| Item | in the menus | Icon, Label, Link | |
+| Menu \| Card | in the menus | Image, Title | |
+| Menu \| Contact | in every menu and the phone menu | Label, Link, Phone | |
 | Nav | every page | — | <modules> |
 | Footer | every page | — | — |
 | <Name> | | | |
@@ -62,17 +67,48 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 
 | Module | `data-*` hooks | What it does |
 | --- | --- | --- |
-| <name> | `data-…` | |
+| nav | `data-nav…` | Pill, full-width bar, menus in two steps, strip |
+| nav-glass | `data-nav-glass` | liquidGL under the pill; CSS blur elsewhere |
+| smooth-scroll | — | Lenis |
+| live-values | `data-sg-var`, `data-var`, `data-contrast` | Style guide only: prints the published variables |
+| style-guide-demos, style-guide-nav | `data-sg-demo`, `data-live`, `data-sg-nav` | Style guide only |
+| form-select, form-date, form-panel | `data-select`, `data-date` | Custom dropdown and calendar; form-panel is the box both open |
+| form-controls | `data-check`, `data-number`, `data-slider`, `data-file`, `data-count`, `data-form-error` | The other form elements and the error messages |
+| focus-mode | — | Focus rings for the keyboard only |
+| grid-overlay | `data-grid-overlay` | 12 columns, Shift + G |
+| empty-links | — | A `#` link does not jump |
 
 ## Decisions
 
-- <Date> · <decision and why.>
+- 2026-12-03 · Design frame 1440, container (S Wrapper) 1200, scaling up to 1680 (project owner; 1920 at first). The lower end is 1200, proposed.
+- 2026-12-03 · Grid: 12 columns, marks at 1440, Shift + G (project owner). Gap 20px at 1440 (confirmed 2026-12-03).
+- 2026-12-03 · Navbar (project owner): fixed, z-index 99999 on G | Nav W. A pill 20px below the strip; full width after half a screen, content in the 1200 container. Opens and closes in two steps, page locked, overlay closes it. The strip hides on the way down, returns on the way up. Menus slide left or right by the place of their button. Square corners. On a white page: still a pill, in light colors. Tests: `pnpm check:nav`.
+- 2026-12-03 · Style guide (project owner): website look, detailed documentation, every demo usable without affecting the page, on the 12 columns of the 1200 container. Focus rings for the keyboard only. Tests: `pnpm check:guide`.
+- 2026-12-03 · liquidGL only as the nav’s background layer, if it doesn’t cost speed (project owner). It shows only under a pill at rest, and frees its memory further down the page (`nav-glass.ts`).
+- 2026-12-03 · The style guide shows the published variables’ values, not typed ones (project owner). Webflow text can’t be bound to a variable, so `live-values.ts` reads the stylesheet. Names and sentences stay typed text.
+- 2026-12-03 · Type system (project owner): D0 (Display), D0 M 96, D0 S 72, D1 to D4 as Figma, D5 20, D6 17. Text/Regular is Body S + Is Regular + Is One Line, Text/Small is Body XS + Is One Line. No Is Medium: Medium is the default. A text class and its combos sit on an element of their own.
+- 2026-12-03 · The design work is finished: every design OK comes from the project owner now.
+- 2026-12-03 · H4 24, H5 20, H6 18 (project owner). Figma has H4 at 22: 4 of its 54 H4 titles get one more line at 24. The 24px titles with no style are H4. The main type table shows the base (desktop) size.
+- 2026-12-03 · Fonts: Montserrat 9.000 (official variable file, trimmed to Western letters, 52 KB) and IBM Plex Mono 2.5 Regular (IBM’s own Latin file, 18 KB), uploaded in Webflow, not hosted elsewhere.
+- 2026-12-03 · Logo redrawn as SVG from Figma’s 1200 × 200 picture (10 of 240,000 pixels differ visibly), with favicon (32 × 32) and webclip for light and dark: `../Assets/brand/`.
+- 2026-12-03 · Icons: Phosphor, regular and fill (project owner). What Phosphor lacks is drawn in `icons/` and built into our own icon font (`pnpm icons`, 3 KB, inside styles.css), used in the same Icon component: `ph ph-forklift`. The list from Figma’s Remix names is in the style guide.
+- 2026-12-03 · Webclip: the dark one (project owner).
+- 2026-12-03 · Menus (project owner): each menu is a component, placed in the navbar inside Nav Menu (the div that hides, places and slides it) and, open, on `/design/menus`. The same list is the mega menu and the phone’s folding list. A menu’s name is one Nav property, bound to its button and its phone title; AI’s name and link too. Phone titles are D6. Tests: `pnpm check:nav`.
+- 2026-12-03 · No focus ring may be cut off (project owner). Test: `pnpm check:rings`.
+- 2026-12-03 · The style guide’s logo, favicon and webclip can be copied (SVG code, PNG) and downloaded (SVG, WebP, PNG; logo 4800 × 800). Files in `../Assets/brand/`. Browsers can’t copy WebP.
+- 2026-12-03 · Phone menu sections open and close by height (project owner).
+- 2026-12-03 · Approved (project owner): text sizes on tablet and phone, the phone menu, the buttons’ hover, pressed and focus looks (no disabled look), and the red for errors, #B42318.
+- 2026-12-03 · Form elements are custom (project owner): select, date, number, slider, checkbox, radio, switch, chips, file, error messages; a text area can’t be resized. Each sits over a normal field, so in Webflow editors set names, options and required in the field’s own settings. Phones keep their own select list. Tests: `pnpm check:forms`.
+- 2026-12-03 · liquidGL like Apple’s Liquid Glass was tried and reverted (project owner): the settings stay as they were.
+- 2026-12-03 · Lenis (project owner): lerp 0.2, the browser’s own distance, mouse and trackpad only (`smooth-scroll.ts`). No GSAP yet.
+- 2026-12-03 · Style guide columns (project owner): sidebar 3, content 9; in a row 3 for the notes and 6 for the demo.
 
 ## Open decisions
 
 | Item | Now | Options |
 | --- | --- | --- |
-| | | |
+| Heading component | not built | one per level (H1 in the hero, H2, H3): size as variants on one single class, since Webflow has no property for the level |
+| Menu links to pages the Excel does not decide | "#" | project owner |
 
 ## Stand-in assets and placeholders
 

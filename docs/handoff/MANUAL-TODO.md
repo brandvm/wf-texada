@@ -56,4 +56,5 @@ again at each gate, so the steps are found early and not at the end:
 
 | ID | Where (page › element or class) | Breakpoint | Set | Why the API can't | Done |
 | --- | --- | --- | --- | --- | --- |
-| A | | Desktop | | | ☐ |
+| A | Site settings › Fonts › Custom fonts | | Upload both files from `Assets/fonts/upload-to-webflow/`: Montserrat (variable, all weights) and IBM Plex Mono Regular | a font upload is a person’s step | ☐ |
+| B | Site settings › General › Favicon and webclip | | Light: `favicon-light.svg`, then the dark option: `favicon-dark.svg`. Webclip: `webclip-dark-256.png` (the yellow shows better on dark). All in `Assets/brand/`. Webflow turns an SVG favicon into PNG | a site setting | ☐ |

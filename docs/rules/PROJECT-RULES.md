@@ -70,7 +70,27 @@ happens to a page, its URL and its keyword. The Figma sitemap decides
 nothing, also where the Excel says nothing: those pages are "Not decided"
 until the owner says. Figma is still the visual design.
 
-## 7. Always
+## 7. Images, demos and look
+
+Set by the project owner on 2026-12-03.
+
+- **Images are always HD and optimized.** Take the full-size original from
+  Figma, not a screenshot of the layer, with Figma's own crop
+  (`prototype/scripts/figma-image.py`). At least 2x the size it is shown at,
+  never scaled up. WebP for photos, SVG for icons and logos.
+- **Fonts are uploaded to Webflow,** never loaded from Google Fonts or
+  another host. The files are in `../Assets/fonts/upload-to-webflow/`.
+- **Every style guide demo can be used, and never affects the page.** A link
+  with `#` does not jump, links do not leave the page, forms do not send,
+  and a frame does not catch the page's scroll.
+- **Never a colored edge on one side of a card or box** (a thick top or left
+  border). It is a tell of AI-made sites. Say good or bad with an icon and
+  words instead.
+- **Focus rings and outlines show for the keyboard only**, never after a
+  mouse, trackpad or touch. This includes text fields. A ring is never cut
+  off (`pnpm check:rings` in `prototype/`).
+
+## 8. Always
 
 - Never commit, push, publish to a custom domain, or cut a release without
   an OK (`webflow-build` › rules.md).

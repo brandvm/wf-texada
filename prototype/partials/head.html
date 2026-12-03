@@ -1,16 +1,16 @@
-<!-- The default font, Geist (Typography Scale › Family/Base), served from
-     public/fonts; its @font-face is in src/css/prototype.css. It is the
-     official file, not Google Fonts': Google's build leaves out the
-     stylistic sets the Body tag style turns on (ss03, ss08). A
-     project that uses another font replaces this line, the @font-face and
-     the variable's value. In Webflow the same file is uploaded in
-     Site settings › Fonts. -->
-<link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/images/webclip-dark-256.png">
+<!-- The site font, Montserrat 9.000 (Typography Scale › Family/Base): the
+     official file, trimmed to Western letters. In Webflow the same file is
+     uploaded in Site settings › Fonts, never loaded from Google Fonts. -->
+<link rel="preload" href="/fonts/Montserrat-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Phosphor Icons, regular. PROTOTYPE-ONLY stand-in: on the site the icon
      font is part of the repo's styles.css (`pnpm phosphor`); here the same
      pinned stylesheet is linked so "ph ph-<name>" classes draw. Add a
      weight's stylesheet when the repo bundles it. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+<link rel="stylesheet" href="/src/css/custom-icons.css">
 <!-- Styles as render-blocking links, the way Webflow serves webflow.css in
      the head, so the first paint is already styled. Order = cascade order:
      generated Webflow CSS, proposed changes, new classes, library CSS for
@@ -19,6 +19,8 @@
 <link rel="stylesheet" href="/src/css/webflow.css">
 <link rel="stylesheet" href="/src/css/proposed.css">
 <link rel="stylesheet" href="/src/css/new-classes.css">
+<link rel="stylesheet" href="/src/css/new-classes-nav.css">
+<link rel="stylesheet" href="/src/css/new-classes-forms.css">
 <link rel="stylesheet" href="/src/css/repo.css">
 <link rel="stylesheet" href="/src/css/prototype.css">
 <!-- Same safety net as the repo loader's head code: main.ts removes

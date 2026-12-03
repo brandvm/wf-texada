@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- The navbar on a long page: scroll it, open its menus, and compare the
+     three background layers of the pill.
+     ?glass=liquid | blur | solid forces one; without it the nav decides.
+     ?embed=1 hides the notes (the style guide shows this page in a frame). -->
+<html lang="en" class="is-loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nav bar</title>
+<!-- @include partials/head.html -->
+<link rel="stylesheet" href="/src/css/navbar-lab.css">
+<script type="module" src="/src/main.ts"></script>
+<script type="module" src="/design/navbar/navbar.js"></script>
+</head>
+<body>
+<!-- @include partials/nav.html -->
+<main id="main">
+  <section class="lab-hero" data-hero data-nav-theme="dark" data-lab-hero>
+    <img class="lab-photo" src="/images/hero-photo.webp" alt="" width="1440" height="794">
+    <div class="lab-shade"></div>
+    <div class="lab-copy"><h1 class="d3">Equipment rental software that puts every machine to work</h1><p class="body-l">Rental, service, parts and finance for heavy equipment rental companies and dealers.</p></div>
+  </section>
+  <script>if (new URLSearchParams(location.search).get('landing') === 'white') { var h = document.querySelector('[data-lab-hero]'); h.className += ' is-white'; h.setAttribute('data-nav-theme', 'light'); }</script>
+  <section class="lab-notes">
+    <div class="s-wrapper">
+      <h2 class="d2">The same nav, three layers</h2>
+      <p class="body-l lab-links"><a href="?glass=liquid">Liquid glass</a> <a href="?glass=blur">Plain blur</a> <a href="?glass=solid">Solid</a> <a href="?">Let the nav decide</a> <a href="?landing=white">On a white page</a></p>
+      <p class="mono-text" data-lab-meter>Measuring…</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

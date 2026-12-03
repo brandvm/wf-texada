@@ -10,6 +10,8 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
+    # The prototype is online: the start page and pages-site.mjs read this.
+    env: { PROTOTYPE: '1' }
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -35,6 +37,11 @@ jobs:
         working-directory: site
       - run: pnpm check && pnpm test && pnpm build
         working-directory: site
+      # The prototype's done pages, at /prototype/.
+      - run: pnpm install --frozen-lockfile
+        working-directory: prototype
+      - run: pnpm check && pnpm build:pages
+        working-directory: prototype
       - run: node scripts/pages-site.mjs
       - run: node site/tests/browser.mjs
       - run: node site/tests/illustrations.mjs

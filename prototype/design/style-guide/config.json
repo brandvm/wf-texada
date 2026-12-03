@@ -1,0 +1,6 @@
+{
+  "back": { "href": "/", "label": "Back to home" },
+  "hero": "design/style-guide/hero.html",
+  "theme": "/src/css/style-guide-theme.css",
+  "live": true
+}

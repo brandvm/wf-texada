@@ -1,0 +1,167 @@
+/* Nav Overlay — dims the page while a menu is open; a click on it closes the
+   menu. Is Open is set by the nav module, like every state class here. */
+.nav-overlay { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 0; padding: 0; background-color: #12171ca3; opacity: 0; visibility: hidden; pointer-events: none; font-size: inherit; transition: opacity 300ms ease, visibility 300ms ease; }
+.nav-overlay.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+
+/* Nav Head — the strip, the bar and the menus, in the Dark theme while the
+   bar is a pill. Is Strip Hidden slides the strip off the top. */
+.section.nav-head { position: relative; z-index: 1; display: block; width: 100%; padding: 0; background-color: transparent; overflow: visible; transition: transform 350ms cubic-bezier(0.4, 0, 0.2, 1); }
+.section.nav-head.is-strip-hidden { transform: translate(0, -2.9375em); }
+
+/* Nav Strip — the thin dark bar above the nav: phone, e-mail, login. */
+.nav-strip { height: 2.9375em; padding: 0 var(--_layout---nav--padding-h); border-bottom: 1px solid var(--_colors---alpha--white-10); background-color: var(--_colors---neutral--dark-bg); color: #ffffff; pointer-events: auto; }
+.nav-strip-w { display: flex; align-items: center; justify-content: space-between; grid-column-gap: var(--_spacing---24); grid-row-gap: var(--_spacing---8); width: 100%; max-width: var(--_layout---container--max-width); height: 100%; margin: 0 auto; }
+.nav-strip-group { display: flex; align-items: center; grid-column-gap: var(--_spacing---24); grid-row-gap: var(--_spacing---8); }
+.nav-strip-link { display: flex; align-items: center; grid-column-gap: var(--_spacing---8); grid-row-gap: var(--_spacing---8); color: #ffffff; }
+.nav-strip-link:hover { color: var(--_colors---brand--accent); }
+.nav-strip-link.is-login { padding: var(--_spacing---4) var(--_spacing---12); border: 1px solid var(--_colors---alpha--white-20); border-radius: var(--_radius---pill); }
+.nav-strip-icon { display: flex; color: var(--_colors---brand--accent); font-size: 1.25em; }
+.nav-strip-text { display: flex; align-items: center; grid-column-gap: var(--_spacing---8); grid-row-gap: var(--_spacing---8); }
+.nav-strip-call { color: var(--_colors---paper-tint--paper-64); }
+
+/* Nav Row — holds the bar. As a pill it sits 20px below the strip; Is Full
+   closes that gap. */
+.nav-row { position: relative; padding: 1.25em var(--_layout---nav--padding-h) 0; transition: padding 400ms cubic-bezier(0.4, 0, 0.2, 1); }
+.nav-row.is-full { padding-top: 0; }
+
+/* Nav Fill — the white bar behind the content. It grows from the pill's
+   shape to the full width. */
+.nav-fill { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 0; padding: 0; border-bottom: 1px solid var(--_colors---neutral--border); background-color: #ffffff; opacity: 0; clip-path: inset(1.25em max(var(--_layout---nav--padding-h), calc((100% - 73.9em) / 2)) 0px max(var(--_layout---nav--padding-h), calc((100% - 73.9em) / 2)) round 1.875em); font-size: inherit; transition: opacity 250ms ease, clip-path 400ms cubic-bezier(0.4, 0, 0.2, 1); }
+.nav-fill.is-full { opacity: 1; clip-path: inset(0px 0px 0px 0px round 0em); }
+
+/* Nav Bar — logo, links and two buttons. A 1182px pill; Is Full is the
+   1200px container, like S Wrapper. */
+.nav-bar { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; grid-column-gap: var(--_spacing---24); grid-row-gap: var(--_spacing---8); width: 100%; max-width: 73.9em; height: var(--_layout---nav--bar-height); margin: 0 auto; padding: 0 var(--_spacing---8) 0 var(--_spacing---24); color: var(--_colors-semantic---text--primary); pointer-events: auto; transition: max-width 400ms cubic-bezier(0.4, 0, 0.2, 1), padding 400ms cubic-bezier(0.4, 0, 0.2, 1), height 400ms cubic-bezier(0.4, 0, 0.2, 1), color 250ms ease; }
+.nav-bar.is-full { max-width: var(--_layout---container--max-width); height: 3.75em; padding: 0; }
+.nav-logo { position: relative; z-index: 3; display: block; flex: none; width: 8.875em; }
+.nav-logo-image { display: block; width: 100%; height: auto; transition: opacity 250ms ease; }
+.nav-logo-image.is-dark-logo { position: absolute; top: 0; left: 0; opacity: 0; }
+.nav-logo-image.is-full, .nav-logo-image.is-light { opacity: 0; }
+.nav-logo-image.is-dark-logo.is-full, .nav-logo-image.is-dark-logo.is-light { opacity: 1; }
+.nav-links { position: relative; z-index: 3; display: flex; align-items: center; grid-column-gap: var(--_spacing---4); grid-row-gap: var(--_spacing---4); }
+.nav-link { display: flex; align-items: center; grid-column-gap: 0.36em; grid-row-gap: 0.36em; padding: 0.5em 0.57em; border: 0px solid transparent; border-radius: var(--_radius---8); background-color: transparent; color: inherit; cursor: pointer; transition: background-color 200ms ease; }
+.nav-link:hover { background-color: var(--_colors-semantic---background--surface); }
+.nav-link:active { background-color: var(--_colors-semantic---border--subtle); }
+.nav-link:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+.nav-link-caret { display: flex; font-size: 0.7em; opacity: 0.7; transition: transform 250ms ease; }
+.nav-link-caret.is-open { transform: rotate(180deg); }
+.nav-actions { position: relative; z-index: 3; display: flex; align-items: center; grid-column-gap: var(--_spacing---8); grid-row-gap: var(--_spacing---8); }
+.nav-action { display: flex; }
+.nav-burger { position: relative; display: none; align-items: center; justify-content: center; width: 2.5em; height: 2.5em; padding: 0; border: 1px solid var(--_colors-semantic---border--subtle); border-radius: var(--_radius---pill); background-color: transparent; color: inherit; cursor: pointer; }
+/* Nav Burger Icon — the menu icon and, Is Close, the close icon: both sit in
+   the same place and turn into each other while the menu is open (Is Open). */
+.nav-burger-icon { position: absolute; display: flex; opacity: 1; transform: rotate(0deg) scale(1); transition: opacity 200ms ease, transform 250ms cubic-bezier(0.4, 0, 0.2, 1); }
+.nav-burger-icon.is-open { opacity: 0; transform: rotate(90deg) scale(0.6); }
+.nav-burger-icon.is-close { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+.nav-burger-icon.is-close.is-open { opacity: 1; transform: rotate(0deg) scale(1); }
+.nav-burger:active { background-color: var(--_colors-semantic---background--surface); }
+.nav-burger:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+
+/* Nav Glass — the layer behind the pill (Figma: .glass). Is Blur is Figma's
+   22px blur, Is Solid the plain fallback. liquidGL uses the same layer.
+   Is Light is the pill on a white page. Is Full takes it away at once; it
+   comes back only when the bar is a pill again (the 400ms delay). */
+.nav-glass { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; padding: 0; border: 1px solid var(--_colors---alpha--white-20); border-radius: 1.875em; background-image: linear-gradient(100deg, #ffffff29, #ffffff0d); font-size: inherit; transition: opacity 200ms ease 400ms; }
+.nav-glass.is-blur { backdrop-filter: blur(22px); }
+.nav-glass.is-solid { background-color: var(--_colors---neutral--dark-bg); }
+.nav-glass.is-light { border-color: var(--_colors---alpha--blue-20); background-color: #f4f5f7cc; background-image: none; }
+.nav-glass.is-full { opacity: 0; transition: opacity 100ms linear 0ms; }
+
+/* Nav Panel — the menus under the bar. The module sets its height. */
+.nav-panel { position: absolute; top: 100%; right: 0; left: 0; z-index: 0; height: 0px; overflow: hidden; border-bottom: 1px solid var(--_colors---neutral--border); background-color: #ffffff; color: var(--_colors---brand--ink); visibility: hidden; pointer-events: auto; transition: height 350ms cubic-bezier(0.4, 0, 0.2, 1), visibility 350ms ease; }
+.nav-panel.is-open { visibility: visible; }
+/* Is Left and Is Right are where a menu waits or goes: it slides the way its
+   button sits in the bar. */
+.nav-menu { position: absolute; top: 0; right: 0; left: 0; padding: 2.25em var(--_layout---nav--padding-h) 2.5em; opacity: 0; visibility: hidden; transform: translate(0, 0); transition: opacity 250ms ease, transform 400ms cubic-bezier(0.4, 0, 0.2, 1), visibility 250ms ease; }
+.nav-menu.is-left { transform: translate(-20em, 0); }
+.nav-menu.is-right { transform: translate(20em, 0); }
+.nav-menu.is-active { opacity: 1; visibility: visible; transform: translate(0, 0); }
+.nav-menu-title { display: none; align-items: center; justify-content: space-between; width: 100%; padding: 1em 0; border: 0px solid transparent; background-color: transparent; color: inherit; text-align: left; cursor: pointer; }
+.nav-menu-title:active { opacity: 0.7; }
+.nav-menu-title:focus-visible { outline: 2px solid var(--_colors---brand--blue); outline-offset: 2px; }
+.nav-menu-body { width: 100%; max-width: var(--_layout---container--max-width); margin: 0 auto; }
+/* Mega Menu — one menu’s content: lists, the contact line and the card. A
+   component per menu; it has no state, so it also stands alone on a page. */
+.mega-menu { display: flex; align-items: stretch; justify-content: space-between; grid-column-gap: 3em; grid-row-gap: 2em; }
+.nav-menu-main { display: flex; flex-direction: column; justify-content: space-between; flex: 1; grid-column-gap: 2em; grid-row-gap: 2em; min-width: 0; }
+.nav-menu-columns { display: flex; align-items: flex-start; grid-column-gap: 3em; grid-row-gap: 2em; }
+.nav-menu-column { display: flex; flex-direction: column; align-items: flex-start; grid-column-gap: var(--_spacing---8); grid-row-gap: var(--_spacing---8); }
+.nav-menu-label { min-height: 1.0675em; margin-bottom: 0.7875em; color: var(--_colors---neutral--gray); }
+.nav-item { display: flex; align-items: center; grid-column-gap: 0.95em; grid-row-gap: 0.95em; padding: 0.3em 0.9em 0.3em 0.3em; margin-left: -0.3em; border-radius: var(--_radius---12); color: inherit; transition: background-color 200ms ease; }
+.nav-item:hover { background-color: var(--_colors---tint--blue-tint); }
+.nav-item:active { background-color: var(--_colors---neutral--border); }
+.nav-item:focus-visible { outline: 2px solid var(--_colors---brand--blue); outline-offset: 1px; }
+.nav-item-tile { display: flex; align-items: center; justify-content: center; flex: none; width: 2.4em; height: 2.4em; border-radius: var(--_radius---8); background-color: var(--_colors---neutral--surface); }
+.nav-item-icon { display: flex; font-size: 1.2em; }
+.nav-menu-foot { padding-top: 2em; border-top: 1px solid var(--_colors---neutral--border); }
+/* Nav Contact — button and phone number; one component, used in every menu
+   and at the end of the phone menu. */
+.nav-contact { display: flex; align-items: center; grid-column-gap: 1em; grid-row-gap: 1em; }
+.nav-menu-or { opacity: 0.5; }
+.nav-menu-phone { display: flex; align-items: center; grid-column-gap: 0.315em; grid-row-gap: 0.315em; }
+.nav-menu-phone-icon { display: flex; font-size: 0.875em; }
+.nav-card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; flex: none; width: 24.5em; min-height: 22.5em; overflow: hidden; border-radius: var(--_radius---12); color: #ffffff; }
+.nav-card-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.nav-card-shade { position: absolute; top: 0; right: 0; bottom: 0; left: 0; padding: 0; background-image: linear-gradient(180deg, #272f3600 35%, #272f36e6 100%); font-size: inherit; }
+.nav-card-text { position: relative; display: flex; flex-direction: column; align-items: flex-start; grid-column-gap: 1.25em; grid-row-gap: 1.25em; padding: 1.5em; }
+.nav-menu-direct { display: none; padding: 1em 0; color: inherit; }
+.nav-panel-foot { display: none; padding: 1.5em 0 2em; }
+
+@media screen and (max-width: 991px) {
+  .nav-links { display: none; }
+  .nav-burger { display: flex; }
+  .nav-action.is-secondary { display: none; }
+  .nav-bar.is-full { padding: 0; }
+  .nav-panel { padding: 0.5em var(--_layout---nav--padding-h) 0; overflow-y: auto; scroll-padding: 1em; }
+  .nav-menu { position: static; padding: 0; border-bottom: 1px solid var(--_colors---neutral--border); opacity: 1; visibility: inherit; transform: none; transition-property: none; }
+  .nav-menu.is-active, .nav-menu.is-left, .nav-menu.is-right { transform: none; visibility: inherit; }
+  .nav-menu-title { display: flex; }
+  .nav-menu-body { height: 0px; overflow: hidden; opacity: 0; visibility: hidden; transition: height 350ms cubic-bezier(0.4, 0, 0.2, 1), opacity 250ms ease, visibility 350ms ease; }
+  .nav-menu-body.is-active { opacity: 1; visibility: inherit; }
+  .mega-menu { padding-bottom: 1.25em; }
+  .nav-menu-columns { flex-direction: column; grid-row-gap: 1em; }
+  .nav-menu-foot { display: none; }
+  .nav-menu-label { margin-bottom: 0.35em; }
+  .nav-menu-label.is-blank { display: none; }
+  .nav-card { display: none; }
+  .nav-menu-direct { display: block; border-bottom: 1px solid var(--_colors---neutral--border); }
+  .nav-panel-foot { display: block; }
+  .nav-contact { flex-direction: column; align-items: flex-start; }
+  .nav-menu-or { display: none; }
+}
+@media screen and (max-width: 767px) {
+  .nav-strip-group { grid-column-gap: var(--_spacing---8); }
+  .nav-strip-link.is-contact { justify-content: center; width: 2.3077em; height: 2.3077em; border: 1px solid var(--_colors---alpha--white-20); border-radius: var(--_radius---pill); transition: background-color 200ms ease; }
+  .nav-strip-link.is-contact:active { background-color: var(--_colors---alpha--white-20); }
+  .nav-strip-text { display: none; }
+}
+@media screen and (max-width: 479px) {
+  .nav-bar { padding-left: var(--_spacing---16); }
+  .nav-logo { width: 6.5em; }
+}
+
+/* repo-css: js-state — the page behind an open menu does not scroll */
+html.is-nav-locked { overflow: hidden; }
+/* repo-css: designer-cant — a panel taller than the screen scrolls by itself */
+.nav-panel { max-height: calc(100svh - 3.75em); overscroll-behavior: contain; }
+/* repo-css: designer-cant — reduced motion: no movement, the same states */
+@media (prefers-reduced-motion: reduce) {
+  .section.nav-head, .nav-row, .nav-fill, .nav-bar, .nav-panel, .nav-menu, .nav-link-caret { transition-duration: 0.01ms; transition-delay: 0ms; }
+}
+
+/* Menu Preview — the frame around a menu on /design/menus. */
+.section.menu-page { padding-top: 13em; }
+.menu-page-head { display: flex; flex-direction: column; grid-column-gap: 0.75em; grid-row-gap: 0.75em; width: 100%; }
+.menu-preview { width: auto; margin: 0 -2.3125em; padding: 2.25em; border: 1px solid var(--_colors---neutral--border); border-radius: var(--_radius---20); background-color: #ffffff; }
+.menu-preview-head { display: flex; align-items: baseline; justify-content: space-between; grid-column-gap: 2em; grid-row-gap: 0.5em; margin-bottom: 1.25em; }
+.menu-preview-list { display: flex; flex-direction: column; grid-column-gap: 4em; grid-row-gap: 4em; width: 100%; }
+.menu-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: var(--_layout---grid--gap); grid-row-gap: var(--_layout---grid--gap); width: 100%; margin: 0; }
+.menu-step { padding: 1.5em; border-radius: var(--_radius---16); background-color: var(--_colors---neutral--surface-alt); }
+@media screen and (max-width: 991px) {
+  .menu-preview { margin: 0; }
+}
+@media screen and (max-width: 767px) {
+  .menu-steps { grid-template-columns: minmax(0, 1fr); }
+  .menu-preview { margin: 0; padding: 1.25em; }
+  .menu-preview-head { flex-direction: column; }
+}

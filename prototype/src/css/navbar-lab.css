@@ -1,0 +1,21 @@
+/* Prototype only: the comparison page around the nav. */
+body { background: #12171c; }
+.lab-hero { position: relative; min-height: 130vh; overflow: hidden; color: #fff; }
+.lab-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lab-shade { position: absolute; inset: 0; background: linear-gradient(0deg, #12171cd9 0%, #12171c00 45%), linear-gradient(180deg, #12171c8c 0%, #12171c00 22%); }
+.lab-copy { position: absolute; left: var(--_layout---section--padding-h); bottom: 3em; max-width: 34em; display: grid; gap: 1em; }
+.lab-notes { min-height: 90vh; padding: 6em var(--_layout---section--padding-h); background: #fff; }
+.lab-links { display: flex; flex-wrap: wrap; gap: 0.5em 1.5em; margin: 1em 0 2em; }
+.lab-notes { color: #272f36; }
+.lab-links a { text-decoration: underline; }
+.is-embed .lab-notes { display: none; }
+.is-embed .lab-hero { min-height: 100vh; }
+.lab-hero.is-white { background: #fff; color: #272f36; }
+.lab-hero.is-white .lab-photo, .lab-hero.is-white .lab-shade { display: none; }
+html.is-embed { overscroll-behavior: contain; }
+
+/* start.html: the cards are links */
+.lab-start { display: block; color: inherit; text-decoration: none; transition: background-color 200ms ease; }
+.lab-start:hover { background-color: #f0f6fa; }
+.lab-start:active { background-color: #e6e9ed; }
+.lab-start:focus-visible { outline: 2px solid #12537f; outline-offset: 2px; }

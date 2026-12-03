@@ -1,17 +1,65 @@
-<!-- G | Nav W: one Webflow Component, shared by every page. A placeholder,
-     like the starter site's: the project designs the nav and adds its
-     classes to new-classes.css (a class with no CSS fails wf:preflight).
+<!-- G | Nav W: one Webflow Component, shared by every page (z-index 99999 is
+     on this root). src/modules/nav.ts runs it: a pill at the top of the page,
+     a full-width white bar after half a screen, menus in two steps.
+     State classes go on each [data-nav-part]; hooks are data attributes.
+     One list per menu: the same markup is the mega menu on a desktop and
+     the folding list on a phone. Each menu is a component of its own
+     (partials/menus/), shown on /design/menus; the Nav Menu div around it
+     holds what hides, places and slides it, so the component has no state.
+     A menu's name is one property, bound to its button and its phone title.
+     Links: only pages the Excel decides; the rest are "#" until decided.
      data-component marks the component's root for tools; it is not made
      in Webflow (README › Component and CMS markers). -->
   <div class="g-nav-w" data-component="G | Nav W" data-nav>
-    <nav class="g-nav" aria-label="Main">
-      <a href="/" aria-label="Home">Logo</a>
-      <div id="nav-menu" data-nav-menu>
-        <a href="/#about">About</a>
-        <a href="/#contact">Contact</a>
+    <div class="nav-overlay" data-nav-overlay data-nav-part aria-hidden="true"></div>
+    <div class="section nav-head is-dark" data-nav-head>
+      <div class="nav-strip" data-nav-strip><div class="nav-strip-w">
+        <div class="nav-strip-group is-contact"><a class="nav-strip-link is-contact body-xs" href="tel:+18885839232" aria-label="Call 1-888-583-9232"><div class="nav-strip-icon"><div class="icon"><i class="icon-glyph ph-fill ph-phone" aria-hidden="true">&nbsp;</i></div></div><div class="nav-strip-text"><div class="nav-strip-call">Call</div><div data-prop="Phone">1-888-583-9232</div></div></a><a class="nav-strip-link is-contact body-xs" aria-label="Email sales@texadasoftware.com" href="mailto:sales@texadasoftware.com"><div class="nav-strip-icon"><div class="icon"><i class="icon-glyph ph-fill ph-envelope-simple" aria-hidden="true">&nbsp;</i></div></div><div class="nav-strip-text"><div data-prop="Email">sales@texadasoftware.com</div></div></a></div>
+        <div class="nav-strip-group"><a class="nav-strip-link is-login body-xs" href="#"><div class="nav-strip-icon"><div class="icon"><i class="icon-glyph ph-fill ph-user-circle" aria-hidden="true">&nbsp;</i></div></div><div>Customer login</div></a></div>
+      </div></div>
+      <div class="nav-row" data-nav-part>
+        <div class="nav-fill" data-nav-part aria-hidden="true"></div>
+        <nav class="nav-bar" aria-label="Main" data-nav-part>
+          <div class="nav-glass is-blur" data-nav-part data-nav-glass data-nav-glass-source="[data-hero]" aria-hidden="true"></div>
+          <a class="nav-logo" href="/" aria-label="Texada home"><img class="nav-logo-image" src="/images/logo-on-dark.svg" alt="" width="1200" height="200" data-nav-part><img class="nav-logo-image is-dark-logo" src="/images/logo-on-light.svg" alt="" width="1200" height="200" data-nav-part></a>
+          <div class="nav-links">
+            <button class="nav-link body-s" type="button" aria-expanded="false" aria-controls="nav-menu-solutions" data-nav-trigger="solutions"><div data-prop="Solutions Label">Solutions</div><div class="nav-link-caret" data-nav-caret><div class="icon"><i class="icon-glyph ph ph-caret-down" aria-hidden="true">&nbsp;</i></div></div></button>
+            <button class="nav-link body-s" type="button" aria-expanded="false" aria-controls="nav-menu-industries" data-nav-trigger="industries"><div data-prop="Industries Label">Industries</div><div class="nav-link-caret" data-nav-caret><div class="icon"><i class="icon-glyph ph ph-caret-down" aria-hidden="true">&nbsp;</i></div></div></button>
+            <a class="nav-link body-s" href="/ai" data-prop="AI Link"><div data-prop="AI Label">AI</div></a>
+            <button class="nav-link body-s" type="button" aria-expanded="false" aria-controls="nav-menu-partners" data-nav-trigger="partners"><div data-prop="Partners Label">Partners &amp; Integrations</div><div class="nav-link-caret" data-nav-caret><div class="icon"><i class="icon-glyph ph ph-caret-down" aria-hidden="true">&nbsp;</i></div></div></button>
+            <button class="nav-link body-s" type="button" aria-expanded="false" aria-controls="nav-menu-resources" data-nav-trigger="resources"><div data-prop="Resources Label">Resources</div><div class="nav-link-caret" data-nav-caret><div class="icon"><i class="icon-glyph ph ph-caret-down" aria-hidden="true">&nbsp;</i></div></div></button>
+            <button class="nav-link body-s" type="button" aria-expanded="false" aria-controls="nav-menu-about" data-nav-trigger="about"><div data-prop="About Label">About</div><div class="nav-link-caret" data-nav-caret><div class="icon"><i class="icon-glyph ph ph-caret-down" aria-hidden="true">&nbsp;</i></div></div></button>
+          </div>
+          <div class="nav-actions">
+            <div class="nav-action is-secondary"><a class="button" href="/speak-with-an-expert" data-component="C | Button"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content is-small"><div data-prop="Label">Talk to an expert</div><div class="button-icon is-small"><div class="icon"><i class="icon-glyph ph ph-arrow-right" aria-hidden="true">&nbsp;</i></div></div></div></div></div></a></div>
+            <div class="nav-action"><a class="button" href="#" data-component="C | Button"><div class="button-color"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content is-small"><div data-prop="Label">Book a demo</div></div></div></div></a></div>
+            <button class="nav-burger" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu" data-nav-burger><div class="nav-burger-icon" data-nav-burger-icon="true"><div class="icon"><i class="icon-glyph ph ph-list" aria-hidden="true">&nbsp;</i></div></div><div class="nav-burger-icon is-close" data-nav-burger-icon="true"><div class="icon"><i class="icon-glyph ph ph-x" aria-hidden="true">&nbsp;</i></div></div></button>
+          </div>
+        </nav>
+        <div class="nav-panel" id="nav-panel" data-nav-panel data-lenis-prevent="true">
+        <div class="nav-menu" id="nav-menu-solutions" data-nav-menu="solutions">
+          <button class="nav-menu-title d6" type="button" aria-expanded="false" data-nav-accordion><div data-prop="Solutions Label">Solutions</div><div class="nav-link-caret" data-nav-caret><div class="icon"><i class="icon-glyph ph ph-caret-down" aria-hidden="true">&nbsp;</i></div></div></button>
+          <div class="nav-menu-body" data-nav-body><!-- @include partials/menus/solutions.html --></div>
+        </div>
+        <div class="nav-menu" id="nav-menu-industries" data-nav-menu="industries">
+          <button class="nav-menu-title d6" type="button" aria-expanded="false" data-nav-accordion><div data-prop="Industries Label">Industries</div><div class="nav-link-caret" data-nav-caret><div class="icon"><i class="icon-glyph ph ph-caret-down" aria-hidden="true">&nbsp;</i></div></div></button>
+          <div class="nav-menu-body" data-nav-body><!-- @include partials/menus/industries.html --></div>
+        </div>
+        <a class="nav-menu-direct d6" href="/ai" data-prop="AI Link"><div data-prop="AI Label">AI</div></a>
+        <div class="nav-menu" id="nav-menu-partners" data-nav-menu="partners">
+          <button class="nav-menu-title d6" type="button" aria-expanded="false" data-nav-accordion><div data-prop="Partners Label">Partners &amp; Integrations</div><div class="nav-link-caret" data-nav-caret><div class="icon"><i class="icon-glyph ph ph-caret-down" aria-hidden="true">&nbsp;</i></div></div></button>
+          <div class="nav-menu-body" data-nav-body><!-- @include partials/menus/partners.html --></div>
+        </div>
+        <div class="nav-menu" id="nav-menu-resources" data-nav-menu="resources">
+          <button class="nav-menu-title d6" type="button" aria-expanded="false" data-nav-accordion><div data-prop="Resources Label">Resources</div><div class="nav-link-caret" data-nav-caret><div class="icon"><i class="icon-glyph ph ph-caret-down" aria-hidden="true">&nbsp;</i></div></div></button>
+          <div class="nav-menu-body" data-nav-body><!-- @include partials/menus/resources.html --></div>
+        </div>
+        <div class="nav-menu" id="nav-menu-about" data-nav-menu="about">
+          <button class="nav-menu-title d6" type="button" aria-expanded="false" data-nav-accordion><div data-prop="About Label">About</div><div class="nav-link-caret" data-nav-caret><div class="icon"><i class="icon-glyph ph ph-caret-down" aria-hidden="true">&nbsp;</i></div></div></button>
+          <div class="nav-menu-body" data-nav-body><!-- @include partials/menus/about.html --></div>
+        </div>
+          <div class="nav-panel-foot"><!-- @include partials/menus/contact.html --></div>
+        </div>
       </div>
-      <button type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
-        <span class="sr-only">Menu</span>
-      </button>
-    </nav>
+    </div>
   </div>

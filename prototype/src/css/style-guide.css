@@ -4,12 +4,20 @@
 /* Frame: sticky sidebar + one content column */
 .sg-layout { display: flex; align-items: flex-start; gap: 4em; max-width: 92em; margin-right: auto; margin-left: auto; padding: calc(var(--_layout---nav--height, 5em) + 3em) 2.5em 8em; }
 .sg-sidebar { position: sticky; top: calc(var(--_layout---nav--height, 5em) + 3em); flex: 0 0 14em; display: flex; flex-direction: column; }
+/* Optional: a link out of the guide, above the list of sections */
+.sg-back { display: flex; align-items: center; gap: 0.5em; align-self: flex-start; margin-bottom: 2em; padding: 0.5em 0.875em; border: 1px solid rgb(128 128 128 / 0.3); border-radius: 10em; color: inherit; font-size: 0.875em; font-weight: 500; line-height: 1.3; text-decoration: none; transition: background-color 200ms ease; }
+.sg-back:hover { background-color: rgb(128 128 128 / 0.1); }
+.sg-back:active { background-color: rgb(128 128 128 / 0.22); }
+.sg-back:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .sg-sidebar-title { margin-bottom: 1.25em; font-size: 0.6875em; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.55; }
 .sg-sidebar-link { display: flex; align-items: baseline; gap: 0.75em; padding: 0.5em 1em; border-left: 1px solid rgb(128 128 128 / 0.3); color: inherit; font-size: 0.9375em; line-height: 1.3; text-decoration: none; opacity: 0.6; transition: opacity 200ms ease, border-color 200ms ease; }
 .sg-sidebar-link:hover { opacity: 1; }
 .sg-sidebar-link.w--current { border-left-color: currentColor; font-weight: 500; opacity: 1; }
 .sg-sidebar-number { flex: none; font-size: 0.75em; font-weight: 400; opacity: 0.6; }
 .sg-content { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+
+/* Under a hero, nothing has to clear the nav */
+.sg-layout.is-below-hero { padding-top: 5em; }
 
 /* Sections and their headings */
 .sg-section { display: flex; flex-direction: column; padding: 5em 0; border-top: 1px solid rgb(128 128 128 / 0.3); scroll-margin-top: calc(var(--_layout---nav--height, 5em) + 1em); }
@@ -57,7 +65,7 @@
 .sg-theme-frame { align-self: stretch; overflow: hidden; border: 1px solid rgb(128 128 128 / 0.2); border-radius: 0.75em; }
 
 /* Tables: first column is the name, then one column per mode or value */
-.sg-table { align-self: stretch; display: flex; flex-direction: column; overflow-x: auto; border: 1px solid rgb(128 128 128 / 0.2); border-radius: 0.75em; }
+.sg-table { align-self: stretch; display: flex; flex-direction: column; overflow-x: auto; overflow-y: hidden; border: 1px solid rgb(128 128 128 / 0.2); border-radius: 0.75em; }
 .sg-table-row { display: flex; align-items: center; gap: 1em; min-width: min-content; padding: 0.75em 1.25em; border-top: 1px solid rgb(128 128 128 / 0.14); font-size: 0.875em; line-height: 1.4; }
 /* The head row keeps the rows' font size: the columns are sized in em and must line up */
 .sg-table-row.is-head { border-top-width: 0; background-color: rgb(128 128 128 / 0.08); font-weight: 500; }
@@ -82,6 +90,8 @@
   /* The sidebar becomes a strip of links that scrolls sideways under the nav */
   .sg-layout { flex-direction: column; align-items: stretch; gap: 0; padding: var(--_layout---nav--height, 4em) 1.25em 5em; }
   .sg-sidebar { top: var(--_layout---nav--height, 4em); z-index: 5; flex: none; flex-direction: row; align-items: center; gap: 0.25em; margin: 0 -1.25em 3em; padding: 0.75em 1.25em; overflow-x: auto; overflow-y: hidden; background-color: var(--_colors-semantic---background--page, #fff); border-bottom: 1px solid rgb(128 128 128 / 0.3); }
+  .sg-layout.is-below-hero { padding-top: 0; }
+  .sg-back { flex: none; margin-bottom: 0; margin-right: 0.5em; padding: 0.4em 0.875em; white-space: nowrap; }
   .sg-sidebar-title { display: none; }
   .sg-sidebar-link { flex: none; padding: 0.4em 0.875em; border-left-width: 0; border-radius: 10em; white-space: nowrap; }
   .sg-sidebar-link.w--current { background-color: rgb(128 128 128 / 0.16); }
@@ -106,8 +116,8 @@
    variable (Sg Radius + Is …) and per spacing variable (Sg Bar + Is …).
    In Webflow each binds its variable. */
 .sg-swatch-color.is-brand-ink { background-color: var(--_colors---brand--ink); }
-.sg-swatch-color.is-brand-paper { background-color: var(--_colors---brand--paper); }
-.sg-swatch-color.is-brand-accent { background-color: var(--_colors---brand--accent); }
+.sg-swatch-color.is-brand-white { background-color: var(--_colors---brand--paper); }
+.sg-swatch-color.is-brand-yellow { background-color: var(--_colors---brand--accent); }
 .sg-swatch-color.is-ink-tint-ink-4 { background-color: var(--_colors---ink-tint--ink-4); }
 .sg-swatch-color.is-ink-tint-ink-12 { background-color: var(--_colors---ink-tint--ink-12); }
 .sg-swatch-color.is-ink-tint-ink-24 { background-color: var(--_colors---ink-tint--ink-24); }
@@ -123,6 +133,24 @@
 .sg-swatch-color.is-status-success-on-dark { background-color: var(--_colors---status--success-on-dark); }
 .sg-swatch-color.is-status-warning-on-dark { background-color: var(--_colors---status--warning-on-dark); }
 .sg-swatch-color.is-status-error-on-dark { background-color: var(--_colors---status--error-on-dark); }
+.sg-swatch-color.is-brand-blue { background-color: var(--_colors---brand--blue); }
+.sg-swatch-color.is-brand-green { background-color: var(--_colors---brand--green); }
+.sg-swatch-color.is-neutral-gray { background-color: var(--_colors---neutral--gray); }
+.sg-swatch-color.is-neutral-dark-bg { background-color: var(--_colors---neutral--dark-bg); }
+.sg-swatch-color.is-neutral-border { background-color: var(--_colors---neutral--border); }
+.sg-swatch-color.is-neutral-surface { background-color: var(--_colors---neutral--surface); }
+.sg-swatch-color.is-neutral-surface-alt { background-color: var(--_colors---neutral--surface-alt); }
+.sg-swatch-color.is-tint-blue-tint { background-color: var(--_colors---tint--blue-tint); }
+.sg-swatch-color.is-tint-yellow-tint { background-color: var(--_colors---tint--yellow-tint); }
+.sg-swatch-color.is-alpha-blue-20 { background-color: var(--_colors---alpha--blue-20); }
+.sg-swatch-color.is-alpha-black-16 { background-color: var(--_colors---alpha--black-16); }
+.sg-swatch-color.is-alpha-white-10 { background-color: var(--_colors---alpha--white-10); }
+.sg-swatch-color.is-alpha-white-20 { background-color: var(--_colors---alpha--white-20); }
+.sg-swatch-color.is-state-yellow-hover { background-color: var(--_colors---state--yellow-hover); }
+.sg-swatch-color.is-state-red { background-color: var(--_colors---state--red); }
+.sg-swatch-color.is-state-red-light { background-color: var(--_colors---state--red-light); }
+.sg-swatch-color.is-neutral-field-border { background-color: var(--_colors---neutral--field-border); }
+.sg-swatch-color.is-neutral-dark-raised { background-color: var(--_colors---neutral--dark-raised); }
 .sg-bar.is-none { width: var(--_spacing---none); }
 .sg-bar.is-hairline { width: var(--_spacing---hairline); }
 .sg-bar.is-2 { width: var(--_spacing---2); }
@@ -136,8 +164,16 @@
 .sg-bar.is-64 { width: var(--_spacing---64); }
 .sg-bar.is-96 { width: var(--_spacing---96); }
 .sg-bar.is-128 { width: var(--_spacing---128); }
+.sg-bar.is-20 { width: var(--_spacing---20); }
+.sg-bar.is-40 { width: var(--_spacing---40); }
+.sg-bar.is-80 { width: var(--_spacing---80); }
+.sg-bar.is-112 { width: var(--_spacing---112); }
 .sg-radius.is-none { border-radius: var(--_radius---none); }
 .sg-radius.is-2 { border-radius: var(--_radius---2); }
 .sg-radius.is-4 { border-radius: var(--_radius---4); }
 .sg-radius.is-8 { border-radius: var(--_radius---8); }
 .sg-radius.is-pill { border-radius: var(--_radius---pill); }
+.sg-radius.is-12 { border-radius: var(--_radius---12); }
+.sg-radius.is-16 { border-radius: var(--_radius---16); }
+.sg-radius.is-20 { border-radius: var(--_radius---20); }
+.sg-radius.is-24 { border-radius: var(--_radius---24); }
