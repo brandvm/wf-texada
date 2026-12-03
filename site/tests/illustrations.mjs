@@ -1,4 +1,4 @@
-// The proof of concepts page and every drawing, in a real browser, from _site/.
+// The start page, the 404 page, the proof of concepts page and every drawing, in a real browser, from _site/.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -103,5 +103,22 @@ try {
     }
     assert.deepEqual(errors, []); await ctx.close(); ok(`page at ${width}px`);
   }
+  // Start page and 404 page: links, favicons, no sideways scroll.
+  const root0 = url.replace('proof-of-concepts/', '');
+  for (const f of ['', '404.html', 'list-of-pages/', 'proof-of-concepts/']) {
+    const p = await browser.newPage({ viewport: { width: 390, height: 800 } });
+    await p.goto(root0 + f);
+    const icons = await p.locator('link[rel=icon], link[rel=apple-touch-icon]').evaluateAll((l) => l.map((x) => x.href));
+    assert.equal(icons.length, 3, `${f}: favicons`);
+    for (const i of icons) assert.equal((await p.request.get(i)).status(), 200, i);
+    if (f === '' || f === '404.html') {
+      assert.deepEqual(await p.locator('main a').evaluateAll((l) => l.map((x) => x.getAttribute('href'))), ['list-of-pages', 'proof-of-concepts', 'prototype'].map((x) => `/wf-texada/${x}/`));
+      assert.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      await p.evaluate(axe); assert.deepEqual(await p.evaluate(async () => (await window.axe.run()).violations.filter((v) => v.tags.some((t) => t.startsWith('wcag'))).map((v) => v.id)), []);
+      if (shots && !f) { await p.setViewportSize({ width: 1440, height: 700 }); await p.screenshot({ path: path.join(shots, 'start.png') }); }
+    }
+    await p.close();
+  }
+  ok('start page, 404 page and favicons');
   console.log(`${n} checks passed (${engine})`);
 } finally { await browser.close(); server.close(); }

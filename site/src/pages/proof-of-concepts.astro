@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Icons from '../components/Icons.astro';
 import rows from '../data/illustrations.json';
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/proof-of-concepts`;
 const pages = [...new Set(rows.map((r) => r.page))];
@@ -13,7 +14,7 @@ const btn = 'inline-flex min-h-9 items-center justify-center rounded-md border p
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Texada: proof of concepts</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2312171c'/><path d='M11 8l8 8-8 8' fill='none' stroke='%23fccb30' stroke-width='4'/></svg>" />
+    <Icons />
   </head>
   <body>
     <main class="mx-auto max-w-[1280px] px-5 py-10 md:px-8">

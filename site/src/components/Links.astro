@@ -1,0 +1,22 @@
+---
+// The pages of this site. The prototype is added to it with PROTOTYPE=1
+// (scripts/pages-site.mjs); until then its card says so.
+import { ArrowRight } from 'lucide-react';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const links = [
+  ['list-of-pages', 'List of pages', 'Every page on the live site, and what happens to it.', ''],
+  ['proof-of-concepts', 'Proof of concepts', 'Animated drawings from the design, ready to download.', ''],
+  ['prototype', 'Prototype', 'The new website, built from the design.', (globalThis as any).process?.env.PROTOTYPE === '1' ? '' : 'Not online yet'],
+];
+---
+<ul class="mt-8 grid gap-4 md:grid-cols-3">
+  {links.map(([path, name, text, note]) => (
+    <li class="grid">
+      <a href={`${base}/${path}/`} class="flex flex-col rounded-xl border p-5 hover:bg-accent">
+        <span class="flex items-center justify-between gap-3 text-lg font-semibold">{name}<ArrowRight size={20} aria-hidden="true" /></span>
+        <span class="mt-2 text-muted-foreground">{text}</span>
+        {note && <span class="mt-3 text-sm font-medium">{note}</span>}
+      </a>
+    </li>
+  ))}
+</ul>

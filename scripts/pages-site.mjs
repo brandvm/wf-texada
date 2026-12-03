@@ -1,6 +1,6 @@
 // Puts together what GitHub Pages serves, in _site/:
 //   /                 dist/ (the staging bundles the Webflow site loads)
-//   /list-of-pages/   site/dist
+//   /, /list-of-pages/, /proof-of-concepts/, 404.html and the favicons: site/dist
 //   /prototype/       prototype/dist, once PROTOTYPE=1 (its build must use
 //                     the base /wf-texada/prototype/)
 // Refuses to overwrite a file, so a page can never replace a bundle.
@@ -28,7 +28,7 @@ function add(from, to = '') {
 add('dist');
 add('site/dist');
 if (process.env.PROTOTYPE === '1') add('prototype/dist', 'prototype');
-for (const f of ['index.js', 'styles.css', 'list-of-pages/index.html']) {
+for (const f of ['index.js', 'styles.css', 'index.html', '404.html', 'favicon-light.svg', 'favicon-dark.svg', 'list-of-pages/index.html', 'proof-of-concepts/index.html']) {
   if (!fs.existsSync(path.join(out, f))) { console.error(`_site/${f} is missing.`); process.exit(1); }
 }
 console.log('_site/ is ready.');
