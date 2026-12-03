@@ -7,9 +7,10 @@ const list = JSON.parse(fs.readFileSync(new URL('../src/data/pages.json', import
 const pages = list.pages;
 const p = pages.find((x) => x.id === '/analytics/');
 
-test('the list: unique ids, no client numbers or ad data', () => {
+test('the list: unique ids, no client numbers, ad data or Figma decisions', () => {
   assert.equal(new Set(pages.map((x) => x.id)).size, pages.length);
   assert.doesNotMatch(JSON.stringify(list), /impression|google ads|highest-spend|linking website|\d+K /i);
+  assert.doesNotMatch(JSON.stringify(list), /figma/i);
   for (const x of pages) assert.ok(x.decision && x.outcome && x.source && x.title, x.id);
 });
 test('an edit shows as a change, and going back to the first value removes it', () => {

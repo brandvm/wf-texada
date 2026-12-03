@@ -107,8 +107,7 @@ export default function PageList() {
         <div className="max-w-2xl">
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Texada: list of pages</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Every page on texadasoftware.com, what was decided, and what happens to it in the new site. The Excel decides; the
-            Figma sitemap counts only where the Excel is silent. List of {niceDate(VERSION)}.
+            Every page on texadasoftware.com, what the Excel decided, and what happens to it in the new site. List of {niceDate(VERSION)}.
           </p>
         </div>
         <div className="flex items-center gap-3 rounded-lg border px-3 py-2">

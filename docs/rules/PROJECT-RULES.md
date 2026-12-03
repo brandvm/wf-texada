@@ -63,11 +63,12 @@ Before work that depends on the template, check that no other project has
 something waiting for `wf-template`. If one does, bring it into
 `wf-template` first, then into this repo. Lessons go back the same way.
 
-## 6. Excel wins over the Figma sitemap
+## 6. Only the Excel decides pages
 
-Set by the project owner on 2026-12-03. Where the client's Excel and the
-Figma sitemap disagree about a page, a URL or a keyword, the Excel decides.
-Figma counts only where the Excel says nothing.
+Set by the project owner on 2026-12-03. The client's Excel decides what
+happens to a page, its URL and its keyword. The Figma sitemap decides
+nothing, also where the Excel says nothing: those pages are "Not decided"
+until the owner says. Figma is still the visual design.
 
 ## 7. Always
 

@@ -27,8 +27,8 @@ current during the build. Agents read it after `AGENTS.md` and `GOTCHAS.md`.
 | URL | Design source | Webflow page | Notes |
 | --- | --- | --- | --- |
 | `/` | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=726-13874 | Home | 16 sections |
-| Rental Management (URL open) | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=699-12267 | Solutions template | one layout for all solution pages |
-| Integrations & APIs (URL open) | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=764-1389 | Solutions template | 44 of 155 text layers are still placeholder text |
+| `/solutions/rental/` | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=699-12267 | Solutions template | one layout for all solution pages |
+| Integrations (no URL in the Excel) | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=764-1389 | Solutions template | 44 of 155 text layers are still placeholder text |
 | Mega menu, 5 menus | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=775-6906 | Nav component | |
 | Loading screen, 2 options | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=726-15376 | | pick one |
 | Design system | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=775-7263 | Style guide | 12 colours, 15 text styles, 16 buttons |
