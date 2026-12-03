@@ -1,0 +1,34 @@
+// Puts together what GitHub Pages serves, in _site/:
+//   /                 dist/ (the staging bundles the Webflow site loads)
+//   /list-of-pages/   site/dist
+//   /prototype/       prototype/dist, once PROTOTYPE=1 (its build must use
+//                     the base /wf-texada/prototype/)
+// Refuses to overwrite a file, so a page can never replace a bundle.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const out = path.join(root, '_site');
+fs.rmSync(out, { recursive: true, force: true });
+
+function add(from, to = '') {
+  const src = path.join(root, from);
+  if (!fs.existsSync(src)) { console.error(`${from}/ is missing: build it first.`); process.exit(1); }
+  for (const f of fs.readdirSync(src, { recursive: true })) {
+    const file = path.join(src, f);
+    if (fs.statSync(file).isDirectory()) continue;
+    const dest = path.join(out, to, f);
+    if (fs.existsSync(dest)) { console.error(`${path.join(from, f)} would overwrite ${path.relative(out, dest)}.`); process.exit(1); }
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(file, dest);
+  }
+}
+
+add('dist');
+add('site/dist');
+if (process.env.PROTOTYPE === '1') add('prototype/dist', 'prototype');
+for (const f of ['index.js', 'styles.css', 'list-of-pages/index.html']) {
+  if (!fs.existsSync(path.join(out, f))) { console.error(`_site/${f} is missing.`); process.exit(1); }
+}
+console.log('_site/ is ready.');
