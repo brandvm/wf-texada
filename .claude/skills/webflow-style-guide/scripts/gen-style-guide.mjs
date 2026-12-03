@@ -420,7 +420,7 @@ fs.writeFileSync(path.join(root, 'design/style-guide/index.html'), `<!doctype ht
 <div class="g-page-w">
   <!-- @include partials/nav.html -->
   <div class="g-main-w">
-    <main id="main">
+    <main class="g-main" id="main">
 ${hero ? `${hero}\n` : ''}      <div class="sg-layout${hero ? ' is-below-hero' : ''}">
         <nav class="sg-sidebar" aria-label="Style guide sections" data-sg-nav>
           ${back}<div class="sg-sidebar-title">Style guide</div>

@@ -189,6 +189,8 @@ block('P10', 'Form fields: Figma’s form (45px high, 14px text, 8px corners). T
 .form-input:focus { border-top-color: var(--_colors-semantic---form--focus); border-right-color: var(--_colors-semantic---form--focus); border-bottom-color: var(--_colors-semantic---form--focus); border-left-color: var(--_colors-semantic---form--focus); }
 .form-input.is-textarea { height: auto; min-height: 8em; max-height: 22em; padding-top: 0.93em; padding-bottom: 0.93em; line-height: var(--_typography-role---line-height--body-small); resize: none; field-sizing: content; }`);
 
+block('P11', 'G | Main: at least one full screen high, so the footer always starts below the first screen, on short pages too. lvh, so it stays below when a phone hides its address bar', [], '.g-main { min-height: 100lvh; }');
+
 // ---- merge into a copy of the snapshot
 const mv = structuredClone(V);
 const renames = new Map(); // "Colors/Brand/Paper" → "Colors/Brand/White"

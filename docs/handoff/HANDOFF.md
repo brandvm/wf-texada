@@ -41,7 +41,7 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 
 ## Variables and classes
 
-- Variable changes, as old → new, grouped for approval: `prototype/scripts/proposed.mjs` (P1 to P10).
+- Variable changes, as old → new, grouped for approval: `prototype/scripts/proposed.mjs` (P1 to P11).
 - New classes, with what each is for: `prototype/CLASSES.md`.
 - Approval state: pending.
 
@@ -98,6 +98,8 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 - 2026-12-03 · The style guide’s logo, favicon and webclip can be copied (SVG code, PNG) and downloaded (SVG, WebP, PNG; logo 4800 × 800). Files in `../Assets/brand/`. Browsers can’t copy WebP.
 - 2026-12-03 · Phone menu sections open and close by height (project owner).
 - 2026-12-03 · Approved (project owner): text sizes on tablet and phone, the phone menu, the buttons’ hover, pressed and focus looks (no disabled look), and the red for errors, #B42318.
+- 2026-12-03 · The footer always starts below the first screen (project owner): G | Main is at least 100lvh (P11).
+- 2026-12-03 · The prototype is public at https://brandvm.github.io/wf-texada/prototype/ (project owner): style guide, menus, navbar. Home’s place is taken by `start.html` until it is approved (`prototype/scripts/build-pages.mjs`, READY). Test: `pnpm check:built <address>`.
 - 2026-12-03 · Form elements are custom (project owner): select, date, number, slider, checkbox, radio, switch, chips, file, error messages; a text area can’t be resized. Each sits over a normal field, so in Webflow editors set names, options and required in the field’s own settings. Phones keep their own select list. Tests: `pnpm check:forms`.
 - 2026-12-03 · liquidGL like Apple’s Liquid Glass was tried and reverted (project owner): the settings stay as they were.
 - 2026-12-03 · Lenis (project owner): lerp 0.2, the browser’s own distance, mouse and trackpad only (`smooth-scroll.ts`). No GSAP yet.

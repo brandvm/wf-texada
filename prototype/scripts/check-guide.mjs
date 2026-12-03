@@ -232,6 +232,17 @@ try {
     assert.ok(type.pair.weight === '400' && Math.abs(type.pair.line - 1.22) < 0.01);
   }
   ok('9 heading sizes step down on every screen; weight and one-line combos work on every body size');
+  // The footer starts below the first screen: on every page, on tall and wide screens, on an empty page
+  for (const page of ['/', '/start.html', '/design/menus', '/design/style-guide?glass=blur']) {
+    await p.goto(`http://127.0.0.1:5317${page}`); await p.waitForTimeout(500);
+    for (const [w, h] of [[2560, 1440], [1440, 900], [1280, 1600], [820, 1180], [390, 844], [844, 390]]) {
+      await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(60);
+      const f = await p.evaluate(() => { scrollTo(0, 0); const top = () => document.querySelector('.g-footer-w').getBoundingClientRect().top + scrollY; const full = top(); const main = document.querySelector('main'); const keep = [...main.children]; keep.forEach((e) => { e.style.display = 'none'; }); const empty = top(); keep.forEach((e) => { e.style.display = ''; }); return [full, empty]; });
+      assert.ok(f.every((y) => y >= h - 0.5), `${page} at ${w} × ${h}: the footer starts at ${f}`);
+    }
+  }
+  await p.goto(url); await p.waitForTimeout(600);
+  ok('the footer starts below the first screen on every page, also on an empty one');
   for (const w of [1680, 820, 390]) { await p.setViewportSize({ width: w, height: 900 }); await p.waitForTimeout(300); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${w}: sideways scroll`); }
   ok('no sideways scroll at 1680, 820 and 390');
   assert.deepEqual(errors, []);
