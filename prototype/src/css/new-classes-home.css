@@ -1,0 +1,116 @@
+/* NEW CLASSES, to create in the Designer: the Home hero and the footer. */
+
+/* Hero — the Home hero: one screen high, copy at the bottom left, the scenes'
+   tabs at the bottom right. */
+.section.hero { min-height: max(100svh, 40em); justify-content: flex-end; padding-top: 13em; padding-bottom: 2.5em; overflow: hidden; }
+.hero-shade { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; padding: 0; background-image: linear-gradient(58deg, #12171c80 7.6%, #12171c46 24.6%, #12171c00 52.2%), linear-gradient(0deg, #12171cd9 0%, #12171c00 45%), linear-gradient(180deg, #12171c8c 0%, #12171c00 22%); font-size: inherit; pointer-events: none; }
+.hero-copy { display: flex; flex-direction: column; align-items: flex-start; grid-column-gap: 1.5em; grid-row-gap: 1.5em; width: 100%; max-width: 34.125em; }
+.hero-text { display: flex; flex-direction: column; grid-column-gap: 1em; grid-row-gap: 1em; }
+.hero-actions { display: flex; flex-wrap: wrap; grid-column-gap: var(--_spacing---12); grid-row-gap: var(--_spacing---12); }
+
+/* Hero Pill — the small news link above the title. */
+.hero-pill { display: flex; align-items: center; grid-column-gap: var(--_spacing---8); grid-row-gap: var(--_spacing---8); padding: 0.3125em 0.75em 0.3125em 0.3125em; border: 1px solid var(--_colors---alpha--white-20); border-radius: var(--_radius---pill); background-color: var(--_colors---alpha--white-10); color: #ffffff; transition: background-color 200ms ease; }
+.hero-pill:hover { background-color: var(--_colors---alpha--white-20); }
+.hero-pill:active { background-color: var(--_colors---paper-tint--paper-24); }
+.hero-pill:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+.hero-pill-tag { padding: 0.2em 0.7em; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--accent); color: var(--_colors---brand--ink); font-size: 0.625em; line-height: 1.2; font-weight: var(--_typography-scale---weight--bold); letter-spacing: 0em; }
+
+/* Hero Scenes — holds the scenes. A Hero Scene has no box of its own
+   (display contents): its photo and card lie over the whole hero, its tab
+   stands in this row. Is Active is js-state. */
+.hero-scenes { display: flex; justify-content: flex-end; grid-column-gap: 0.625em; grid-row-gap: 0.625em; width: 100%; max-width: var(--_layout---container--max-width); margin: -4.8125em auto 0; pointer-events: none; }
+.hero-scene { display: contents; }
+.hero-photo { position: absolute; top: 0; left: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 800ms ease; }
+.hero-photo.is-active { opacity: 1; }
+.hero-card-w { position: absolute; z-index: 1; width: max(16.9231vw, 28.9774svh); opacity: 0; visibility: hidden; transform: translate(-9.6%, calc(-8.17% + 0.75em)); transition: opacity 500ms ease, transform 700ms cubic-bezier(0.16, 1, 0.3, 1), visibility 500ms ease; pointer-events: none; }
+.hero-card-w.is-active { opacity: 1; visibility: visible; transform: translate(-9.6%, -8.17%); transition-delay: 250ms; }
+.hero-card { display: block; width: 100%; height: auto; }
+/* Where the card sits on the photo: variants of Hero Scene in Webflow. The
+   photo covers the hero, so it grows with the wider of the screen's width
+   and height; the card grows and moves with it: Figma's place, counted from
+   the middle, times the photo's scale. */
+.hero-card-w.is-right-low { top: calc(50% + 13.5 * max(0.069444vw, 0.118906svh)); left: calc(50% + 265 * max(0.069444vw, 0.118906svh)); }
+.hero-card-w.is-right-high { top: calc(50% + -81.5 * max(0.069444vw, 0.118906svh)); left: calc(50% + 294 * max(0.069444vw, 0.118906svh)); }
+.hero-card-w.is-left { top: calc(50% + -102.5 * max(0.069444vw, 0.118906svh)); left: calc(50% + -148 * max(0.069444vw, 0.118906svh)); }
+.hero-card-w.is-center { top: calc(50% + -107.5 * max(0.069444vw, 0.118906svh)); left: calc(50% + -59 * max(0.069444vw, 0.118906svh)); }
+
+/* Hero Tab — shows a scene. On the scene that is on it pauses and plays. */
+.hero-tab { position: relative; z-index: 2; flex: none; width: 8em; height: 4.8125em; padding: 0; overflow: hidden; border: 1px solid var(--_colors---alpha--white-20); border-radius: var(--_radius---12); background-color: var(--_colors---brand--ink); color: #ffffff; text-align: left; cursor: pointer; pointer-events: auto; transition: border-color 300ms ease; }
+.hero-tab:hover { border-color: var(--_colors---paper-tint--paper-48); }
+.hero-tab:active { border-color: #ffffff; }
+.hero-tab:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+.hero-tab.is-active { border-color: var(--_colors---paper-tint--paper-64); }
+.hero-tab-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-tab-shade { position: absolute; top: 0; right: 0; bottom: 0; left: 0; padding: 0; background-color: #00000099; background-image: linear-gradient(180deg, #12171c59 0%, #12171ce6 90%); font-size: inherit; transition: background-color 300ms ease; }
+.hero-tab-shade.is-active { background-color: #00000000; }
+.hero-tab-text { position: absolute; right: 0.625em; bottom: 0.5em; left: 0.625em; }
+.hero-tab-number { color: var(--_colors---paper-tint--paper-64); }
+.hero-tab-icon { position: absolute; top: 0.5em; right: 0.5em; display: flex; font-size: 0.875em; opacity: 0; transition: opacity 200ms ease; }
+.hero-tab-icon.is-active { opacity: 1; }
+.hero-tab-play { display: none; }
+.hero-tab-play.is-active { display: flex; }
+.hero-tab-pause { display: none; }
+.hero-tab-pause.is-active { display: flex; }
+.hero-tab-fill { position: absolute; bottom: 0; left: 0; width: 100%; height: 0.1875em; padding: 0; background-color: var(--_colors---brand--accent); font-size: inherit; opacity: 0; transform: scale(0, 1); transform-origin: 0% 50%; }
+.hero-tab-fill.is-active { opacity: 1; }
+@media screen and (max-width: 991px) {
+  /* A tall screen crops the photo at the sides: the card keeps to the top right. */
+  .hero-card-w, .hero-card-w.is-right-low, .hero-card-w.is-right-high, .hero-card-w.is-left, .hero-card-w.is-center { top: 22%; right: 2.5em; left: auto; width: 15.2308em; }
+  .hero-scenes { margin-top: 1.75em; }
+  .hero-tab { flex: 1; width: auto; min-width: 0; height: 4.25em; }
+}
+@media screen and (max-width: 767px) {
+  .section.hero { padding-top: 11em; padding-bottom: 1.5em; }
+  .hero-shade { background-image: linear-gradient(0deg, #12171cf2 0%, #12171cd9 42%, #12171c66 62%, #12171c00 82%), linear-gradient(180deg, #12171c8c 0%, #12171c00 22%); }
+  .hero-card-w { display: none; }
+  .hero-scenes { grid-column-gap: 0.5em; }
+  .hero-tab { height: 3.75em; }
+  .hero-tab-icon { top: 0.375em; right: 0.375em; font-size: 0.75em; }
+}
+@media screen and (max-width: 479px) {
+  .hero-tab-text { right: 0.375em; left: 0.5em; }
+}
+
+/* G | Footer W Is Top Space — the footer's variant with room above its card,
+   as much as beside it. Base has none: the section above ends with its own
+   space, or is meant to touch. In Webflow a variant of the Footer component. */
+.g-footer-w.is-top-space { padding-top: 1.5em; }
+@media screen and (max-width: 767px) {
+  .g-footer-w.is-top-space { padding-top: 0.75em; }
+}
+
+/* Footer Card — the dark card at the end of every page (Figma: 24px from the
+   edges, 20px corners, a blue glow from below). */
+.section.footer-card { width: 100%; padding: 4.5em var(--_layout---section--padding-h) 2.5em; border: 1px solid var(--_colors---alpha--white-10); border-radius: var(--_radius---20); overflow: hidden; }
+.footer-glow { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 0; padding: 0; background-image: radial-gradient(58% 104% at 50% 128%, #12537f8c 0%, #12537f59 35%, #12537f1f 72%, #12537f00 100%); font-size: inherit; pointer-events: none; }
+.s-wrapper.footer-w { grid-column-gap: 4.25em; grid-row-gap: 4.25em; }
+.footer-top { display: flex; align-items: flex-start; justify-content: space-between; grid-column-gap: 2em; grid-row-gap: 2em; width: 100%; }
+.footer-brand { display: flex; flex-direction: column; align-items: flex-start; grid-column-gap: 1em; grid-row-gap: 1em; max-width: 18.75em; }
+.footer-logo { display: block; width: 11em; }
+.footer-logo-image { display: block; width: 100%; height: auto; }
+.footer-muted { color: var(--_colors---paper-tint--paper-64); }
+.footer-social { display: flex; grid-column-gap: var(--_spacing---8); grid-row-gap: var(--_spacing---8); }
+.footer-social-link { display: flex; align-items: center; justify-content: center; width: 2.25em; height: 2.25em; border: 1px solid var(--_colors---alpha--white-20); border-radius: var(--_radius---8); color: #ffffff; transition: background-color 200ms ease, color 200ms ease; }
+.footer-social-link:hover { background-color: var(--_colors---alpha--white-10); color: var(--_colors---brand--accent); }
+.footer-social-link:active { background-color: var(--_colors---alpha--white-20); }
+.footer-social-link:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+.footer-social-icon { display: flex; font-size: 1.125em; }
+.footer-columns { display: flex; align-items: flex-start; justify-content: space-between; grid-column-gap: 1.5em; grid-row-gap: 2.5em; width: 100%; }
+.footer-column { display: flex; flex-direction: column; align-items: flex-start; grid-column-gap: 0.875em; grid-row-gap: 0.875em; }
+.footer-title { color: var(--_colors---brand--accent); }
+.footer-link { display: flex; align-items: center; grid-column-gap: 0.3em; grid-row-gap: 0.3em; color: #ffffff; transition: color 200ms ease; }
+.footer-link:hover { color: var(--_colors---brand--accent); }
+.footer-link:active { color: var(--_colors---paper-tint--paper-64); }
+.footer-link:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 3px; border-radius: var(--_radius---2); }
+.footer-link-icon { display: flex; font-size: 0.75em; }
+.footer-base { width: 100%; padding-top: 1em; border-top: 1px solid var(--_colors---alpha--white-10); }
+@media screen and (max-width: 991px) {
+  .section.footer-card { padding-top: 3.5em; }
+  .footer-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; }
+}
+@media screen and (max-width: 767px) {
+  .section.footer-card { padding: 2.5em 1.5em 1.5em; }
+  .s-wrapper.footer-w { grid-row-gap: 3em; }
+  .footer-top { flex-direction: column; }
+  .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

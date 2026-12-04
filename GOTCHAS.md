@@ -162,3 +162,39 @@ collected from client repos into those files.
 - Fix: all state on a div around the component (Nav Menu); the component holds content only, so it stands open on `/design/menus`. One list, two layouts by breakpoint. The template's include readers now expand an include inside an include.
 - Status: fixed in the prototype, not tried in Webflow
 - Found by: human
+
+### 2026-12-03 · A scene as one component: photo, card and tab in one, `display: contents`
+- Area: designer
+- Scope: template-candidate
+- Symptom: a hero with tabs usually needs two lists in step (pictures and tabs), and editors break one of them.
+- Cause: the photo lies over the whole hero, the tab stands in a row.
+- Fix: the scene has no box (`display: contents`): its photo and card are placed against the section, its tab is an item of the row. One component in a slot is a whole scene; the script numbers them. The row takes no clicks (`pointer-events: none`), its tabs do, because it lies over the buttons.
+- Status: built in the prototype, not tried in Webflow
+- Found by: claude
+
+### 2026-12-04 · Something placed on a photo has to scale with the photo, not the text
+- Area: css
+- Scope: template-candidate
+- Symptom: the hero's card looked small on big screens: 87% of its size at 1920 × 1080, 66% at 2560 × 1440.
+- Cause: it was sized in em, which follows the scaling system (stops at 1680); the photo covers the hero and follows the screen.
+- Fix: size and place it by the photo's own scale, `max(100vw / 1440, 100svh / 841)` against Figma's frame, from the middle of the hero. `check-home.mjs` measures it from 1200 to 2560.
+- Status: fixed
+- Found by: human
+
+### 2026-12-04 · A GitHub Pages project site can only say noindex in its pages
+- Area: ci
+- Scope: template-candidate
+- Symptom: none shipped. The owner wants nothing at `<org>.github.io/<repo>/` indexed.
+- Cause: GitHub Pages sends no custom headers (no `X-Robots-Tag`), and a robots.txt only counts at the host's root, `<org>.github.io/robots.txt`, which belongs to the org's own `<org>.github.io` repo. A Disallow there would also stop Google from reading the noindex.
+- Fix: `<meta name="robots" content="noindex, nofollow">` in every page, and `scripts/pages-site.mjs` refuses to deploy a page without it. Pictures, SVGs, CSS and JS can't be marked; they stay out of search as long as no indexable page links to them.
+- Status: fixed
+- Found by: human
+
+### 2026-12-04 · A launcher's pnpm can differ from the project's
+- Area: ci
+- Scope: template-candidate
+- Symptom: a server started by the app's launcher stopped at once: ERR_PNPM_BAD_PM_VERSION (pnpm 12.6.0, project 11.25.0).
+- Cause: Corepack in the launcher's environment brings another pnpm, and pnpm refuses to run another project's version.
+- Fix: launch configs and the scripts they start call node directly (`build.mjs`, `astro/bin/astro.mjs`, `vite/bin/vite.js`), not pnpm.
+- Status: fixed
+- Found by: claude

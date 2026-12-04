@@ -24,6 +24,7 @@
     "check:guide": "node scripts/check-guide.mjs",
     "check:forms": "node scripts/check-forms.mjs",
     "check:rings": "node scripts/check-rings.mjs",
+    "check:home": "node scripts/check-home.mjs",
     "check:built": "node scripts/check-built.mjs",
     "check:all": "node scripts/check-all.mjs"
   },

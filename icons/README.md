@@ -18,3 +18,6 @@ The script reads `path`, `circle`, `rect` and a `g` with a matrix.
 `codepoints.json`: it keeps each icon's number for good.
 
 `microphone-ai` and `intersect-three-ai` follow shapes from Phosphor Icons (MIT).
+
+`linkedin-mark`, `x-mark` and `facebook-mark` are Remix Icon's (Apache 2.0), from
+the Figma footer. The marks belong to those companies.

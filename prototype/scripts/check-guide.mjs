@@ -192,7 +192,8 @@ try {
   ok(`live values: ${drift.n} match at load; a changed, a new and a deleted variable show`);
 
   await p.goto(url); await p.waitForTimeout(1200); await p.evaluate(axe);
-  const r = await p.evaluate(() => window.axe.run({ exclude: [['iframe'], ['.sg-do.is-dont'], ['.sg-tiles']] }, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] }));
+  // Left out: samples shown smaller than they are (the real hero and footer are in check:home).
+  const r = await p.evaluate(() => window.axe.run({ exclude: [['iframe'], ['.sg-do.is-dont'], ['.sg-tiles'], ['.sg-footer-frame'], ['.sg-preview']] }, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] }));
   const bad = r.violations.map((v) => `${v.id}: ${v.nodes.slice(0, 4).map((x) => x.target.join(' ')).join(' | ')} (${v.nodes.length})`);
   assert.deepEqual(bad, []);
   ok('accessibility: no automatic failures');
@@ -237,7 +238,7 @@ try {
     await p.goto(`http://127.0.0.1:5317${page}`); await p.waitForTimeout(500);
     for (const [w, h] of [[2560, 1440], [1440, 900], [1280, 1600], [820, 1180], [390, 844], [844, 390]]) {
       await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(60);
-      const f = await p.evaluate(() => { scrollTo(0, 0); const top = () => document.querySelector('.g-footer-w').getBoundingClientRect().top + scrollY; const full = top(); const main = document.querySelector('main'); const keep = [...main.children]; keep.forEach((e) => { e.style.display = 'none'; }); const empty = top(); keep.forEach((e) => { e.style.display = ''; }); return [full, empty]; });
+      const f = await p.evaluate(() => { scrollTo(0, 0); const top = () => document.querySelector('.g-main-w > .g-footer-w').getBoundingClientRect().top + scrollY; const full = top(); const main = document.querySelector('main'); const keep = [...main.children]; keep.forEach((e) => { e.style.display = 'none'; }); const empty = top(); keep.forEach((e) => { e.style.display = ''; }); return [full, empty]; });
       assert.ok(f.every((y) => y >= h - 0.5), `${page} at ${w} × ${h}: the footer starts at ${f}`);
     }
   }

@@ -1,7 +1,6 @@
 // The prototype as GitHub Pages serves it, in dist/: pnpm build:pages
 // Built for /wf-texada/prototype/, so every path that starts at the site's
-// root gets that in front. Only pages that are done go out: Home is a stand-in
-// until it is built, so start.html takes its place (READY below).
+// root gets that in front. start.html, the list of parts, goes to /start/.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -10,11 +9,10 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const BASE = '/wf-texada/prototype/';
-const READY = { home: false }; // true once Home is approved
 
-execFileSync('pnpm', ['exec', 'vite', 'build', '--base', BASE, '--outDir', dist, '--emptyOutDir'], { cwd: root, stdio: ['ignore', 'ignore', 'inherit'] });
-if (!READY.home) fs.renameSync(path.join(dist, 'start.html'), path.join(dist, 'index.html'));
-else fs.rmSync(path.join(dist, 'start.html'), { force: true });
+execFileSync(process.execPath, [path.join(root, 'node_modules/vite/bin/vite.js'), 'build', '--base', BASE, '--outDir', dist, '--emptyOutDir'], { cwd: root, stdio: ['ignore', 'ignore', 'inherit'] });
+fs.mkdirSync(path.join(dist, 'start'), { recursive: true });
+fs.renameSync(path.join(dist, 'start.html'), path.join(dist, 'start/index.html'));
 
 const files = fs.readdirSync(dist, { recursive: true }).map(String);
 const pages = files.filter((f) => f.endsWith('.html'));

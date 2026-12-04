@@ -12,6 +12,7 @@
     "update-skills": "node scripts/update-skills.mjs",
     "phosphor": "node scripts/phosphor.mjs",
     "icons": "node scripts/icons.mjs",
+    "pages": "node scripts/serve-pages.mjs",
     "progress": "node scripts/progress.mjs",
     "wf:compare": "node .claude/skills/webflow-build/scripts/compare.mjs",
     "wf:pass": "node .claude/skills/webflow-build/scripts/pass.mjs",

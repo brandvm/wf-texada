@@ -19,26 +19,47 @@
 
   <!-- G | Main W: the Barba container, if transitions are added later -->
   <div class="g-main-w">
-    <main class="g-main" id="main">
+    <main class="g-main" id="main" data-footer="top-space">
 
-      <!-- Section structure (conventions.md §2) -->
-      <section class="section is-hero is-dark" id="top" data-hero>
-        <div class="s-bg" aria-hidden="true">
-          <img class="s-bg-media" src="/images/hero-photo.webp" alt="" width="1923" height="1186">
-          <div class="s-bg-overlay"></div>
-        </div>
+      <!-- Hero: one component. A scene (photo, drawing, tab) is a component in
+           its slot: add, remove or reorder scenes there. -->
+      <!-- sg:start section=page-sections | name=Hero | class=.section.hero | note=The Home hero: copy, and scenes that change by themselves. A scene is a photo, a drawing and a tab, in one component. -->
+      <section class="section is-dark hero" id="top" data-hero data-nav-theme="dark" data-component="Hero">
+        <div class="hero-shade" aria-hidden="true"></div>
         <div class="s-wrapper">
-          <h1 class="d1">Page heading</h1>
-          <p class="body-l">One line that says what the page is for.</p>
+          <div class="hero-copy">
+            <a class="hero-pill" href="/ai" data-component="Hero | Pill" data-prop="Link"><div class="hero-pill-tag" data-prop="Tag">NEW</div><div class="body-xs is-one-line" data-prop="Text">AI-native Texada is here.</div></a>
+            <div class="hero-text">
+              <h1 class="d3" data-prop="Title">Equipment rental software that puts every machine to work</h1>
+              <p class="body-m" data-prop="Text">Rental, service, parts and finance for heavy equipment rental companies and dealers, on one platform with AI built into the daily work.</p>
+            </div>
+            <div class="hero-actions"><a class="button" href="#" data-component="C | Button"><div class="button-color"><div class="button-size"><div class="button-content"><div data-prop="Label">Book a demo</div></div></div></div></a><a class="button" href="/speak-with-an-expert" data-component="C | Button"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size"><div class="button-content"><div data-prop="Label">Talk to an expert</div><div class="button-icon"><div class="icon"><i class="icon-glyph ph ph-arrow-right" aria-hidden="true">&nbsp;</i></div></div></div></div></div></a></div>
+          </div>
+        </div>
+        <div class="hero-scenes" role="group" aria-label="Scenes" data-hero-scenes>
+        <div class="hero-scene" data-hero-scene data-component="Hero | Scene">
+          <img class="hero-photo is-active" src="/images/hero/counter.webp" srcset="/images/hero/counter-800.webp 800w, /images/hero/counter-1400.webp 1400w, /images/hero/counter.webp 1923w" sizes="100vw" alt="" width="1923" height="1185" fetchpriority="high" data-hero-part data-prop="Photo">
+          <div class="hero-card-w is-right-low is-active" data-hero-part><img class="hero-card" src="/images/hero/c1-availability.svg" alt="An availability card: two telehandlers at Branch B, quote sent" width="396" height="342" data-prop="Drawing"></div>
+          <button class="hero-tab is-active" type="button" aria-pressed="true" data-hero-tab><img class="hero-tab-photo" src="/images/hero/counter-400.webp" alt="" width="400" height="224" data-prop="Photo"><div class="hero-tab-shade is-active" data-hero-part></div><div class="hero-tab-text"><div class="hero-tab-number"><div class="label-text" data-hero-number>01</div></div><div class="body-xs is-bold" data-hero-name data-prop="Name">Counter</div></div><div class="hero-tab-icon is-active" data-hero-part><div class="hero-tab-pause" data-hero-pause><div class="icon"><i class="icon-glyph ph-fill ph-pause" aria-hidden="true">&nbsp;</i></div></div><div class="hero-tab-play" data-hero-play><div class="icon"><i class="icon-glyph ph-fill ph-play" aria-hidden="true">&nbsp;</i></div></div></div><div class="hero-tab-fill is-active" data-hero-part data-hero-fill></div></button>
+        </div>
+        <div class="hero-scene" data-hero-scene data-component="Hero | Scene">
+          <img class="hero-photo" src="/images/hero/job-site.webp" srcset="/images/hero/job-site-800.webp 800w, /images/hero/job-site-1400.webp 1400w, /images/hero/job-site.webp 1775w" sizes="100vw" alt="" width="1775" height="979" loading="lazy" fetchpriority="low" data-hero-part data-prop="Photo">
+          <div class="hero-card-w is-right-high" data-hero-part><img class="hero-card" src="/images/hero/c2-close-out.svg" alt="A contract closed out on the job, with photos and signature" width="396" height="342" data-prop="Drawing"></div>
+          <button class="hero-tab" type="button" aria-pressed="false" data-hero-tab><img class="hero-tab-photo" src="/images/hero/job-site-400.webp" alt="" width="400" height="224" data-prop="Photo"><div class="hero-tab-shade" data-hero-part></div><div class="hero-tab-text"><div class="hero-tab-number"><div class="label-text" data-hero-number>02</div></div><div class="body-xs is-bold" data-hero-name data-prop="Name">Job site</div></div><div class="hero-tab-icon" data-hero-part><div class="hero-tab-pause" data-hero-pause><div class="icon"><i class="icon-glyph ph-fill ph-pause" aria-hidden="true">&nbsp;</i></div></div><div class="hero-tab-play" data-hero-play><div class="icon"><i class="icon-glyph ph-fill ph-play" aria-hidden="true">&nbsp;</i></div></div></div><div class="hero-tab-fill" data-hero-part data-hero-fill></div></button>
+        </div>
+        <div class="hero-scene" data-hero-scene data-component="Hero | Scene">
+          <img class="hero-photo" src="/images/hero/yard.webp" srcset="/images/hero/yard-800.webp 800w, /images/hero/yard-1400.webp 1400w, /images/hero/yard.webp 1672w" sizes="100vw" alt="" width="1672" height="941" loading="lazy" fetchpriority="low" data-hero-part data-prop="Photo">
+          <div class="hero-card-w is-left" data-hero-part><img class="hero-card" src="/images/hero/c3-damage.svg" alt="A return inspection with new damage flagged in under three minutes" width="396" height="342" data-prop="Drawing"></div>
+          <button class="hero-tab" type="button" aria-pressed="false" data-hero-tab><img class="hero-tab-photo" src="/images/hero/yard-400.webp" alt="" width="400" height="224" data-prop="Photo"><div class="hero-tab-shade" data-hero-part></div><div class="hero-tab-text"><div class="hero-tab-number"><div class="label-text" data-hero-number>03</div></div><div class="body-xs is-bold" data-hero-name data-prop="Name">Yard</div></div><div class="hero-tab-icon" data-hero-part><div class="hero-tab-pause" data-hero-pause><div class="icon"><i class="icon-glyph ph-fill ph-pause" aria-hidden="true">&nbsp;</i></div></div><div class="hero-tab-play" data-hero-play><div class="icon"><i class="icon-glyph ph-fill ph-play" aria-hidden="true">&nbsp;</i></div></div></div><div class="hero-tab-fill" data-hero-part data-hero-fill></div></button>
+        </div>
+        <div class="hero-scene" data-hero-scene data-component="Hero | Scene">
+          <img class="hero-photo" src="/images/hero/repair.webp" srcset="/images/hero/repair-800.webp 800w, /images/hero/repair-1400.webp 1400w, /images/hero/repair.webp 2043w" sizes="100vw" alt="" width="2043" height="1145" loading="lazy" fetchpriority="low" data-hero-part data-prop="Photo">
+          <div class="hero-card-w is-center" data-hero-part><img class="hero-card" src="/images/hero/c4-voice.svg" alt="A voice note turned into a clean note for the work order" width="396" height="342" data-prop="Drawing"></div>
+          <button class="hero-tab" type="button" aria-pressed="false" data-hero-tab><img class="hero-tab-photo" src="/images/hero/repair-400.webp" alt="" width="400" height="224" data-prop="Photo"><div class="hero-tab-shade" data-hero-part></div><div class="hero-tab-text"><div class="hero-tab-number"><div class="label-text" data-hero-number>04</div></div><div class="body-xs is-bold" data-hero-name data-prop="Name">Repair</div></div><div class="hero-tab-icon" data-hero-part><div class="hero-tab-pause" data-hero-pause><div class="icon"><i class="icon-glyph ph-fill ph-pause" aria-hidden="true">&nbsp;</i></div></div><div class="hero-tab-play" data-hero-play><div class="icon"><i class="icon-glyph ph-fill ph-play" aria-hidden="true">&nbsp;</i></div></div></div><div class="hero-tab-fill" data-hero-part data-hero-fill></div></button>
+        </div>
         </div>
       </section>
-
-      <section class="section" id="about">
-        <div class="s-wrapper">
-          <h2 class="chip">About</h2>
-          <p class="d2">The section's statement.</p>
-        </div>
-      </section>
+      <!-- sg:end -->
 
     </main>
 

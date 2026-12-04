@@ -264,3 +264,14 @@ html:not(.is-pointer) .sg-tester-text:focus-within { box-shadow: inset 0 0 0 2px
 .sg-logo { flex: 1; }
 a.sg-copy { text-decoration: none; cursor: pointer; }
 .sg-brand-icons .sg-asset-label { width: 100%; }
+
+/* the footer's two variants, at half size */
+.sg-footers { display: flex; flex-direction: column; gap: 2.5em; width: 100%; }
+.sg-footer-block .sg-asset-name { margin: 0 0 0.75em; }
+.sg-footer-frame { overflow: hidden; border: 1px solid #e6e9ed; border-radius: 1.25em; background: #fff; zoom: 0.62; }
+.sg-footer-above { padding: 2.5em; background: #f0f6fa; color: #12537f; font-size: 1.25em; text-align: center; }
+@media screen and (max-width: 991px) { .sg-footer-frame { zoom: 1; } }
+
+/* the hero, whole: the preview is as tall as the hero at the design's size */
+.sg-preview:has(.hero) { height: auto; aspect-ratio: 1440 / 841; }
+.sg-preview .section.hero { min-height: 43em; }

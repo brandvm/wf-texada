@@ -131,6 +131,78 @@ choose a file or drop it here.
 - **Form File Icon** (`.form-file-icon`)
 - **Form File List** (`.form-file-list`)
 
+## new-classes-home.css
+
+### Hero
+the Home hero: one screen high, copy at the bottom left, the scenes'
+
+- **Section Hero** (`.section.hero`) · combo
+- **Hero Shade** (`.hero-shade`)
+- **Hero Copy** (`.hero-copy`)
+- **Hero Text** (`.hero-text`)
+- **Hero Actions** (`.hero-actions`)
+### Hero Pill
+the small news link above the title.
+
+- **Hero Pill** (`.hero-pill`)
+- **Hero Pill Tag** (`.hero-pill-tag`)
+### Hero Scenes
+holds the scenes. A Hero Scene has no box of its own
+
+- **Hero Scenes** (`.hero-scenes`) · JS state
+- **Hero Scene** (`.hero-scene`) · JS state
+- **Hero Photo** (`.hero-photo`) · JS state
+- **Hero Photo Is Active** (`.hero-photo.is-active`) · JS state
+- **Hero Card W** (`.hero-card-w`) · JS state
+- **Hero Card W Is Active** (`.hero-card-w.is-active`) · JS state
+- **Hero Card** (`.hero-card`) · JS state
+- **Hero Card W Is Right Low** (`.hero-card-w.is-right-low`) · JS state
+- **Hero Card W Is Right High** (`.hero-card-w.is-right-high`) · JS state
+- **Hero Card W Is Left** (`.hero-card-w.is-left`) · JS state
+- **Hero Card W Is Center** (`.hero-card-w.is-center`) · JS state
+### Hero Tab
+shows a scene. On the scene that is on it pauses and plays.
+
+- **Hero Tab** (`.hero-tab`)
+- **Hero Tab Is Active** (`.hero-tab.is-active`) · combo
+- **Hero Tab Photo** (`.hero-tab-photo`)
+- **Hero Tab Shade** (`.hero-tab-shade`)
+- **Hero Tab Shade Is Active** (`.hero-tab-shade.is-active`) · combo
+- **Hero Tab Text** (`.hero-tab-text`)
+- **Hero Tab Number** (`.hero-tab-number`)
+- **Hero Tab Icon** (`.hero-tab-icon`)
+- **Hero Tab Icon Is Active** (`.hero-tab-icon.is-active`) · combo
+- **Hero Tab Play** (`.hero-tab-play`)
+- **Hero Tab Play Is Active** (`.hero-tab-play.is-active`) · combo
+- **Hero Tab Pause** (`.hero-tab-pause`)
+- **Hero Tab Pause Is Active** (`.hero-tab-pause.is-active`) · combo
+- **Hero Tab Fill** (`.hero-tab-fill`)
+- **Hero Tab Fill Is Active** (`.hero-tab-fill.is-active`) · combo
+### G | Footer W Is Top Space
+the footer's variant with room above its card,
+
+- **G Footer W Is Top Space** (`.g-footer-w.is-top-space`) · combo
+### Footer Card
+the dark card at the end of every page (Figma: 24px from the
+
+- **Section Footer Card** (`.section.footer-card`) · combo
+- **Footer Glow** (`.footer-glow`)
+- **S Wrapper Footer W** (`.s-wrapper.footer-w`) · combo
+- **Footer Top** (`.footer-top`)
+- **Footer Brand** (`.footer-brand`)
+- **Footer Logo** (`.footer-logo`)
+- **Footer Logo Image** (`.footer-logo-image`)
+- **Footer Muted** (`.footer-muted`)
+- **Footer Social** (`.footer-social`)
+- **Footer Social Link** (`.footer-social-link`)
+- **Footer Social Icon** (`.footer-social-icon`)
+- **Footer Columns** (`.footer-columns`)
+- **Footer Column** (`.footer-column`)
+- **Footer Title** (`.footer-title`)
+- **Footer Link** (`.footer-link`)
+- **Footer Link Icon** (`.footer-link-icon`)
+- **Footer Base** (`.footer-base`)
+
 ## new-classes-nav.css
 
 ### Nav Overlay

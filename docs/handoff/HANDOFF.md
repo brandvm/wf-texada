@@ -11,7 +11,7 @@ current during the build. Agents read it after `AGENTS.md` and `GOTCHAS.md`.
 2. This file, then `MANUAL-TODO.md` and `BUILD-NOTES.md` in this folder;
    after the build handoff, `REVIEW.md` (feedback rounds until launch) and
    `SEO-PLAN.md`.
-3. The approved design: `prototype/` (http://127.0.0.1:5317), built from https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=699-12265.
+3. The approved design: `prototype/` (http://127.0.0.1:5317). Everything GitHub Pages serves, built, on this computer: `pnpm pages` (http://127.0.0.1:5320/wf-texada/), built from https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=699-12265.
 
 ## Status
 
@@ -58,6 +58,10 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 | Menu \| Solutions, Industries, Partners, Resources, About | inside Nav, and on `/design/menus` | none: edited in the component | one list each, for desktop and phone; no state of its own |
 | Menu \| Item | in the menus | Icon, Label, Link | |
 | Menu \| Card | in the menus | Image, Title | |
+| Hero | Home | Title, Text, Pill (Tag, Text, Link, on or off), two buttons; slot for scenes | scenes change every 7 s: `hero.ts` |
+| Hero \| Scene | in the Hero | Photo, Drawing, Name; variant for the drawing’s place: Right Low, Right High, Left, Center | numbers come from the order |
+| G \| Footer W | every page | Text; variants Base and Top Space | |
+| Footer \| Column, Footer \| Link, Footer \| Social | in the footer | Title; Label, Link, arrow on or off; Icon, Link | columns hold links in a slot |
 | Menu \| Contact | in every menu and the phone menu | Label, Link, Phone | |
 | Nav | every page | — | <modules> |
 | Footer | every page | — | — |
@@ -67,6 +71,7 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 
 | Module | `data-*` hooks | What it does |
 | --- | --- | --- |
+| hero | `data-hero-scenes`, `data-hero-scene`, `data-hero-tab` | The hero’s scenes: click, play, pause |
 | nav | `data-nav…` | Pill, full-width bar, menus in two steps, strip |
 | nav-glass | `data-nav-glass` | liquidGL under the pill; CSS blur elsewhere |
 | smooth-scroll | — | Lenis |
@@ -99,11 +104,15 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 - 2026-12-03 · Phone menu sections open and close by height (project owner).
 - 2026-12-03 · Approved (project owner): text sizes on tablet and phone, the phone menu, the buttons’ hover, pressed and focus looks (no disabled look), and the red for errors, #B42318.
 - 2026-12-03 · The footer always starts below the first screen (project owner): G | Main is at least 100lvh (P11).
-- 2026-12-03 · The prototype is public at https://brandvm.github.io/wf-texada/prototype/ (project owner): style guide, menus, navbar. Home’s place is taken by `start.html` until it is approved (`prototype/scripts/build-pages.mjs`, READY). Test: `pnpm check:built <address>`.
+- 2026-12-03 · The prototype is public at https://brandvm.github.io/wf-texada/prototype/ (project owner): Home (hero and footer so far), style guide, menus, navbar; the list of parts is at `/prototype/start/`. Test: `pnpm check:built <address>`.
+- 2026-12-03 · Home started with the hero and the footer (project owner). The hero’s text and tabs follow the 1200 container, as the owner decided for the strip; Figma has them 40px from the edges. The scenes change by themselves and can be paused (Figma shows four states, no timing). The drawings are the animated ones from `site/` (c1 to c4).
+- 2026-12-04 · The hero’s card grows and moves with the photo, not with the text (project owner): the photo covers the hero, so its scale is the larger of width ÷ 1440 and height ÷ 841; the text stops growing at 1680. Below 992 the card keeps to the top right.
+- 2026-12-03 · Footer variants Base and Top Space (project owner). Figma’s note about draft copy at the bottom right is left out: it is not for visitors.
 - 2026-12-03 · Form elements are custom (project owner): select, date, number, slider, checkbox, radio, switch, chips, file, error messages; a text area can’t be resized. Each sits over a normal field, so in Webflow editors set names, options and required in the field’s own settings. Phones keep their own select list. Tests: `pnpm check:forms`.
 - 2026-12-03 · liquidGL like Apple’s Liquid Glass was tried and reverted (project owner): the settings stay as they were.
 - 2026-12-03 · Lenis (project owner): lerp 0.2, the browser’s own distance, mouse and trackpad only (`smooth-scroll.ts`). No GSAP yet.
 - 2026-12-03 · Style guide columns (project owner): sidebar 3, content 9; in a row 3 for the notes and 6 for the demo.
+- 2026-12-04 · Nothing on GitHub Pages is indexed (project owner): every page has `noindex, nofollow`, and `scripts/pages-site.mjs` stops the deploy when one doesn't. Files that aren't pages (pictures, SVGs, CSS, JS) can't carry a noindex there; no indexable page links to them.
 
 ## Open decisions
 
@@ -114,4 +123,5 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 
 ## Stand-in assets and placeholders
 
-- <Images, copy and `#` links still to replace, with an owner.>
+- Hero photos: stand-ins, 1672 to 1923px wide, the largest there are. A sharp full-width photo needs 2880px or more (client).
+- Footer social links, Log in, Academy, Knowledge Base and Customer Center: no addresses yet, `#` (project owner).

@@ -191,6 +191,8 @@ block('P10', 'Form fields: Figma’s form (45px high, 14px text, 8px corners). T
 
 block('P11', 'G | Main: at least one full screen high, so the footer always starts below the first screen, on short pages too. lvh, so it stays below when a phone hides its address bar', [], '.g-main { min-height: 100lvh; }');
 
+block('P12', 'G | Footer W: white, 24px around the dark footer card', [], '.g-footer-w { padding: 0 1.5em 1.5em; }\n@media screen and (max-width: 767px) { .g-footer-w { padding: 0 0.75em 0.75em; } }');
+
 // ---- merge into a copy of the snapshot
 const mv = structuredClone(V);
 const renames = new Map(); // "Colors/Brand/Paper" → "Colors/Brand/White"

@@ -39,7 +39,7 @@
 .nav-logo-image.is-full, .nav-logo-image.is-light { opacity: 0; }
 .nav-logo-image.is-dark-logo.is-full, .nav-logo-image.is-dark-logo.is-light { opacity: 1; }
 .nav-links { position: relative; z-index: 3; display: flex; align-items: center; grid-column-gap: var(--_spacing---4); grid-row-gap: var(--_spacing---4); }
-.nav-link { display: flex; align-items: center; grid-column-gap: 0.36em; grid-row-gap: 0.36em; padding: 0.5em 0.57em; border: 0px solid transparent; border-radius: var(--_radius---8); background-color: transparent; color: inherit; cursor: pointer; transition: background-color 200ms ease; }
+.nav-link { display: flex; align-items: center; grid-column-gap: 0.36em; grid-row-gap: 0.36em; white-space: nowrap; padding: 0.5em clamp(0.3em, 2.92vw - 2.18em, 0.57em); border: 0px solid transparent; border-radius: var(--_radius---8); background-color: transparent; color: inherit; cursor: pointer; transition: background-color 200ms ease; }
 .nav-link:hover { background-color: var(--_colors-semantic---background--surface); }
 .nav-link:active { background-color: var(--_colors-semantic---border--subtle); }
 .nav-link:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }

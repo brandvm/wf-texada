@@ -19,7 +19,7 @@
 //   - the bar has been wide for FREE: the canvas, the textures and the
 //     library's frame loop are thrown away, and made again when needed;
 //   - a page opened further down does not load it until the pill shows.
-type Lens = { destroy?: () => void; renderer?: { canvas?: HTMLCanvasElement } };
+type Lens = { destroy?: () => void; renderer?: { canvas?: HTMLCanvasElement; captureSnapshot?: () => Promise<unknown> } };
 
 const HIDE = 100;
 const SETTLE = 450; // the bar's own 400ms, and a little
@@ -55,7 +55,18 @@ export function initNavGlass() {
   const pill = () => !layer.classList.contains('is-full');
   const idle = (cb: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 3000 }) : setTimeout(cb, 1200));
 
+  // The hero shows another photo (modules/hero.ts): take its picture again,
+  // halfway through the fade and after it. Hidden glass waits until it is back.
+  let stale = false;
+  const look = () => { stale = false; lens?.renderer?.captureSnapshot?.(); };
+  addEventListener('hero-scene', () => {
+    if (!lens) return;
+    if (document.documentElement.dataset.glass !== 'on') { stale = true; return; }
+    [400, 950].forEach((ms) => setTimeout(() => { if (document.documentElement.dataset.glass === 'on') look(); else stale = true; }, ms));
+  });
+
   const drop = () => {
+    stale = false;
     lens?.destroy?.();
     lens = null;
     layer.style.display = '';
@@ -78,6 +89,7 @@ export function initNavGlass() {
     if (!canvas) return;
     layer.style.display = '';
     layer.style.opacity = '';
+    if (stale) look();
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (!pill()) return;
       canvas.style.transition = 'opacity 200ms ease';

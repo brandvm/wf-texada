@@ -5,10 +5,12 @@
 
 import { initEmptyLinks } from './modules/empty-links';
 import { initFocusMode } from './modules/focus-mode';
+import { initFooterVariant } from './modules/footer-variant';
 import { initFormControls } from './modules/form-controls';
 import { initFormDate } from './modules/form-date';
 import { initFormSelect } from './modules/form-select';
 import { initGridOverlay } from './modules/grid-overlay';
+import { initHero } from './modules/hero';
 import { initLiveValues } from './modules/live-values';
 import { initNav } from './modules/nav';
 import { initNavGlass } from './modules/nav-glass';
@@ -37,6 +39,8 @@ function boot() {
   run('style-guide-demos', initStyleGuideDemos);
   run('live-values', initLiveValues);
   run('grid-overlay', initGridOverlay);
+  run('footer-variant', initFooterVariant);
+  run('hero', initHero);
   run('nav', initNav);
   run('nav-glass', initNavGlass);
 }

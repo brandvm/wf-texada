@@ -25,7 +25,7 @@ export function initStyleGuideDemos() {
     timer = window.setTimeout(() => note.classList.remove('is-on'), 1800);
   };
 
-  const DEMO = '[data-sg-demo], .sg-theme-frame, .sg-ramp, .sg-tiles, .sg-row-demo > p, .sg-row-demo > [data-sg-type]';
+  const DEMO = '[data-sg-demo], .sg-preview, .sg-theme-frame, .sg-ramp, .sg-tiles, .sg-row-demo > p, .sg-row-demo > [data-sg-type]';
   guide.addEventListener('click', (e) => {
     const t = e.target as Element;
     const a = t.closest('a');

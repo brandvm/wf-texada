@@ -593,3 +593,8 @@ p { font-size: var(--_typography-role---size--body); letter-spacing: var(--_typo
 /* P11 · G | Main: at least one full screen high, so the footer always starts below the first screen, on short pages too. lvh, so it stays below when a phone hides its address bar.
    0 changed, 0 new. */
 .g-main { min-height: 100lvh; }
+
+/* P12 · G | Footer W: white, 24px around the dark footer card.
+   0 changed, 0 new. */
+.g-footer-w { padding: 0 1.5em 1.5em; }
+@media screen and (max-width: 767px) { .g-footer-w { padding: 0 0.75em 0.75em; } }
