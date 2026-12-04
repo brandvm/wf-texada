@@ -85,7 +85,7 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 
 ## Decisions
 
-- 2026-12-03 · Design frame 1440, container (S Wrapper) 1200, scaling up to 1680 (project owner; 1920 at first). The lower end is 1200, proposed.
+- 2026-12-03 · Design frame 1440, container (S Wrapper) 1200, scaling up to 1680 (project owner; 1920 at first). The lower end is 1200, proposed. Changed 2026-12-04, below.
 - 2026-12-03 · Grid: 12 columns, marks at 1440, Shift + G (project owner). Gap 20px at 1440 (confirmed 2026-12-03).
 - 2026-12-03 · Navbar (project owner): fixed, z-index 99999 on G | Nav W. A pill 20px below the strip; full width after half a screen, content in the 1200 container. Opens and closes in two steps, page locked, overlay closes it. The strip hides on the way down, returns on the way up. Menus slide left or right by the place of their button. Square corners. On a white page: still a pill, in light colors. Tests: `pnpm check:nav`.
 - 2026-12-03 · Style guide (project owner): website look, detailed documentation, every demo usable without affecting the page, on the 12 columns of the 1200 container. Focus rings for the keyboard only. Tests: `pnpm check:guide`.
@@ -106,12 +106,13 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 - 2026-12-03 · The footer always starts below the first screen (project owner): G | Main is at least 100lvh (P11).
 - 2026-12-03 · The prototype is public at https://brandvm.github.io/wf-texada/prototype/ (project owner): Home (hero and footer so far), style guide, menus, navbar; the list of parts is at `/prototype/start/`. Test: `pnpm check:built <address>`.
 - 2026-12-03 · Home started with the hero and the footer (project owner). The hero’s text and tabs follow the 1200 container, as the owner decided for the strip; Figma has them 40px from the edges. The scenes change by themselves and can be paused (Figma shows four states, no timing). The drawings are the animated ones from `site/` (c1 to c4).
-- 2026-12-04 · The hero’s card grows and moves with the photo, not with the text (project owner): the photo covers the hero, so its scale is the larger of width ÷ 1440 and height ÷ 841; the text stops growing at 1680. Below 992 the card keeps to the top right.
+- 2026-12-04 · The hero’s card grows and moves with the photo, not with the text (project owner): the photo covers the hero, so its scale is the larger of width ÷ 1440 and height ÷ 841; the text follows the scaling. Below 992 the card keeps to the top right.
 - 2026-12-03 · Footer variants Base and Top Space (project owner). Figma’s note about draft copy at the bottom right is left out: it is not for visitors.
 - 2026-12-03 · Form elements are custom (project owner): select, date, number, slider, checkbox, radio, switch, chips, file, error messages; a text area can’t be resized. Each sits over a normal field, so in Webflow editors set names, options and required in the field’s own settings. Phones keep their own select list. Tests: `pnpm check:forms`.
 - 2026-12-03 · liquidGL like Apple’s Liquid Glass was tried and reverted (project owner): the settings stay as they were.
 - 2026-12-03 · Lenis (project owner): lerp 0.2, the browser’s own distance, mouse and trackpad only (`smooth-scroll.ts`). No GSAP yet.
 - 2026-12-03 · Style guide columns (project owner): sidebar 3, content 9; in a row 3 for the notes and 6 for the demo.
+- 2026-12-04 · Scaling (project owner): the page grows from 1200 to 1440, keeps the 1440 size on screens up to 1920 wide, then grows again until it reaches the 1680 size, at 2240 wide; no jump at 1921. Was: grows up to 1680. `src/styles.css` §01 (`--size-container-wide`, `--size-container-wide-max`), the prototype's copy in `prototype.css`; test in `check-guide.mjs`.
 - 2026-12-04 · Nothing on GitHub Pages is indexed (project owner): every page has `noindex, nofollow`, and `scripts/pages-site.mjs` stops the deploy when one doesn't. Files that aren't pages (pictures, SVGs, CSS, JS) can't carry a noindex there; no indexable page links to them.
 
 ## Open decisions

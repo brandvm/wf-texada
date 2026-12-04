@@ -165,10 +165,12 @@ export function initLiveValues() {
     // The scaling numbers are the repo's, the container and gap are Webflow's.
     const root = getComputedStyle(document.documentElement);
     const size = (n: string) => parseFloat(root.getPropertyValue(n));
-    const [ideal, min, max, unit] = ['--size-container-ideal', '--size-container-min', '--size-container-max', '--size-unit'].map(size);
+    const [ideal, min, max, unit, wide, wideMax] = ['--size-container-ideal', '--size-container-min', '--size-container-max', '--size-unit', '--size-container-wide', '--size-container-wide-max'].map(size);
     if (ideal) guide!.querySelectorAll<HTMLElement>('[data-scale]').forEach((r) => {
       const w = +r.dataset.scale!;
-      const base = (Math.min(max, Math.max(min, w)) / ideal) * unit;
+      // the same curve as styles.css §01; wide screens grow again, if set
+      const frame = Math.max(Math.min(max, Math.max(min, w)), wide ? Math.min((w * ideal) / wide, wideMax) : 0);
+      const base = (frame / ideal) * unit;
       const em = (n: string) => parseFloat(resolve(n) ?? '0') * base;
       const c = r.querySelectorAll('.sg-table-cell');
       const box = Math.min(em('--_layout---container--max-width'), w);

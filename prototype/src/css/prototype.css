@@ -23,8 +23,13 @@
   --size-unit: 16;
   --size-container-ideal: 1440;
   --size-container-min: 1200px;
-  --size-container-max: 1680px;
-  --size-container: clamp(var(--size-container-min), 100vw, var(--size-container-max));
+  --size-container-max: 1440px;
+  --size-container-wide: 1920;
+  --size-container-wide-max: 1680px;
+  --size-container: max(
+    clamp(var(--size-container-min), 100vw, var(--size-container-max)),
+    min(100vw * var(--size-container-ideal) / var(--size-container-wide), var(--size-container-wide-max))
+  );
   --size-font: calc(var(--size-container) / (var(--size-container-ideal) / var(--size-unit)));
 }
 @media screen and (max-width: 991px) { :root { --size-font: 1rem; } }

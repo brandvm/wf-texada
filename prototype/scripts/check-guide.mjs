@@ -210,6 +210,15 @@ try {
     assert.ok(Math.abs(g.hero - g.col[0]) < 1 && Math.abs(g.nav - g.col[0]) < 1, `${w}: hero or nav off the grid`);
   }
   ok('the page sits on the 12 columns of the 1200 container, with the hero and the navbar');
+  // Scaling (project owner, 2026-12-04): grows 1200 to 1440, holds to 1920, grows again to the 1680 size at 2240
+  for (const [w, px] of [[991, 16], [1000, 13.333], [1200, 13.333], [1320, 14.667], [1440, 16], [1680, 16], [1920, 16], [2080, 17.333], [2240, 18.667], [2560, 18.667]]) {
+    await p.setViewportSize({ width: w, height: 900 }); await p.waitForTimeout(300);
+    const s = await p.evaluate(() => ({ body: parseFloat(getComputedStyle(document.body).fontSize), table: [...document.querySelectorAll('[data-scale]')].map((r) => [r.dataset.scale, r.querySelector('.sg-table-cell').textContent]) }));
+    assert.ok(Math.abs(s.body - px) < 0.01, `${w}: text base ${s.body}, expected ${px}`);
+    if (w === 2560) assert.deepEqual(Object.fromEntries(s.table), { 1200: '13.3px', 1280: '14.2px', 1440: '16.0px', 1536: '16.0px', 1680: '16.0px', 1920: '16.0px', 2240: '18.7px', 2560: '18.7px' });
+  }
+  await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(300);
+  ok('scaling: grows to 1440, holds to 1920, grows to the 1680 size at 2240; the table says the same');
   // Our own icons: drawn by our font, in Phosphor's box, none empty
   await p.evaluate(() => document.fonts.ready);
   const ic = await p.evaluate(() => {

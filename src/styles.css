@@ -95,6 +95,10 @@
    Desktop: 1em = --size-unit px at the design frame (--size-container-ideal,
    no unit) and above, up to --size-container-max; it shrinks with the
    viewport down to --size-container-min and holds from there to 992px.
+   Texada (project owner, 2026-12-04): it holds at the frame's size up to
+   --size-container-wide (a screen width, no unit), then grows with the
+   screen again until the page is as big as a --size-container-wide-max
+   frame (1680 at 2240 wide).
    Tablet and mobile (991px and below): a fixed 1rem; the variables'
    breakpoint modes do the resizing there. Set ideal/min/max to the design
    before the prototype (webflow-build › checklists › Before the
@@ -104,8 +108,13 @@
 :root {
   --size-container-ideal: 1440; /* Texada: the Figma desktop frame */
   --size-container-min: 1200px;
-  --size-container-max: 1680px; /* Texada: scaling stops at 1680 */
-  --size-container: clamp(var(--size-container-min), 100vw, var(--size-container-max));
+  --size-container-max: 1440px; /* Texada: holds at the frame on most screens */
+  --size-container-wide: 1920; /* Texada: grows again above this screen width */
+  --size-container-wide-max: 1680px; /* Texada: up to this size */
+  --size-container: max(
+    clamp(var(--size-container-min), 100vw, var(--size-container-max)),
+    min(100vw * var(--size-container-ideal) / var(--size-container-wide), var(--size-container-wide-max))
+  );
   --size-font: calc(var(--size-container) / (var(--size-container-ideal) / var(--size-unit)));
 }
 @media screen and (max-width: 991px) {
