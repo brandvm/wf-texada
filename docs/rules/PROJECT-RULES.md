@@ -70,6 +70,12 @@ happens to a page, its URL and its keyword. The Figma sitemap decides
 nothing, also where the Excel says nothing: those pages are "Not decided"
 until the owner says. Figma is still the visual design.
 
+**Set aside for now, 2026-12-07.** The owner confirmed three times that the
+Search Plan (`Texada-SEO.html`, Brand Vision's search research and plan)
+is the main source for pages until they say otherwise. Where the plan and
+the Excel differ, the plan wins. `site/src/data/pages.json` follows the
+plan. Rows it decided say `"source": "Search Plan"`.
+
 ## 7. Images, demos and look
 
 Set by the project owner on 2026-12-03.
