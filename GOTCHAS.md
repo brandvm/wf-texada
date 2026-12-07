@@ -424,3 +424,12 @@ collected from client repos into those files.
 - Fix: click the field, take a screenshot to see the caret, then type. Open a component with the edit icon on its row, never a double-click. Undo with cmd+z and check the Body.
 - Status: noted
 - Found by: claude
+
+### 2026-12-07 · `var()` in a style value through the API becomes a variable link
+- Area: mcp
+- Scope: template-candidate
+- Symptom: gradients, shadows and clip-paths with a variable inside were listed as Designer-only steps.
+- Cause: assumed the API stores the text as typed. It does not: `update_style` and `set_variant_styles` turn `var(--<webflow-variable-css-name>)` inside a longer value into a link (`@var_variable-<id>` in the result, or the read-back shows only `{id: variable-…}` for the whole property). The canvas stylesheet then has the full value with the variable.
+- Fix: set such values through the API with the variable's CSS name (from `query_variables`), then read the rule text in the canvas stylesheet, since the read-back hides everything but the variable. Used for the Solution Card gradient, the Nav Fill clip-path and the Secondary button's pressed shadow.
+- Status: worked around
+- Found by: claude
