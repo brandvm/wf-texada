@@ -30,12 +30,18 @@ const includes = () => ({
   },
 });
 
+// Addresses that moved, and where to: the one-page style guide became the
+// design system's pages (template 1.4.0).
+const MOVED = { '/design/style-guide': '/design/overview' };
+
 // Webflow URLs have no trailing slash: serve /about from about/index.html.
 const cleanUrls = () => ({
   name: 'clean-urls',
   configureServer(server) {
-    server.middlewares.use((req, _res, next) => {
+    server.middlewares.use((req, res, next) => {
       const [path, query = ''] = req.url.split('?');
+      const to = MOVED[path.replace(/\/$/, '')];
+      if (to) { res.writeHead(302, { location: `${to}${query ? `?${query}` : ''}` }); res.end(); return; }
       if (path !== '/' && !path.includes('.') && existsSync(resolve(root, `.${path}/index.html`))) {
         req.url = `${path.replace(/\/$/, '')}/index.html${query ? `?${query}` : ''}`;
       }

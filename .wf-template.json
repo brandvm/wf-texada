@@ -3,9 +3,9 @@
   "created": "2026-12-03",
   "template": "brandvm/wf-template",
   "skills": {
-    "version": "v1.3.0",
-    "commit": "b7d1d3ec40e4c8bd60da2388b6c2630cc4a62b02",
-    "updated": "2026-12-03",
+    "version": "v1.4.0",
+    "commit": "1b04a1d513706f35c3039e7827932397431bb314",
+    "updated": "2026-12-07",
     "workflowSeeded": true
   }
 }
