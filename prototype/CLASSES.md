@@ -6,6 +6,72 @@ the CSS class in brackets. **Combo** = add it on top of the base class.
 **JS state** = set by a script; create it in the Designer only if the
 Designer styles it (otherwise it lives in repo CSS).
 
+## new-classes-demo.css
+
+- **Section Demo Booking** (`.section.demo-booking`) · combo
+- **Demo Booking Main** (`.demo-booking-main`)
+- **Demo Booking Column** (`.demo-booking-column`)
+- **Demo Form** (`.demo-form`)
+- **Demo Progress** (`.demo-progress`)
+- **Demo Progress Label** (`.demo-progress-label`)
+- **Demo Progress Bars** (`.demo-progress-bars`)
+- **Demo Progress Bar** (`.demo-progress-bar`)
+- **Demo Progress Bar Is Done** (`.demo-progress-bar.is-done`) · combo
+- **Demo Step** (`.demo-step`)
+- **Demo Step Is Active** (`.demo-step.is-active`) · combo
+- **Demo Step Head** (`.demo-step-head`)
+- **Demo Step Line** (`.demo-step-line`)
+- **Demo Question** (`.demo-question`)
+- **Demo Question Head** (`.demo-question-head`)
+- **Demo Question Hint** (`.demo-question-hint`)
+- **Demo Options** (`.demo-options`)
+- **Demo Options Is List** (`.demo-options.is-list`) · combo
+- **Demo Option** (`.demo-option`)
+- **Demo Option Is Large** (`.demo-option.is-large`) · combo
+- **Demo Option Is Checked** (`.demo-option.is-checked`) · combo
+- **Demo Option Is Focus** (`.demo-option.is-focus`) · combo
+- **Demo Option Is Error** (`.demo-option.is-error`) · combo
+- **Demo Actions** (`.demo-actions`)
+- **Demo Actions Is Single** (`.demo-actions.is-single`) · combo
+- **Demo Alt** (`.demo-alt`)
+- **Demo Alt Link** (`.demo-alt-link`)
+- **Demo Legal** (`.demo-legal`)
+- **Demo Legal Link** (`.demo-legal-link`)
+- **Demo Booking Time** (`.demo-booking-time`)
+- **Demo Calendar** (`.demo-calendar`)
+- **Demo Calendar Arrows** (`.demo-calendar-arrows`)
+- **Form Day Is Open** (`.form-day.is-open`) · combo
+- **Form Day Is Open Is Selected** (`.form-day.is-open.is-selected`) · combo
+- **Form Day Is Off** (`.form-day.is-off`) · combo
+- **Demo Times Head** (`.demo-times-head`)
+- **Demo Times** (`.demo-times`)
+- **Demo Time** (`.demo-time`)
+- **Demo Time Is Checked** (`.demo-time.is-checked`) · combo
+- **Demo Time Is Focus** (`.demo-time.is-focus`) · combo
+- **Demo Times Empty** (`.demo-times-empty`)
+- **Demo Done** (`.demo-done`)
+- **Demo Done Mark** (`.demo-done-mark`)
+- **Demo Summary** (`.demo-summary`)
+- **Demo Summary Row** (`.demo-summary-row`)
+- **Demo Summary Value** (`.demo-summary-value`)
+- **Trust Card** (`.trust-card`)
+- **Trust Card Photo** (`.trust-card-photo`)
+- **Trust Card Shade** (`.trust-card-shade`)
+- **Trust Card Body** (`.trust-card-body`)
+- **Trust Rating** (`.trust-rating`)
+- **Trust Rating Score** (`.trust-rating-score`)
+- **Trust Quote** (`.trust-quote`)
+- **Trust Name** (`.trust-name`)
+- **Trust Rule** (`.trust-rule`)
+- **Trust Badges** (`.trust-badges`)
+- **Trust Badge** (`.trust-badge`)
+- **Trust Badge Icon** (`.trust-badge-icon`)
+- **Trust Brands** (`.trust-brands`)
+- **Trust Brands Title** (`.trust-brands-title`)
+- **Trust Logos** (`.trust-logos`)
+- **Trust Logo Item** (`.trust-logo-item`)
+- **Trust Logo** (`.trust-logo`)
+
 ## new-classes-forms.css
 
 ### Form Row

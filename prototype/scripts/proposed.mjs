@@ -78,6 +78,7 @@ block('P10', 'Form fields: Figma’s form (45px high, 14px text, 8px corners). T
 block('P11', 'G | Main: at least one full screen high, so the footer always starts below the first screen, on short pages too. lvh, so it stays below when a phone hides its address bar', [], '.g-main { min-height: 100lvh; }');
 
 block('P12', 'G | Footer W: white, 24px around the dark footer card', [], '.g-footer-w { padding: 0 1.5em 1.5em; }\n@media screen and (max-width: 767px) { .g-footer-w { padding: 0 0.75em 0.75em; } }');
+block('P13', 'Button: the fill grows with the button, so a button that a layout stretches (Request a Demo’s Continue) is filled edge to edge. A button as wide as its label looks the same', [], '.button-color { flex: 1 1 auto; }');
 
 // ---- merge into a copy of the snapshot
 const mv = structuredClone(V);

@@ -52,7 +52,7 @@ const all = 'a[href], button, input, select, textarea, [tabindex="0"], [contente
 const note = (where, r) => { n += r.count; r.out.forEach((t) => bad.set(`${where}: ${t}`, true)); };
 try {
   for (const w of [1440, 820, 390]) {
-    for (const url of ['/', ...['overview', 'foundations', 'typography', 'components', 'sections', 'how-to-edit', 'other-classes'].map((s) => `/design/${s}`), '/design/menus', '/solutions/rental']) {
+    for (const url of ['/', ...['overview', 'foundations', 'typography', 'components', 'sections', 'how-to-edit', 'other-classes'].map((s) => `/design/${s}`), '/design/menus', '/solutions/rental', '/request-demo']) {
       const p = await (await browser.newContext({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' })).newPage();
       await p.goto(`http://127.0.0.1:5317${url}`); await p.waitForTimeout(1500);
       note(`${w} ${url}`, await p.evaluate(scan, all));

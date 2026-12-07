@@ -1,0 +1,115 @@
+/* Request a Demo (Figma 2106:7465 to 2106:8292, Texada Software Internal):
+   Demo Booking, its steps, and the Trust Card beside it. Sizes are Figma's
+   at 1440, in em of 16px. */
+
+/* Demo Booking: the form's column and the Trust Card side by side, under
+   the nav, 24px around and between (Figma: 708 + 660 at 1440). The top
+   clears the nav: calc(Layout/Nav/Height + 24px) is a manual step. */
+.section.demo-booking { display: grid; grid-template-columns: minmax(0, 1fr) 41.25em; grid-template-rows: auto; grid-column-gap: var(--_spacing---24); grid-row-gap: var(--_spacing---24); min-height: 100svh; padding: calc(var(--_layout---nav--height) + 1.5em) 1.5em 1.5em; }
+.demo-booking-main { display: flex; align-items: center; justify-content: center; padding: var(--_spacing---24) 0; }
+.demo-booking-column { width: 100%; max-width: 35.625em; }
+
+/* The form: progress, then one step at a time (demo-steps.ts) */
+.demo-form { display: flex; flex-direction: column; grid-column-gap: var(--_spacing---32); grid-row-gap: var(--_spacing---32); }
+.demo-progress { display: flex; flex-direction: column; grid-column-gap: 0.625em; grid-row-gap: 0.625em; }
+.demo-progress-label { color: var(--_colors-semantic---text--secondary); }
+.demo-progress-bars { display: flex; grid-column-gap: 0.375em; grid-row-gap: 0.375em; }
+.demo-progress-bar { flex: 1 1 0; height: 0.25em; border-radius: var(--_radius---2); background-color: var(--_colors-semantic---background--surface); transition: background-color 300ms ease; }
+.demo-progress-bar.is-done { background-color: var(--_colors---brand--yellow); }
+.demo-step { display: none; flex-direction: column; grid-column-gap: var(--_spacing---32); grid-row-gap: var(--_spacing---32); min-width: 0; margin: 0; padding: 0; border: 0px solid transparent; }
+.demo-step.is-active { display: flex; }
+.demo-step-head { display: flex; flex-direction: column; grid-column-gap: var(--_spacing---12); grid-row-gap: var(--_spacing---12); }
+.demo-step-line { margin: 0; color: var(--_colors-semantic---text--secondary); }
+
+/* A question and its options */
+.demo-question { display: flex; flex-direction: column; grid-column-gap: 0.875em; grid-row-gap: 0.875em; }
+.demo-question-head { display: flex; flex-wrap: wrap; align-items: baseline; grid-column-gap: var(--_spacing---8); grid-row-gap: var(--_spacing---4); }
+.demo-question-hint { color: var(--_colors-semantic---text--secondary); }
+.demo-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: var(--_spacing---12); grid-row-gap: var(--_spacing---12); }
+.demo-options.is-list { grid-template-columns: minmax(0, 1fr); }
+
+/* Form Option: a checkbox or radio as a card. The whole card is the
+   control (its native input covers it); form-controls.ts sets the states. */
+.demo-option { position: relative; display: flex; align-items: center; grid-column-gap: var(--_spacing---12); grid-row-gap: var(--_spacing---12); margin-bottom: 0; padding: 0.875em 1em; border: 1px solid var(--_colors-semantic---border--subtle); border-radius: var(--_radius---12); background-color: var(--_colors-semantic---background--page); color: var(--_colors-semantic---text--primary); font-weight: inherit; cursor: pointer; transition: border-color 160ms ease, background-color 160ms ease; }
+.demo-option:hover { border-color: var(--_colors-semantic---form--border); }
+.demo-option:active { background-color: var(--_colors-semantic---form--hover); }
+.demo-option.is-large { padding: 0.9375em 1em; }
+.demo-option.is-checked { border-color: var(--_colors---brand--yellow); background-color: var(--_colors-semantic---background--highlight); }
+.demo-option.is-focus { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+.demo-option.is-error { border-color: var(--_colors-semantic---form--error); }
+
+/* Buttons under a step: Back as wide as its label, the main one fills
+   the rest; alone, it fills the row. */
+.demo-actions { display: grid; grid-auto-flow: column; grid-template-columns: auto; grid-auto-columns: minmax(0, 1fr); grid-template-rows: auto; grid-column-gap: var(--_spacing---12); grid-row-gap: var(--_spacing---12); }
+.demo-actions.is-single { grid-template-columns: minmax(0, 1fr); }
+.demo-alt { display: flex; flex-wrap: wrap; align-items: center; grid-column-gap: 0.375em; grid-row-gap: 0.375em; color: var(--_colors-semantic---text--secondary); }
+.demo-alt-link { display: flex; align-items: center; grid-column-gap: 0.25em; grid-row-gap: 0.25em; border-radius: var(--_radius---4); color: var(--_colors-semantic---text--accent); text-decoration: none; }
+.demo-alt-link:hover { text-decoration: underline; }
+.demo-alt-link:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+.demo-legal { color: var(--_colors-semantic---text--secondary); }
+.demo-legal-link { border-radius: var(--_radius---2); color: var(--_colors-semantic---text--accent); text-decoration: underline; }
+.demo-legal-link:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+
+/* Step 4: a month of days (the form's calendar classes) and the times */
+.demo-booking-time { position: relative; display: flex; flex-direction: column; grid-column-gap: var(--_spacing---16); grid-row-gap: var(--_spacing---16); }
+.demo-calendar { padding: 1em 1.125em 1.25em; border: 1px solid var(--_colors-semantic---border--subtle); border-radius: var(--_radius---16); background-color: var(--_colors-semantic---background--page); }
+.demo-calendar-arrows { display: flex; grid-column-gap: var(--_spacing---4); grid-row-gap: var(--_spacing---4); }
+.form-day.is-open { background-color: var(--_colors-semantic---background--surface); font-weight: var(--_typography-scale---weight--semibold); }
+.form-day.is-open.is-selected { background-color: var(--_colors-semantic---form--selected); }
+.form-day.is-off { color: var(--_colors-semantic---text--secondary); cursor: default; }
+.form-day.is-off:hover { background-color: transparent; }
+.demo-times-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; grid-column-gap: var(--_spacing---8); grid-row-gap: var(--_spacing---4); margin-top: var(--_spacing---8); }
+.demo-times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: var(--_spacing---8); grid-row-gap: var(--_spacing---8); }
+.demo-time { position: relative; display: flex; align-items: center; justify-content: center; min-height: 2.5em; margin-bottom: 0; padding: 0.5em; border: 1px solid var(--_colors-semantic---border--subtle); border-radius: var(--_radius---pill); background-color: var(--_colors-semantic---background--page); color: var(--_colors-semantic---text--primary); font-weight: inherit; cursor: pointer; transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; }
+.demo-time:hover { border-color: var(--_colors-semantic---form--border); }
+.demo-time:active { background-color: var(--_colors-semantic---form--hover); }
+.demo-time.is-checked { border-color: var(--_colors---brand--blue); background-color: var(--_colors---brand--blue); color: var(--_colors---brand--white); }
+.demo-time.is-focus { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+.demo-times-empty { grid-column: 1 / -1; color: var(--_colors-semantic---text--secondary); }
+
+/* The thank-you, in place of the form (shown by demo-steps.ts) */
+.demo-done { display: none; flex-direction: column; align-items: flex-start; grid-column-gap: var(--_spacing---32); grid-row-gap: var(--_spacing---32); }
+.demo-done:focus { outline: 0px solid transparent; }
+.demo-done-mark { display: flex; align-items: center; justify-content: center; width: 2.75em; height: 2.75em; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--yellow); color: var(--_colors---brand--ink); font-size: 1.125em; }
+.demo-summary { display: flex; flex-direction: column; grid-column-gap: var(--_spacing---8); grid-row-gap: var(--_spacing---8); width: 100%; margin: 0; padding: 1.125em; border-radius: var(--_radius---16); background-color: var(--_colors-semantic---background--surface); }
+.demo-summary-row { display: flex; align-items: baseline; justify-content: space-between; grid-column-gap: var(--_spacing---16); grid-row-gap: var(--_spacing---4); }
+.demo-summary-value { margin: 0; text-align: right; }
+
+/* Trust Card: a customer's words on a photo, the rating, the certificates
+   and the customers' logos. The shade's stops are Dark BG at 0, 10, 95 and
+   100% (a manual step: gradient stops from variables). */
+.trust-card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 36em; padding: 0; overflow: clip; border-radius: var(--_radius---24); }
+.trust-card-photo { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 100%; }
+.trust-card-shade { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background-image: linear-gradient(180deg, #12171c00 0%, #12171c1a 40%, #12171cf2 75%, #12171c 100%); }
+.trust-card-body { position: relative; display: flex; flex-direction: column; align-items: flex-start; grid-column-gap: var(--_spacing---16); grid-row-gap: var(--_spacing---16); padding: 0 2.5em 2em; }
+.trust-rating { display: flex; align-items: center; grid-column-gap: var(--_spacing---8); grid-row-gap: var(--_spacing---8); padding: 0.375em 0.75em; border-radius: var(--_radius---pill); background-color: var(--_colors---paper-tint--paper-12); }
+.trust-rating-score { color: var(--_colors---brand--yellow); }
+.trust-quote { display: flex; flex-direction: column; grid-column-gap: var(--_spacing---16); grid-row-gap: var(--_spacing---16); margin: 0; padding: 0; border-left: 0px solid transparent; font-size: 1em; }
+.trust-name { opacity: 0.7; }
+.trust-rule { align-self: stretch; height: 1px; background-color: var(--_colors---alpha--white-20); }
+.trust-badges { display: flex; flex-wrap: wrap; grid-column-gap: var(--_spacing---12); grid-row-gap: var(--_spacing---8); margin: 0; padding: 0; list-style-type: none; }
+.trust-badge { display: flex; align-items: center; grid-column-gap: var(--_spacing---8); grid-row-gap: var(--_spacing---8); padding: 0.5em 0.875em; border: 1px solid var(--_colors---paper-tint--paper-24); border-radius: var(--_radius---8); }
+.trust-badge-icon { display: flex; color: var(--_colors---brand--green); }
+.trust-brands { position: relative; display: flex; flex-direction: column; align-items: center; grid-column-gap: var(--_spacing---20); grid-row-gap: var(--_spacing---20); padding: 1.5em 2.5em 2em; background-color: var(--_colors---neutral--dark-bg); }
+.trust-brands-title { opacity: 0.6; }
+.trust-logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; grid-column-gap: var(--_spacing---40); grid-row-gap: var(--_spacing---16); }
+.trust-logo-item { display: flex; align-items: center; }
+.trust-logo { display: block; width: auto; max-width: none; height: calc(1.375em * var(--logo-k, 1)); }
+
+@media screen and (max-width: 991px) {
+  .section.demo-booking { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: calc(var(--_layout---nav--height) + 1em) 1.5em 1.5em; }
+  .demo-booking-main { padding: var(--_spacing---24) 0 var(--_spacing---16); }
+  .trust-card { min-height: 32em; }
+}
+@media screen and (max-width: 767px) {
+  .section.demo-booking { padding: calc(var(--_layout---nav--height) + 1.5em) 0.75em 0.75em; }
+  .demo-booking-main { padding: var(--_spacing---16) 0.75em; }
+  .trust-card-body { padding: 0 1.5em 1.5em; }
+  .trust-brands { padding: 1.25em 1.5em 1.5em; }
+  .trust-logos { grid-column-gap: var(--_spacing---24); }
+}
+@media screen and (max-width: 479px) {
+  .demo-options { grid-template-columns: minmax(0, 1fr); }
+  .demo-times { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust-card { min-height: 30em; }
+}

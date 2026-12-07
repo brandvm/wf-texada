@@ -57,3 +57,7 @@ p { font-size: var(--_typography-role---size--body); letter-spacing: var(--_typo
    0 changed, 0 new. */
 .g-footer-w { padding: 0 1.5em 1.5em; }
 @media screen and (max-width: 767px) { .g-footer-w { padding: 0 0.75em 0.75em; } }
+
+/* P13 · Button: the fill grows with the button, so a button that a layout stretches (Request a Demo’s Continue) is filled edge to edge. A button as wide as its label looks the same.
+   0 changed, 0 new. */
+.button-color { flex: 1 1 auto; }
