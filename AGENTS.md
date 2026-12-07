@@ -67,7 +67,17 @@ Before writing any CSS, decide where it belongs.
    (`--_layout---…`, `--_typography---…`). A renamed variable in Webflow
    silently breaks every rule that reads it — Webflow rewrites its own
    references, never this bundle's.
-5. **Ambiguous request?** Say which parts go in the Designer and which go in
+5. **Never leave a grid unassigned.** Every class with `display: grid`
+   sets `grid-template-columns`, `grid-template-rows`, `row-gap` and
+   `column-gap` at base, and again at each breakpoint where they change.
+   Anything left unset falls back to Webflow's `.w-layout-grid` default
+   (two `1fr` columns, two `auto` rows, 16px gaps), and the canvas draws
+   a Div Block grid 2×2 even where the published page doesn't. One
+   column is `1fr`, not empty. Before filling an unset value on a class
+   already in use, check the other classes on its elements, so a 0 does
+   not beat a gap they set. After any import or new grid class, read the
+   class back with `include_breakpoints`.
+6. **Ambiguous request?** Say which parts go in the Designer and which go in
    code before editing anything. "Make the heading bigger on mobile" is a
    Designer breakpoint style, not a media query here.
 

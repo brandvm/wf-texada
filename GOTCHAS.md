@@ -340,8 +340,8 @@ collected from client repos into those files.
 - Scope: template-candidate
 - Symptom: `asset_tool.upload_image_by_url` answered "Unable to connect to Webflow Designer" while variables, classes, components, props and CMS all worked.
 - Cause: the upload is a Designer-surface tool; it runs through the Webflow MCP app inside an open Designer tab.
-- Fix: build components with empty images first, then upload in one batch once the person has the Designer app open (MANUAL-TODO S), and set the images and image props.
-- Status: open
+- Fix: build components with empty images first, then upload in one batch once the person has the Designer app open (MANUAL-TODO S), and set the images and image props. Better, 2026-12-07: the Data API needs no Designer. `data_assets_tool` `create_asset` (file name, MD5 hex of the bytes) returns `uploadUrl` and `uploadDetails`; POST them as multipart form fields with the file under `file` (curl `--form-string` for each field, `-F file=@…`): 201, then the asset id and CDN URL are in the create result. 25 style guide images went up this way in one batch.
+- Status: worked around (Data API upload)
 - Found by: claude
 
 ### 2026-12-07 · Three classes on one element made a new empty combo
@@ -460,3 +460,48 @@ collected from client repos into those files.
 - Fix: select through the Navigator (open each chevron in turn; rows are about 20px apart), or switch to the breakpoint where the part shows. Then Settings, the purple dot, the field.
 - Status: worked around
 - Found by: claude
+
+### 2026-12-07 · Collection List sort inside a component: connect it, and one prop can drive several lists
+- Area: designer
+- Scope: template-candidate
+- Symptom: lists inside components showed Created On order though a sort prop existed; Testimonials had three sort props (photos, faces, quotes) that an editor would have to keep equal.
+- Cause: creating a sort prop does not connect it; the list's Sort stays empty until the dot beside Sort picks the prop. The API also rejects "created-on" as a sort field ("Unknown field").
+- Fix: give the collection an Order (Number) field, connect every list's Sort to one prop (dot beside Sort → the prop), default "Order Smallest to largest" (prop chip → Edit settings → Default Sort). Lists that must stay in step (Testimonials ×3, Who We Serve ×2) share one prop; remove the spares. Sort props can't be renamed through the API ("not an updatable prop type"): rename in Edit settings. A list's Items switch (Dynamic / Selected) has no prop dot.
+- Status: worked around
+- Found by: human
+
+### 2026-12-07 · Naming collections that only feed sections
+- Area: designer
+- Scope: template-candidate
+- Symptom: "Testimonials (Section Content)" gave the plural "Testimonials (Section Content)s" and the singular the whole name ("New Testimonials (Section Content)"); the chips can't be edited.
+- Cause: Webflow derives plural and singular from the name's last word.
+- Fix: a prefix, "Section Content: Testimonials" (plural "…Testimonials", singular "…Testimonial"); it also groups them in the CMS list. The collection URL does not change with the name.
+- Status: done for Testimonials, Challenges, Teams, Customer Logos
+- Found by: human
+
+### 2026-12-07 · Form fields through the importer and the API
+- Area: mcp
+- Scope: template-candidate
+- Symptom: on /design/components every field came in with id `field` and no placeholder, each checkbox sat in a label inside a label, and selects were named "Field 3", "Field 4"….
+- Cause: the WHTML importer drops placeholders, wraps `<input type=checkbox>` in a wrapper label plus an inline label, and names selects "Field N". Webflow can't leave a field id empty (clearing it gives `field`). `placeholder` and `disabled` can't be written through the MCP (neither `set_attributes` nor the attributes setting); `checked`, `value`, `min`, `max`, `step` and `autocomplete` can. `query_elements` lists the DOM id under `attributes.id`, so it looks like a custom attribute.
+- Fix: unique ids from each field's name, `move_element` each checkbox out of its wrapper into the prototype's own box and remove the wrapper, name the selects. Placeholders and `disabled` are set in the Designer (Settings › Placeholder).
+- Status: worked around (placeholders open)
+- Found by: claude
+
+### 2026-12-07 · A grid class left without tracks
+- Area: designer
+- Scope: template-candidate
+- Symptom: the owner pointed out that the repo's rules didn't say a grid must never be left unassigned; 34 of 40 grid classes in Webflow had a track or gap unset.
+- Cause: the fallback was written down only as a canvas fact and a skill lesson, not as a rule, and imports bring in only what the prototype's CSS set (mostly no `grid-template-rows`).
+- Fix: AGENTS.md CSS policy item 5: every grid class sets columns, rows and both gaps at base and at each breakpoint where they change. All 34 classes filled from the prototype's CSS. `.faq-panel` and `.feature-item-panel` rows stay unset for their 0fr/1fr state rules, which are not ported yet.
+- Status: fixed in Webflow, not published
+- Found by: human
+
+### 2026-12-07 · State demos read Webflow variable names
+- Area: css
+- Scope: template-candidate
+- Symptom: the style guide's frozen hover, pressed and focus buttons showed their rest look in Webflow.
+- Cause: the prototype's `.sg-is-hover .button-color` styles a class inside a component from a wrapper class; the Designer can't write a descendant selector.
+- Fix: classes sg-is-hover, sg-is-pressed and sg-is-focus on the 12 demo wrappers (`data-sg-demo` divs) on /design/components. The focus ring is a Webflow style on sg-is-focus. Hover and pressed are in `src/styles.css` §05 and read `--_colors-semantic---button--background-hover`, `…--secondary-background-hover` and `…--secondary-pressed` by name, approved by the owner. Renaming those variables in Webflow breaks only these demos: update the names in `src/styles.css`.
+- Status: fixed, waits for push and publish
+- Found by: human
