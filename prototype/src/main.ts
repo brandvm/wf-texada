@@ -19,6 +19,7 @@ import { initFormSend } from './modules/form-send';
 import { initGridOverlay } from './modules/grid-overlay';
 import { initHero } from './modules/hero';
 import { initIndustries } from './modules/industries';
+import { initLeaders } from './modules/leaders';
 import { initLiveValues } from './modules/live-values';
 import { initLogoFit } from './modules/logo-fit';
 import { initLogoStrip } from './modules/logo-strip';
@@ -32,6 +33,7 @@ import { initStyleGuideDemos } from './modules/style-guide-demos';
 import { initStyleGuideNav } from './modules/style-guide-nav';
 import { initTabs } from './modules/tabs';
 import { initTeams } from './modules/teams';
+import { initTimeline } from './modules/timeline';
 import { initTour } from './modules/tour';
 import { initYard } from './modules/yard';
 
@@ -73,6 +75,8 @@ function boot() {
   run('feature-tabs', initFeatureTabs);
   run('tabs', initTabs);
   run('faq', initFaq);
+  run('timeline', initTimeline);
+  run('leaders', initLeaders);
   run('tour', initTour);
   run('play-in-view', initPlayInView);
   run('parallax', initParallax);

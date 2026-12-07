@@ -13,6 +13,7 @@ const pages = {
   start: 'start.html', // the start page on GitHub Pages (scripts/build-pages.mjs)
   solutionsRental: 'solutions/rental/index.html', // Solutions template, Rental Management
   requestDemo: 'request-demo/index.html', // Request a Demo (Figma 2103:8489)
+  about: 'about/index.html', // About (Figma 2106:8644)
 };
 
 // The design system's pages (pnpm style-guide writes one per group:

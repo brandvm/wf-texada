@@ -1,0 +1,137 @@
+/* About (Figma 2106:8644, Texada Software Internal): Pillars, Timeline,
+   Affiliations, Leadership and Careers, and the Glass Tag and glass parts
+   shared by them. Page Hero, Support, Testimonials, Resources and CTA are
+   reused as they are. Sizes are Figma's at 1440, in em of 16px. */
+
+/* Glass Tag: a see-through label on a photo (the About hero, the timeline).
+   Not a link, so no hover; Hero | Pill stays the link with a yellow tag. */
+.glass-tag { display: flex; align-items: center; padding: 0.3125em 0.75em; border: 1px solid #ffffff24; border-radius: var(--_radius---pill); background-color: #ffffff14; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--_colors---brand--white); text-transform: uppercase; white-space: nowrap; }
+
+/* White glass on a photo: a card, a chip, an icon tile */
+.glass-card { display: flex; flex-direction: column; grid-row-gap: 0.375em; padding: 0.875em 1em; border: 1px solid #ffffffb3; border-radius: 0.6875em; background-color: var(--_colors---brand--white); box-shadow: 0 0.625em 1.875em 0 #0000001f; color: var(--_colors---brand--ink); }
+.glass-card.is-number { align-items: center; grid-row-gap: 0.125em; padding: 1.125em 1.5em; text-align: center; }
+.glass-card.is-badge { flex-direction: row; align-items: center; grid-column-gap: var(--_spacing---8); padding: 0.5em 0.75em 0.5em 0.5em; border-color: #ffffff33; box-shadow: none; }
+.glass-card-row { display: flex; align-items: center; grid-column-gap: var(--_spacing---8); }
+.glass-card-line { color: var(--_colors---neutral--gray); }
+.glass-icon { display: flex; flex: none; align-items: center; justify-content: center; width: 1.875em; height: 1.875em; border-radius: 0.4em; background-color: var(--_colors---tint--blue-tint); color: var(--_colors---brand--blue); }
+.glass-chips { display: flex; flex-direction: column; align-items: center; grid-row-gap: var(--_spacing---8); margin: 0; padding: 0; list-style: none; }
+.glass-chip { display: flex; align-items: center; grid-column-gap: var(--_spacing---8); padding: 0.5em 1.125em 0.5em 0.875em; border: 1px solid #ffffffb3; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--white); box-shadow: 0 0.625em 1.875em 0 #0000001f; color: var(--_colors---brand--ink); }
+
+/* Pillars: four Pillar Cards under a centred Section Head */
+.pillars-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 3.5em; width: 100%; }
+.pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: var(--_spacing---20); grid-row-gap: var(--_spacing---40); width: 100%; }
+.pillar { display: flex; flex-direction: column; grid-row-gap: var(--_spacing---20); }
+.pillar-photo { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 285 / 360; border-radius: var(--_radius---16); overflow: clip; background-color: var(--_colors---neutral--surface); }
+.pillar-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.pillar-overlay { position: relative; display: flex; justify-content: center; padding: var(--_spacing---16); }
+.pillar-text { display: flex; flex-direction: column; grid-row-gap: var(--_spacing---12); color: var(--_colors-semantic---text--secondary); }
+.pillar-text .d4 { color: var(--_colors-semantic---text--primary); }
+
+/* Timeline: sticks while its steps pass (timeline.ts). --timeline-steps is
+   the number of steps, written by the script; each takes 60% of a screen.
+   In Webflow the height is a custom property with the same calc(). */
+.section.timeline { height: calc(100svh + (var(--timeline-steps, 6) - 1) * 60svh); padding: 0; overflow: visible; background-color: #0f1417; }
+.timeline-sticky { position: sticky; top: 0; height: 100svh; min-height: 40em; max-height: 62.5em; overflow: clip; }
+.timeline-list { display: contents; }
+.timeline-items { display: contents; }
+.timeline-step { position: absolute; top: 0; right: 0; bottom: 0; left: 0; visibility: hidden; opacity: 0; transition: opacity 600ms ease, visibility 0s 600ms; }
+.timeline-step.is-active { visibility: visible; opacity: 1; transition: opacity 600ms ease, visibility 0s; }
+.timeline-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 50%; }
+.timeline-frost { position: absolute; top: 0; bottom: 0; left: 0; width: 50.35%; background-image: linear-gradient(180deg, #1254804d 4.3%, #12171c8c 108.5%); -webkit-backdrop-filter: blur(37px); backdrop-filter: blur(37px); pointer-events: none; }
+.timeline-shade { position: absolute; right: 0; bottom: 0; left: 0; height: 33.3%; background-image: linear-gradient(180deg, #0f141700, #0f141799); pointer-events: none; }
+.timeline-copy { position: absolute; top: 50%; left: max(var(--_layout---section--padding-h), (100% - var(--_layout---container--max-width)) / 2); display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: var(--_spacing---20); width: 22.5625em; max-width: calc(100% - 2 * var(--_layout---section--padding-h)); transform: translate(0, -50%); }
+.timeline-text { color: var(--_colors---paper-tint--paper-64); }
+/* The years sit below the tallest nav (strip and pill), as the section sticks under it */
+.timeline-years-w { position: absolute; top: 8.5em; right: 0; left: 0; z-index: 4; padding-right: var(--_layout---section--padding-h); padding-left: var(--_layout---section--padding-h); }
+.timeline-years-w::before { content: ""; position: absolute; top: 50%; right: 0; left: 0; height: 1px; background-color: #ffffff59; }
+.timeline-years { display: flex; justify-content: space-between; width: 100%; }
+.timeline-year { position: relative; display: flex; align-items: center; grid-column-gap: 0.375em; height: 1.875em; padding: 0 0.5em; border: 1px solid var(--_colors---alpha--white-20); border-radius: var(--_radius---pill); background-color: var(--_colors---alpha--white-10); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--_colors---paper-tint--paper-48); cursor: pointer; transition: color 200ms ease, background-color 200ms ease; }
+.timeline-year:hover { background-color: var(--_colors---alpha--white-20); color: var(--_colors---brand--white); }
+.timeline-year:active { background-color: var(--_colors---paper-tint--paper-24); }
+.timeline-year.is-active { color: var(--_colors---brand--white); }
+.timeline-year-dot { display: none; width: 0.375em; height: 0.375em; border-radius: 50%; background-color: var(--_colors---brand--yellow); }
+.timeline-year.is-active .timeline-year-dot { display: block; }
+.timeline-foot { position: absolute; right: 0; bottom: 0; left: 0; z-index: 4; padding: 0 var(--_layout---section--padding-h) 2em; }
+.timeline-foot::before { content: ""; position: absolute; top: -2.0625em; left: 0; width: 50.35%; height: 1px; background-color: var(--_colors---alpha--white-10); }
+.timeline-stats { display: flex; flex-wrap: wrap; grid-column-gap: var(--_spacing---32); grid-row-gap: var(--_spacing---8); max-width: 38em; color: var(--_colors---paper-tint--paper-64); }
+.timeline-stat { max-width: 9.75em; }
+.timeline-stat-number { color: var(--_colors---brand--white); font-weight: var(--_typography-scale---weight--bold); }
+
+/* Affiliations: cards from the CMS */
+.affiliations { display: flex; flex-direction: column; grid-row-gap: 3.5em; width: 100%; }
+.affiliation-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: var(--_spacing---20); grid-row-gap: var(--_spacing---20); }
+.affiliation { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: var(--_spacing---12); height: 100%; padding: 2em; border: 1px solid #dfe2e699; border-radius: var(--_radius---12); background-color: var(--_colors---neutral--surface); }
+.affiliation-logo-box { display: flex; align-items: center; height: 4em; }
+.affiliation-logo { display: block; width: auto; max-width: 11em; height: auto; max-height: 3.5em; }
+.affiliation-text { flex: 1 1 auto; color: var(--_colors-semantic---text--secondary); }
+.affiliation-action { margin-top: var(--_spacing---4); }
+
+/* Leadership: the open person's photo on the left, the names on the right */
+.leaders-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 4em; width: 100%; }
+.leaders { position: relative; display: flex; flex-direction: column; width: 100%; min-height: 40.5em; padding-left: calc(31.375em + 4.5em); }
+.leader-row { display: flex; align-items: center; justify-content: space-between; grid-column-gap: var(--_spacing---16); padding: 1.5em 0; border-bottom: 1px solid #4141411f; }
+.leader.is-active .leader-row { border-bottom: 2px solid var(--_colors---brand--yellow); padding-bottom: calc(1.5em - 1px); }
+.leader-name { margin: 0; }
+.leader-button { padding: 0; border: 0; background-color: transparent; color: var(--_colors-semantic---text--primary); font-family: inherit; text-align: left; cursor: pointer; }
+.leader-button:hover { color: var(--_colors---brand--blue); }
+.leader-button:active { opacity: 0.72; }
+.leader-meta { display: flex; align-items: center; grid-column-gap: 0.5625em; }
+.leader-role { width: 15em; color: var(--_colors---brand--blue); }
+.leader-linkedin { display: flex; flex: none; align-items: center; justify-content: center; width: 2.25em; height: 2.25em; border: 1px solid #e6e9ed; border-radius: var(--_radius---8); background-color: var(--_colors---brand--white); color: var(--_colors---brand--blue); font-size: 1em; transition: background-color 200ms ease; }
+.leader-linkedin:hover { background-color: var(--_colors---tint--blue-tint); }
+.leader-linkedin:active { background-color: var(--_colors---alpha--blue-20); }
+.leader-panel { position: absolute; top: 0; left: 0; display: flex; flex-direction: column; justify-content: flex-end; width: 31.375em; height: 40.5em; padding: 1.5em 1.5em 1em; border-radius: var(--_radius---20); overflow: clip; background-color: var(--_colors---neutral--dark-bg); visibility: hidden; opacity: 0; transition: opacity 400ms ease, visibility 0s 400ms; }
+.leader.is-active .leader-panel { visibility: visible; opacity: 1; transition: opacity 400ms ease, visibility 0s; }
+.leader-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.leader-shade { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background-image: radial-gradient(circle at 30% 100%, #12171c99, #12171c00 70%); }
+.leader-bio { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: var(--_spacing---16); max-width: 27.125em; color: var(--_colors---brand--white); }
+.leader-bio-name { display: none; }
+.leader.is-no-photo .leader-bio-name { display: block; }
+/* The panel is dark on a light section: in Webflow, the Dark mode of the
+   semantic colours on Leader Panel (as on Section Is Dark). */
+.leader-panel { --_colors-semantic---text--primary: var(--_colors---brand--white); --_colors-semantic---text--secondary: var(--_colors---paper-tint--paper-64); --_colors-semantic---button--secondary-background: var(--_colors---alpha--white-10); --_colors-semantic---button--secondary-text: var(--_colors---brand--white); --_colors-semantic---button--secondary-border: var(--_colors---alpha--white-20); --_colors-semantic---button--secondary-background-hover: var(--_colors---alpha--white-20); --_colors-semantic---button--secondary-pressed: var(--_colors---alpha--white-20); --_colors-semantic---form--focus: var(--_colors---brand--yellow); }
+
+/* Careers: a photo with a window of open jobs, beside the copy */
+.careers { display: flex; align-items: center; justify-content: space-between; grid-column-gap: var(--_spacing---48); grid-row-gap: var(--_spacing---40); width: 100%; }
+.careers-media { position: relative; display: flex; flex: 0 1 40.75em; align-items: center; justify-content: center; aspect-ratio: 652 / 628; border-radius: var(--_radius---24); overflow: clip; background-color: #21202a; }
+.careers-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.careers-window { position: relative; display: flex; flex-direction: column; grid-row-gap: 0.3125em; width: 51.7%; padding: 0 1em 1em; border: 6px solid #e6e9ed1a; border-radius: 0.6125em; background-color: var(--_colors---brand--white); box-shadow: 0 0.5em 1.5em 0 #272f3614; }
+.careers-window-bar { display: flex; grid-column-gap: 0.3125em; margin: 0 -1em 0.75em; padding: 0.5em 0.75em; border-bottom: 1px solid #e6e9ed; }
+.careers-window-dot { width: 0.4375em; height: 0.4375em; border-radius: 50%; background-color: #dfe2e6; }
+.careers-window-image { display: block; width: 100%; height: auto; }
+.careers-copy { display: flex; flex: 0 1 31.25em; flex-direction: column; align-items: flex-start; grid-row-gap: var(--_spacing---24); }
+.careers-text { color: var(--_colors---ink-tint--ink-64); }
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-step, .timeline-step.is-active, .leader-panel, .leader.is-active .leader-panel { transition: none; }
+}
+
+@media screen and (max-width: 991px) {
+  .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .affiliation-list { grid-template-columns: minmax(0, 1fr); }
+  .timeline-photo { object-position: 50% 50%; }
+  .timeline-frost { display: none; }
+  .timeline-copy { top: auto; bottom: 9em; transform: none; }
+  .timeline-year { background-color: #0f141773; color: var(--_colors---paper-tint--paper-64); }
+  .timeline-year:hover { background-color: #0f1417a6; }
+  .timeline-shade { height: 75%; background-image: linear-gradient(180deg, #0f141700, #0f1417b3 45%, #0f1417eb); }
+  .timeline-foot::before { width: 100%; }
+  .leaders { min-height: 0; padding-top: calc(40.5em + 1em); padding-left: 0; }
+  .leader-panel { width: 100%; }
+  .careers { flex-direction: column; align-items: flex-start; }
+  .careers-media { flex: none; width: 100%; }
+  .careers-copy { flex: none; }
+}
+@media screen and (max-width: 767px) {
+  .leaders { padding-top: calc(32em + 1em); }
+  .leader-panel { height: 32em; }
+  .leader-row { flex-wrap: wrap; justify-content: flex-start; grid-row-gap: var(--_spacing---8); }
+  .leader-name { width: 100%; }
+  .leader-role { width: auto; }
+}
+@media screen and (max-width: 479px) {
+  .pillars { grid-template-columns: minmax(0, 1fr); }
+  .pillar-photo { aspect-ratio: 4 / 3; }
+  .timeline-year { padding: 0 0.375em; }
+  .timeline-copy { bottom: 13em; }
+}

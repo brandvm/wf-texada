@@ -6,6 +6,74 @@ the CSS class in brackets. **Combo** = add it on top of the base class.
 **JS state** = set by a script; create it in the Designer only if the
 Designer styles it (otherwise it lives in repo CSS).
 
+## new-classes-about.css
+
+- **Glass Tag** (`.glass-tag`)
+- **Glass Card** (`.glass-card`)
+- **Glass Card Is Number** (`.glass-card.is-number`) · combo
+- **Glass Card Is Badge** (`.glass-card.is-badge`) · combo
+- **Glass Card Row** (`.glass-card-row`)
+- **Glass Card Line** (`.glass-card-line`)
+- **Glass Icon** (`.glass-icon`)
+- **Glass Chips** (`.glass-chips`)
+- **Glass Chip** (`.glass-chip`)
+- **Pillars W** (`.pillars-w`)
+- **Pillars** (`.pillars`)
+- **Pillar** (`.pillar`)
+- **Pillar Photo** (`.pillar-photo`)
+- **Pillar Image** (`.pillar-image`)
+- **Pillar Overlay** (`.pillar-overlay`)
+- **Pillar Text** (`.pillar-text`)
+- **Section Timeline** (`.section.timeline`) · combo
+- **Timeline Sticky** (`.timeline-sticky`)
+- **Timeline List** (`.timeline-list`)
+- **Timeline Items** (`.timeline-items`)
+- **Timeline Step** (`.timeline-step`)
+- **Timeline Step Is Active** (`.timeline-step.is-active`) · combo
+- **Timeline Photo** (`.timeline-photo`)
+- **Timeline Frost** (`.timeline-frost`)
+- **Timeline Shade** (`.timeline-shade`)
+- **Timeline Copy** (`.timeline-copy`)
+- **Timeline Text** (`.timeline-text`)
+- **Timeline Years W** (`.timeline-years-w`)
+- **Timeline Years** (`.timeline-years`)
+- **Timeline Year** (`.timeline-year`)
+- **Timeline Year Is Active** (`.timeline-year.is-active`) · combo
+- **Timeline Year Dot** (`.timeline-year-dot`)
+- **Timeline Foot** (`.timeline-foot`)
+- **Timeline Stats** (`.timeline-stats`)
+- **Timeline Stat** (`.timeline-stat`)
+- **Timeline Stat Number** (`.timeline-stat-number`)
+- **Affiliations** (`.affiliations`)
+- **Affiliation List** (`.affiliation-list`)
+- **Affiliation** (`.affiliation`)
+- **Affiliation Logo Box** (`.affiliation-logo-box`)
+- **Affiliation Logo** (`.affiliation-logo`)
+- **Affiliation Text** (`.affiliation-text`)
+- **Affiliation Action** (`.affiliation-action`)
+- **Leaders W** (`.leaders-w`)
+- **Leaders** (`.leaders`)
+- **Leader Row** (`.leader-row`)
+- **Leader Name** (`.leader-name`)
+- **Leader Button** (`.leader-button`)
+- **Leader Meta** (`.leader-meta`)
+- **Leader Role** (`.leader-role`)
+- **Leader Linkedin** (`.leader-linkedin`)
+- **Leader Panel** (`.leader-panel`)
+- **Leader Photo** (`.leader-photo`)
+- **Leader Shade** (`.leader-shade`)
+- **Leader Bio** (`.leader-bio`)
+- **Leader Bio Name** (`.leader-bio-name`)
+- **Careers** (`.careers`)
+- **Careers Media** (`.careers-media`)
+- **Careers Photo** (`.careers-photo`)
+- **Careers Window** (`.careers-window`)
+- **Careers Window Bar** (`.careers-window-bar`)
+- **Careers Window Dot** (`.careers-window-dot`)
+- **Careers Window Image** (`.careers-window-image`)
+- **Careers Copy** (`.careers-copy`)
+- **Careers Text** (`.careers-text`)
+
 ## new-classes-demo.css
 
 - **Section Demo Booking** (`.section.demo-booking`) · combo
