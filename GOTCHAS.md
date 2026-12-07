@@ -397,3 +397,30 @@ collected from client repos into those files.
 - Fix: a DOM element with `dom_tag` "button" for a real button. Image props: `default_text.value` = asset id, instance values type "string". For on/off on a nested instance, add a Show prop to the nested component's root and bind that.
 - Status: worked around
 - Found by: claude
+
+### 2026-12-07 · A slot wraps its items in a div of its own
+- Area: designer
+- Scope: template-candidate
+- Symptom: on the canvas and the published page, Stat Cards stood in one narrow column, the Industries row had one box 0px wide, the Solutions bento and the footer column's gap were gone.
+- Cause: Webflow renders each slot as a `<div>` around the items put in it, so the parent's grid or flex lays out that one div, not the cards.
+- Fix: a class Slot Contents (`display: contents`, made with `create_style`) on every slot element. The API's `set_style` takes the slot's element id (type "Slot", scoped to the component); the Designer can also select a slot and give it a class. A new slot needs the class too. G | Main's slot is the `main` element itself and keeps its own class.
+- Status: fixed
+- Found by: claude
+
+### 2026-12-07 · Nested variants: expose in the Designer, then set by the API
+- Area: mcp
+- Scope: template-candidate
+- Symptom: the API can neither expose a nested instance's variant nor set it while it is unexposed.
+- Cause: exposing a variant as a prop is Designer-only.
+- Fix: open the component, select the nested instance, click the dot left of "Variant", "New Variant property", name it, Create. Then `set_component_instance_prop_values` with type "string" and the variant id as value. New variants with styles: `data_component_variants_tool` create_variant and `set_variant_styles` (the class becomes `w-variant-<id>`).
+- Status: worked around
+- Found by: claude
+
+### 2026-12-07 · Keystrokes in the Designer are shortcuts unless a field has focus
+- Area: designer
+- Scope: template-candidate
+- Symptom: typing into a field that had not taken focus opened the Publish dialog ("P"); a double-click on a Components panel row put an instance on the page.
+- Cause: single keys are Designer shortcuts; double-click inserts a component.
+- Fix: click the field, take a screenshot to see the caret, then type. Open a component with the edit icon on its row, never a double-click. Undo with cmd+z and check the Body.
+- Status: noted
+- Found by: claude
