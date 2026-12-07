@@ -10,23 +10,39 @@
     "type": "Color",
     "cssName": "--_colors---brand--ink",
     "values": {
-     "Base": "#111111"
+     "Base": "#272f36"
     }
    },
    {
-    "name": "Brand/Paper",
+    "name": "Brand/White",
     "type": "Color",
-    "cssName": "--_colors---brand--paper",
+    "cssName": "--_colors---brand--white",
     "values": {
      "Base": "#ffffff"
     }
    },
    {
-    "name": "Brand/Accent",
+    "name": "Brand/Yellow",
     "type": "Color",
-    "cssName": "--_colors---brand--accent",
+    "cssName": "--_colors---brand--yellow",
     "values": {
-     "Base": "#2f5bff"
+     "Base": "#fccb30"
+    }
+   },
+   {
+    "name": "Brand/Blue",
+    "type": "Color",
+    "cssName": "--_colors---brand--blue",
+    "values": {
+     "Base": "#12537f"
+    }
+   },
+   {
+    "name": "Brand/Green",
+    "type": "Color",
+    "cssName": "--_colors---brand--green",
+    "values": {
+     "Base": "#2eb36b"
     }
    },
    {
@@ -34,7 +50,7 @@
     "type": "Color",
     "cssName": "--_colors---ink-tint--ink-4",
     "values": {
-     "Base": "#1111110a"
+     "Base": "#272f360a"
     }
    },
    {
@@ -42,7 +58,7 @@
     "type": "Color",
     "cssName": "--_colors---ink-tint--ink-12",
     "values": {
-     "Base": "#1111111f"
+     "Base": "#272f361f"
     }
    },
    {
@@ -50,7 +66,7 @@
     "type": "Color",
     "cssName": "--_colors---ink-tint--ink-24",
     "values": {
-     "Base": "#1111113d"
+     "Base": "#272f363d"
     }
    },
    {
@@ -58,7 +74,7 @@
     "type": "Color",
     "cssName": "--_colors---ink-tint--ink-48",
     "values": {
-     "Base": "#1111117a"
+     "Base": "#272f367a"
     }
    },
    {
@@ -66,7 +82,7 @@
     "type": "Color",
     "cssName": "--_colors---ink-tint--ink-64",
     "values": {
-     "Base": "#111111a3"
+     "Base": "#272f36a3"
     }
    },
    {
@@ -148,6 +164,134 @@
     "values": {
      "Base": "#f87171"
     }
+   },
+   {
+    "name": "Neutral/Gray",
+    "type": "Color",
+    "cssName": "--_colors---neutral--gray",
+    "values": {
+     "Base": "#6b7580"
+    }
+   },
+   {
+    "name": "Neutral/Dark BG",
+    "type": "Color",
+    "cssName": "--_colors---neutral--dark-bg",
+    "values": {
+     "Base": "#12171c"
+    }
+   },
+   {
+    "name": "Neutral/Border",
+    "type": "Color",
+    "cssName": "--_colors---neutral--border",
+    "values": {
+     "Base": "#e6e9ed"
+    }
+   },
+   {
+    "name": "Neutral/Surface",
+    "type": "Color",
+    "cssName": "--_colors---neutral--surface",
+    "values": {
+     "Base": "#f4f5f7"
+    }
+   },
+   {
+    "name": "Neutral/Surface Alt",
+    "type": "Color",
+    "cssName": "--_colors---neutral--surface-alt",
+    "values": {
+     "Base": "#f9f9fb"
+    }
+   },
+   {
+    "name": "Neutral/Field Border",
+    "type": "Color",
+    "cssName": "--_colors---neutral--field-border",
+    "values": {
+     "Base": "#d3d9df"
+    }
+   },
+   {
+    "name": "Neutral/Dark Raised",
+    "type": "Color",
+    "cssName": "--_colors---neutral--dark-raised",
+    "values": {
+     "Base": "#1e262d"
+    }
+   },
+   {
+    "name": "Tint/Blue Tint",
+    "type": "Color",
+    "cssName": "--_colors---tint--blue-tint",
+    "values": {
+     "Base": "#f0f6fa"
+    }
+   },
+   {
+    "name": "Tint/Yellow Tint",
+    "type": "Color",
+    "cssName": "--_colors---tint--yellow-tint",
+    "values": {
+     "Base": "#fff6da"
+    }
+   },
+   {
+    "name": "Alpha/Blue 20",
+    "type": "Color",
+    "cssName": "--_colors---alpha--blue-20",
+    "values": {
+     "Base": "#12537f33"
+    }
+   },
+   {
+    "name": "Alpha/Black 16",
+    "type": "Color",
+    "cssName": "--_colors---alpha--black-16",
+    "values": {
+     "Base": "#00000029"
+    }
+   },
+   {
+    "name": "Alpha/White 10",
+    "type": "Color",
+    "cssName": "--_colors---alpha--white-10",
+    "values": {
+     "Base": "#ffffff1a"
+    }
+   },
+   {
+    "name": "Alpha/White 20",
+    "type": "Color",
+    "cssName": "--_colors---alpha--white-20",
+    "values": {
+     "Base": "#ffffff33"
+    }
+   },
+   {
+    "name": "State/Yellow Hover",
+    "type": "Color",
+    "cssName": "--_colors---state--yellow-hover",
+    "values": {
+     "Base": "#f2bd14"
+    }
+   },
+   {
+    "name": "State/Red",
+    "type": "Color",
+    "cssName": "--_colors---state--red",
+    "values": {
+     "Base": "#b42318"
+    }
+   },
+   {
+    "name": "State/Red Light",
+    "type": "Color",
+    "cssName": "--_colors---state--red-light",
+    "values": {
+     "Base": "#ff9b8f"
+    }
    }
   ]
  },
@@ -163,8 +307,8 @@
     "type": "Color",
     "cssName": "--_colors-semantic---background--page",
     "alias": {
-     "Base": "Colors/Brand/Paper",
-     "Dark": "Colors/Brand/Ink"
+     "Base": "Colors/Brand/White",
+     "Dark": "Colors/Neutral/Dark BG"
     }
    },
    {
@@ -172,8 +316,8 @@
     "type": "Color",
     "cssName": "--_colors-semantic---background--surface",
     "alias": {
-     "Base": "Colors/Ink Tint/Ink 4",
-     "Dark": "Colors/Paper Tint/Paper 12"
+     "Base": "Colors/Neutral/Surface",
+     "Dark": "Colors/Alpha/White 10"
     }
    },
    {
@@ -186,12 +330,39 @@
     }
    },
    {
+    "name": "Background/Surface Alt",
+    "type": "Color",
+    "cssName": "--_colors-semantic---background--surface-alt",
+    "alias": {
+     "Base": "Colors/Neutral/Surface Alt",
+     "Dark": "Colors/Alpha/White 10"
+    }
+   },
+   {
+    "name": "Background/Highlight",
+    "type": "Color",
+    "cssName": "--_colors-semantic---background--highlight",
+    "alias": {
+     "Base": "Colors/Tint/Yellow Tint",
+     "Dark": "Colors/Alpha/White 10"
+    }
+   },
+   {
+    "name": "Background/Info",
+    "type": "Color",
+    "cssName": "--_colors-semantic---background--info",
+    "alias": {
+     "Base": "Colors/Tint/Blue Tint",
+     "Dark": "Colors/Alpha/White 10"
+    }
+   },
+   {
     "name": "Text/Primary",
     "type": "Color",
     "cssName": "--_colors-semantic---text--primary",
     "alias": {
      "Base": "Colors/Brand/Ink",
-     "Dark": "Colors/Brand/Paper"
+     "Dark": "Colors/Brand/White"
     }
    },
    {
@@ -199,7 +370,7 @@
     "type": "Color",
     "cssName": "--_colors-semantic---text--secondary",
     "alias": {
-     "Base": "Colors/Ink Tint/Ink 64",
+     "Base": "Colors/Neutral/Gray",
      "Dark": "Colors/Paper Tint/Paper 64"
     }
    },
@@ -208,8 +379,8 @@
     "type": "Color",
     "cssName": "--_colors-semantic---text--accent",
     "alias": {
-     "Base": "Colors/Brand/Accent",
-     "Dark": "Colors/Brand/Accent"
+     "Base": "Colors/Brand/Blue",
+     "Dark": "Colors/Brand/Yellow"
     }
    },
    {
@@ -217,8 +388,8 @@
     "type": "Color",
     "cssName": "--_colors-semantic---border--subtle",
     "alias": {
-     "Base": "Colors/Ink Tint/Ink 12",
-     "Dark": "Colors/Paper Tint/Paper 12"
+     "Base": "Colors/Neutral/Border",
+     "Dark": "Colors/Alpha/White 20"
     }
    },
    {
@@ -226,8 +397,8 @@
     "type": "Color",
     "cssName": "--_colors-semantic---button--background",
     "alias": {
-     "Base": "Colors/Brand/Ink",
-     "Dark": "Colors/Brand/Paper"
+     "Base": "Colors/Brand/Yellow",
+     "Dark": "Colors/Brand/Yellow"
     }
    },
    {
@@ -235,7 +406,7 @@
     "type": "Color",
     "cssName": "--_colors-semantic---button--text",
     "alias": {
-     "Base": "Colors/Brand/Paper",
+     "Base": "Colors/Brand/Ink",
      "Dark": "Colors/Brand/Ink"
     }
    },
@@ -244,8 +415,53 @@
     "type": "Color",
     "cssName": "--_colors-semantic---button--background-hover",
     "alias": {
-     "Base": "Colors/Brand/Accent",
-     "Dark": "Colors/Brand/Accent"
+     "Base": "Colors/State/Yellow Hover",
+     "Dark": "Colors/State/Yellow Hover"
+    }
+   },
+   {
+    "name": "Button/Secondary Background",
+    "type": "Color",
+    "cssName": "--_colors-semantic---button--secondary-background",
+    "alias": {
+     "Base": "Colors/Brand/White",
+     "Dark": "Colors/Alpha/White 10"
+    }
+   },
+   {
+    "name": "Button/Secondary Text",
+    "type": "Color",
+    "cssName": "--_colors-semantic---button--secondary-text",
+    "alias": {
+     "Base": "Colors/Brand/Ink",
+     "Dark": "Colors/Brand/White"
+    }
+   },
+   {
+    "name": "Button/Secondary Border",
+    "type": "Color",
+    "cssName": "--_colors-semantic---button--secondary-border",
+    "alias": {
+     "Base": "Colors/Alpha/Blue 20",
+     "Dark": "Colors/Alpha/White 20"
+    }
+   },
+   {
+    "name": "Button/Secondary Background Hover",
+    "type": "Color",
+    "cssName": "--_colors-semantic---button--secondary-background-hover",
+    "alias": {
+     "Base": "Colors/Tint/Blue Tint",
+     "Dark": "Colors/Alpha/White 20"
+    }
+   },
+   {
+    "name": "Button/Secondary Pressed",
+    "type": "Color",
+    "cssName": "--_colors-semantic---button--secondary-pressed",
+    "alias": {
+     "Base": "Colors/Alpha/Black 16",
+     "Dark": "Colors/Alpha/White 20"
     }
    },
    {
@@ -253,8 +469,89 @@
     "type": "Color",
     "cssName": "--_colors-semantic---form--focus",
     "alias": {
-     "Base": "Colors/Brand/Accent",
-     "Dark": "Colors/Brand/Accent"
+     "Base": "Colors/Brand/Blue",
+     "Dark": "Colors/Brand/Yellow"
+    }
+   },
+   {
+    "name": "Form/Background",
+    "type": "Color",
+    "cssName": "--_colors-semantic---form--background",
+    "alias": {
+     "Base": "Colors/Brand/White",
+     "Dark": "Colors/Alpha/White 10"
+    }
+   },
+   {
+    "name": "Form/Border",
+    "type": "Color",
+    "cssName": "--_colors-semantic---form--border",
+    "alias": {
+     "Base": "Colors/Neutral/Field Border",
+     "Dark": "Colors/Alpha/White 20"
+    }
+   },
+   {
+    "name": "Form/Placeholder",
+    "type": "Color",
+    "cssName": "--_colors-semantic---form--placeholder",
+    "alias": {
+     "Base": "Colors/Neutral/Gray",
+     "Dark": "Colors/Paper Tint/Paper 64"
+    }
+   },
+   {
+    "name": "Form/Panel",
+    "type": "Color",
+    "cssName": "--_colors-semantic---form--panel",
+    "alias": {
+     "Base": "Colors/Brand/White",
+     "Dark": "Colors/Neutral/Dark Raised"
+    }
+   },
+   {
+    "name": "Form/Hover",
+    "type": "Color",
+    "cssName": "--_colors-semantic---form--hover",
+    "alias": {
+     "Base": "Colors/Tint/Blue Tint",
+     "Dark": "Colors/Alpha/White 10"
+    }
+   },
+   {
+    "name": "Form/Selected",
+    "type": "Color",
+    "cssName": "--_colors-semantic---form--selected",
+    "alias": {
+     "Base": "Colors/Brand/Ink",
+     "Dark": "Colors/Brand/Yellow"
+    }
+   },
+   {
+    "name": "Form/Selected Text",
+    "type": "Color",
+    "cssName": "--_colors-semantic---form--selected-text",
+    "alias": {
+     "Base": "Colors/Brand/White",
+     "Dark": "Colors/Brand/Ink"
+    }
+   },
+   {
+    "name": "Form/Selected Mark",
+    "type": "Color",
+    "cssName": "--_colors-semantic---form--selected-mark",
+    "alias": {
+     "Base": "Colors/Brand/Yellow",
+     "Dark": "Colors/Brand/Ink"
+    }
+   },
+   {
+    "name": "Form/Error",
+    "type": "Color",
+    "cssName": "--_colors-semantic---form--error",
+    "alias": {
+     "Base": "Colors/State/Red",
+     "Dark": "Colors/State/Red Light"
     }
    },
    {
@@ -262,8 +559,8 @@
     "type": "Color",
     "cssName": "--_colors-semantic---link--hover",
     "alias": {
-     "Base": "Colors/Brand/Accent",
-     "Dark": "Colors/Brand/Accent"
+     "Base": "Colors/Brand/Blue",
+     "Dark": "Colors/Brand/Yellow"
     }
    },
    {
@@ -306,7 +603,15 @@
     "type": "FontFamily",
     "cssName": "--_typography-scale---family--base",
     "values": {
-     "Base": "Geist"
+     "Base": "Montserrat"
+    }
+   },
+   {
+    "name": "Family/Mono",
+    "type": "FontFamily",
+    "cssName": "--_typography-scale---family--mono",
+    "values": {
+     "Base": "IBM Plex Mono"
     }
    },
    {
@@ -442,6 +747,105 @@
     }
    },
    {
+    "name": "Size/11",
+    "type": "Size",
+    "cssName": "--_typography-scale---size--11",
+    "values": {
+     "Base": {
+      "value": 0.6875,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "Size/13",
+    "type": "Size",
+    "cssName": "--_typography-scale---size--13",
+    "values": {
+     "Base": {
+      "value": 0.8125,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "Size/15",
+    "type": "Size",
+    "cssName": "--_typography-scale---size--15",
+    "values": {
+     "Base": {
+      "value": 0.9375,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "Size/28",
+    "type": "Size",
+    "cssName": "--_typography-scale---size--28",
+    "values": {
+     "Base": {
+      "value": 1.75,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "Size/38",
+    "type": "Size",
+    "cssName": "--_typography-scale---size--38",
+    "values": {
+     "Base": {
+      "value": 2.375,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "Size/44",
+    "type": "Size",
+    "cssName": "--_typography-scale---size--44",
+    "values": {
+     "Base": {
+      "value": 2.75,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "Size/52",
+    "type": "Size",
+    "cssName": "--_typography-scale---size--52",
+    "values": {
+     "Base": {
+      "value": 3.25,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "Size/72",
+    "type": "Size",
+    "cssName": "--_typography-scale---size--72",
+    "values": {
+     "Base": {
+      "value": 4.5,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "Size/132",
+    "type": "Size",
+    "cssName": "--_typography-scale---size--132",
+    "values": {
+     "Base": {
+      "value": 8.25,
+      "unit": "em"
+     }
+    }
+   },
+   {
     "name": "Weight/Thin",
     "type": "Number",
     "cssName": "--_typography-scale---weight--thin",
@@ -518,7 +922,7 @@
     "type": "Number",
     "cssName": "--_typography-scale---line-height--tight",
     "values": {
-     "Base": 1.1
+     "Base": 1.02
     }
    },
    {
@@ -538,12 +942,52 @@
     }
    },
    {
+    "name": "Line Height/Heading",
+    "type": "Number",
+    "cssName": "--_typography-scale---line-height--heading",
+    "values": {
+     "Base": 1.15
+    }
+   },
+   {
+    "name": "Line Height/Relaxed",
+    "type": "Number",
+    "cssName": "--_typography-scale---line-height--relaxed",
+    "values": {
+     "Base": 1.56
+    }
+   },
+   {
+    "name": "Line Height/Loose",
+    "type": "Number",
+    "cssName": "--_typography-scale---line-height--loose",
+    "values": {
+     "Base": 1.6
+    }
+   },
+   {
+    "name": "Line Height/Auto",
+    "type": "Number",
+    "cssName": "--_typography-scale---line-height--auto",
+    "values": {
+     "Base": 1.22
+    }
+   },
+   {
+    "name": "Line Height/Auto Mono",
+    "type": "Number",
+    "cssName": "--_typography-scale---line-height--auto-mono",
+    "values": {
+     "Base": 1.3
+    }
+   },
+   {
     "name": "Letter Spacing/Tight",
     "type": "Size",
     "cssName": "--_typography-scale---letter-spacing--tight",
     "values": {
      "Base": {
-      "value": -0.02,
+      "value": -0.04,
       "unit": "em"
      }
     }
@@ -565,7 +1009,40 @@
     "cssName": "--_typography-scale---letter-spacing--wide",
     "values": {
      "Base": {
-      "value": 0.08,
+      "value": 0.02,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "Letter Spacing/Body",
+    "type": "Size",
+    "cssName": "--_typography-scale---letter-spacing--body",
+    "values": {
+     "Base": {
+      "value": -0.03,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "Letter Spacing/Heading",
+    "type": "Size",
+    "cssName": "--_typography-scale---letter-spacing--heading",
+    "values": {
+     "Base": {
+      "value": -0.015,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "Letter Spacing/Slight",
+    "type": "Size",
+    "cssName": "--_typography-scale---letter-spacing--slight",
+    "values": {
+     "Base": {
+      "value": -0.005,
       "unit": "em"
      }
     }
@@ -714,14 +1191,69 @@
     }
    },
    {
+    "name": "Family/Display M",
+    "type": "FontFamily",
+    "cssName": "--_typography-role---family--display-m",
+    "alias": {
+     "Base": "Typography Scale/Family/Base",
+     "Tablet": "Typography Scale/Family/Base",
+     "Mobile Landscape": "Typography Scale/Family/Base",
+     "Mobile": "Typography Scale/Family/Base"
+    }
+   },
+   {
+    "name": "Family/Display S",
+    "type": "FontFamily",
+    "cssName": "--_typography-role---family--display-s",
+    "alias": {
+     "Base": "Typography Scale/Family/Base",
+     "Tablet": "Typography Scale/Family/Base",
+     "Mobile Landscape": "Typography Scale/Family/Base",
+     "Mobile": "Typography Scale/Family/Base"
+    }
+   },
+   {
+    "name": "Family/Body Extra Small",
+    "type": "FontFamily",
+    "cssName": "--_typography-role---family--body-extra-small",
+    "alias": {
+     "Base": "Typography Scale/Family/Base",
+     "Tablet": "Typography Scale/Family/Base",
+     "Mobile Landscape": "Typography Scale/Family/Base",
+     "Mobile": "Typography Scale/Family/Base"
+    }
+   },
+   {
+    "name": "Family/Button Small",
+    "type": "FontFamily",
+    "cssName": "--_typography-role---family--button-small",
+    "alias": {
+     "Base": "Typography Scale/Family/Base",
+     "Tablet": "Typography Scale/Family/Base",
+     "Mobile Landscape": "Typography Scale/Family/Base",
+     "Mobile": "Typography Scale/Family/Base"
+    }
+   },
+   {
+    "name": "Family/Mono",
+    "type": "FontFamily",
+    "cssName": "--_typography-role---family--mono",
+    "alias": {
+     "Base": "Typography Scale/Family/Mono",
+     "Tablet": "Typography Scale/Family/Mono",
+     "Mobile Landscape": "Typography Scale/Family/Mono",
+     "Mobile": "Typography Scale/Family/Mono"
+    }
+   },
+   {
     "name": "Size/Display",
     "type": "Size",
     "cssName": "--_typography-role---size--display",
     "alias": {
-     "Base": "Typography Scale/Size/96",
-     "Tablet": "Typography Scale/Size/80",
-     "Mobile Landscape": "Typography Scale/Size/64",
-     "Mobile": "Typography Scale/Size/48"
+     "Base": "Typography Scale/Size/132",
+     "Tablet": "Typography Scale/Size/96",
+     "Mobile Landscape": "Typography Scale/Size/72",
+     "Mobile": "Typography Scale/Size/64"
     }
    },
    {
@@ -729,10 +1261,10 @@
     "type": "Size",
     "cssName": "--_typography-role---size--h1",
     "alias": {
-     "Base": "Typography Scale/Size/80",
-     "Tablet": "Typography Scale/Size/64",
-     "Mobile Landscape": "Typography Scale/Size/48",
-     "Mobile": "Typography Scale/Size/40"
+     "Base": "Typography Scale/Size/52",
+     "Tablet": "Typography Scale/Size/44",
+     "Mobile Landscape": "Typography Scale/Size/38",
+     "Mobile": "Typography Scale/Size/32"
     }
    },
    {
@@ -740,10 +1272,10 @@
     "type": "Size",
     "cssName": "--_typography-role---size--h2",
     "alias": {
-     "Base": "Typography Scale/Size/64",
-     "Tablet": "Typography Scale/Size/48",
-     "Mobile Landscape": "Typography Scale/Size/40",
-     "Mobile": "Typography Scale/Size/32"
+     "Base": "Typography Scale/Size/38",
+     "Tablet": "Typography Scale/Size/32",
+     "Mobile Landscape": "Typography Scale/Size/32",
+     "Mobile": "Typography Scale/Size/28"
     }
    },
    {
@@ -751,9 +1283,9 @@
     "type": "Size",
     "cssName": "--_typography-role---size--h3",
     "alias": {
-     "Base": "Typography Scale/Size/48",
-     "Tablet": "Typography Scale/Size/40",
-     "Mobile Landscape": "Typography Scale/Size/32",
+     "Base": "Typography Scale/Size/32",
+     "Tablet": "Typography Scale/Size/28",
+     "Mobile Landscape": "Typography Scale/Size/28",
      "Mobile": "Typography Scale/Size/24"
     }
    },
@@ -762,9 +1294,9 @@
     "type": "Size",
     "cssName": "--_typography-role---size--h4",
     "alias": {
-     "Base": "Typography Scale/Size/32",
+     "Base": "Typography Scale/Size/24",
      "Tablet": "Typography Scale/Size/24",
-     "Mobile Landscape": "Typography Scale/Size/24",
+     "Mobile Landscape": "Typography Scale/Size/20",
      "Mobile": "Typography Scale/Size/20"
     }
    },
@@ -773,9 +1305,9 @@
     "type": "Size",
     "cssName": "--_typography-role---size--h5",
     "alias": {
-     "Base": "Typography Scale/Size/24",
+     "Base": "Typography Scale/Size/20",
      "Tablet": "Typography Scale/Size/20",
-     "Mobile Landscape": "Typography Scale/Size/20",
+     "Mobile Landscape": "Typography Scale/Size/18",
      "Mobile": "Typography Scale/Size/18"
     }
    },
@@ -784,9 +1316,9 @@
     "type": "Size",
     "cssName": "--_typography-role---size--h6",
     "alias": {
-     "Base": "Typography Scale/Size/20",
+     "Base": "Typography Scale/Size/18",
      "Tablet": "Typography Scale/Size/18",
-     "Mobile Landscape": "Typography Scale/Size/18",
+     "Mobile Landscape": "Typography Scale/Size/16",
      "Mobile": "Typography Scale/Size/16"
     }
    },
@@ -795,10 +1327,10 @@
     "type": "Size",
     "cssName": "--_typography-role---size--body",
     "alias": {
-     "Base": "Typography Scale/Size/16",
-     "Tablet": "Typography Scale/Size/16",
-     "Mobile Landscape": "Typography Scale/Size/16",
-     "Mobile": "Typography Scale/Size/16"
+     "Base": "Typography Scale/Size/15",
+     "Tablet": "Typography Scale/Size/15",
+     "Mobile Landscape": "Typography Scale/Size/15",
+     "Mobile": "Typography Scale/Size/15"
     }
    },
    {
@@ -806,7 +1338,7 @@
     "type": "Size",
     "cssName": "--_typography-role---size--body-large",
     "alias": {
-     "Base": "Typography Scale/Size/20",
+     "Base": "Typography Scale/Size/18",
      "Tablet": "Typography Scale/Size/18",
      "Mobile Landscape": "Typography Scale/Size/18",
      "Mobile": "Typography Scale/Size/18"
@@ -828,10 +1360,10 @@
     "type": "Size",
     "cssName": "--_typography-role---size--label",
     "alias": {
-     "Base": "Typography Scale/Size/12",
-     "Tablet": "Typography Scale/Size/12",
-     "Mobile Landscape": "Typography Scale/Size/12",
-     "Mobile": "Typography Scale/Size/12"
+     "Base": "Typography Scale/Size/11",
+     "Tablet": "Typography Scale/Size/11",
+     "Mobile Landscape": "Typography Scale/Size/11",
+     "Mobile": "Typography Scale/Size/11"
     }
    },
    {
@@ -839,10 +1371,65 @@
     "type": "Size",
     "cssName": "--_typography-role---size--button",
     "alias": {
-     "Base": "Typography Scale/Size/16",
-     "Tablet": "Typography Scale/Size/16",
-     "Mobile Landscape": "Typography Scale/Size/16",
-     "Mobile": "Typography Scale/Size/16"
+     "Base": "Typography Scale/Size/15",
+     "Tablet": "Typography Scale/Size/15",
+     "Mobile Landscape": "Typography Scale/Size/15",
+     "Mobile": "Typography Scale/Size/15"
+    }
+   },
+   {
+    "name": "Size/Display M",
+    "type": "Size",
+    "cssName": "--_typography-role---size--display-m",
+    "alias": {
+     "Base": "Typography Scale/Size/96",
+     "Tablet": "Typography Scale/Size/72",
+     "Mobile Landscape": "Typography Scale/Size/64",
+     "Mobile": "Typography Scale/Size/52"
+    }
+   },
+   {
+    "name": "Size/Display S",
+    "type": "Size",
+    "cssName": "--_typography-role---size--display-s",
+    "alias": {
+     "Base": "Typography Scale/Size/72",
+     "Tablet": "Typography Scale/Size/64",
+     "Mobile Landscape": "Typography Scale/Size/52",
+     "Mobile": "Typography Scale/Size/44"
+    }
+   },
+   {
+    "name": "Size/Body Extra Small",
+    "type": "Size",
+    "cssName": "--_typography-role---size--body-extra-small",
+    "alias": {
+     "Base": "Typography Scale/Size/13",
+     "Tablet": "Typography Scale/Size/13",
+     "Mobile Landscape": "Typography Scale/Size/13",
+     "Mobile": "Typography Scale/Size/13"
+    }
+   },
+   {
+    "name": "Size/Button Small",
+    "type": "Size",
+    "cssName": "--_typography-role---size--button-small",
+    "alias": {
+     "Base": "Typography Scale/Size/13",
+     "Tablet": "Typography Scale/Size/13",
+     "Mobile Landscape": "Typography Scale/Size/13",
+     "Mobile": "Typography Scale/Size/13"
+    }
+   },
+   {
+    "name": "Size/Mono",
+    "type": "Size",
+    "cssName": "--_typography-role---size--mono",
+    "alias": {
+     "Base": "Typography Scale/Size/11",
+     "Tablet": "Typography Scale/Size/11",
+     "Mobile Landscape": "Typography Scale/Size/11",
+     "Mobile": "Typography Scale/Size/11"
     }
    },
    {
@@ -850,10 +1437,10 @@
     "type": "Number",
     "cssName": "--_typography-role---weight--display",
     "alias": {
-     "Base": "Typography Scale/Weight/Bold",
-     "Tablet": "Typography Scale/Weight/Bold",
-     "Mobile Landscape": "Typography Scale/Weight/Bold",
-     "Mobile": "Typography Scale/Weight/Bold"
+     "Base": "Typography Scale/Weight/Semibold",
+     "Tablet": "Typography Scale/Weight/Semibold",
+     "Mobile Landscape": "Typography Scale/Weight/Semibold",
+     "Mobile": "Typography Scale/Weight/Semibold"
     }
    },
    {
@@ -883,10 +1470,10 @@
     "type": "Number",
     "cssName": "--_typography-role---weight--h3",
     "alias": {
-     "Base": "Typography Scale/Weight/Medium",
-     "Tablet": "Typography Scale/Weight/Medium",
-     "Mobile Landscape": "Typography Scale/Weight/Medium",
-     "Mobile": "Typography Scale/Weight/Medium"
+     "Base": "Typography Scale/Weight/Bold",
+     "Tablet": "Typography Scale/Weight/Bold",
+     "Mobile Landscape": "Typography Scale/Weight/Bold",
+     "Mobile": "Typography Scale/Weight/Bold"
     }
    },
    {
@@ -894,10 +1481,10 @@
     "type": "Number",
     "cssName": "--_typography-role---weight--h4",
     "alias": {
-     "Base": "Typography Scale/Weight/Medium",
-     "Tablet": "Typography Scale/Weight/Medium",
-     "Mobile Landscape": "Typography Scale/Weight/Medium",
-     "Mobile": "Typography Scale/Weight/Medium"
+     "Base": "Typography Scale/Weight/Bold",
+     "Tablet": "Typography Scale/Weight/Bold",
+     "Mobile Landscape": "Typography Scale/Weight/Bold",
+     "Mobile": "Typography Scale/Weight/Bold"
     }
    },
    {
@@ -905,10 +1492,10 @@
     "type": "Number",
     "cssName": "--_typography-role---weight--h5",
     "alias": {
-     "Base": "Typography Scale/Weight/Medium",
-     "Tablet": "Typography Scale/Weight/Medium",
-     "Mobile Landscape": "Typography Scale/Weight/Medium",
-     "Mobile": "Typography Scale/Weight/Medium"
+     "Base": "Typography Scale/Weight/Semibold",
+     "Tablet": "Typography Scale/Weight/Semibold",
+     "Mobile Landscape": "Typography Scale/Weight/Semibold",
+     "Mobile": "Typography Scale/Weight/Semibold"
     }
    },
    {
@@ -916,10 +1503,10 @@
     "type": "Number",
     "cssName": "--_typography-role---weight--h6",
     "alias": {
-     "Base": "Typography Scale/Weight/Medium",
-     "Tablet": "Typography Scale/Weight/Medium",
-     "Mobile Landscape": "Typography Scale/Weight/Medium",
-     "Mobile": "Typography Scale/Weight/Medium"
+     "Base": "Typography Scale/Weight/Semibold",
+     "Tablet": "Typography Scale/Weight/Semibold",
+     "Mobile Landscape": "Typography Scale/Weight/Semibold",
+     "Mobile": "Typography Scale/Weight/Semibold"
     }
    },
    {
@@ -927,10 +1514,10 @@
     "type": "Number",
     "cssName": "--_typography-role---weight--body",
     "alias": {
-     "Base": "Typography Scale/Weight/Regular",
-     "Tablet": "Typography Scale/Weight/Regular",
-     "Mobile Landscape": "Typography Scale/Weight/Regular",
-     "Mobile": "Typography Scale/Weight/Regular"
+     "Base": "Typography Scale/Weight/Medium",
+     "Tablet": "Typography Scale/Weight/Medium",
+     "Mobile Landscape": "Typography Scale/Weight/Medium",
+     "Mobile": "Typography Scale/Weight/Medium"
     }
    },
    {
@@ -938,10 +1525,10 @@
     "type": "Number",
     "cssName": "--_typography-role---weight--body-large",
     "alias": {
-     "Base": "Typography Scale/Weight/Regular",
-     "Tablet": "Typography Scale/Weight/Regular",
-     "Mobile Landscape": "Typography Scale/Weight/Regular",
-     "Mobile": "Typography Scale/Weight/Regular"
+     "Base": "Typography Scale/Weight/Medium",
+     "Tablet": "Typography Scale/Weight/Medium",
+     "Mobile Landscape": "Typography Scale/Weight/Medium",
+     "Mobile": "Typography Scale/Weight/Medium"
     }
    },
    {
@@ -949,10 +1536,10 @@
     "type": "Number",
     "cssName": "--_typography-role---weight--body-small",
     "alias": {
-     "Base": "Typography Scale/Weight/Regular",
-     "Tablet": "Typography Scale/Weight/Regular",
-     "Mobile Landscape": "Typography Scale/Weight/Regular",
-     "Mobile": "Typography Scale/Weight/Regular"
+     "Base": "Typography Scale/Weight/Medium",
+     "Tablet": "Typography Scale/Weight/Medium",
+     "Mobile Landscape": "Typography Scale/Weight/Medium",
+     "Mobile": "Typography Scale/Weight/Medium"
     }
    },
    {
@@ -971,6 +1558,39 @@
     "type": "Number",
     "cssName": "--_typography-role---weight--button",
     "alias": {
+     "Base": "Typography Scale/Weight/Semibold",
+     "Tablet": "Typography Scale/Weight/Semibold",
+     "Mobile Landscape": "Typography Scale/Weight/Semibold",
+     "Mobile": "Typography Scale/Weight/Semibold"
+    }
+   },
+   {
+    "name": "Weight/Display M",
+    "type": "Number",
+    "cssName": "--_typography-role---weight--display-m",
+    "alias": {
+     "Base": "Typography Scale/Weight/Semibold",
+     "Tablet": "Typography Scale/Weight/Semibold",
+     "Mobile Landscape": "Typography Scale/Weight/Semibold",
+     "Mobile": "Typography Scale/Weight/Semibold"
+    }
+   },
+   {
+    "name": "Weight/Display S",
+    "type": "Number",
+    "cssName": "--_typography-role---weight--display-s",
+    "alias": {
+     "Base": "Typography Scale/Weight/Semibold",
+     "Tablet": "Typography Scale/Weight/Semibold",
+     "Mobile Landscape": "Typography Scale/Weight/Semibold",
+     "Mobile": "Typography Scale/Weight/Semibold"
+    }
+   },
+   {
+    "name": "Weight/Body Extra Small",
+    "type": "Number",
+    "cssName": "--_typography-role---weight--body-extra-small",
+    "alias": {
      "Base": "Typography Scale/Weight/Medium",
      "Tablet": "Typography Scale/Weight/Medium",
      "Mobile Landscape": "Typography Scale/Weight/Medium",
@@ -978,14 +1598,36 @@
     }
    },
    {
+    "name": "Weight/Button Small",
+    "type": "Number",
+    "cssName": "--_typography-role---weight--button-small",
+    "alias": {
+     "Base": "Typography Scale/Weight/Semibold",
+     "Tablet": "Typography Scale/Weight/Semibold",
+     "Mobile Landscape": "Typography Scale/Weight/Semibold",
+     "Mobile": "Typography Scale/Weight/Semibold"
+    }
+   },
+   {
+    "name": "Weight/Mono",
+    "type": "Number",
+    "cssName": "--_typography-role---weight--mono",
+    "alias": {
+     "Base": "Typography Scale/Weight/Regular",
+     "Tablet": "Typography Scale/Weight/Regular",
+     "Mobile Landscape": "Typography Scale/Weight/Regular",
+     "Mobile": "Typography Scale/Weight/Regular"
+    }
+   },
+   {
     "name": "Line Height/Display",
     "type": "Number",
     "cssName": "--_typography-role---line-height--display",
     "alias": {
-     "Base": "Typography Scale/Line Height/Tight",
-     "Tablet": "Typography Scale/Line Height/Tight",
-     "Mobile Landscape": "Typography Scale/Line Height/Tight",
-     "Mobile": "Typography Scale/Line Height/Tight"
+     "Base": "Typography Scale/Line Height/Auto",
+     "Tablet": "Typography Scale/Line Height/Auto",
+     "Mobile Landscape": "Typography Scale/Line Height/Auto",
+     "Mobile": "Typography Scale/Line Height/Auto"
     }
    },
    {
@@ -1004,10 +1646,10 @@
     "type": "Number",
     "cssName": "--_typography-role---line-height--h2",
     "alias": {
-     "Base": "Typography Scale/Line Height/Tight",
-     "Tablet": "Typography Scale/Line Height/Tight",
-     "Mobile Landscape": "Typography Scale/Line Height/Tight",
-     "Mobile": "Typography Scale/Line Height/Tight"
+     "Base": "Typography Scale/Line Height/Heading",
+     "Tablet": "Typography Scale/Line Height/Heading",
+     "Mobile Landscape": "Typography Scale/Line Height/Heading",
+     "Mobile": "Typography Scale/Line Height/Heading"
     }
    },
    {
@@ -1015,10 +1657,10 @@
     "type": "Number",
     "cssName": "--_typography-role---line-height--h3",
     "alias": {
-     "Base": "Typography Scale/Line Height/Snug",
-     "Tablet": "Typography Scale/Line Height/Snug",
-     "Mobile Landscape": "Typography Scale/Line Height/Snug",
-     "Mobile": "Typography Scale/Line Height/Snug"
+     "Base": "Typography Scale/Line Height/Heading",
+     "Tablet": "Typography Scale/Line Height/Heading",
+     "Mobile Landscape": "Typography Scale/Line Height/Heading",
+     "Mobile": "Typography Scale/Line Height/Heading"
     }
    },
    {
@@ -1037,10 +1679,10 @@
     "type": "Number",
     "cssName": "--_typography-role---line-height--h5",
     "alias": {
-     "Base": "Typography Scale/Line Height/Snug",
-     "Tablet": "Typography Scale/Line Height/Snug",
-     "Mobile Landscape": "Typography Scale/Line Height/Snug",
-     "Mobile": "Typography Scale/Line Height/Snug"
+     "Base": "Typography Scale/Line Height/Auto",
+     "Tablet": "Typography Scale/Line Height/Auto",
+     "Mobile Landscape": "Typography Scale/Line Height/Auto",
+     "Mobile": "Typography Scale/Line Height/Auto"
     }
    },
    {
@@ -1048,10 +1690,10 @@
     "type": "Number",
     "cssName": "--_typography-role---line-height--h6",
     "alias": {
-     "Base": "Typography Scale/Line Height/Snug",
-     "Tablet": "Typography Scale/Line Height/Snug",
-     "Mobile Landscape": "Typography Scale/Line Height/Snug",
-     "Mobile": "Typography Scale/Line Height/Snug"
+     "Base": "Typography Scale/Line Height/Auto",
+     "Tablet": "Typography Scale/Line Height/Auto",
+     "Mobile Landscape": "Typography Scale/Line Height/Auto",
+     "Mobile": "Typography Scale/Line Height/Auto"
     }
    },
    {
@@ -1059,10 +1701,10 @@
     "type": "Number",
     "cssName": "--_typography-role---line-height--body",
     "alias": {
-     "Base": "Typography Scale/Line Height/Normal",
-     "Tablet": "Typography Scale/Line Height/Normal",
-     "Mobile Landscape": "Typography Scale/Line Height/Normal",
-     "Mobile": "Typography Scale/Line Height/Normal"
+     "Base": "Typography Scale/Line Height/Relaxed",
+     "Tablet": "Typography Scale/Line Height/Relaxed",
+     "Mobile Landscape": "Typography Scale/Line Height/Relaxed",
+     "Mobile": "Typography Scale/Line Height/Relaxed"
     }
    },
    {
@@ -1081,10 +1723,10 @@
     "type": "Number",
     "cssName": "--_typography-role---line-height--body-small",
     "alias": {
-     "Base": "Typography Scale/Line Height/Normal",
-     "Tablet": "Typography Scale/Line Height/Normal",
-     "Mobile Landscape": "Typography Scale/Line Height/Normal",
-     "Mobile": "Typography Scale/Line Height/Normal"
+     "Base": "Typography Scale/Line Height/Loose",
+     "Tablet": "Typography Scale/Line Height/Loose",
+     "Mobile Landscape": "Typography Scale/Line Height/Loose",
+     "Mobile": "Typography Scale/Line Height/Loose"
     }
    },
    {
@@ -1092,10 +1734,10 @@
     "type": "Number",
     "cssName": "--_typography-role---line-height--label",
     "alias": {
-     "Base": "Typography Scale/Line Height/Snug",
-     "Tablet": "Typography Scale/Line Height/Snug",
-     "Mobile Landscape": "Typography Scale/Line Height/Snug",
-     "Mobile": "Typography Scale/Line Height/Snug"
+     "Base": "Typography Scale/Line Height/Auto",
+     "Tablet": "Typography Scale/Line Height/Auto",
+     "Mobile Landscape": "Typography Scale/Line Height/Auto",
+     "Mobile": "Typography Scale/Line Height/Auto"
     }
    },
    {
@@ -1103,10 +1745,65 @@
     "type": "Number",
     "cssName": "--_typography-role---line-height--button",
     "alias": {
-     "Base": "Typography Scale/Line Height/Snug",
-     "Tablet": "Typography Scale/Line Height/Snug",
-     "Mobile Landscape": "Typography Scale/Line Height/Snug",
-     "Mobile": "Typography Scale/Line Height/Snug"
+     "Base": "Typography Scale/Line Height/Auto",
+     "Tablet": "Typography Scale/Line Height/Auto",
+     "Mobile Landscape": "Typography Scale/Line Height/Auto",
+     "Mobile": "Typography Scale/Line Height/Auto"
+    }
+   },
+   {
+    "name": "Line Height/Display M",
+    "type": "Number",
+    "cssName": "--_typography-role---line-height--display-m",
+    "alias": {
+     "Base": "Typography Scale/Line Height/Tight",
+     "Tablet": "Typography Scale/Line Height/Tight",
+     "Mobile Landscape": "Typography Scale/Line Height/Tight",
+     "Mobile": "Typography Scale/Line Height/Tight"
+    }
+   },
+   {
+    "name": "Line Height/Display S",
+    "type": "Number",
+    "cssName": "--_typography-role---line-height--display-s",
+    "alias": {
+     "Base": "Typography Scale/Line Height/Tight",
+     "Tablet": "Typography Scale/Line Height/Tight",
+     "Mobile Landscape": "Typography Scale/Line Height/Tight",
+     "Mobile": "Typography Scale/Line Height/Tight"
+    }
+   },
+   {
+    "name": "Line Height/Body Extra Small",
+    "type": "Number",
+    "cssName": "--_typography-role---line-height--body-extra-small",
+    "alias": {
+     "Base": "Typography Scale/Line Height/Relaxed",
+     "Tablet": "Typography Scale/Line Height/Relaxed",
+     "Mobile Landscape": "Typography Scale/Line Height/Relaxed",
+     "Mobile": "Typography Scale/Line Height/Relaxed"
+    }
+   },
+   {
+    "name": "Line Height/Button Small",
+    "type": "Number",
+    "cssName": "--_typography-role---line-height--button-small",
+    "alias": {
+     "Base": "Typography Scale/Line Height/Auto",
+     "Tablet": "Typography Scale/Line Height/Auto",
+     "Mobile Landscape": "Typography Scale/Line Height/Auto",
+     "Mobile": "Typography Scale/Line Height/Auto"
+    }
+   },
+   {
+    "name": "Line Height/Mono",
+    "type": "Number",
+    "cssName": "--_typography-role---line-height--mono",
+    "alias": {
+     "Base": "Typography Scale/Line Height/Auto Mono",
+     "Tablet": "Typography Scale/Line Height/Auto Mono",
+     "Mobile Landscape": "Typography Scale/Line Height/Auto Mono",
+     "Mobile": "Typography Scale/Line Height/Auto Mono"
     }
    },
    {
@@ -1136,10 +1833,10 @@
     "type": "Size",
     "cssName": "--_typography-role---letter-spacing--h2",
     "alias": {
-     "Base": "Typography Scale/Letter Spacing/Tight",
-     "Tablet": "Typography Scale/Letter Spacing/Tight",
-     "Mobile Landscape": "Typography Scale/Letter Spacing/Tight",
-     "Mobile": "Typography Scale/Letter Spacing/Tight"
+     "Base": "Typography Scale/Letter Spacing/Heading",
+     "Tablet": "Typography Scale/Letter Spacing/Heading",
+     "Mobile Landscape": "Typography Scale/Letter Spacing/Heading",
+     "Mobile": "Typography Scale/Letter Spacing/Heading"
     }
    },
    {
@@ -1147,10 +1844,10 @@
     "type": "Size",
     "cssName": "--_typography-role---letter-spacing--h3",
     "alias": {
-     "Base": "Typography Scale/Letter Spacing/Normal",
-     "Tablet": "Typography Scale/Letter Spacing/Normal",
-     "Mobile Landscape": "Typography Scale/Letter Spacing/Normal",
-     "Mobile": "Typography Scale/Letter Spacing/Normal"
+     "Base": "Typography Scale/Letter Spacing/Heading",
+     "Tablet": "Typography Scale/Letter Spacing/Heading",
+     "Mobile Landscape": "Typography Scale/Letter Spacing/Heading",
+     "Mobile": "Typography Scale/Letter Spacing/Heading"
     }
    },
    {
@@ -1158,10 +1855,10 @@
     "type": "Size",
     "cssName": "--_typography-role---letter-spacing--h4",
     "alias": {
-     "Base": "Typography Scale/Letter Spacing/Normal",
-     "Tablet": "Typography Scale/Letter Spacing/Normal",
-     "Mobile Landscape": "Typography Scale/Letter Spacing/Normal",
-     "Mobile": "Typography Scale/Letter Spacing/Normal"
+     "Base": "Typography Scale/Letter Spacing/Slight",
+     "Tablet": "Typography Scale/Letter Spacing/Slight",
+     "Mobile Landscape": "Typography Scale/Letter Spacing/Slight",
+     "Mobile": "Typography Scale/Letter Spacing/Slight"
     }
    },
    {
@@ -1169,10 +1866,10 @@
     "type": "Size",
     "cssName": "--_typography-role---letter-spacing--h5",
     "alias": {
-     "Base": "Typography Scale/Letter Spacing/Normal",
-     "Tablet": "Typography Scale/Letter Spacing/Normal",
-     "Mobile Landscape": "Typography Scale/Letter Spacing/Normal",
-     "Mobile": "Typography Scale/Letter Spacing/Normal"
+     "Base": "Typography Scale/Letter Spacing/Slight",
+     "Tablet": "Typography Scale/Letter Spacing/Slight",
+     "Mobile Landscape": "Typography Scale/Letter Spacing/Slight",
+     "Mobile": "Typography Scale/Letter Spacing/Slight"
     }
    },
    {
@@ -1191,10 +1888,10 @@
     "type": "Size",
     "cssName": "--_typography-role---letter-spacing--body",
     "alias": {
-     "Base": "Typography Scale/Letter Spacing/Normal",
-     "Tablet": "Typography Scale/Letter Spacing/Normal",
-     "Mobile Landscape": "Typography Scale/Letter Spacing/Normal",
-     "Mobile": "Typography Scale/Letter Spacing/Normal"
+     "Base": "Typography Scale/Letter Spacing/Body",
+     "Tablet": "Typography Scale/Letter Spacing/Body",
+     "Mobile Landscape": "Typography Scale/Letter Spacing/Body",
+     "Mobile": "Typography Scale/Letter Spacing/Body"
     }
    },
    {
@@ -1240,13 +1937,63 @@
      "Mobile Landscape": "Typography Scale/Letter Spacing/Normal",
      "Mobile": "Typography Scale/Letter Spacing/Normal"
     }
+   },
+   {
+    "name": "Letter Spacing/Display M",
+    "type": "Size",
+    "cssName": "--_typography-role---letter-spacing--display-m",
+    "alias": {
+     "Base": "Typography Scale/Letter Spacing/Tight",
+     "Tablet": "Typography Scale/Letter Spacing/Tight",
+     "Mobile Landscape": "Typography Scale/Letter Spacing/Tight",
+     "Mobile": "Typography Scale/Letter Spacing/Tight"
+    }
+   },
+   {
+    "name": "Letter Spacing/Display S",
+    "type": "Size",
+    "cssName": "--_typography-role---letter-spacing--display-s",
+    "alias": {
+     "Base": "Typography Scale/Letter Spacing/Tight",
+     "Tablet": "Typography Scale/Letter Spacing/Tight",
+     "Mobile Landscape": "Typography Scale/Letter Spacing/Tight",
+     "Mobile": "Typography Scale/Letter Spacing/Tight"
+    }
+   },
+   {
+    "name": "Letter Spacing/Body Extra Small",
+    "type": "Size",
+    "cssName": "--_typography-role---letter-spacing--body-extra-small",
+    "alias": {
+     "Base": "Typography Scale/Letter Spacing/Normal",
+     "Tablet": "Typography Scale/Letter Spacing/Normal",
+     "Mobile Landscape": "Typography Scale/Letter Spacing/Normal",
+     "Mobile": "Typography Scale/Letter Spacing/Normal"
+    }
+   },
+   {
+    "name": "Letter Spacing/Button Small",
+    "type": "Size",
+    "cssName": "--_typography-role---letter-spacing--button-small",
+    "alias": {
+     "Base": "Typography Scale/Letter Spacing/Normal",
+     "Tablet": "Typography Scale/Letter Spacing/Normal",
+     "Mobile Landscape": "Typography Scale/Letter Spacing/Normal",
+     "Mobile": "Typography Scale/Letter Spacing/Normal"
+    }
+   },
+   {
+    "name": "Letter Spacing/Mono",
+    "type": "Size",
+    "cssName": "--_typography-role---letter-spacing--mono",
+    "alias": {
+     "Base": "Typography Scale/Letter Spacing/Normal",
+     "Tablet": "Typography Scale/Letter Spacing/Normal",
+     "Mobile Landscape": "Typography Scale/Letter Spacing/Normal",
+     "Mobile": "Typography Scale/Letter Spacing/Normal"
+    }
    }
-  ],
-  "breakpointModes": {
-   "medium": "Tablet",
-   "small": "Mobile Landscape",
-   "tiny": "Mobile"
-  }
+  ]
  },
  {
   "collection": "Typography Styles",
@@ -1262,7 +2009,12 @@
    "Body Large",
    "Body Small",
    "Label",
-   "Button"
+   "Button",
+   "Display M",
+   "Display S",
+   "Body Extra Small",
+   "Button Small",
+   "Mono"
   ],
   "variables": [
    {
@@ -1281,7 +2033,12 @@
      "Body Large": "Typography Role/Family/Body Large",
      "Body Small": "Typography Role/Family/Body Small",
      "Label": "Typography Role/Family/Label",
-     "Button": "Typography Role/Family/Button"
+     "Button": "Typography Role/Family/Button",
+     "Display M": "Typography Role/Family/Display M",
+     "Display S": "Typography Role/Family/Display S",
+     "Body Extra Small": "Typography Role/Family/Body Extra Small",
+     "Button Small": "Typography Role/Family/Button Small",
+     "Mono": "Typography Role/Family/Mono"
     }
    },
    {
@@ -1300,7 +2057,12 @@
      "Body Large": "Typography Role/Size/Body Large",
      "Body Small": "Typography Role/Size/Body Small",
      "Label": "Typography Role/Size/Label",
-     "Button": "Typography Role/Size/Button"
+     "Button": "Typography Role/Size/Button",
+     "Display M": "Typography Role/Size/Display M",
+     "Display S": "Typography Role/Size/Display S",
+     "Body Extra Small": "Typography Role/Size/Body Extra Small",
+     "Button Small": "Typography Role/Size/Button Small",
+     "Mono": "Typography Role/Size/Mono"
     }
    },
    {
@@ -1319,7 +2081,12 @@
      "Body Large": "Typography Role/Weight/Body Large",
      "Body Small": "Typography Role/Weight/Body Small",
      "Label": "Typography Role/Weight/Label",
-     "Button": "Typography Role/Weight/Button"
+     "Button": "Typography Role/Weight/Button",
+     "Display M": "Typography Role/Weight/Display M",
+     "Display S": "Typography Role/Weight/Display S",
+     "Body Extra Small": "Typography Role/Weight/Body Extra Small",
+     "Button Small": "Typography Role/Weight/Button Small",
+     "Mono": "Typography Role/Weight/Mono"
     }
    },
    {
@@ -1338,7 +2105,12 @@
      "Body Large": "Typography Role/Line Height/Body Large",
      "Body Small": "Typography Role/Line Height/Body Small",
      "Label": "Typography Role/Line Height/Label",
-     "Button": "Typography Role/Line Height/Button"
+     "Button": "Typography Role/Line Height/Button",
+     "Display M": "Typography Role/Line Height/Display M",
+     "Display S": "Typography Role/Line Height/Display S",
+     "Body Extra Small": "Typography Role/Line Height/Body Extra Small",
+     "Button Small": "Typography Role/Line Height/Button Small",
+     "Mono": "Typography Role/Line Height/Mono"
     }
    },
    {
@@ -1357,7 +2129,12 @@
      "Body Large": "Typography Role/Letter Spacing/Body Large",
      "Body Small": "Typography Role/Letter Spacing/Body Small",
      "Label": "Typography Role/Letter Spacing/Label",
-     "Button": "Typography Role/Letter Spacing/Button"
+     "Button": "Typography Role/Letter Spacing/Button",
+     "Display M": "Typography Role/Letter Spacing/Display M",
+     "Display S": "Typography Role/Letter Spacing/Display S",
+     "Body Extra Small": "Typography Role/Letter Spacing/Body Extra Small",
+     "Button Small": "Typography Role/Letter Spacing/Button Small",
+     "Mono": "Typography Role/Letter Spacing/Mono"
     }
    }
   ]
@@ -1377,7 +2154,7 @@
     "cssName": "--_layout---section--padding-v",
     "values": {
      "Base": {
-      "value": 8,
+      "value": 7,
       "unit": "em"
      },
      "Tablet": {
@@ -1400,15 +2177,15 @@
     "cssName": "--_layout---section--padding-h",
     "values": {
      "Base": {
-      "value": 4,
+      "value": 2.5,
       "unit": "em"
      },
      "Tablet": {
-      "value": 3,
+      "value": 2.5,
       "unit": "em"
      },
      "Mobile Landscape": {
-      "value": 2,
+      "value": 1.5,
       "unit": "em"
      },
      "Mobile": {
@@ -1423,19 +2200,42 @@
     "cssName": "--_layout---container--max-width",
     "values": {
      "Base": {
-      "value": 90,
+      "value": 75,
       "unit": "em"
      },
      "Tablet": {
-      "value": 90,
+      "value": 75,
       "unit": "em"
      },
      "Mobile Landscape": {
-      "value": 90,
+      "value": 75,
       "unit": "em"
      },
      "Mobile": {
-      "value": 90,
+      "value": 75,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "Container/Max Width Wide",
+    "type": "Size",
+    "cssName": "--_layout---container--max-width-wide",
+    "values": {
+     "Base": {
+      "value": 85,
+      "unit": "em"
+     },
+     "Tablet": {
+      "value": 85,
+      "unit": "em"
+     },
+     "Mobile Landscape": {
+      "value": 85,
+      "unit": "em"
+     },
+     "Mobile": {
+      "value": 85,
       "unit": "em"
      }
     }
@@ -1469,19 +2269,19 @@
     "cssName": "--_layout---nav--height",
     "values": {
      "Base": {
-      "value": 5,
+      "value": 6.6875,
       "unit": "em"
      },
      "Tablet": {
-      "value": 4.5,
+      "value": 6.6875,
       "unit": "em"
      },
      "Mobile Landscape": {
-      "value": 4,
+      "value": 6.6875,
       "unit": "em"
      },
      "Mobile": {
-      "value": 4,
+      "value": 6.6875,
       "unit": "em"
      }
     }
@@ -1492,19 +2292,42 @@
     "cssName": "--_layout---nav--padding-h",
     "values": {
      "Base": {
-      "value": 4,
+      "value": 2.5,
       "unit": "em"
      },
      "Tablet": {
-      "value": 3,
+      "value": 2.5,
       "unit": "em"
      },
      "Mobile Landscape": {
-      "value": 2,
+      "value": 1.5,
       "unit": "em"
      },
      "Mobile": {
       "value": 1.25,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "Nav/Bar Height",
+    "type": "Size",
+    "cssName": "--_layout---nav--bar-height",
+    "values": {
+     "Base": {
+      "value": 3.625,
+      "unit": "em"
+     },
+     "Tablet": {
+      "value": 3.625,
+      "unit": "em"
+     },
+     "Mobile Landscape": {
+      "value": 3.625,
+      "unit": "em"
+     },
+     "Mobile": {
+      "value": 3.625,
       "unit": "em"
      }
     }
@@ -1515,19 +2338,65 @@
     "cssName": "--_layout---button--height",
     "values": {
      "Base": {
-      "value": 3,
+      "value": 3.0667,
       "unit": "em"
      },
      "Tablet": {
-      "value": 3,
+      "value": 3.0667,
       "unit": "em"
      },
      "Mobile Landscape": {
-      "value": 3,
+      "value": 3.0667,
       "unit": "em"
      },
      "Mobile": {
-      "value": 3,
+      "value": 3.0667,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "Frame/Width",
+    "type": "Size",
+    "cssName": "--_layout---frame--width",
+    "values": {
+     "Base": {
+      "value": 90,
+      "unit": "em"
+     },
+     "Tablet": {
+      "value": 90,
+      "unit": "em"
+     },
+     "Mobile Landscape": {
+      "value": 90,
+      "unit": "em"
+     },
+     "Mobile": {
+      "value": 90,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "Grid/Gap",
+    "type": "Size",
+    "cssName": "--_layout---grid--gap",
+    "values": {
+     "Base": {
+      "value": 1.25,
+      "unit": "em"
+     },
+     "Tablet": {
+      "value": 1.25,
+      "unit": "em"
+     },
+     "Mobile Landscape": {
+      "value": 1,
+      "unit": "em"
+     },
+     "Mobile": {
+      "value": 1,
       "unit": "em"
      }
     }
@@ -1682,6 +2551,50 @@
       "unit": "em"
      }
     }
+   },
+   {
+    "name": "20",
+    "type": "Size",
+    "cssName": "--_spacing---20",
+    "values": {
+     "Base": {
+      "value": 1.25,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "40",
+    "type": "Size",
+    "cssName": "--_spacing---40",
+    "values": {
+     "Base": {
+      "value": 2.5,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "80",
+    "type": "Size",
+    "cssName": "--_spacing---80",
+    "values": {
+     "Base": {
+      "value": 5,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "112",
+    "type": "Size",
+    "cssName": "--_spacing---112",
+    "values": {
+     "Base": {
+      "value": 7,
+      "unit": "em"
+     }
+    }
    }
   ]
  },
@@ -1742,6 +2655,50 @@
     "values": {
      "Base": {
       "value": 999,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "12",
+    "type": "Size",
+    "cssName": "--_radius---12",
+    "values": {
+     "Base": {
+      "value": 0.75,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "16",
+    "type": "Size",
+    "cssName": "--_radius---16",
+    "values": {
+     "Base": {
+      "value": 1,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "20",
+    "type": "Size",
+    "cssName": "--_radius---20",
+    "values": {
+     "Base": {
+      "value": 1.25,
+      "unit": "em"
+     }
+    }
+   },
+   {
+    "name": "24",
+    "type": "Size",
+    "cssName": "--_radius---24",
+    "values": {
+     "Base": {
+      "value": 1.5,
       "unit": "em"
      }
     }

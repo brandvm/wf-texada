@@ -1,8 +1,163 @@
 {
   "format": 2,
-  "plans": [],
-  "ticks": {},
-  "todos": [],
-  "components": [],
-  "history": []
+  "plans": [
+    {"id":"build","kind":"new-build","status":"active","started":"2026-12-07"}
+  ],
+  "ticks": {
+    "build/build/component/AI Card": {
+      "a98e1882f0da": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:56.599Z"},
+      "b79484d38ca3": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:56.653Z"}
+    },
+    "build/build/component/AI Panel": {
+      "7876b017e7c5": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:56.438Z"},
+      "f544eae97f05": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:56.384Z"}
+    },
+    "build/build/component/CTA": {
+      "3fbbcc8df9d9": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:57.872Z"},
+      "99cc61722406": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:57.818Z"}
+    },
+    "build/build/component/Cert Badge": {
+      "18bc121b0e05": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:56.492Z"},
+      "7797e2c81f24": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:56.545Z"}
+    },
+    "build/build/component/Challenges": {
+      "667975b26ee3": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:55.949Z"},
+      "8d3d79f12d18": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:56.004Z"}
+    },
+    "build/build/component/Chip": {
+      "20d1fcce968d": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:57.033Z"},
+      "5b446331569f": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:57.089Z"}
+    },
+    "build/build/component/Damage Calculator": {
+      "7b7284ccb16b": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:56.871Z"},
+      "fec300cd2970": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:56.816Z"}
+    },
+    "build/build/component/Footer | Column": {
+      "08dfc07917f5": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:55.085Z"},
+      "52a7c7d636fd": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:55.139Z"}
+    },
+    "build/build/component/Footer | Link": {
+      "8cb8e68e392d": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:54.923Z"},
+      "9c65cf12094a": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:54.869Z"}
+    },
+    "build/build/component/Footer | Social": {
+      "34cf181cbf5e": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:55.031Z"},
+      "ebe4ceabf7c9": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:54.977Z"}
+    },
+    "build/build/component/G | Footer W": {
+      "40f5ea878c39": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:55.246Z"},
+      "ceed8d99a465": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:55.192Z"}
+    },
+    "build/build/component/G | Nav W": {
+      "0bfb2b7ca2e8": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:54.815Z"},
+      "47a6cadccf51": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:54.761Z"}
+    },
+    "build/build/component/Hero": {
+      "0a3841a21178": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:55.568Z"},
+      "24e90abf6a96": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:55.514Z"}
+    },
+    "build/build/component/Hero | Pill": {
+      "b85f23090278": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:55.353Z"},
+      "f632dcde4b62": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:55.300Z"}
+    },
+    "build/build/component/Hero | Scene": {
+      "a756761be889": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:55.459Z"},
+      "ae3d8d44f948": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:55.406Z"}
+    },
+    "build/build/component/Industries": {
+      "4b562637b3ff": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:57.263Z"},
+      "94b80ab26487": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:57.320Z"}
+    },
+    "build/build/component/Industry Card": {
+      "a4b4ee57abcc": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:57.147Z"},
+      "e0e235aa314e": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:57.204Z"}
+    },
+    "build/build/component/Integrations": {
+      "3210f5824e3b": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:57.653Z"},
+      "e27c50d53869": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:57.598Z"}
+    },
+    "build/build/component/Logo Strip": {
+      "08c9ceca564b": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:55.622Z"},
+      "e19cea5c5fb7": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:55.677Z"}
+    },
+    "build/build/component/Menu | About": {
+      "418bd4995e1a": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:54.652Z"},
+      "f8290e65720f": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:54.706Z"}
+    },
+    "build/build/component/Menu | Card": {
+      "316a50b796d2": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:54.059Z"},
+      "ff5355328b81": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:54.004Z"}
+    },
+    "build/build/component/Menu | Contact": {
+      "4d9df990a204": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:54.166Z"},
+      "6b505872a1ed": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:54.113Z"}
+    },
+    "build/build/component/Menu | Industries": {
+      "0cc78e07e311": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:54.381Z"},
+      "a6bf1c4e94da": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:54.327Z"}
+    },
+    "build/build/component/Menu | Item": {
+      "6574d4550ad3": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:53.950Z"},
+      "e5c952eaf05b": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:53.896Z"}
+    },
+    "build/build/component/Menu | Partners": {
+      "3c84d6ed1728": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:54.489Z"},
+      "94d19478e3fa": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:54.434Z"}
+    },
+    "build/build/component/Menu | Resources": {
+      "449176d134ca": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:54.543Z"},
+      "68af376af880": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:54.598Z"}
+    },
+    "build/build/component/Menu | Solutions": {
+      "b81fd85c4fc8": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:54.220Z"},
+      "fbb7870574f8": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:54.273Z"}
+    },
+    "build/build/component/Resources": {
+      "5307d4b87e46": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:56.979Z"},
+      "6075f11e21d5": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:56.926Z"}
+    },
+    "build/build/component/Solution Card": {
+      "5e5f0374400d": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:56.168Z"},
+      "e760394f8b39": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:56.222Z"}
+    },
+    "build/build/component/Solutions": {
+      "2e6c8799a9d7": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:56.276Z"},
+      "5b1614174774": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:56.330Z"}
+    },
+    "build/build/component/Stat Cards": {
+      "3b83174e9342": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:55.893Z"},
+      "5529c5b0d1f5": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:55.840Z"}
+    },
+    "build/build/component/Stat Cards | Card": {
+      "0772ebd85525": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:55.784Z"},
+      "aedac583da9c": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:55.730Z"}
+    },
+    "build/build/component/Support": {
+      "79d2a6da7317": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:57.489Z"},
+      "8f251fd9086f": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:57.544Z"}
+    },
+    "build/build/component/Support Item": {
+      "b1f566d63634": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:57.433Z"},
+      "dff228547eef": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:57.377Z"}
+    },
+    "build/build/component/Testimonials": {
+      "0c800fb1838b": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:57.764Z"},
+      "51e9d1b7fb07": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:57.709Z"}
+    },
+    "build/build/component/Who We Serve": {
+      "3f8461dc0318": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:56.761Z"},
+      "c2ab83f3f1ba": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:56.707Z"}
+    },
+    "build/build/component/Yard": {
+      "172798e9d5be": {"text":"Built from the real page markup, with its `data-*` hooks, ids and aria attributes (never from a style guide preview).","by":"claude","at":"2026-12-07T18:17:56.058Z"},
+      "e34499976e72": {"text":"Designer-only wiring is in `MANUAL-TODO.md`.","by":"claude","at":"2026-12-07T18:17:56.113Z"}
+    }
+  },
+  "todos": [
+    {"id":"t-eac34ee4","text":"Designer steps P to AF in docs/handoff/MANUAL-TODO.md (Webflow build of Home, Menus and nav)","done":false}
+  ],
+  "components": ["Menu | Item","Menu | Card","Menu | Contact","Menu | Solutions","Menu | Industries","Menu | Partners","Menu | Resources","Menu | About","G | Nav W","Footer | Link","Footer | Social","Footer | Column","G | Footer W","Hero | Pill","Hero | Scene","Hero","Logo Strip","Stat Cards | Card","Stat Cards","Challenges","Yard","Solution Card","Solutions","AI Panel","Cert Badge","AI Card","Who We Serve","Damage Calculator","Resources","Chip","Industry Card","Industries","Support Item","Support","Integrations","Testimonials","CTA"],
+  "history": [
+    {"at":"2026-12-07T18:17:53.840Z","text":"Started new-build"}
+  ]
 }

@@ -325,3 +325,75 @@ collected from client repos into those files.
 - Fix: it copies every folder that holds a page at any depth.
 - Status: fixed
 - Found by: claude
+
+### 2026-12-07 · macOS `._` files on the exFAT drive broke the style guide generator
+- Area: ci
+- Scope: template-candidate
+- Symptom: `node scripts/proposed.mjs guide` stopped with "no section called ._accessibility".
+- Cause: on exFAT, macOS writes a `._<name>` metadata file next to every file it touches; the generator copied them into its merged copy and read `._accessibility.html` as a page.
+- Fix: `proposed.mjs` builds its merged copy in the system temp folder (not `prototype/.proposed` on the drive) and skips every `._*` file when copying and reading pages.
+- Status: fixed
+- Found by: claude
+
+### 2026-12-07 · Image uploads need the Designer app; everything else works headless
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `asset_tool.upload_image_by_url` answered "Unable to connect to Webflow Designer" while variables, classes, components, props and CMS all worked.
+- Cause: the upload is a Designer-surface tool; it runs through the Webflow MCP app inside an open Designer tab.
+- Fix: build components with empty images first, then upload in one batch once the person has the Designer app open (MANUAL-TODO S), and set the images and image props.
+- Status: open
+- Found by: claude
+
+### 2026-12-07 · Three classes on one element made a new empty combo
+- Area: mcp
+- Scope: template-candidate
+- Symptom: the footer card came in from the WHTML importer as `section is-dark footer-card` and showed an empty class in the Style panel; the styled combo Footer Card (`.section.footer-card`) was left on no element, so "Clean up unused styles" would have deleted it.
+- Cause: Webflow keeps one chain per element. Only `.section.is-dark` and `.section.footer-card` existed, so the importer created `.section.is-dark.footer-card` with no styles.
+- Fix: the card's styles (base, 991, 767) were copied onto `.section.is-dark.footer-card` through the style API. Before importing, check that every three-class chain the markup uses already exists, or create it with its styles first.
+- Status: fixed
+- Found by: claude
+
+### 2026-12-07 · Props of an instance in a slot, inside a component definition, can't be set
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `get/set_component_instance_prop_values` answered "not found inside component" for Footer | Link instances in Footer | Column's slot inside G | Footer W, with any scope; on a page the same call works.
+- Cause: the props tool doesn't reach slot contents of nested instances in a definition.
+- Fix: build the nested instances on a page (`data_component_builder` with `slots[].children`), set the props there, make the wrapper a temporary component, insert it in the definition, `unlink_component_instance` there (values carry over), then remove the page copy and unregister the temporary component. `insert_in_slot` inside a definition returns no ids: query afterwards.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-07 · Slots: the name is the slot element's display name
+- Area: mcp
+- Scope: template-candidate
+- Symptom: every slot prop comes back named "Slot"; `update_prop` refuses it ("not an updatable prop type").
+- Cause: the slot's name lives on the ComponentSlot element, not on the prop; `get_component` keeps reporting "Slot".
+- Fix: `set_display_name` on the type "Slot" element in the definition (find it with `get_all_elements` and the component scope; the prop id is not the element id). Instances then show the name, and `insert_in_slot` takes it.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-07 · Nothing can be inserted or moved next to a component instance in a slot
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `data_element_builder` "before" an instance in G | Main: "Cannot insert elements directly into a component instance"; moving an instance next to another instance failed too.
+- Cause: the instance id is read as the parent, not as a sibling.
+- Fix: put a plain element in the slot (`data_component_builder` insert_in_slot with `element_schema`, it appends), then `move_element` the instances "before" or "after" that element. Used to fill G | Main and to place the manual-step markers.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-07 · The importer's three-class chains on section roots
+- Area: mcp
+- Scope: template-candidate
+- Symptom: eight Home sections came in as `.section.is-dark.<x>`, an empty new combo, while the styled `.section.<x>` was left on no element (same trap as the footer card).
+- Cause: Webflow keeps one chain per element; the importer builds the chain in the markup's class order.
+- Fix: create Is Dark under Section › X (`create_style` with both parents) and `set_style` [Section, X, Is Dark]: the styled chain stays in use. The old empty chains are listed in MANUAL-TODO AE. Before an import, write the classes in the order of an existing chain.
+- Status: fixed
+- Found by: claude
+
+### 2026-12-07 · Builder quirks met while making components
+- Area: mcp
+- Scope: template-candidate
+- Symptom: a `BY_CUSTOM_TAG` "button" came out as a Link (`<a href="#">`); image prop defaults seemed impossible; a nested instance's visibility could not be bound.
+- Cause: the Button element is a link in Webflow; image defaults take an asset id as text; `set_visibility` is not supported on instances.
+- Fix: a DOM element with `dom_tag` "button" for a real button. Image props: `default_text.value` = asset id, instance values type "string". For on/off on a nested instance, add a Show prop to the nested component's root and bind that.
+- Status: worked around
+- Found by: claude

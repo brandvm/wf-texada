@@ -881,7 +881,7 @@
     "padding-right": "4px",
     "padding-left": "4px",
     "background-color": "var:Colors Semantic/Text/Accent",
-    "color": "var:Colors/Brand/Paper",
+    "color": "var:Colors/Brand/White",
     "font-size": "10px",
     "line-height": "1.4",
     "text-transform": "uppercase",

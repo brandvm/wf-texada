@@ -128,8 +128,8 @@
    thumb with a 4px yellow ring. */
 .form-slider { position: relative; height: 1.25em; }
 .form-slider-track { position: absolute; top: 50%; right: 0; left: 0; height: 0.25em; margin-top: -0.125em; padding: 0; border-radius: var(--_radius---pill); background-color: var(--_colors-semantic---border--subtle); font-size: inherit; }
-.form-slider-fill { position: absolute; top: 50%; left: 0; width: 50%; height: 0.25em; margin-top: -0.125em; padding: 0; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--accent); font-size: inherit; }
-.form-slider-thumb { position: absolute; top: 0; left: 50%; width: 1.25em; height: 1.25em; margin-left: -0.625em; padding: 0; border: 0.25em solid var(--_colors---brand--accent); border-radius: var(--_radius---pill); background-color: #ffffff; box-shadow: 0 0.25em 1em #12171c33; font-size: inherit; transition: transform 160ms ease; }
+.form-slider-fill { position: absolute; top: 50%; left: 0; width: 50%; height: 0.25em; margin-top: -0.125em; padding: 0; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--yellow); font-size: inherit; }
+.form-slider-thumb { position: absolute; top: 0; left: 50%; width: 1.25em; height: 1.25em; margin-left: -0.625em; padding: 0; border: 0.25em solid var(--_colors---brand--yellow); border-radius: var(--_radius---pill); background-color: #ffffff; box-shadow: 0 0.25em 1em #12171c33; font-size: inherit; transition: transform 160ms ease; }
 .form-slider-thumb:active { transform: scale(1.1); }
 .form-slider-thumb.is-focus { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
 .form-slider-head { display: flex; align-items: baseline; justify-content: space-between; grid-column-gap: 1em; grid-row-gap: 0.25em; }

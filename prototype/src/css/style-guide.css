@@ -123,8 +123,10 @@
    variable (Sg Radius + Is …) and per spacing variable (Sg Bar + Is …).
    In Webflow each binds its variable. */
 .sg-swatch-color.is-brand-ink { background-color: var(--_colors---brand--ink); }
-.sg-swatch-color.is-brand-white { background-color: var(--_colors---brand--paper); }
-.sg-swatch-color.is-brand-yellow { background-color: var(--_colors---brand--accent); }
+.sg-swatch-color.is-brand-white { background-color: var(--_colors---brand--white); }
+.sg-swatch-color.is-brand-yellow { background-color: var(--_colors---brand--yellow); }
+.sg-swatch-color.is-brand-blue { background-color: var(--_colors---brand--blue); }
+.sg-swatch-color.is-brand-green { background-color: var(--_colors---brand--green); }
 .sg-swatch-color.is-ink-tint-ink-4 { background-color: var(--_colors---ink-tint--ink-4); }
 .sg-swatch-color.is-ink-tint-ink-12 { background-color: var(--_colors---ink-tint--ink-12); }
 .sg-swatch-color.is-ink-tint-ink-24 { background-color: var(--_colors---ink-tint--ink-24); }
@@ -140,13 +142,13 @@
 .sg-swatch-color.is-status-success-on-dark { background-color: var(--_colors---status--success-on-dark); }
 .sg-swatch-color.is-status-warning-on-dark { background-color: var(--_colors---status--warning-on-dark); }
 .sg-swatch-color.is-status-error-on-dark { background-color: var(--_colors---status--error-on-dark); }
-.sg-swatch-color.is-brand-blue { background-color: var(--_colors---brand--blue); }
-.sg-swatch-color.is-brand-green { background-color: var(--_colors---brand--green); }
 .sg-swatch-color.is-neutral-gray { background-color: var(--_colors---neutral--gray); }
 .sg-swatch-color.is-neutral-dark-bg { background-color: var(--_colors---neutral--dark-bg); }
 .sg-swatch-color.is-neutral-border { background-color: var(--_colors---neutral--border); }
 .sg-swatch-color.is-neutral-surface { background-color: var(--_colors---neutral--surface); }
 .sg-swatch-color.is-neutral-surface-alt { background-color: var(--_colors---neutral--surface-alt); }
+.sg-swatch-color.is-neutral-field-border { background-color: var(--_colors---neutral--field-border); }
+.sg-swatch-color.is-neutral-dark-raised { background-color: var(--_colors---neutral--dark-raised); }
 .sg-swatch-color.is-tint-blue-tint { background-color: var(--_colors---tint--blue-tint); }
 .sg-swatch-color.is-tint-yellow-tint { background-color: var(--_colors---tint--yellow-tint); }
 .sg-swatch-color.is-alpha-blue-20 { background-color: var(--_colors---alpha--blue-20); }
@@ -156,8 +158,6 @@
 .sg-swatch-color.is-state-yellow-hover { background-color: var(--_colors---state--yellow-hover); }
 .sg-swatch-color.is-state-red { background-color: var(--_colors---state--red); }
 .sg-swatch-color.is-state-red-light { background-color: var(--_colors---state--red-light); }
-.sg-swatch-color.is-neutral-field-border { background-color: var(--_colors---neutral--field-border); }
-.sg-swatch-color.is-neutral-dark-raised { background-color: var(--_colors---neutral--dark-raised); }
 .sg-bar.is-none { width: var(--_spacing---none); }
 .sg-bar.is-hairline { width: var(--_spacing---hairline); }
 .sg-bar.is-2 { width: var(--_spacing---2); }

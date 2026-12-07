@@ -21,7 +21,7 @@
 /* Arrow Tile — the white square with an arrow on a card that is a link
    (Figma: Icon tile, 36px, a 20px arrow). The card's hover tints it yellow
    (Solution Card, Team Photo). Holds the Icon component, 1.25em. */
-.arrow-tile { display: flex; flex: none; justify-content: center; align-items: center; width: 2.25em; height: 2.25em; border-radius: 0.5em; background-color: var(--_colors---brand--paper); color: var(--_colors---brand--blue); transition: background-color 250ms ease; }
+.arrow-tile { display: flex; flex: none; justify-content: center; align-items: center; width: 2.25em; height: 2.25em; border-radius: 0.5em; background-color: var(--_colors---brand--white); color: var(--_colors---brand--blue); transition: background-color 250ms ease; }
 
 
 /* Sr Only — text for screen readers only: kept in the page, not seen (a live
