@@ -89,7 +89,7 @@
 .careers { display: flex; align-items: center; justify-content: space-between; grid-column-gap: var(--_spacing---48); grid-row-gap: var(--_spacing---40); width: 100%; }
 .careers-media { position: relative; display: flex; flex: 0 1 40.75em; align-items: center; justify-content: center; aspect-ratio: 652 / 628; border-radius: var(--_radius---24); overflow: clip; background-color: #21202a; }
 .careers-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
-.careers-drawing { position: absolute; top: 26.6%; left: 20.55%; width: 59.05%; height: auto; pointer-events: none; }
+.careers-drawing { position: absolute; top: 24.04%; left: 18.71%; width: 62.73%; height: auto; pointer-events: none; }
 .careers-copy { display: flex; flex: 0 1 31.25em; flex-direction: column; align-items: flex-start; grid-row-gap: var(--_spacing---24); }
 .careers-text { color: var(--_colors---ink-tint--ink-64); }
 

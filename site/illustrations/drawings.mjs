@@ -377,7 +377,7 @@ make('a4-security', 'About', 'Security badges on a photo', '2106:8774', 285, 360
   d.add(badge(51, 128, 182, 'ISO/IEC 27001:2022', 0.3), badge(89, 184, 106, 'SOC 2®', 0.8));
 });
 
-make('a5-careers', 'About', 'Open jobs window', '2106:9176', 337, 270, { T: 7.5, pad: [12, 24, 36, 24], alt: 'A list of open jobs: Demand Gen and ABM Manager, Renewals Manager, Sales Development Representative, Senior Manager, Revenue Operations' }, (d) => {
+make('a5-careers', 'About', 'Open jobs window', '2106:9176', 337, 270, { T: 7.5, pad: [28, 36, 46, 36], alt: 'A list of open jobs: Demand Gen and ABM Manager, Renewals Manager, Sales Development Representative, Senior Manager, Revenue Operations' }, (d) => {
   const meta = (x, y) => d.p(`M${x + 2} ${y + 4.6}c-1.2-1.4-1.8-2.3-1.8-3a1.8 1.8 0 0 1 3.6 0c0 .7-.6 1.6-1.8 3Z`, { f: '#6b6b6b' }) + d.t(x + 6, y, 'ON, CA', 5.6, 500, '#6b6b6b')
     + d.p(`M${x} ${y + 10.4}a3.2 3.2 0 0 1 4 0M${x + .9} ${y + 11.5}a1.8 1.8 0 0 1 2.2 0`, { s: '#6b6b6b', sw: 0.7 }) + d.c(x + 2, y + 12.6, 0.5, '#6b6b6b') + d.t(x + 6, y + 9, 'Hybrid (Remote And In Person)', 5.6, 500, '#6b6b6b')
     + d.r(x + 12 + textWidth('Hybrid (Remote And In Person)', 5.6), y + 9.6, 3.6, 4.4, '#6b6b6b', { rx: 0.4 }) + d.t(x + 18 + textWidth('Hybrid (Remote And In Person)', 5.6), y + 9, 'Full-Time', 5.6, 500, '#6b6b6b');
@@ -385,7 +385,7 @@ make('a5-careers', 'About', 'Open jobs window', '2106:9176', 337, 270, { T: 7.5,
     + d.t(26, y, title, 7.4, 500, '#333') + meta(26, y + 12)
     + (hi ? d.loop('pulse', 1.8, d.r(271, y + 1, 37, 15, YEL, { rx: 2 }) + d.t(289.5, y + 4.4, 'Apply', 6.4, 500, '#fff', { a: 'm' }), { delay: -0.4 })
       : d.r(271, y + 1, 37, 15, '#666', { rx: 2 }) + d.t(289.5, y + 4.4, 'Apply', 6.4, 500, '#fff', { a: 'm' })), { by: 10 });
-  d.add(d.card(0, 0, 337, 270, 10, { sh: [10, 46, 0.18] }), d.clip(d.r(0, 0, 337, 270, '#000', { rx: 10 }), d.r(0, 0, 337, 22, '#f9f9fb')), [13, 24, 34].map((cx) => d.c(cx, 12, 3, LINE)).join(''));
+  d.add(d.card(0, 0, 337, 270, 10, { sh: [8, 23, 0.14] }), d.clip(d.r(0, 0, 337, 270, '#000', { rx: 10 }), d.r(0, 0, 337, 22, '#f9f9fb')), [13, 24, 34].map((cx) => d.c(cx, 12, 3, LINE)).join(''));
   d.add(row(50, 'Demand Gen & ABM Manager', 0.3, true), row(109, 'Renewals Manager', 0.7), row(155, 'Sales Development Representative', 0.95), row(202, 'Senior Manager, Revenue Operations', 1.2));
 });
 
