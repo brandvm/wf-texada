@@ -24,7 +24,8 @@ for (const [from, to] of [['design/style-guide', 'design/overview']]) {
 `);
 }
 
-const files = fs.readdirSync(dist, { recursive: true }).map(String);
+// ._name files are macOS metadata that drives such as exFAT write next to each file: not pages.
+const files = fs.readdirSync(dist, { recursive: true }).map(String).filter((f) => !path.basename(f).startsWith('._'));
 const pages = files.filter((f) => f.endsWith('.html'));
 const missing = new Set();
 for (const f of pages) {

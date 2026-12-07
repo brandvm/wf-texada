@@ -70,7 +70,8 @@ try {
   await page.getByRole('button', { name: 'Type' }).click();
   await page.locator('[data-slot=popover-content]').getByText('Partner page', { exact: true }).click();
   await page.keyboard.press('Escape');
-  assert.match(await count(page), /^50 pages/);
+  const partners = list.filter((p) => p.type === 'Partner page').length;
+  assert.match(await count(page), new RegExp(`(^|of )${partners} pages`));
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await page.getByRole('button', { name: 'Page', exact: true }).click();
   assert.equal(await page.locator('th[aria-sort=ascending]').count(), 1);
@@ -88,7 +89,8 @@ try {
   await row.getByLabel(/Final outcome/).fill('Redirects to Home (/)');
   await row.getByLabel(/Notes and answers/).fill('Agreed on the call');
   await row.getByText('Hidden from Google').click();
-  assert.match(await row.textContent(), /Was: Not decided/);
+  const before = list.find((p) => p.id === '/analytics/').decision;
+  assert.match(await row.textContent(), new RegExp(`Was: ${before}`));
   await shot(page, 'editing');
   await a11y(page, 'editing');
   ok('decision, outcome, note and hidden can be edited, with the old value shown');

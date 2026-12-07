@@ -17,7 +17,8 @@ function add(from, to = '') {
   if (!fs.existsSync(src)) { console.error(`${from}/ is missing: build it first.`); process.exit(1); }
   for (const f of fs.readdirSync(src, { recursive: true })) {
     const file = path.join(src, f);
-    if (fs.statSync(file).isDirectory()) continue;
+    // ._name files are macOS metadata that drives such as exFAT write next to each file.
+    if (path.basename(f).startsWith('._') || fs.statSync(file).isDirectory()) continue;
     const dest = path.join(out, to, f);
     if (fs.existsSync(dest)) { console.error(`${path.join(from, f)} would overwrite ${path.relative(out, dest)}.`); process.exit(1); }
     fs.mkdirSync(path.dirname(dest), { recursive: true });
@@ -37,7 +38,7 @@ for (const f of ['index.js', 'styles.css', 'index.html', '404.html', 'favicon-li
 // the deploy stops here if one doesn't.
 const robots = /<meta\s+name=["']robots["']\s+content=["'][^"']*\bnoindex\b[^"']*\bnofollow\b[^"']*["']/i;
 const open = fs.readdirSync(out, { recursive: true })
-  .filter((f) => /\.html?$/i.test(f) && !robots.test(fs.readFileSync(path.join(out, f), 'utf8')));
+  .filter((f) => /\.html?$/i.test(f) && !path.basename(f).startsWith('._') && !robots.test(fs.readFileSync(path.join(out, f), 'utf8')));
 if (open.length) {
   console.error(`No noindex, nofollow robots tag in:\n  ${open.join('\n  ')}`);
   process.exit(1);
