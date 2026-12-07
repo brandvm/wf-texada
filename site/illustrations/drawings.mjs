@@ -1,4 +1,4 @@
-// All 40 drawings. Numbers come from the Figma layers named in `figma`.
+// All 45 drawings. Numbers come from the Figma layers named in `figma`.
 // Titles and paragraphs of the cards are left out: in Webflow they are text.
 import { Drawing, INK, GREY, BLUE, YEL, GREEN, AMBER, LINE, TINT, CREAM, textWidth } from './lib.mjs';
 
@@ -335,5 +335,58 @@ make('d2-choices', 'Request a Demo', 'Choice boxes', '786:8694', 570, 240, { T: 
   N.forEach((s, i) => { const x = (i % 2) * 291 + 1, y = Math.floor(i / 2) * 63 + 1; d.add(d.r(x, y, 277, 49, '#fff', { rx: 14, s: LINE }), d.r(x + 16, y + 14.5, 20, 20, '#fff', { rx: 6, s: LINE, sw: 1.5 }));
     if (i === 0 || i === 2) { const at = i === 0 ? 1 : 2.4; d.add(d.a('fade', at, 0.35, d.r(x, y, 277, 49, CREAM, { rx: 14, s: YEL, sw: 1.5 })), d.a('pop', at, 0.45, d.r(x + 16, y + 14.5, 20, 20, INK, { rx: 6 })), d.draw(at + 0.3, 0.3, `M${x + 21.5} ${y + 24.8}l3.2 3.2l5.8-6.4`, { st: { s: '#fff', sw: 2 } })); }
     d.add(d.t(x + 48, y + 16.5, s, 13, 600)); }); });
+
+/* ------------------------------------------------ About */
+// A1 to A4 are the whole photo frame (285 × 360) with nothing but the cards:
+// the image lies over the pillar's photo, so the photo stays a CMS image.
+// Icons are Figma's own outlines (exported SVG), placed on their 16px box.
+const icon = (d, x, y, inner, k = 1) => d.at(x, y, inner, k);
+const IC = {
+  sparkle: '<path d="M7.08 11.86C6.85 12.38 6.14 12.38 5.91 11.86L5.33 10.52C4.81 9.33 3.87 8.38 2.7 7.86L1.09 7.15C.58 6.92.58 6.18 1.09 5.95L2.65 5.26C3.85 4.72 4.8 3.74 5.32 2.51L5.91 1.08C6.13.55 6.86.55 7.08 1.08L7.67 2.51C8.19 3.74 9.14 4.72 10.34 5.26L11.9 5.95C12.41 6.18 12.41 6.92 11.9 7.15L10.29 7.86C9.12 8.38 8.18 9.33 7.66 10.52ZM3.03 6.55C4.55 7.22 5.79 8.34 6.49 9.87C7.2 8.34 8.44 7.22 9.96 6.55C8.42 5.86 7.18 4.7 6.49 3.14C5.81 4.7 4.57 5.86 3.03 6.55ZM12.93 15.13L13.1 14.75C13.39 14.08 13.92 13.54 14.58 13.25L15.09 13.02C15.36 12.9 15.36 12.5 15.09 12.38L14.61 12.17C13.93 11.87 13.39 11.31 13.11 10.62L12.94 10.21C12.82 9.93 12.43 9.93 12.31 10.21L12.14 10.62C11.85 11.31 11.31 11.87 10.64 12.17L10.16 12.38C9.88 12.5 9.88 12.9 10.16 13.02L10.67 13.25C11.32 13.54 11.85 14.08 12.15 14.75L12.31 15.13C12.43 15.4 12.81 15.4 12.93 15.13Z" fill="#12537F"/>',
+  truck: '<path d="M9.33 11.33V3.33H1.33V11.33H2.67M9.33 6H12L14.67 8.67V11.33H13.33M6 11.33H10" stroke="#272F36" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4.33" cy="11.67" r="1.33" stroke="#272F36" stroke-width="1.2"/><circle cx="11.67" cy="11.67" r="1.33" stroke="#272F36" stroke-width="1.2"/>',
+  wrench: '<path d="M9.8 4.2C9.68 4.32 9.61 4.49 9.61 4.67C9.61 4.84 9.68 5.01 9.8 5.13L10.87 6.2C10.99 6.32 11.16 6.39 11.34 6.39C11.51 6.39 11.68 6.32 11.8 6.2L14.34 3.67C14.66 4.4 14.75 5.22 14.6 6.01C14.45 6.8 14.07 7.53 13.5 8.1C12.93 8.66 12.2 9.05 11.41 9.2C10.62 9.35 9.81 9.25 9.07 8.93L4.47 13.53C4.2 13.8 3.84 13.95 3.47 13.95C3.09 13.95 2.73 13.8 2.47 13.53C2.2 13.27 2.05 12.91 2.05 12.53C2.05 12.16 2.2 11.8 2.47 11.53L7.07 6.93C6.75 6.2 6.65 5.38 6.8 4.59C6.95 3.8 7.34 3.07 7.91 2.5C8.47 1.93 9.2 1.55 9.99 1.4C10.78 1.25 11.6 1.34 12.34 1.67Z" stroke="#272F36" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  cart: '<circle cx="5.5" cy="14.44" r=".69" stroke="#272F36" stroke-width="1.2"/><circle cx="13.06" cy="14.44" r=".69" stroke="#272F36" stroke-width="1.2"/><path d="M1.41 1.41H2.79L4.61 9.95C4.68 10.26 4.85 10.54 5.11 10.74C5.36 10.94 5.67 11.04 5.99 11.03H12.71C13.03 11.03 13.33 10.93 13.57 10.73C13.82 10.53 13.99 10.26 14.05 9.96L15.19 4.85H3.52" stroke="#272F36" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  dollar: '<path d="M8 1.33V14.67M11.33 3.33H6.33C5.71 3.33 5.12 3.58 4.68 4.02C4.25 4.45 4 5.05 4 5.67C4 6.29 4.25 6.88 4.68 7.32C5.12 7.75 5.71 8 6.33 8H9.67C10.29 8 10.88 8.25 11.32 8.68C11.75 9.12 12 9.71 12 10.33C12 10.95 11.75 11.55 11.32 11.98C10.88 12.42 10.29 12.67 9.67 12.67H4" stroke="#272F36" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  target: '<circle cx="8" cy="8" r="6" stroke="#272F36" stroke-width="1.24"/><circle cx="8" cy="8" r="3.33" stroke="#272F36" stroke-width="1.24"/><circle cx="8" cy="8" r=".67" stroke="#272F36" stroke-width="1.24"/>',
+  pie: '<path d="M6 1.64V3.05C4.04 3.85 2.67 5.76 2.67 8C2.67 10.95 5.05 13.33 8 13.33C10.24 13.33 12.15 11.95 12.94 10H14.36C13.51 12.7 10.98 14.67 8 14.67C4.32 14.67 1.33 11.68 1.33 8C1.33 5.01 3.29 2.49 6 1.64ZM8 1.33C11.68 1.33 14.67 4.32 14.67 8C14.67 8.22 14.65 8.45 14.63 8.67H7.33V1.37C7.55 1.34 7.77 1.33 8 1.33ZM8.67 2.71V7.33H13.29C12.99 4.92 11.08 3.01 8.67 2.71Z" fill="#272F36"/>',
+};
+const glass = (d, x, y, w, h, rx = 11) => d.card(x, y, w, h, rx, { sh: [10, 30, 0.12] });
+
+make('a1-ai-note', 'About', 'AI note on a photo', '2106:8711', 285, 360, { T: 7, alt: 'An AI note: return inspection, new damage flagged in under 3 minutes' }, (d) => d.add(d.a('up', 0.3, 0.7,
+  glass(d, 25, 138, 236, 86) + d.a('pop', 0.8, 0.5, d.r(42, 153, 30, 30, TINT, { rx: 7 }) + d.loop('pulse', 2.2, icon(d, 49, 160, IC.sparkle)))
+  + d.t(80, 160, 'Return inspection', 13, 600)
+  + d.type(1.4, 1.5, 42, 189, 'New damage flagged · < 3 min', 13, 500, GREY, { lh: 20, cursor: BLUE }), { by: 18 })));
+
+make('a2-modules', 'About', 'Module pills on a photo', '2106:8724', 285, 360, { T: 8, alt: 'Rental, Service, eCommerce, Finance, Sales and Insights' }, (d) => {
+  const P = [[22, 0, 109, 'truck', 'Rental'], [19, 44, 115, 'wrench', 'Service'], [0, 88, 154, 'cart', 'eCommerce', 1], [17, 132, 120, 'dollar', 'Finance'], [28, 176, 98, 'target', 'Sales'], [17, 220, 120, 'pie', 'Insights']];
+  P.forEach(([dx, dy, w, ic, label, wide], i) => { const x = 76 + dx, y = 52 + dy, at = 0.3 + i * 0.22, lit = 2.2 + i * 0.75;
+    d.add(d.a('up', at, 0.6, glass(d, x, y, w, 36, 18)
+      + d.only(lit, lit + 0.7, d.r(x, y, w, 36, CREAM, { rx: 18, s: YEL, sw: 1.2 }))
+      + icon(d, x + 15, y + 10, IC[ic], wide ? 17 / 16 : 1) + d.t(x + (wide ? 40 : 39), y + 9, label, 15, 600), { by: 12 })); });
+});
+
+make('a3-years', 'About', '40+ years card on a photo', '2106:8765', 285, 360, { T: 6.5, alt: '40+ years in heavy equipment' }, (d) => d.add(d.a('up', 0.3, 0.7,
+  glass(d, 26, 123, 234, 115) + d.count(0.6, 1.4, steps(40, 11), (v) => d.t(143, 142, v === 40 ? '40+' : String(v), 52, 700, INK, { a: 'm', lh: 53 }))
+  + d.t(143, 197, 'years in heavy equipment', 14, 500, GREY, { a: 'm', lh: 22 }), { by: 18 })));
+
+make('a4-security', 'About', 'Security badges on a photo', '2106:8774', 285, 360, { T: 7, alt: 'ISO/IEC 27001:2022 and SOC 2 badges' }, (d) => {
+  const badge = (x, y, w, label, at) => d.a('right', at, 0.7, d.r(x, y, w, 48, '#fff', { rx: 11 }) + d.r(x + 9, y + 9, 30, 30, TINT, { rx: 7 })
+    + d.draw(at + 0.4, 0.7, `M${x + 24} ${y + 16.9}L${x + 29.25} ${y + 19.1}V${y + 23.56}C${x + 29.25} ${y + 27.11} ${x + 26.89} ${y + 29.78} ${x + 24} ${y + 31.11}C${x + 21.11} ${y + 29.78} ${x + 18.75} ${y + 27.11} ${x + 18.75} ${y + 23.56}V${y + 19.1}Z`, { st: { s: BLUE, sw: 1.6 } })
+    + d.draw(at + 1, 0.35, `M${x + 21.81} ${y + 24}L${x + 23.39} ${y + 25.6}L${x + 26.45} ${y + 22.22}`, { st: { s: BLUE, sw: 1.6 } })
+    + d.t(x + 47, y + 16, label, 13, 600), { by: 20 });
+  d.add(badge(51, 128, 182, 'ISO/IEC 27001:2022', 0.3), badge(89, 184, 106, 'SOC 2®', 0.8));
+});
+
+make('a5-careers', 'About', 'Open jobs window', '2106:9176', 337, 270, { T: 7.5, pad: [12, 24, 36, 24], alt: 'A list of open jobs: Demand Gen and ABM Manager, Renewals Manager, Sales Development Representative, Senior Manager, Revenue Operations' }, (d) => {
+  const meta = (x, y) => d.p(`M${x + 2} ${y + 4.6}c-1.2-1.4-1.8-2.3-1.8-3a1.8 1.8 0 0 1 3.6 0c0 .7-.6 1.6-1.8 3Z`, { f: '#6b6b6b' }) + d.t(x + 6, y, 'ON, CA', 5.6, 500, '#6b6b6b')
+    + d.p(`M${x} ${y + 10.4}a3.2 3.2 0 0 1 4 0M${x + .9} ${y + 11.5}a1.8 1.8 0 0 1 2.2 0`, { s: '#6b6b6b', sw: 0.7 }) + d.c(x + 2, y + 12.6, 0.5, '#6b6b6b') + d.t(x + 6, y + 9, 'Hybrid (Remote And In Person)', 5.6, 500, '#6b6b6b')
+    + d.r(x + 12 + textWidth('Hybrid (Remote And In Person)', 5.6), y + 9.6, 3.6, 4.4, '#6b6b6b', { rx: 0.4 }) + d.t(x + 18 + textWidth('Hybrid (Remote And In Person)', 5.6), y + 9, 'Full-Time', 5.6, 500, '#6b6b6b');
+  const row = (y, title, at, hi) => d.a('up', at, 0.6, (hi ? d.r(17, y - 7, 297, 50, '#f7f7f7', { rx: 2, s: '#ececec' }) : '')
+    + d.t(26, y, title, 7.4, 500, '#333') + meta(26, y + 12)
+    + (hi ? d.loop('pulse', 1.8, d.r(271, y + 1, 37, 15, YEL, { rx: 2 }) + d.t(289.5, y + 4.4, 'Apply', 6.4, 500, '#fff', { a: 'm' }), { delay: -0.4 })
+      : d.r(271, y + 1, 37, 15, '#666', { rx: 2 }) + d.t(289.5, y + 4.4, 'Apply', 6.4, 500, '#fff', { a: 'm' })), { by: 10 });
+  d.add(d.card(0, 0, 337, 270, 10, { sh: [10, 46, 0.18] }), d.clip(d.r(0, 0, 337, 270, '#000', { rx: 10 }), d.r(0, 0, 337, 22, '#f9f9fb')), [13, 24, 34].map((cx) => d.c(cx, 12, 3, LINE)).join(''));
+  d.add(row(50, 'Demand Gen & ABM Manager', 0.3, true), row(109, 'Renewals Manager', 0.7), row(155, 'Sales Development Representative', 0.95), row(202, 'Senior Manager, Revenue Operations', 1.2));
+});
 
 export default list;

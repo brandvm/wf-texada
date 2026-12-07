@@ -36,10 +36,24 @@ export function initTimeline() {
       steps.forEach((s, n) => s.classList.toggle('is-active', n === i));
       buttons.forEach((b, n) => { if (!b) return; b.classList.toggle('is-active', n === i); b.setAttribute('aria-pressed', String(n === i)); });
     };
+    // The yellow line ([data-timeline-fill]) runs from the row's left edge to
+    // the middle of each year as its step comes, following the scroll.
+    const fill = section.querySelector<HTMLElement>('[data-timeline-fill]');
+    const paint = (pos: number) => {
+      if (!fill) return;
+      const left = fill.parentElement!.getBoundingClientRect().left;
+      const mids = [0, ...buttons.slice(1).map((b) => { if (!b) return 0; const r = b.getBoundingClientRect(); return r.left + r.width / 2 - left; })];
+      const k = Math.min(Math.floor(pos), mids.length - 1), t = pos - k;
+      const x = k >= mids.length - 1 ? mids[mids.length - 1] : mids[k] + (mids[k + 1] - mids[k]) * t;
+      fill.style.width = `${Math.max(0, x)}px`;
+    };
     const read = () => {
       const r = room();
       const done = r > 0 ? Math.min(1, Math.max(0, -section.getBoundingClientRect().top / r)) : 0;
       show(Math.round(done * (steps.length - 1)));
+      // a step opens halfway between two points: the line meets its year then
+      const pos = done * (steps.length - 1);
+      paint(Math.min(steps.length - 1, pos <= 0.5 ? pos * 2 : pos + 0.5));
     };
     const go = (i: number) => {
       const y = section.getBoundingClientRect().top + window.scrollY + (room() * i) / (steps.length - 1) + 1;

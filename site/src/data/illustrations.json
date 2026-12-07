@@ -12,7 +12,7 @@
   "dark": false,
   "alt": "Check-in photos done, new damage flagged",
   "kb": 18.8,
-  "gz": 6.1
+  "gz": 6.2
  },
  {
   "id": "h2-security",
@@ -57,7 +57,7 @@
   "dark": false,
   "alt": "Inventory: 14 products coming in, 8 going out",
   "kb": 35,
-  "gz": 8
+  "gz": 8.1
  },
  {
   "id": "h5-compare",
@@ -72,7 +72,7 @@
   "dark": false,
   "alt": "Check-out and check-in photos side by side, new damage boxed",
   "kb": 80.7,
-  "gz": 53.3
+  "gz": 53.8
  },
  {
   "id": "h6-menu",
@@ -87,7 +87,7 @@
   "dark": false,
   "alt": "Reservations and contracts menu",
   "kb": 53.9,
-  "gz": 9
+  "gz": 9.1
  },
  {
   "id": "h7-help",
@@ -102,7 +102,7 @@
   "dark": false,
   "alt": "In-app help panel that scrolls",
   "kb": 82,
-  "gz": 16
+  "gz": 16.1
  },
  {
   "id": "h8-yard",
@@ -117,7 +117,7 @@
   "dark": false,
   "alt": "An equipment yard seen from above, with a scan and live pins",
   "kb": 484.9,
-  "gz": 363.7
+  "gz": 365.8
  },
  {
   "id": "h9-rental",
@@ -132,7 +132,7 @@
   "dark": false,
   "alt": "Contracts list with an inventory card on top",
   "kb": 104.6,
-  "gz": 22.7
+  "gz": 22.9
  },
  {
   "id": "h10-work-order",
@@ -177,7 +177,7 @@
   "dark": false,
   "alt": "Bars for paid and invoiced amounts in April",
   "kb": 43.5,
-  "gz": 7.1
+  "gz": 7.2
  },
  {
   "id": "h13-route",
@@ -222,7 +222,7 @@
   "dark": true,
   "alt": "A voice note becomes a written note, and a return inspection flags new damage",
   "kb": 97.1,
-  "gz": 38.1
+  "gz": 38.2
  },
  {
   "id": "h16-stack",
@@ -252,7 +252,7 @@
   "dark": true,
   "alt": "Damage you could bill each year, rising to 151,200 dollars as the slider moves",
   "kb": 94,
-  "gz": 16.1
+  "gz": 16.3
  },
  {
   "id": "h18-faces",
@@ -267,7 +267,7 @@
   "dark": false,
   "alt": "Three team members and the Texada mark",
   "kb": 31.7,
-  "gz": 22.4
+  "gz": 22.5
  },
  {
   "id": "h19-hub",
@@ -282,7 +282,7 @@
   "dark": true,
   "alt": "Texada in the middle, with no trade-off: deep equipment workflows, industry-specific features and breadth across the business from legacy systems; cloud-native, AI-ready and easy to learn from new entrants",
   "kb": 56.3,
-  "gz": 19.7
+  "gz": 19.6
  },
  {
   "id": "s1-contract-tour",
@@ -327,7 +327,7 @@
   "dark": false,
   "alt": "An online storefront where a telehandler is reserved",
   "kb": 117.7,
-  "gz": 76.9
+  "gz": 77
  },
  {
   "id": "s4-accounts",
@@ -342,7 +342,7 @@
   "dark": false,
   "alt": "Two customer account cards fanning out",
   "kb": 25.3,
-  "gz": 6.4
+  "gz": 6.5
  },
  {
   "id": "s5-contract",
@@ -357,7 +357,7 @@
   "dark": false,
   "alt": "Contract lines added one by one, with a total",
   "kb": 50.3,
-  "gz": 9.1
+  "gz": 9.2
  },
  {
   "id": "s6-swap",
@@ -372,7 +372,7 @@
   "dark": false,
   "alt": "Excavator 2087 is down and swapped for 2091",
   "kb": 21,
-  "gz": 6.6
+  "gz": 6.7
  },
  {
   "id": "s7-quote",
@@ -387,7 +387,7 @@
   "dark": false,
   "alt": "A quote is written and sent in 2 minutes",
   "kb": 47,
-  "gz": 8.5
+  "gz": 8.6
  },
  {
   "id": "s8-damage",
@@ -402,7 +402,7 @@
   "dark": false,
   "alt": "New damage flagged on a photo",
   "kb": 48.9,
-  "gz": 28.8
+  "gz": 29.3
  },
  {
   "id": "s9-voice",
@@ -417,7 +417,7 @@
   "dark": false,
   "alt": "A technician voice note turned into text",
   "kb": 38.1,
-  "gz": 7
+  "gz": 7.1
  },
  {
   "id": "s10-calendar",
@@ -432,7 +432,7 @@
   "dark": false,
   "alt": "A day calendar with reservations, deliveries, pickups and tasks",
   "kb": 308,
-  "gz": 25
+  "gz": 25.2
  },
  {
   "id": "s11-contracts",
@@ -447,7 +447,7 @@
   "dark": false,
   "alt": "A window with a list of contracts",
   "kb": 70,
-  "gz": 15.5
+  "gz": 15.7
  },
  {
   "id": "c1-availability",
@@ -462,7 +462,7 @@
   "dark": false,
   "alt": "Two telehandlers available at branch B",
   "kb": 21.9,
-  "gz": 7.4
+  "gz": 7.5
  },
  {
   "id": "c2-close-out",
@@ -477,7 +477,7 @@
   "dark": false,
   "alt": "A job closed out: photos and signature done, hour meter next",
   "kb": 22.4,
-  "gz": 7.7
+  "gz": 7.8
  },
  {
   "id": "c3-damage",
@@ -507,7 +507,7 @@
   "dark": false,
   "alt": "A voice note becomes a clean written note",
   "kb": 36.5,
-  "gz": 7.5
+  "gz": 7.6
  },
  {
   "id": "i1-partners",
@@ -522,7 +522,7 @@
   "dark": true,
   "alt": "Partner tools around the Texada mark",
   "kb": 50.8,
-  "gz": 30.3
+  "gz": 30.4
  },
  {
   "id": "i2-checklist",
@@ -537,7 +537,7 @@
   "dark": false,
   "alt": "DBS to Texada checklist",
   "kb": 19.3,
-  "gz": 4.8
+  "gz": 4.9
  },
  {
   "id": "i3-steps",
@@ -597,6 +597,81 @@
   "dark": false,
   "alt": "Interests to choose from, two of them ticked",
   "kb": 39,
-  "gz": 6.3
+  "gz": 6.4
+ },
+ {
+  "id": "a1-ai-note",
+  "code": "A1",
+  "name": "AI note on a photo",
+  "page": "About",
+  "figma": "2106:8711",
+  "w": 285,
+  "h": 360,
+  "seconds": 7,
+  "v": "a2e38754",
+  "dark": false,
+  "alt": "An AI note: return inspection, new damage flagged in under 3 minutes",
+  "kb": 17,
+  "gz": 4.8
+ },
+ {
+  "id": "a2-modules",
+  "code": "A2",
+  "name": "Module pills on a photo",
+  "page": "About",
+  "figma": "2106:8724",
+  "w": 285,
+  "h": 360,
+  "seconds": 8,
+  "v": "5525cb84",
+  "dark": false,
+  "alt": "Rental, Service, eCommerce, Finance, Sales and Insights",
+  "kb": 19.3,
+  "gz": 4.8
+ },
+ {
+  "id": "a3-years",
+  "code": "A3",
+  "name": "40+ years card on a photo",
+  "page": "About",
+  "figma": "2106:8765",
+  "w": 285,
+  "h": 360,
+  "seconds": 6.5,
+  "v": "9a07cd13",
+  "dark": false,
+  "alt": "40+ years in heavy equipment",
+  "kb": 15.3,
+  "gz": 4.4
+ },
+ {
+  "id": "a4-security",
+  "code": "A4",
+  "name": "Security badges on a photo",
+  "page": "About",
+  "figma": "2106:8774",
+  "w": 285,
+  "h": 360,
+  "seconds": 7,
+  "v": "de0d344c",
+  "dark": false,
+  "alt": "ISO/IEC 27001:2022 and SOC 2 badges",
+  "kb": 9.2,
+  "gz": 2.7
+ },
+ {
+  "id": "a5-careers",
+  "code": "A5",
+  "name": "Open jobs window",
+  "page": "About",
+  "figma": "2106:9176",
+  "w": 385,
+  "h": 318,
+  "seconds": 7.5,
+  "v": "88df9ba9",
+  "dark": false,
+  "alt": "A list of open jobs: Demand Gen and ABM Manager, Renewals Manager, Sales Development Representative, Senior Manager, Revenue Operations",
+  "kb": 59.7,
+  "gz": 9
  }
 ]

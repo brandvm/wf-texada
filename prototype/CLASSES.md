@@ -9,20 +9,12 @@ Designer styles it (otherwise it lives in repo CSS).
 ## new-classes-about.css
 
 - **Glass Tag** (`.glass-tag`)
-- **Glass Card** (`.glass-card`)
-- **Glass Card Is Number** (`.glass-card.is-number`) · combo
-- **Glass Card Is Badge** (`.glass-card.is-badge`) · combo
-- **Glass Card Row** (`.glass-card-row`)
-- **Glass Card Line** (`.glass-card-line`)
-- **Glass Icon** (`.glass-icon`)
-- **Glass Chips** (`.glass-chips`)
-- **Glass Chip** (`.glass-chip`)
 - **Pillars W** (`.pillars-w`)
 - **Pillars** (`.pillars`)
 - **Pillar** (`.pillar`)
 - **Pillar Photo** (`.pillar-photo`)
 - **Pillar Image** (`.pillar-image`)
-- **Pillar Overlay** (`.pillar-overlay`)
+- **Pillar Drawing** (`.pillar-drawing`)
 - **Pillar Text** (`.pillar-text`)
 - **Section Timeline** (`.section.timeline`) · combo
 - **Timeline Sticky** (`.timeline-sticky`)
@@ -36,6 +28,7 @@ Designer styles it (otherwise it lives in repo CSS).
 - **Timeline Copy** (`.timeline-copy`)
 - **Timeline Text** (`.timeline-text`)
 - **Timeline Years W** (`.timeline-years-w`)
+- **Timeline Years Fill** (`.timeline-years-fill`)
 - **Timeline Years** (`.timeline-years`)
 - **Timeline Year** (`.timeline-year`)
 - **Timeline Year Is Active** (`.timeline-year.is-active`) · combo
@@ -52,6 +45,7 @@ Designer styles it (otherwise it lives in repo CSS).
 - **Affiliation Text** (`.affiliation-text`)
 - **Affiliation Action** (`.affiliation-action`)
 - **Leaders W** (`.leaders-w`)
+- **Leaders List W** (`.leaders-list-w`)
 - **Leaders** (`.leaders`)
 - **Leader Row** (`.leader-row`)
 - **Leader Name** (`.leader-name`)
@@ -67,10 +61,7 @@ Designer styles it (otherwise it lives in repo CSS).
 - **Careers** (`.careers`)
 - **Careers Media** (`.careers-media`)
 - **Careers Photo** (`.careers-photo`)
-- **Careers Window** (`.careers-window`)
-- **Careers Window Bar** (`.careers-window-bar`)
-- **Careers Window Dot** (`.careers-window-dot`)
-- **Careers Window Image** (`.careers-window-image`)
+- **Careers Drawing** (`.careers-drawing`)
 - **Careers Copy** (`.careers-copy`)
 - **Careers Text** (`.careers-text`)
 
