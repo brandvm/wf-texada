@@ -505,3 +505,12 @@ collected from client repos into those files.
 - Fix: classes sg-is-hover, sg-is-pressed and sg-is-focus on the 12 demo wrappers (`data-sg-demo` divs) on /design/components. The focus ring is a Webflow style on sg-is-focus. Hover and pressed are in `src/styles.css` §05 and read `--_colors-semantic---button--background-hover`, `…--secondary-background-hover` and `…--secondary-pressed` by name, approved by the owner. Renaming those variables in Webflow breaks only these demos: update the names in `src/styles.css`.
 - Status: fixed, waits for push and publish
 - Found by: human
+
+### 2026-12-07 · Style guide code loads only on /design pages
+- Area: loader
+- Scope: template-candidate
+- Symptom: /design/components on staging couldn't be clicked: the live navbar demo's start button covered the whole 18,000px page. The style guide's scripts and their CSS were not in the bundle at all.
+- Cause: the frame's base styles (`position: relative`, size, overflow) were in the prototype-only `prototype.css`, so the absolute button sized itself to the page. The style guide modules had stayed in `prototype/src/modules`.
+- Fix: the frame class Sg Live W styled in Webflow. A second esbuild entry pair, `src/style-guide.ts` and `src/style-guide.css` → `dist/style-guide.*`. `src/modules/style-guide-loader.ts` in the main bundle fetches them from `WFC.source` with the main bundle's cache key, only when the page has `.sg-content`. Other pages load nothing extra (index.js +0.9 KB). No loader.html change. The `?embed=1` side of the framed page is `embed-frame.ts` in the main bundle. `glide.ts` closes the distance itself until Lenis is ported. Tested on the published page with the bundle served from local dist/: label, frame-sized button, start/stop, hover/pressed demos, demo links and forms, no errors; Home loads only index.js and styles.css.
+- Status: fixed, waits for push
+- Found by: human

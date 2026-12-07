@@ -19,7 +19,8 @@ const stamp = process.argv.includes('--stamp');
 const version = JSON.parse(await readFile(new URL('./package.json', import.meta.url), 'utf8')).version ?? '0.0.0';
 
 const config = {
-  entryPoints: ['src/index.ts', 'src/styles.css'],
+  // style-guide.* load only on /design pages (src/modules/style-guide-loader.ts).
+  entryPoints: ['src/index.ts', 'src/styles.css', 'src/style-guide.ts', 'src/style-guide.css'],
   bundle: true,
   outdir: 'dist',
   // Icon fonts (src/phosphor/) are copied next to the stylesheet, with a

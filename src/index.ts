@@ -2,7 +2,9 @@
 // Feature code lives in src/modules/<name>.ts and exports an init
 // function that no-ops when its selector is absent from the page.
 import { initAriaRoles } from './modules/aria-roles';
+import { initEmbedFrame } from './modules/embed-frame';
 import { initPlaceholders } from './modules/placeholders';
+import { initStyleGuideLoader } from './modules/style-guide-loader';
 import { initUniqueFormIds } from './modules/unique-form-ids';
 
 // Each module runs in isolation: one that throws is logged and skipped,
@@ -27,6 +29,9 @@ function boot() {
   run('placeholders', initPlaceholders);
   run('unique-form-ids', initUniqueFormIds);
   // Add project feature initializers here: run('<name>', init<Name>);
+  run('embed-frame', initEmbedFrame);
+  // /design pages only: fetches style-guide.js and style-guide.css.
+  run('style-guide-loader', initStyleGuideLoader);
 }
 
 if (document.readyState === 'loading') {
