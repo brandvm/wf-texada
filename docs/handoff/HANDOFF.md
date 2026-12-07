@@ -21,6 +21,8 @@ current during the build. Agents read it after `AGENTS.md` and `GOTCHAS.md`.
 
 2026-12-07 — Webflow build, first pass (nothing published). In Webflow: the variables and classes from the prototype; 37 components (groups Menus, Global, Footer, Home, Sections, Section Parts) with props, slots and variants; five CMS collections (Customer Logos, Challenges, Teams, Resources, Testimonials, 27 items); 60 images. Home is assembled from components inside G | Page W's G | Main slot, in page order. `/design/menus` shows the five menus open. `/design/component-test` (draft) is the new-page test: a page made from components only, with no new class; it inserted with sensible defaults, not yet checked visually. Left: the Designer steps P to AF in `MANUAL-TODO.md` (markers with `data-manual-todo` on Home), the Collection Lists (W), the visual check against the prototype at four widths, the style guide page (waits for a wf-template change), and the Solutions template (not approved).
 
+2026-12-07 — Later the same day: manual steps A, P to AC done (fonts uploaded as "Montserrat Variable", so Webflow loads no Google copy). Row W done: the eight Collection Lists inside Logo Strip, Challenges, Who We Serve, Resources and Testimonials were built through the API and bound and sorted in the Designer through Claude in Chrome. Left: rows B to L where still open, AD, AE, AF, the leftovers of the CMS sections in AG, X on staging, the JS port of the section scripts, and the visual check at four widths. Nothing published.
+
 ## Ground rules for this project
 
 - All in `docs/rules/PROJECT-RULES.md`. The project owner gives every go-ahead.

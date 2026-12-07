@@ -433,3 +433,30 @@ collected from client repos into those files.
 - Fix: set such values through the API with the variable's CSS name (from `query_variables`), then read the rule text in the canvas stylesheet, since the read-back hides everything but the variable. Used for the Solution Card gradient, the Nav Fill clip-path and the Secondary button's pressed shadow.
 - Status: worked around
 - Found by: claude
+
+### 2026-12-07 · An uploaded font named like a Webflow Google font still loads Google's copy
+- Area: designer
+- Scope: template-candidate
+- Symptom: with Montserrat uploaded and no Google Fonts in the site settings, the published page still ran WebFont.load for Montserrat from Google.
+- Cause: Webflow's own font list has a built-in Google "Montserrat" (also Lato, Open Sans, Oswald, Ubuntu, Merriweather, PT Sans, Vollkorn and others). A font-family variable or style with that exact name is read as the Google font at publish.
+- Fix: give the uploaded family a name of its own (`update_font` font_family "Montserrat Variable") and set the variable to it (`update_font_family_variable` without `mode_id`; with `mode_id: "base"` it answered "internal error"). IBM Plex Mono is not in the list and keeps its name. Check the published HTML for `fonts.googleapis` after the next publish.
+- Status: fixed in the Designer, published page not checked yet
+- Found by: human
+
+### 2026-12-07 · Collection Lists inside components: the API builds them, only the Designer binds them
+- Area: mcp
+- Scope: template-candidate
+- Symptom: inside a component definition every CMS binding through the API answered "Element is not inside a CMS context" (images, text, attributes, sort), though `source` set fine. Turning a bound page list into a component is refused ("Components can't hold a live CMS binding"). On a page the same bindings work, but only after the element exists (in the builder's `settings` they fail).
+- Cause: the API has no CMS context inside a definition; the Designer does.
+- Fix: create the CMSCollection, its classes, static attributes and the item markup through the API (scoped to the component), then bind in the Designer: select the element, purple dot beside the setting, pick the field. Conditional visibility: dot beside Visibility, Create conditional, field "is set", Else Hidden. Attribute values bind through the dot in the attribute's editor. A Collection Item has no ID setting. Sort or filter inside a component must be a component property (dot beside Sort, New Sort property, default sort in its form); a plain sort gives "[Conflict] The operation could not be applied to the component map", and two lists can't share one sort property. Created On can't be changed through the API, so order comes from a sort property.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-07 · Binding parts the canvas doesn't show
+- Area: designer
+- Scope: template-candidate
+- Symptom: the Testimonials quotes (opacity 0 until the script adds Is Active) and the team panel photo (hidden on desktop) could not be clicked on the canvas to bind them; a click near them picked the element on top.
+- Cause: the canvas runs no scripts, and a hidden element has no box to click.
+- Fix: select through the Navigator (open each chevron in turn; rows are about 20px apart), or switch to the breakpoint where the part shows. Then Settings, the purple dot, the field.
+- Status: worked around
+- Found by: claude
