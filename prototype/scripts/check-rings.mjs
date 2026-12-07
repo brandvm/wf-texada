@@ -52,11 +52,11 @@ const all = 'a[href], button, input, select, textarea, [tabindex="0"], [contente
 const note = (where, r) => { n += r.count; r.out.forEach((t) => bad.set(`${where}: ${t}`, true)); };
 try {
   for (const w of [1440, 820, 390]) {
-    for (const url of ['/', '/design/style-guide?glass=blur', '/design/menus', '/design/navbar?glass=blur']) {
+    for (const url of ['/', ...['overview', 'foundations', 'typography', 'components', 'sections', 'how-to-edit', 'other-classes'].map((s) => `/design/${s}`), '/design/menus', '/solutions/rental']) {
       const p = await (await browser.newContext({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' })).newPage();
       await p.goto(`http://127.0.0.1:5317${url}`); await p.waitForTimeout(1500);
       note(`${w} ${url}`, await p.evaluate(scan, all));
-      if (url.startsWith('/design/navbar')) {
+      if (url === '/') { // the menus, open
         if (w > 991) for (const m of ['solutions', 'industries', 'partners', 'resources', 'about']) { await p.reload(); await p.waitForTimeout(900); await p.click(`[data-nav-trigger=${m}]`); await p.waitForTimeout(500); note(`${w} menu ${m}`, await p.evaluate(scan, '.g-nav-w a[href], .g-nav-w button')); }
         else { await p.reload(); await p.waitForTimeout(900); await p.click('[data-nav-burger]'); await p.waitForTimeout(400); for (const a of await p.locator('[data-nav-accordion]').all()) { await a.click(); await p.waitForTimeout(120); note(`${w} phone menu`, await p.evaluate(scan, '.g-nav-w a[href], .g-nav-w button')); } }
       }

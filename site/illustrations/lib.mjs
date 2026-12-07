@@ -96,9 +96,11 @@ export class Drawing {
 
   // Motion. Every timed effect shares the loop length T and ends with a fade,
   // so the drawing resets quietly.
-  rule(body, dur, extra = '', attr = '') {
-    const key = body + dur + extra;
-    if (!this.css.has(key)) { const k = `${this.id}-a${this.css.size}`; this.css.set(key, { k, css: `@keyframes ${k}{${body}}.${k}{animation:${k} ${n(dur)}s linear infinite both;${extra}}` }); }
+  // once: plays one time and keeps its last frame (an intro, in a drawing
+  // made with { once: true }); otherwise it repeats.
+  rule(body, dur, extra = '', attr = '', once = false) {
+    const key = body + dur + extra + once;
+    if (!this.css.has(key)) { const k = `${this.id}-a${this.css.size}`; this.css.set(key, { k, css: `@keyframes ${k}{${body}}.${k}{animation:${k} ${n(dur)}s linear ${once ? 1 : 'infinite'} both;${extra}}` }); }
     return this.css.get(key).k;
   }
   wrap(cls, s, attr = '') { return `<g class="${cls}"${attr}>${s}</g>`; }
@@ -113,15 +115,17 @@ export class Drawing {
     const off = /grow/.test(fx) && !o.soft ? 1 : 0;
     const st = (tr, op) => `${tr ? `transform:${tr};` : ''}opacity:${op}`;
     const [h, v] = FX, out = o.out ?? this.T - 0.6;
-    const body = `0%,${this.pc(at)}{${st(h, off)};animation-timing-function:${ease}}${this.pc(at + dur)},${this.pc(out)}{${st(v, 1)}}${this.pc(out + 0.4)}{${st(v, 0)}}${this.pc(out + 0.41)},100%{${st(h, 0)}}`;
+    const body = this.once ? `0%,${this.pc(at)}{${st(h, off)};animation-timing-function:${ease}}${this.pc(at + dur)},100%{${st(v, 1)}}`
+      : `0%,${this.pc(at)}{${st(h, off)};animation-timing-function:${ease}}${this.pc(at + dur)},${this.pc(out)}{${st(v, 1)}}${this.pc(out + 0.4)}{${st(v, 0)}}${this.pc(out + 0.41)},100%{${st(h, 0)}}`;
     const org = o.org ?? (fx === 'growY' ? 'bottom' : fx === 'growX' ? 'left' : 'center');
-    return this.wrap(this.rule(body, this.T, `transform-box:fill-box;transform-origin:${org}`), s);
+    return this.wrap(this.rule(body, this.T, `transform-box:fill-box;transform-origin:${org}`, '', this.once), s);
   }
   // Draws a line from its start.
   draw(at, dur, d, o = {}) {
     const out = o.out ?? this.T - 0.6;
-    const body = `0%,${this.pc(at)}{stroke-dashoffset:1;opacity:0}${this.pc(at + 0.01)}{stroke-dashoffset:1;opacity:1;animation-timing-function:${o.ease ?? 'cubic-bezier(.65,0,.35,1)'}}${this.pc(at + dur)},${this.pc(out)}{stroke-dashoffset:0;opacity:1}${this.pc(out + 0.4)},100%{stroke-dashoffset:0;opacity:0}`;
-    return this.p(d, { ...o.st, pathLength: 1, 'stroke-dasharray': '1.02 2', class: this.rule(body, this.T) });
+    const start = `0%,${this.pc(at)}{stroke-dashoffset:1;opacity:0}${this.pc(at + 0.01)}{stroke-dashoffset:1;opacity:1;animation-timing-function:${o.ease ?? 'cubic-bezier(.65,0,.35,1)'}}`;
+    const body = this.once ? `${start}${this.pc(at + dur)},100%{stroke-dashoffset:0;opacity:1}` : `${start}${this.pc(at + dur)},${this.pc(out)}{stroke-dashoffset:0;opacity:1}${this.pc(out + 0.4)},100%{stroke-dashoffset:0;opacity:0}`;
+    return this.p(d, { ...o.st, pathLength: 1, 'stroke-dasharray': '1.02 2', class: this.rule(body, this.T, '', '', this.once) });
   }
   // Types a line one letter at a time, with a cursor. `at` to `at + dur`.
   type(at, dur, x, y, str, size, weight = 500, fill = INK, o = {}) {
@@ -157,17 +161,20 @@ export class Drawing {
     }).join('');
   }
   // Follows a path again and again.
-  follow(d, dur, delay, s) {
-    const body = `0%{offset-distance:0%;opacity:0}8%{opacity:1}42%{opacity:1}50%,100%{offset-distance:100%;opacity:0}`;
-    return `<g class="${this.rule(body, dur, `offset-path:path('${d}');offset-rotate:0deg;animation-delay:${n(delay)}s;animation-timing-function:ease-in-out`)}" opacity="0">${s}</g>`;
+  // o.travel: the share of each turn spent on the way (the rest it waits).
+  follow(d, dur, delay, s, o = {}) {
+    const tr = o.travel ?? 50, body = `0%{offset-distance:0%;opacity:0}${n(tr * 0.16)}%{opacity:1}${n(tr * 0.84)}%{opacity:1}${n(tr)}%,100%{offset-distance:100%;opacity:0}`;
+    return `<g class="${this.rule(body, dur, `offset-path:path('${d}');offset-rotate:0deg;animation-delay:${n(delay)}s;animation-timing-function:${o.ease ?? 'ease-in-out'}`)}" opacity="0">${s}</g>`;
   }
   loop(kind, dur, s, o = {}) {
     const K = {
       blink: '0%,100%{opacity:1}50%{opacity:.35}', ping: '0%{transform:scale(1);opacity:.6}80%,100%{transform:scale(2.2);opacity:0}',
       pulse: '0%,100%{transform:scale(1)}50%{transform:scale(1.08)}', float: `0%,100%{transform:translateY(0)}50%{transform:translateY(-${o.by ?? 5}px)}`,
       wave: '0%,100%{transform:scaleY(1)}30%{transform:scaleY(.45)}60%{transform:scaleY(1.15)}', spin: '0%{transform:rotate(0)}100%{transform:rotate(360deg)}', glow: '0%,100%{opacity:1}50%{opacity:.55}',
+      // a ring that spreads out and fades, o.by times its size; hidden when still
+      ripple: `0%{transform:scale(1);opacity:0}8%{opacity:1}100%{transform:scale(${o.by ?? 4});opacity:0}`,
     }[kind];
-    return this.wrap(this.rule(K, dur, `transform-box:fill-box;transform-origin:${o.org ?? 'center'};animation-timing-function:ease-in-out;animation-delay:${n(o.delay ?? 0)}s`), s, kind === 'ping' ? ' opacity=".35"' : '');
+    return this.wrap(this.rule(K, dur, `transform-box:fill-box;transform-origin:${o.org ?? 'center'};animation-timing-function:${o.ease ?? (kind === 'ripple' ? 'cubic-bezier(.2,.6,.35,1)' : 'ease-in-out')};animation-delay:${n(o.delay ?? 0)}s`), s, kind === 'ping' ? ' opacity=".35"' : kind === 'ripple' ? ' opacity="0"' : '');
   }
   svg(still = false) {
     let b = this.body;

@@ -1,0 +1,247 @@
+/* New classes for the Solutions template (Figma 867:1823, Rental
+   Management), written as the Designer holds them: one class per element,
+   combos for variants and states, Webflow's own variables. Sizes are Figma's
+   at 1440 (1em = 16px there). What the Designer cannot hold is at the end,
+   each block with its repo-css reason. The Page Hero, Logo Strip, Damage
+   Calculator, AI Panel, Testimonials, Resources and CTA are Home's classes.
+   Rows of the style guide: pnpm style-guide. */
+
+/* Feature Rows — a product's modules (Figma 867:1913): a strip of tabs, one
+   per module, that sticks under the nav, and a Feature Row per module. In
+   Webflow a component: a slot of Feature Rows; the tabs are a Collection or
+   a slot of links to the rows' ids (feature-tabs.ts lights them and fills
+   their bars). */
+.feature-rows { display: flex; flex-direction: column; grid-row-gap: 7em; width: 100%; }
+.feature-tabs { display: flex; width: 100%; border: 1px solid var(--_colors---neutral--border); background-color: var(--_colors---brand--paper); }
+.feature-tab { position: relative; display: flex; flex: 1 1 0; flex-direction: column; height: 4.75em; border-left: 1px solid var(--_colors---neutral--border); color: var(--_colors---neutral--gray); transition: background-color 300ms ease, color 300ms ease; }
+.feature-tab:first-child { border-left-style: none; }
+.feature-tab:hover { color: var(--_colors---brand--ink); }
+.feature-tab:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: -3px; }
+.feature-tab.is-active { background-color: var(--_colors---neutral--surface-alt); color: var(--_colors---brand--ink); }
+.feature-tab-label { display: flex; flex: 1 1 0; justify-content: center; align-items: center; padding: 0 0.75em; text-align: center; }
+.feature-tab-track { position: absolute; left: 0; right: 0; bottom: 0; height: 0.3125em; overflow: hidden; background-color: #f0ede5; background-image: repeating-linear-gradient(-45deg, #d8d2c2 0, #d8d2c2 1px, #f0ede500 1px, #f0ede500 4px); opacity: 0; transition: opacity 300ms ease; }
+.feature-tab-fill { width: 100%; height: 100%; background-color: var(--_colors---brand--accent); transform: scaleX(0); transform-origin: 0 50%; }
+
+/* Feature Row — one module: tag, title, text and two buttons beside a photo
+   with a drawing on it. Variant Media Left (Is Reverse). In Webflow a
+   component: Tag, Title, Text, Button Label and Link, Tour (the id the Take
+   the tour button opens), Photo, Drawing, Quote (on/off). */
+.feature-row { display: flex; justify-content: space-between; align-items: center; grid-column-gap: 5em; grid-row-gap: 2.5em; }
+.feature-row.is-reverse { flex-direction: row-reverse; }
+.feature-row-copy { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 2em; width: 35em; max-width: 100%; }
+.feature-row-text { display: flex; flex-direction: column; grid-row-gap: 1em; max-width: 30em; color: var(--_colors---brand--ink); }
+.feature-row-note { color: var(--_colors---neutral--gray); }
+.feature-row-actions { display: flex; flex-wrap: wrap; grid-column-gap: 1em; grid-row-gap: 0.75em; }
+.feature-visual { position: relative; flex: none; width: 35em; max-width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border: 1px solid var(--_colors---neutral--field-border); border-radius: 1em; background-color: var(--_colors---neutral--surface); }
+.feature-visual.is-tall { aspect-ratio: 560 / 600; }
+.feature-visual-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.feature-visual-drawing { position: absolute; display: block; max-width: none; height: auto; }
+.feature-visual-drawing.is-tour { top: 29.3%; left: 9.8%; width: 80.7%; }
+.feature-visual-drawing.is-store { top: 7.8%; left: 0; width: 100%; }
+@media screen and (max-width: 991px) {
+  .feature-rows { grid-row-gap: 5em; }
+  .feature-row { grid-column-gap: 2.5em; }
+  .feature-row-copy, .feature-visual { flex: 1 1 0; width: auto; }
+}
+@media screen and (max-width: 767px) {
+  .feature-rows { grid-row-gap: 3.5em; }
+  .feature-tab { height: 3.75em; }
+  .feature-row, .feature-row.is-reverse { flex-direction: column; align-items: flex-start; }
+  .feature-row-copy, .feature-visual { flex: none; width: 100%; }
+}
+
+/* Feature Cards — counter operations (Figma 867:2163): a centred Section
+   Head and Feature Cards in a row of four. In Webflow a component: Section
+   Head props and a slot of Feature Cards. */
+.feature-cards-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 3.5em; width: 100%; }
+.feature-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-column-gap: 1.25em; grid-row-gap: 1.25em; width: 100%; }
+
+/* Feature Card — a title, a text and a moving drawing at its foot, on the
+   dotted surface of the Solution Card. In Webflow a component: Title, Text,
+   Drawing; variant Bleed for a drawing wider than the card. */
+.feature-card { position: relative; display: flex; flex-direction: column; grid-row-gap: 0.75em; min-height: 28.75em; padding: 2em 1.75em 0; overflow: hidden; border: 1px solid var(--_colors---neutral--border); border-radius: 0.75em; background-color: var(--_colors---neutral--surface); background-image: linear-gradient(180deg, var(--_colors---neutral--surface) 8%, #f4f5f700 45%, #f4f5f700 70%, var(--_colors---neutral--surface)), radial-gradient(circle at 1px 1px, #c3c8cf 1px, #c3c8cf00 1.2px); background-size: auto, 1em 1em; background-repeat: no-repeat, repeat; }
+.feature-card-text { position: relative; z-index: 1; display: flex; flex-direction: column; grid-row-gap: 0.75em; color: var(--_colors---brand--ink); }
+.feature-card-note { color: var(--_colors---neutral--gray); }
+.feature-card-drawing { display: block; flex: none; width: calc(100% + 3.5em); max-width: none; height: auto; margin: auto -1.75em 0; }
+.feature-card-drawing.is-bleed { position: absolute; top: 8.75em; left: -1.25em; width: 29.0625em; margin: 0; }
+@media screen and (max-width: 991px) {
+  .feature-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 479px) {
+  .feature-cards { grid-template-columns: minmax(0, 1fr); }
+  .feature-card { min-height: 26em; }
+}
+
+/* Tabs — field teams (Figma 867:2266): a title, a row of Pill Tabs and their
+   panels. From 992px up the tabs turn every 8 seconds and the open pill
+   fills with the time (tabs.ts). In Webflow a component: Section Head
+   props, a slot of Pill Tabs and a slot of Tab Panels, in the same order. */
+.tabs-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 3em; width: 100%; }
+.pill-tabs-w { max-width: 100%; margin: -0.75em; padding: 0.75em; overflow-x: auto; scroll-padding: 0.75em; scrollbar-width: none; }
+.pill-tabs { display: flex; width: max-content; grid-column-gap: 0.5em; padding: 0.375em; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--paper); box-shadow: 0 0.5em 1.75em #7884a524; }
+
+/* Pill Tab — an icon and a label; the open one is blue. In Webflow a
+   component: Icon, Label. */
+.pill-tab { position: relative; display: flex; align-items: center; grid-column-gap: 0.5em; height: 2.5em; padding: 0 1em; overflow: hidden; border-style: none; border-radius: var(--_radius---pill); background-color: #12537f00; color: var(--_colors---brand--ink); white-space: nowrap; cursor: pointer; transition: background-color 300ms ease, color 300ms ease; }
+.pill-tab:hover { background-color: var(--_colors---neutral--surface); }
+.pill-tab:active { transform: scale(0.97); }
+.pill-tab:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+.pill-tab.is-active { background-color: var(--_colors---brand--blue); color: var(--_colors---brand--paper); }
+.pill-tab-fill { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #ffffff1f; transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+.tab-panels { display: grid; width: 100%; }
+
+/* Tab Panel — a title and text beside a photo with a drawing on it. The
+   panels lie on one another and the open one fades in. In Webflow a
+   component: Title, Text, Photo, Drawing; the drawing's place is a variant
+   (Help, Card). */
+.tab-panel { display: flex; justify-content: space-between; align-items: center; grid-column-gap: 5em; grid-row-gap: 2em; padding: 3em 3em 3em 3.5em; border: 1px solid var(--_colors---neutral--border); border-radius: 1.25em; background-color: var(--_colors---neutral--surface-alt); opacity: 0; visibility: hidden; transition: opacity 450ms ease, visibility 0s 450ms; grid-area: 1 / 1; }
+.tab-panel.is-active { opacity: 1; visibility: visible; transition: opacity 450ms ease, visibility 0s 0s; }
+.tab-panel-copy { display: flex; flex-direction: column; grid-row-gap: 1.5em; max-width: 30.875em; color: var(--_colors---brand--ink); }
+.tab-panel-visual { position: relative; flex: none; width: 32.5em; max-width: 100%; aspect-ratio: 520 / 360; overflow: hidden; border-radius: 1em; background-color: var(--_colors---neutral--surface); }
+.tab-panel-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.tab-panel-drawing { position: absolute; display: block; max-width: none; height: auto; }
+.tab-panel-drawing.is-help { top: 9%; left: 27%; width: 46%; }
+.tab-panel-drawing.is-card { top: 50%; left: 50%; width: 62%; transform: translate(-50%, -50%); }
+@media screen and (max-width: 991px) {
+  .tab-panel { flex-direction: column; align-items: flex-start; padding: 2em; }
+  .tab-panel-visual { width: 100%; }
+}
+@media screen and (max-width: 767px) {
+  .tabs-w { grid-row-gap: 2em; }
+  .tab-panel { padding: 1.5em; }
+}
+
+/* AI Features — AI on a product page (Figma 867:2418): the AI Panel's dark
+   card, with two AI Feature Cards and a button. In Webflow a component:
+   Section Head props, a slot of AI Feature Cards, Button Label and Link. */
+.ai-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column-gap: 1.25em; grid-row-gap: 1.25em; width: 100%; }
+
+/* AI Feature Card — a photo with a drawing, then the icon, title, chip
+   (Stat, on or off), text. In Webflow a component: Photo, Drawing, Icon,
+   Title, Stat (on/off: Label), Text. */
+.ai-feature { display: flex; flex-direction: column; grid-row-gap: 1em; padding: 2em; border: 1px solid var(--_colors---alpha--white-10); border-radius: 0.875em; background-color: var(--_colors---brand--paper); color: var(--_colors---brand--ink); }
+.ai-feature-media { position: relative; aspect-ratio: 524 / 321; overflow: hidden; border-radius: 0.75em; background-color: var(--_colors---neutral--surface); }
+.ai-feature-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.ai-feature-drawing { position: absolute; display: block; max-width: none; height: auto; }
+.ai-feature-drawing.is-damage { top: 3%; left: 2.5%; width: 39%; }
+.ai-feature-drawing.is-voice { top: 7%; left: 2.5%; width: 47.7%; }
+.ai-feature-body { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1em; }
+.ai-feature-text { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1em; }
+@media screen and (max-width: 767px) {
+  .ai-features { grid-template-columns: minmax(0, 1fr); }
+  .ai-feature { padding: 1em; }
+}
+
+/* Feature List — a Section Head and a list of Feature Items beside a photo
+   with a drawing (Figma 867:2589, 867:2634). Variant Media Left (Is
+   Reverse). The items open in turn, as Who we serve (teams.ts). In Webflow a
+   component: Section Head props, a slot of Feature Items, Photo, Drawing. */
+.feature-list-w { display: flex; justify-content: space-between; align-items: center; grid-column-gap: 7.5em; grid-row-gap: 3em; width: 100%; }
+.feature-list-w.is-reverse { flex-direction: row-reverse; grid-column-gap: 3em; }
+.feature-list-copy { display: flex; flex-direction: column; grid-row-gap: 2.5em; width: 31.25em; max-width: 100%; }
+.feature-list { display: flex; flex-direction: column; border-top: 1px solid var(--_colors---neutral--border); overflow-anchor: none; }
+.feature-list-visual { position: relative; flex: none; width: 40.75em; max-width: 100%; aspect-ratio: 652 / 628; overflow: hidden; border-radius: 1.5em; background-color: #21202a; }
+.feature-list-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.feature-list-drawing { position: absolute; display: block; max-width: none; height: auto; }
+.feature-list-drawing.is-calendar { top: 15.9%; left: 15.3%; width: 84.7%; }
+.feature-list-drawing.is-window { top: 22%; left: 4%; width: 92%; }
+@media screen and (max-width: 991px) {
+  .feature-list-w, .feature-list-w.is-reverse { grid-column-gap: 2.5em; }
+  .feature-list-copy, .feature-list-visual { flex: 1 1 0; width: auto; }
+}
+@media screen and (max-width: 767px) {
+  .feature-list-w, .feature-list-w.is-reverse { flex-direction: column; align-items: flex-start; }
+  .feature-list-copy, .feature-list-visual { flex: none; width: 100%; }
+}
+
+/* Feature Item — an icon and title that open its text and button; a line
+   along its foot fills with the time. In Webflow a component: Icon, Title,
+   Text, Button (on/off: Label, Link). */
+.feature-item { position: relative; border-bottom: 1px solid var(--_colors---neutral--border); }
+.feature-item-tab { display: flex; align-items: center; grid-column-gap: 1em; width: 100%; padding: 1.375em 0; border-style: none; background-color: #ffffff00; color: var(--_colors---neutral--gray); text-align: left; cursor: pointer; transition: color 300ms ease; }
+.feature-item-tab:hover { color: var(--_colors---brand--ink); }
+.feature-item-tab:active { transform: scale(0.99); }
+.feature-item-tab:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: -3px; border-radius: var(--_radius---2); }
+.feature-item-icon { display: flex; flex: none; justify-content: center; align-items: center; width: 2.5em; height: 2.5em; border-radius: 0.375em; background-color: var(--_colors---tint--blue-tint); color: var(--_colors---brand--blue); opacity: 0; transform: scale(0.8); transition: opacity 300ms ease, transform 300ms ease; }
+.feature-item-panel { display: grid; }
+.feature-item-clip { min-height: 0; overflow: hidden; }
+.feature-item-actions { display: flex; flex-wrap: wrap; grid-column-gap: 1em; grid-row-gap: 0.75em; }
+.feature-item-inner { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1.5em; padding: 0 0 1.5em 3.5em; color: var(--_colors---brand--ink); }
+.feature-item-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; overflow: hidden; }
+.feature-item-fill { width: 100%; height: 100%; background-color: var(--_colors---brand--accent); transform: scaleX(0); transform-origin: 0 50%; }
+
+/* FAQ — questions and answers (Figma 867:2772): a Section Head beside a slot
+   of FAQ Items. One opens at a time (faq.ts). The page's FAQ schema (head
+   code) lists the same questions. */
+.faq { display: flex; justify-content: space-between; grid-column-gap: 5em; grid-row-gap: 2.5em; width: 100%; }
+.faq-head { flex: none; width: 23.75em; max-width: 100%; }
+.faq-list { display: flex; flex-direction: column; grid-row-gap: 0.75em; width: 46.25em; max-width: 100%; overflow-anchor: none; }
+@media screen and (max-width: 991px) {
+  .faq { flex-direction: column; }
+  .faq-head, .faq-list { width: 100%; }
+}
+
+/* FAQ Item — a question that opens its answer; its + turns into a –. In
+   Webflow a component: Question, Answer. */
+.faq-item { border: 1px solid var(--_colors---neutral--border); border-radius: 0.75em; background-color: var(--_colors---brand--paper); transition: box-shadow 300ms ease; }
+.faq-item:hover { box-shadow: 0 0.25em 1.5em #7884a51a; }
+.faq-q { display: block; }
+.faq-toggle { display: flex; justify-content: space-between; align-items: center; grid-column-gap: 1em; width: 100%; padding: 1.375em 1.75em; border-style: none; border-radius: 0.75em; background-color: #ffffff00; color: var(--_colors---brand--ink); text-align: left; cursor: pointer; transition: padding 450ms cubic-bezier(0.4, 0, 0.2, 1); }
+.faq-toggle:active { background-color: var(--_colors---neutral--surface); }
+.faq-toggle:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: -3px; }
+.faq-icon { position: relative; flex: none; width: 0.875em; height: 0.875em; color: var(--_colors---brand--blue); }
+.faq-icon-bar { position: absolute; top: calc(50% - 1px); left: 0; width: 100%; height: 2px; border-radius: 1px; background-color: currentColor; transition: transform 450ms cubic-bezier(0.65, 0, 0.35, 1), opacity 300ms ease; }
+.faq-icon-bar.is-v { transform: rotate(90deg); }
+.faq-panel { display: grid; }
+.faq-panel-clip { min-height: 0; overflow: hidden; }
+.faq-panel-inner { padding: 0 1.75em 1.375em; color: var(--_colors---neutral--gray); }
+@media screen and (max-width: 767px) {
+  .faq-toggle { padding: 1.125em 1.25em; }
+  .faq-panel-inner { padding: 0 1.25em 1.125em; }
+}
+
+/* CTA Faces — two faces above the CTA's title, in place of its tag
+   (Figma 867:2863). In the CTA component: Faces (on/off). */
+.cta-faces { display: flex; padding-left: 0.8125em; }
+.cta-face { width: 3.625em; height: 3.625em; margin-left: -0.8125em; border: 1px solid var(--_colors---brand--ink); border-radius: var(--_radius---pill); background-color: #3c464f; object-fit: cover; }
+
+/* Tour Popup — the product tour, over the page (Figma 867:3263). Its frames
+   hold the tour tool's embeds (tour.ts). In Webflow a component in
+   G | Components. */
+.tour-popup { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100000; display: flex; justify-content: center; align-items: center; padding: 1.25em; opacity: 0; visibility: hidden; transition: opacity 300ms ease, visibility 0s 300ms; }
+.tour-popup.is-open { opacity: 1; visibility: visible; transition: opacity 300ms ease, visibility 0s 0s; }
+.tour-popup-backdrop { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background-color: #12171ccc; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.tour-popup-card { position: relative; width: 100%; max-width: 87.5em; max-height: 100%; overflow: auto; padding: 4.5em 7.375em 3.5em; border: 1px solid var(--_colors---alpha--white-10); border-radius: 1.25em; background-color: var(--_colors---neutral--dark-bg); background-image: radial-gradient(circle at 1px 1px, #ffffff14 1px, #ffffff00 1.2px); background-size: 1em 1em; }
+.tour-popup-close { position: absolute; top: 1em; right: 1em; display: flex; justify-content: center; align-items: center; width: 2.25em; height: 2.25em; border-style: none; border-radius: 0.375em; background-color: var(--_colors---brand--paper); color: var(--_colors---brand--ink); cursor: pointer; transition: background-color 200ms ease; }
+.tour-popup-close:hover { background-color: var(--_colors---neutral--surface); }
+.tour-popup-close:active { transform: scale(0.92); }
+.tour-popup-close:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+.tour-popup-image { display: block; width: 100%; height: auto; border-radius: 0.5em; }
+@media screen and (max-width: 991px) {
+  .tour-popup-card { padding: 4em 1.5em 1.5em; }
+}
+
+/* repo-css: js-state — feature-tabs.ts: the strip of tabs sticks under the
+   nav (--nav-bottom, nav.ts); the lit tab shows its bar and bold label */
+[data-feature-tabs] { position: sticky; top: var(--nav-bottom, 0px); z-index: 5; }
+.feature-tab.is-active .feature-tab-track { opacity: 1; }
+.feature-tab.is-active .body-l { font-weight: 700; }
+
+/* repo-css: js-state — teams.ts opens a Feature Item: its icon shows, its
+   title darkens and it gives back the room its open text had */
+.feature-item.is-active > .feature-item-tab { color: var(--_colors---brand--ink); }
+.feature-item.is-active .feature-item-icon { opacity: 1; transform: none; }
+
+/* repo-css: js-state — faq.ts opens an FAQ Item by height; the + turns into
+   a –, and the question's foot space shrinks to Figma's 10px gap */
+[data-faq-panel] { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 450ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 450ms; }
+.is-open > [data-faq-panel] { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.faq-item.is-open .faq-icon-bar.is-v { transform: rotate(180deg) scaleX(0); opacity: 0; }
+.faq-item.is-open .faq-toggle { padding-bottom: 0.625em; }
+
+/* repo-css: js-state — tour.ts opens the Tour Popup: the card rises in, the
+   page under it holds still, and only the chosen tour's frame shows */
+.tour-popup-card { transform: translateY(1.5em) scale(0.98); transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tour-popup.is-open .tour-popup-card { transform: none; }
+html.is-tour-open { overflow: hidden; }
+[data-tour-frame]:not(.is-active) { display: none; }

@@ -1,4 +1,4 @@
-// The style guide can be used without affecting the page: pnpm check:guide
+// The style guide's pages can be used without affecting the page: pnpm check:guide
 // Needs the dev server (pnpm dev). Takes Playwright from the repo.
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -8,7 +8,9 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const { chromium } = createRequire(path.join(root, 'package.json'))('@playwright/test');
 const { source: axe } = createRequire(path.join(root, 'package.json'))('axe-core');
-const url = 'http://127.0.0.1:5317/design/style-guide';
+const BASE = 'http://127.0.0.1:5317';
+const GUIDE = ['overview', 'foundations', 'typography', 'components', 'sections', 'how-to-edit', 'other-classes'].map((s) => `/design/${s}`);
+const url = BASE + GUIDE[0];
 const browser = await chromium.launch();
 const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] });
 const p = await c.newPage();
@@ -18,18 +20,19 @@ p.on('pageerror', (e) => errors.push(e.message));
 p.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
 p.on('framenavigated', (f) => f === p.mainFrame() && left.push(f.url()));
 p.on('popup', (x) => left.push(`popup ${x.url()}`));
-await p.goto(url);
-await p.waitForTimeout(1500);
-left.length = 0;
+const go = async (page, wait = 1500) => { await p.goto(BASE + page); await p.waitForTimeout(wait); left.length = 0; };
+await go(GUIDE[0]);
 let n = 0;
 const ok = (t) => { n++; console.log(`  ok  ${t}`); };
 const here = () => p.evaluate(() => ({ y: Math.round(scrollY), h: document.documentElement.scrollHeight, hash: location.hash, hist: history.length, path: location.pathname }));
 
 try {
-  // every link inside the content: click it, nothing moves
+  // every link and button inside the content, on every page: click it, nothing moves
+  let used = 0, pressed = 0;
+  for (const page of GUIDE) {
+  await go(page, 1200);
   const links = p.locator('.sg-content a');
   const total = await links.count();
-  let used = 0;
   for (let i = 0; i < total; i++) {
     const a = links.nth(i);
     if (!(await a.isVisible())) continue;
@@ -38,12 +41,10 @@ try {
     const before = await here();
     await a.evaluate((e) => e.click());
     await p.waitForTimeout(15);
-    assert.deepEqual(await here(), before, `link ${i} "${(await a.textContent()).trim().slice(0, 30)}" changed the page`);
+    assert.deepEqual(await here(), before, `${page}: link ${i} "${(await a.textContent()).trim().slice(0, 30)}" changed the page`);
     used++;
   }
-  assert.deepEqual(left, []);
-  ok(`${used} links clicked: no jump, no new address, no page opened`);
-
+  assert.deepEqual(left, [], page);
   const buttons = p.locator('.sg-content button:not([data-live-start]):not([data-live-stop])');
   for (let i = 0; i < await buttons.count(); i++) {
     const b = buttons.nth(i);
@@ -56,15 +57,20 @@ try {
     const after = await here();
     // Sending an empty form shows messages under its fields: the page may grow there, and nothing else.
     if (await b.evaluate((e) => e.type === 'submit' && !!e.form?.querySelector('[required]'))) { assert.deepEqual([after.y, after.hist], [before.y, before.hist], `button ${i} moved the page`); await b.evaluate((e) => e.form.reset()); await p.waitForTimeout(40); assert.equal((await here()).h, before.h, 'the messages did not go away'); continue; }
-    assert.deepEqual([after.y, after.h, after.hist], [before.y, before.h, before.hist], `button ${i} moved the page`);
+    assert.deepEqual([after.y, after.h, after.hist], [before.y, before.h, before.hist], `${page}: button ${i} moved the page`);
+    pressed++;
   }
-  ok(`${await buttons.count()} buttons clicked: the page keeps its place and its height`);
+  }
+  ok(`${GUIDE.length} pages: ${used} links clicked, no jump, no new address, no page opened`);
+  ok(`${pressed} buttons clicked: the page keeps its place and its height`);
 
+  await go('/design/foundations');
   await p.locator('[data-copy="#FCCB30"]').first().click();
   assert.equal(await p.evaluate(() => navigator.clipboard.readText()), '#FCCB30');
   ok('a color copies');
 
   // the logo: copy the code, copy the picture, download three kinds
+  await go('/design/components');
   await p.locator('[data-copy-file$="logo-on-light.svg"]').click(); await p.waitForTimeout(400);
   assert.match(await p.evaluate(() => navigator.clipboard.readText()), /^<svg[^>]*viewBox="0 0 1200 200"/);
   await p.locator('[data-copy-file$="logo-on-dark.png"]').click(); await p.waitForTimeout(900);
@@ -87,6 +93,7 @@ try {
     ok('a form can be filled in, and sends nothing');
   }
 
+  await go('/design/typography');
   const t = p.locator('[data-type-text]');
   await t.evaluate((e) => e.scrollIntoView({ block: 'center' }));
   const h1 = await here();
@@ -102,7 +109,8 @@ try {
 
   // rings: never for a mouse, always for the keyboard
   const ring = () => p.evaluate(() => { const e = document.activeElement; const c = getComputedStyle(e); return c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0; });
-  for (const s of ['.sg-content form input:not([type=submit])', '.sg-content form textarea', '[data-type-class=d2]', '#buttons .sg-demo a.button', '[data-sg-nav] a[href="#colors"]']) {
+  for (const [page, s] of [['typography', '[data-type-class=d2]'], ['foundations', '[data-sg-nav] a[href="/design/foundations#colors"]'], ['components', '#buttons .sg-demo a.button'], ['components', '.sg-content form textarea'], ['components', '.sg-content form input:not([type=submit])']]) {
+    if (!p.url().endsWith(`/design/${page}`) && !p.url().includes(`/design/${page}#`)) await go(`/design/${page}`, 1000);
     const e = p.locator(s).first(); await e.scrollIntoViewIfNeeded(); await e.click(); await p.waitForTimeout(60);
     assert.equal(await ring(), false, `${s}: a ring after a mouse click`);
   }
@@ -111,6 +119,7 @@ try {
   left.length = 0; // the section link above changed the address on purpose
   ok('focus rings show for the keyboard, never for a mouse');
 
+  await go('/design/components');
   const frame = p.locator('[data-live]').first();
   await frame.evaluate((e) => e.scrollIntoView({ block: 'center' }));
   await p.waitForTimeout(1500);
@@ -133,18 +142,62 @@ try {
   assert.equal(await frame.evaluate((e) => e.classList.contains('is-on')), false);
   ok('a frame works after a click, its links stay put, and Escape gives the page back');
 
+  // the sidebar: the same on every page, this page marked; a section of this
+  // page is a jump that leaves Back alone; another page opens at its section
+  const bars = [];
+  for (const page of GUIDE) { await go(page, 600); bars.push(await p.evaluate(() => ({ links: [...document.querySelectorAll('[data-sg-nav] a')].map((a) => a.getAttribute('href')), current: [...document.querySelectorAll('[data-sg-nav] a[aria-current=page]')].map((a) => a.getAttribute('href')) }))); }
+  bars.forEach((b, i) => { assert.deepEqual(b.links, bars[0].links, GUIDE[i]); assert.deepEqual(b.current, [GUIDE[i]]); });
+  // the links keep apart; the list fits a 1920 × 1080 screen, and on a lower one it scrolls inside itself to its last link
+  const bar = async () => p.evaluate(() => { const n = document.querySelector('[data-sg-nav]'); const l = [...n.querySelectorAll('a')].map((a) => a.getBoundingClientRect()); const fits = n.scrollHeight <= n.clientHeight + 1; n.scrollTop = n.scrollHeight; const last = n.lastElementChild.getBoundingClientRect(), box = n.getBoundingClientRect(); const out = { fits, gap: Math.min(...l.slice(1).map((r, i) => r.top - l[i].bottom)), reach: last.bottom <= box.bottom + 1 && box.bottom <= innerHeight }; n.scrollTop = 0; return out; });
+  let sb = await bar(); assert.ok(sb.gap >= 3, `links ${sb.gap}px apart`); assert.ok(sb.fits || sb.reach, 'the sidebar cuts off its last link at 1440 × 900');
+  await p.setViewportSize({ width: 1920, height: 1080 }); await p.waitForTimeout(300); sb = await bar(); await p.setViewportSize({ width: 1440, height: 900 });
+  assert.ok(sb.fits, 'the sidebar is taller than a 1920 × 1080 screen');
+  await go('/design/foundations');
   const y0 = (await here()).hist;
-  for (const id of ['colors', 'buttons', 'editing']) { await p.locator(`[data-sg-nav] a[href="#${id}"]`).click(); let was = -1; for (let i = 0; i < 40; i++) { await p.waitForTimeout(150); const y = (await here()).y; if (y === was) break; was = y; } }
-  assert.equal((await here()).hist, y0); assert.equal((await here()).hash, '#editing');
-  const top = await p.evaluate(() => document.getElementById('editing').getBoundingClientRect().top);
-  assert.ok(top >= 0 && top < 220, `section lands at ${top}`);
-  ok('the list of sections lands right and leaves Back alone');
+  for (const id of ['utilities', 'themes', 'icons']) { await p.locator(`[data-sg-nav] a[href="/design/foundations#${id}"]`).click(); let was = -1; for (let i = 0; i < 40; i++) { await p.waitForTimeout(150); const y = (await here()).y; if (y === was) break; was = y; } }
+  assert.equal((await here()).hist, y0); assert.equal((await here()).hash, '#icons');
+  // a section's heading lands 1.5em under where the nav ends (--nav-bottom, from nav.ts)
+  const under = (id) => p.evaluate((x) => { const h = document.getElementById(x).querySelector('.sg-section-head').getBoundingClientRect().top; return (h - parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-bottom'))) / parseFloat(getComputedStyle(document.body).fontSize); }, id);
+  await p.waitForTimeout(800);
+  let u = await under('icons'); assert.ok(Math.abs(u - 1.5) < 0.25, `the heading lands ${u.toFixed(2)}em under the nav`);
+  await p.locator('[data-sg-nav] a[href="/design/foundations#colors"]').click(); await p.waitForTimeout(2200);
+  u = await under('colors'); assert.ok(Math.abs(u - 1.5) < 0.25, `going up, the heading lands ${u.toFixed(2)}em under the nav`);
+  // no snap: once the glide has slowed down, the page never moves more than a few pixels in one frame
+  await p.evaluate(() => { window.__y = []; const t0 = performance.now(); const f = () => { window.__y.push(scrollY); if (performance.now() - t0 < 2400) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  await p.locator('[data-sg-nav] a[href="/design/foundations#grid"]').click(); await p.waitForTimeout(2600);
+  const ys = await p.evaluate(() => window.__y); const steps = ys.slice(1).map((y, i) => Math.abs(y - ys[i]));
+  const slow = steps.findIndex((d, i) => i > 3 && d < 6); const late = slow < 0 ? [] : steps.slice(slow).filter((d) => d > 8);
+  assert.deepEqual(late, [], `the page snapped after the glide: ${late.map(Math.round)}px`);
+  u = await under('grid'); assert.ok(Math.abs(u - 1.5) < 0.25, `the heading lands ${u.toFixed(2)}em under the nav`);
+  // on a phone the strip of links sticks under the nav: the heading lands under the strip
+  const phone = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+  await phone.goto(BASE + '/design/foundations'); await phone.waitForTimeout(1500);
+  for (const id of ['icons', 'themes']) {
+    await phone.locator(`[data-sg-nav] a[href="/design/foundations#${id}"]`).evaluate((x) => x.click()); await phone.waitForTimeout(2400);
+    const gapPx = await phone.evaluate((x) => document.getElementById(x).querySelector('.sg-section-head').getBoundingClientRect().top - document.querySelector('[data-sg-nav]').getBoundingClientRect().bottom, id);
+    assert.ok(Math.abs(gapPx - 24) < 4, `phone: the heading lands ${gapPx.toFixed(0)}px under the strip`);
+  }
+  await phone.context().close();
+  assert.equal(await p.locator('[data-sg-nav] a.w--current.is-section').getAttribute('href'), '/design/foundations#grid');
+  await p.locator('[data-sg-nav] a[href="/design/components#form-elements"]').click(); await p.waitForURL((u) => u.pathname === '/design/components' && u.hash === '#form-elements'); await p.waitForTimeout(1500);
+  u = await under('form-elements'); assert.ok(Math.abs(u - 1.5) < 0.25, `from another page, the heading lands ${u.toFixed(2)}em under the nav`);
+  // nothing sticky slips under the nav: down, then back up while the strip slides in
+  await go('/design/foundations', 1200); await p.mouse.move(900, 500);
+  const gaps = [];
+  for (const dy of [1600, 600, -400, -300, 2400, -500]) {
+    await p.evaluate(() => { window.__g = []; const t0 = performance.now(); const bar = document.querySelector('[data-nav-bar]'); const f = () => { const b = bar.getBoundingClientRect().bottom; const stuck = [document.querySelector('.sg-sidebar'), ...document.querySelectorAll('.sg-row-meta')].filter((e) => { const r = e.getBoundingClientRect(); return r.bottom > 0 && Math.abs(r.top - parseFloat(getComputedStyle(e).top)) < 1.5; }).map((e) => e.getBoundingClientRect()); window.__g.push(Math.min(...stuck.map((r) => r.top - b), 99)); if (performance.now() - t0 < 1400) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    await p.mouse.wheel(0, dy); await p.waitForTimeout(1500);
+    gaps.push(Math.min(...await p.evaluate(() => window.__g)));
+  }
+  assert.ok(Math.min(...gaps) > 4, `a sticky part came within ${Math.min(...gaps).toFixed(0)}px of the nav (${gaps.map((g) => g.toFixed(0))})`);
+  await go(GUIDE[0]); await p.locator('.sg-hero-link.is-main').click(); await p.waitForURL((u) => u.pathname === '/design/foundations' && u.hash === '#colors'); left.length = 0;
+  ok('one sidebar on every page, this page marked, links apart, whole at 1920 × 1080 and reachable at 1440 × 900; headings land 1.5em under the nav (under the strip on a phone) with no snap, Back is left alone; nothing sticky slips under the nav');
   await p.locator('.sg-back').click(); await p.waitForTimeout(700);
   assert.equal(new URL(p.url()).pathname, '/');
   ok('Back to home goes home');
 
   // Lenis: as far as the browser's own scroll, at rest soon, no jump after a pause
-  await p.goto(url); await p.waitForTimeout(2000); await p.mouse.move(900, 500);
+  await go('/design/foundations', 2000); await p.mouse.move(900, 500);
   assert.ok(await p.evaluate(() => document.documentElement.classList.contains('lenis')), 'Lenis is off');
   for (const pause of [0, 4000]) {
     await p.waitForTimeout(pause);
@@ -164,14 +217,21 @@ try {
   assert.equal((await here()).y, ty + 200, 'a table caught the page’s scroll');
   ok('Lenis: same distance as the browser, at rest in under 0.9 s, no jump after a pause');
 
-  // Live values: same as typed at load; a change, a new and a deleted variable all show
+  // Live values: same as typed at load on every page; a change, a new and a deleted variable all show
+  let matched = 0;
+  for (const page of GUIDE) {
+  await go(page, 1000);
   const drift = await p.evaluate(async () => {
     const d = new DOMParser().parseFromString(await (await fetch(location.href)).text(), 'text/html');
     const get = (r) => [...r.querySelectorAll('.sg-content .sg-swatch-value, .sg-content .sg-table-cell, .sg-content [data-var], .sg-content [data-contrast]')].map((e) => e.textContent.replace(/\s+/g, ' ').trim());
     const [a, b] = [get(d), get(document)];
     return { n: a.length, bad: a.filter((x, i) => x !== b[i]), counts: a.length === b.length };
   });
-  assert.ok(drift.counts && drift.n > 500); assert.deepEqual(drift.bad, []);
+  assert.ok(drift.counts, page); assert.deepEqual(drift.bad, [], page);
+  matched += drift.n;
+  }
+  assert.ok(matched > 500, `${matched} values`);
+  await go('/design/foundations', 1000);
   const shown = await p.evaluate(() => {
     const set = (name, fn) => { for (const s of document.styleSheets) { let l; try { l = s.cssRules; } catch { continue; } for (const r of l) if (r.style && /(^|,)\s*(:root|body)/.test(r.selectorText) && r.style.getPropertyValue(name)) fn(r.style); } };
     const add = document.createElement('style'); add.textContent = ':root { --_colors---brand--accent: #ff0000; --_spacing---24: 2em; --_spacing---9001: 1em; }'; document.head.append(add);
@@ -189,27 +249,32 @@ try {
   });
   assert.equal(shown.swatch, '#ff0000'); assert.equal(shown.hex, '#FF0000'); assert.equal(shown.copy, '#FF0000');
   assert.match(shown.contrast, /^4\.0/); assert.match(shown.spacing, /32px/); assert.equal(shown.added, 'New'); assert.equal(shown.gone, 'Renamed or deleted');
-  ok(`live values: ${drift.n} match at load; a changed, a new and a deleted variable show`);
+  ok(`live values: ${matched} match at load; a changed, a new and a deleted variable show`);
 
-  await p.goto(url); await p.waitForTimeout(1200); await p.evaluate(axe);
-  // Left out: samples shown smaller than they are (the real hero and footer are in check:home).
-  const r = await p.evaluate(() => window.axe.run({ exclude: [['iframe'], ['.sg-do.is-dont'], ['.sg-tiles'], ['.sg-footer-frame'], ['.sg-preview']] }, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] }));
-  const bad = r.violations.map((v) => `${v.id}: ${v.nodes.slice(0, 4).map((x) => x.target.join(' ')).join(' | ')} (${v.nodes.length})`);
-  assert.deepEqual(bad, []);
-  ok('accessibility: no automatic failures');
+  for (const page of GUIDE) {
+    await go(page, 1200); await p.evaluate(axe);
+    // Left out: samples shown smaller than they are (the real hero and footer are in check:home).
+    const r = await p.evaluate(() => window.axe.run({ exclude: [['iframe'], ['.sg-do.is-dont'], ['.sg-tiles'], ['.sg-footer-frame'], ['.sg-preview']] }, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] }));
+    const bad = r.violations.map((v) => `${v.id}: ${v.nodes.slice(0, 4).map((x) => x.target.join(' ')).join(' | ')} (${v.nodes.length})`);
+    assert.deepEqual(bad, [], page);
+  }
+  ok(`accessibility: no automatic failures on the ${GUIDE.length} pages`);
+  for (const page of [GUIDE[0], '/design/foundations']) {
+  await go(page, 800);
   for (const w of [1200, 1440, 1680]) {
     await p.setViewportSize({ width: w, height: 900 }); await p.waitForTimeout(300);
     const g = await p.evaluate(() => {
       const o = document.querySelector('[data-grid-overlay]'); o.classList.add('is-visible');
       const c = [...o.querySelectorAll('.g-grid-col')].map((e) => e.getBoundingClientRect()); o.classList.remove('is-visible');
       const r = (s) => document.querySelector(s).getBoundingClientRect();
-      const row = document.querySelector('#themes .sg-row:not(.is-wide)');
-      return { col: [c[0].left, c[3].left, c[6].left, c[11].right], page: [r('.sg-sidebar').left, r('.sg-content').left, row.querySelector('.sg-row-demo').getBoundingClientRect().left, r('.sg-content').right], hero: r('.sg-hero-title').left, nav: r('.nav-strip-w').left };
+      const row = document.querySelector('.sg-content .sg-row:not(.is-wide)');
+      return { col: [c[0].left, c[3].left, c[6].left, c[11].right], page: [r('.sg-sidebar-title').left, r('.sg-content').left, row.querySelector('.sg-row-demo').getBoundingClientRect().left, r('.sg-content').right], hero: document.querySelector('.sg-hero-title, .sg-title').getBoundingClientRect().left, nav: r('.nav-strip-w').left };
     });
-    g.col.forEach((x, i) => assert.ok(Math.abs(x - g.page[i]) < 1, `${w}: edge ${i} is ${g.page[i]}, the grid says ${x}`));
-    assert.ok(Math.abs(g.hero - g.col[0]) < 1 && Math.abs(g.nav - g.col[0]) < 1, `${w}: hero or nav off the grid`);
+    g.col.forEach((x, i) => assert.ok(Math.abs(x - g.page[i]) < 1, `${page} at ${w}: edge ${i} is ${g.page[i]}, the grid says ${x}`));
+    assert.ok(Math.abs(g.hero - g.col[page === GUIDE[0] ? 0 : 1]) < 1 && Math.abs(g.nav - g.col[0]) < 1, `${page} at ${w}: title or nav off the grid`);
   }
-  ok('the page sits on the 12 columns of the 1200 container, with the hero and the navbar');
+  }
+  ok('the pages sit on the 12 columns of the 1200 container, with the hero, the titles and the navbar');
   // Scaling (project owner, 2026-12-04): grows 1200 to 1440, holds to 1920, grows again to the 1680 size at 2240
   for (const [w, px] of [[991, 16], [1000, 13.333], [1200, 13.333], [1320, 14.667], [1440, 16], [1680, 16], [1920, 16], [2080, 17.333], [2240, 18.667], [2560, 18.667]]) {
     await p.setViewportSize({ width: w, height: 900 }); await p.waitForTimeout(300);
@@ -243,7 +308,7 @@ try {
   }
   ok('9 heading sizes step down on every screen; weight and one-line combos work on every body size');
   // The footer starts below the first screen: on every page, on tall and wide screens, on an empty page
-  for (const page of ['/', '/start.html', '/design/menus', '/design/style-guide?glass=blur']) {
+  for (const page of ['/', '/start.html', '/design/menus', '/design/overview', '/design/sections']) {
     await p.goto(`http://127.0.0.1:5317${page}`); await p.waitForTimeout(500);
     for (const [w, h] of [[2560, 1440], [1440, 900], [1280, 1600], [820, 1180], [390, 844], [844, 390]]) {
       await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(60);
@@ -251,10 +316,9 @@ try {
       assert.ok(f.every((y) => y >= h - 0.5), `${page} at ${w} × ${h}: the footer starts at ${f}`);
     }
   }
-  await p.goto(url); await p.waitForTimeout(600);
   ok('the footer starts below the first screen on every page, also on an empty one');
-  for (const w of [1680, 820, 390]) { await p.setViewportSize({ width: w, height: 900 }); await p.waitForTimeout(300); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${w}: sideways scroll`); }
-  ok('no sideways scroll at 1680, 820 and 390');
+  for (const page of GUIDE) { await go(page, 600); for (const w of [1680, 820, 390]) { await p.setViewportSize({ width: w, height: 900 }); await p.waitForTimeout(300); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${page} at ${w}: sideways scroll`); } }
+  ok(`no sideways scroll at 1680, 820 and 390 on the ${GUIDE.length} pages`);
   assert.deepEqual(errors, []);
   console.log(`${n} style guide checks passed`);
 } finally { await browser.close(); }

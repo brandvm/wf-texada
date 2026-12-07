@@ -6,9 +6,17 @@
 //   [data-copy-file] copies a file: an SVG’s code, or a PNG as a picture
 //   [data-type-test] type over a text style
 //   [data-play]      plays a motion sample
-import { lenis } from './smooth-scroll';
+import { glideTo } from './glide';
 
 export function initStyleGuideDemos() {
+  // A page shown in one of the guide's frames (?embed=1, the navbar on
+  // Home): nothing leaves the frame, its scroll stays in it, and Escape
+  // hands the mouse back to the guide when no menu is open.
+  if (new URLSearchParams(location.search).has('embed') && window.parent !== window) {
+    document.documentElement.style.overscrollBehavior = 'contain';
+    document.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) e.preventDefault(); }, true);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('[data-nav-panel].is-open')) parent.postMessage('sg-live-stop', location.origin); });
+  }
   const guide = document.querySelector<HTMLElement>('.sg-content');
   if (!guide) return;
 
@@ -92,17 +100,30 @@ export function initStyleGuideDemos() {
   // Escape pressed inside a frame, when the frame itself had nothing to close.
   window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data === 'sg-live-stop') frames.forEach(stop); });
 
-  // The list of sections: jump without filling the Back button's history.
-  document.querySelectorAll<HTMLAnchorElement>('[data-sg-nav] a[href^="#"], .sg-hero-link').forEach((a) => a.addEventListener('click', (e) => {
-    const to = document.getElementById(a.hash.slice(1));
+  // The list of sections: a section of this page is a jump that doesn't fill
+  // the Back button's history; another page of the guide opens as usual.
+  // Either way the section's heading lands 1.5em under whatever covers the
+  // top of the screen: the nav (--nav-bottom, from nav.ts), and on tablets
+  // and phones the strip of links under it. The nav changes on the way (its
+  // strip hides going down and comes back going up, the pill widens past
+  // half a screen), so the glide aims again on every frame and ends in the
+  // right place: no correction afterwards, no snap.
+  const trim = (p: string) => p.replace(/\/$/, '');
+  const list = document.querySelector<HTMLElement>('[data-sg-nav]');
+  const headOf = (section: HTMLElement) => section.querySelector<HTMLElement>('.sg-section-head') ?? section;
+  const land = (section: HTMLElement, glide: boolean) => glideTo(headOf(section), { under: list, glide });
+  document.querySelectorAll<HTMLAnchorElement>('[data-sg-nav] a[href*="#"], .sg-hero-link').forEach((a) => a.addEventListener('click', (e) => {
+    if (!a.hash || trim(a.pathname) !== trim(location.pathname)) return;
+    const to = document.getElementById(decodeURIComponent(a.hash.slice(1)));
     if (!to) return;
     e.preventDefault();
-    const margin = parseFloat(getComputedStyle(to).scrollMarginTop) || 0;
-    // A long way is a jump with a short glide, so it never takes long.
-    if (lenis) lenis.scrollTo(to.getBoundingClientRect().top + window.scrollY - margin, { duration: 0.8 });
-    else to.scrollIntoView();
+    land(to, true);
     history.replaceState(null, '', a.hash);
     to.tabIndex = -1;
     to.focus({ preventScroll: true });
   }));
+  // Opened from another page at a section (/design/foundations#colors): the
+  // browser has jumped by the section's scroll margin; put the heading under the nav.
+  const opened = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  if (opened?.classList.contains('sg-section')) window.addEventListener('load', () => requestAnimationFrame(() => land(opened, false)), { once: true });
 }

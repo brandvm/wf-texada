@@ -1,6 +1,18 @@
 {
-  "back": { "href": "/", "label": "Back to home" },
+  "back": {
+    "href": "/",
+    "label": "Back to home"
+  },
   "hero": "design/style-guide/hero.html",
   "theme": "/src/css/style-guide-theme.css",
-  "live": true
+  "live": true,
+  "pages": [
+    {
+      "slug": "menus",
+      "under": "components",
+      "title": "Menus",
+      "intro": "The same menus as in the navbar, shown open so they are easy to see and edit.",
+      "body": "design/style-guide/pages/menus.html"
+    }
+  ]
 }

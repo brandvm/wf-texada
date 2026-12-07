@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
@@ -9,11 +9,17 @@ const root = import.meta.dirname;
 // 'work/example-item/index.html'.
 const pages = {
   home: 'index.html',
-  styleGuide: 'design/style-guide/index.html',
-  navbar: 'design/navbar/index.html',
   menus: 'design/menus/index.html',
   start: 'start.html', // the start page on GitHub Pages (scripts/build-pages.mjs)
+  solutionsRental: 'solutions/rental/index.html', // Solutions template, Rental Management
 };
+
+// The design system's pages (pnpm style-guide writes one per group:
+// design/overview, design/foundations …), and any other design/ page.
+for (const d of existsSync(resolve(root, 'design')) ? readdirSync(resolve(root, 'design')) : []) {
+  const f = `design/${d}/index.html`;
+  if (existsSync(resolve(root, f)) && !Object.values(pages).includes(f)) pages[d.replace(/-(\w)/g, (_, c) => c.toUpperCase())] = f;
+}
 
 // <!-- @include partials/nav.html --> → that file's markup. Nav and Footer
 // are one Webflow Component each; here they are one file each. A file may
@@ -28,11 +34,16 @@ const includes = () => ({
 });
 
 // Webflow URLs have no trailing slash: serve /about from about/index.html.
+// Addresses that moved, and where to (Texada: the style guide became the
+// design system, 2026-12-04). build-pages.mjs writes the same for GitHub Pages.
+const MOVED = { '/design/style-guide': '/design/overview' };
 const cleanUrls = () => ({
   name: 'clean-urls',
   configureServer(server) {
-    server.middlewares.use((req, _res, next) => {
+    server.middlewares.use((req, res, next) => {
       const [path, query = ''] = req.url.split('?');
+      const to = MOVED[path.replace(/\/$/, '')];
+      if (to) { res.writeHead(302, { location: `${to}${query ? `?${query}` : ''}` }); res.end(); return; }
       if (path !== '/' && !path.includes('.') && existsSync(resolve(root, `.${path}/index.html`))) {
         req.url = `${path.replace(/\/$/, '')}/index.html${query ? `?${query}` : ''}`;
       }
@@ -42,8 +53,6 @@ const cleanUrls = () => ({
 });
 
 export default defineConfig({
-  // liquid-gl is loaded on demand (src/modules/nav-glass.ts).
-  optimizeDeps: { include: ['liquid-gl'] },
   plugins: [includes(), cleanUrls()],
   build: {
     rollupOptions: {

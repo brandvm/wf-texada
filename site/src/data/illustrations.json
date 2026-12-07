@@ -275,14 +275,14 @@
   "name": "Integration hub",
   "page": "Home",
   "figma": "726:15140",
-  "w": 976,
+  "w": 1046,
   "h": 436,
-  "seconds": 8,
-  "v": "9c12d58c",
+  "seconds": 2.4,
+  "v": "7efb8adf",
   "dark": true,
-  "alt": "Six tools connected to Texada, with data flowing in and out",
-  "kb": 49.4,
-  "gz": 15.2
+  "alt": "Texada in the middle, with no trade-off: deep equipment workflows, industry-specific features and breadth across the business from legacy systems; cloud-native, AI-ready and easy to learn from new entrants",
+  "kb": 56.3,
+  "gz": 19.7
  },
  {
   "id": "s1-contract-tour",

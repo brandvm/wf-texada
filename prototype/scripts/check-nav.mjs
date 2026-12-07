@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const { chromium } = createRequire(path.join(root, 'package.json'))('@playwright/test');
 const { source: axe } = createRequire(path.join(root, 'package.json'))('axe-core');
-const url = 'http://127.0.0.1:5317/design/navbar?glass=blur';
+// A long page with a dark hero; Foundations has no hero (a white page).
+const url = 'http://127.0.0.1:5317/design/overview';
 const dir = process.argv.includes('--shots') ? process.argv[process.argv.indexOf('--shots') + 1] : null;
 const browser = await chromium.launch();
 const errors = [];
@@ -114,7 +115,7 @@ try {
   }
   ok('phone and tablet: one menu with sections that fold open, and a button that turns into Close');
 
-  p = await open(); await p.goto('http://127.0.0.1:5317/design/navbar?glass=blur&landing=white'); await p.waitForTimeout(500); s = await st(p);
+  p = await open(); await p.goto('http://127.0.0.1:5317/design/foundations'); await p.waitForTimeout(500); s = await st(p);
   assert.deepEqual([s.full, s.barW, s.barH], [false, 1182, 58]);
   assert.equal(await p.evaluate(() => getComputedStyle(document.querySelector('.nav-bar')).color), 'rgb(39, 47, 54)'); await a11y(p, 'light pill'); await shot(p, '8-light-pill');
   await p.click('[data-nav-trigger=solutions]'); await p.waitForTimeout(1200); assert.equal((await st(p)).full, true); await p.keyboard.press('Escape'); await p.waitForTimeout(1200); s = await st(p); assert.equal(s.full, false);
@@ -126,34 +127,23 @@ try {
 
   p = await open({ reducedMotion: 'reduce' }); await p.click('[data-nav-trigger=about]'); await p.waitForTimeout(120); s = await st(p); assert.equal(s.open, true); await p.context().close();
   ok('reduced motion: the same steps, without the wait');
-  // the glass: only under a pill at rest
-  p = await open(); await p.goto('http://127.0.0.1:5317/design/style-guide?glass=liquid'); await p.waitForTimeout(4500);
-  const glass = () => p.evaluate(() => document.documentElement.dataset.glass ?? null);
-  if ((await glass()) === 'on') {
-    await p.mouse.move(900, 600);
-    const watch = (ms) => p.evaluate((ms) => new Promise((done) => {
-      const bad = []; let since = performance.now(); let was = null; const t0 = since;
-      const f = (now) => {
-        const l = document.querySelector('[data-nav-glass]'); const full = l.classList.contains('is-full');
-        if (full !== was) { was = full; since = now; }
-        const c = document.querySelector('.g-nav-w canvas'); const seen = c && c.style.visibility !== 'hidden' ? Number(getComputedStyle(c).opacity) : 0;
-        const layer = getComputedStyle(l).display === 'none' ? 0 : Number(getComputedStyle(l).opacity);
-        if (full && now - since > 200 && Math.max(seen, layer) > 0.02) bad.push(['full', Math.round(now - since), seen, layer]);
-        if (!full && was === full && now - since > 30 && now - since < 350 && window.__wasFull && Math.max(seen, layer) > 0.02) bad.push(['early', Math.round(now - since), seen, layer]);
-        window.__wasFull = window.__wasFull || full;
-        if (now - t0 < ms) requestAnimationFrame(f); else done(bad.slice(0, 6));
-      };
-      requestAnimationFrame(f);
-    }), ms);
-    const w = watch(5200);
-    for (let i = 0; i < 20; i++) { await p.mouse.wheel(0, i % 2 ? -900 : 900); await p.waitForTimeout(240); }
-    assert.deepEqual(await w, []);
-    ok('scrolling up and down fast: the glass never shows behind the white bar');
-    await p.mouse.wheel(0, 2500); await p.waitForTimeout(1200); assert.equal(await glass(), 'hidden');
-    await p.waitForTimeout(4200); assert.equal(await glass(), 'off'); assert.equal(await p.locator('.g-nav-w canvas').count(), 0);
-    await p.mouse.wheel(0, -6000); await p.waitForTimeout(4500); assert.equal(await glass(), 'on'); assert.equal(await p.locator('.g-nav-w canvas').count(), 1);
-    ok('further down the page the glass is thrown away, and made again at the top');
-  } else console.log('  --  no graphics card here: glass checks left out');
+  // the blur behind the pill: never behind the white bar, also when scrolling up and down fast
+  p = await open(); await p.mouse.move(900, 600);
+  const watch = (ms) => p.evaluate((ms) => new Promise((done) => {
+    const bad = []; let since = performance.now(); let was = null; const t0 = since;
+    const f = (now) => {
+      const l = document.querySelector('.g-nav-w .nav-glass'); const full = l.classList.contains('is-full');
+      if (full !== was) { was = full; since = now; }
+      const seen = getComputedStyle(l).display === 'none' ? 0 : Number(getComputedStyle(l).opacity);
+      if (full && now - since > 200 && seen > 0.02) bad.push(['full', Math.round(now - since), seen]);
+      if (now - t0 < ms) requestAnimationFrame(f); else done(bad.slice(0, 6));
+    };
+    requestAnimationFrame(f);
+  }), ms);
+  const watching = watch(5200);
+  for (let i = 0; i < 20; i++) { await p.mouse.wheel(0, i % 2 ? -900 : 900); await p.waitForTimeout(240); }
+  assert.deepEqual(await watching, []);
+  ok('scrolling up and down fast: the blur never shows behind the white bar');
   await p.context().close();
   // the strip: words on tablet and up, two icon buttons on a phone, both with a name
   for (const w of [1440, 820, 768, 767, 390, 360]) {
@@ -189,9 +179,9 @@ try {
   assert.equal(onPage.length, 5); assert.deepEqual(onPage, inNav);
   assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('main .mega-menu')].map((e) => { const s = getComputedStyle(e); return [s.visibility, s.opacity, e.offsetHeight > 200]; })), Array(5).fill(['visible', '1', true]));
   assert.equal(await p.evaluate(() => [...document.querySelectorAll('[id]')].map((e) => e.id).filter((x, i, l) => l.indexOf(x) !== i).length), 0, 'an id is used twice');
-  const w = await p.evaluate(() => Math.round(document.querySelector('main .mega-menu').offsetWidth)); assert.equal(w, 1200); await a11y(p, 'menus page'); await shot(p, '9-menus-page');
-  assert.ok(await p.evaluate(() => document.querySelector('.menu-page-head').getBoundingClientRect().top > document.querySelector('.nav-bar').getBoundingClientRect().bottom)); await p.context().close();
-  ok('menus page: the same five menus as in the navbar, open; names and links come from one place');
+  const fit = await p.evaluate(() => { const m = document.querySelector('main .mega-menu').getBoundingClientRect(), f = document.querySelector('main .menu-preview').getBoundingClientRect(), c = document.querySelector('.sg-content').getBoundingClientRect(); return [Math.round(f.left - c.left), Math.round(c.right - f.right), m.left >= f.left && m.right <= f.right]; }); assert.deepEqual(fit, [0, 0, true], 'a menu does not fill its row'); assert.equal(await p.evaluate(() => getComputedStyle(document.querySelector('main .menu-preview-screen')).width), '1200px', 'a menu is not at the navbar’s width'); await a11y(p, 'menus page'); await shot(p, '9-menus-page');
+  assert.ok(await p.evaluate(() => document.querySelector('.sg-title').getBoundingClientRect().top > document.querySelector('.nav-bar').getBoundingClientRect().bottom)); assert.equal(await p.locator('[data-sg-nav] a[aria-current=page]').getAttribute('href'), '/design/menus'); await p.context().close();
+  ok('menus page: in the design system frame, the same five menus as in the navbar, open; names and links come from one place');
   assert.deepEqual(errors, []);
   console.log(`${n} nav checks passed`);
 } finally { await browser.close(); }

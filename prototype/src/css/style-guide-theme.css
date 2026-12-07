@@ -18,7 +18,13 @@
 /* frame */
 .sg-layout { max-width: 80em; } /* the 1200 container and its two 40px sides */
 .sg-layout.is-below-hero { padding-top: 5em; }
-.sg-sidebar { top: 7em; }
+/* What sticks under the nav follows where the nav ends: the strip slides in
+   and out and the pill widens into a bar, and nav.ts keeps --nav-bottom in
+   step (fallbacks: the pill under the strip, 125px at 1440). */
+/* Its height is fixed for the tallest nav (the pill under the strip), so a
+   moving nav never changes the page's height. */
+.sg-sidebar { top: calc(var(--nav-bottom, 7.8125em) + 1.5em); max-height: calc(100vh - 7.8125em - 3em); }
+.sg-row-meta { top: calc(var(--nav-bottom, 7.8125em) + 1.5em); }
 .sg-sidebar-title { color: #6b7580; opacity: 1; letter-spacing: 0.02em; }
 .sg-sidebar-link { border-left-width: 0; border-radius: 0.625em; padding: 0.5em 0.75em; opacity: 1; color: #5b656f; transition: background-color 200ms ease; }
 .sg-sidebar-link:hover { background: #f4f5f7; }
@@ -31,12 +37,14 @@
 .sg-section { border-top-color: #e6e9ed; padding: 6em 0; scroll-margin-top: 5em; outline: none; }
 .sg-eyebrow { padding: 0.45em 0.9em; border-radius: 10em; background: #f0f6fa; color: #12537f; opacity: 1; font-size: 0.6875em; font-weight: 500; letter-spacing: 0.02em; }
 .sg-section-title { font-size: 2.375em; font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; }
+/* A page's title (Foundations, Typography …): the hero title's type, at the page's scale */
+.sg-title { font-size: 3.25em; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
+@media screen and (max-width: 767px) { .sg-title { font-size: 2.25em; } }
 .sg-intro { font-size: 1.125em; letter-spacing: 0; color: #5b656f; opacity: 1; }
 .sg-row { border-top-color: #e6e9ed; }
 .sg-row-name { font-weight: 700; font-size: 1.0625em; letter-spacing: -0.005em; }
 .sg-row-class { border: 0; background: #f0f6fa; color: #12537f; font-family: "IBM Plex Mono", monospace; letter-spacing: 0; }
 .sg-row-note { color: #5b656f; opacity: 1; letter-spacing: 0; }
-.sg-row-meta { top: 6em; }
 .sg-row.is-wide { flex-direction: column; gap: 1.25em; }
 .sg-row.is-wide > .sg-row-meta { position: static; flex: none; max-width: 44em; }
 .sg-row.is-wide > .sg-row-demo { align-self: stretch; }
@@ -167,8 +175,6 @@ html:not(.is-pointer) .sg-tester-text:focus-within { box-shadow: inset 0 0 0 2px
 .sg-live-w.is-on .sg-live { pointer-events: auto; }
 .sg-live-w.is-phone { width: 21.5em; max-width: 100%; aspect-ratio: 390 / 760; }
 .sg-live-w.is-phone .sg-live { width: 100%; height: 100%; transform: none; }
-.sg-live-w.is-thin { aspect-ratio: 16 / 9; }
-.sg-three { display: grid; gap: 1.25em; width: 100%; grid-template-columns: minmax(0, 1fr); }
 .sg-live-start { position: absolute; inset: 0; width: 100%; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 1.5em; border: 0; background: transparent; color: #272f36; font: inherit; font-weight: 600; font-size: 0.875em; cursor: pointer; }
 .sg-live-start::after { content: "Click to try it"; padding: 0.8em 1.4em; border-radius: 10em; background: #fccb30; box-shadow: 0 6px 24px #12171c40; }
 .sg-live-start { font-size: 0.875em; color: transparent; }
@@ -204,7 +210,8 @@ html:not(.is-pointer) .sg-tester-text:focus-within { box-shadow: inset 0 0 0 2px
 }
 @media screen and (max-width: 991px) {
   .sg-layout.is-below-hero { padding-top: 0; }
-  .sg-sidebar { top: 3.75em; }
+  .sg-sidebar { top: var(--nav-bottom, 3.75em); }
+  .sg-row-meta { top: calc(var(--nav-bottom, 3.75em) + 5em); }
   .sg-sidebar-link.w--current { background: #fff6da; }
   .sg-hero-title { font-size: 2.75em; }
 }

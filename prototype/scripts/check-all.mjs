@@ -3,7 +3,7 @@
 // check prints its output. Names after it run only those: pnpm check:all nav forms
 // nav and guide watch motion, so they run alone, at the end.
 import { spawn } from 'node:child_process';
-const ALONE = ['check:nav', 'check:guide', 'check:home'];
+const ALONE = ['check:nav', 'check:guide', 'check:home', 'check:solutions'];
 const ALL = ['check', 'check:style-guide', 'check:snapshot', 'check:drift', 'check:states', 'check:forms', 'check:rings', 'screens', ...ALONE];
 const want = process.argv.slice(2);
 const list = want.length ? ALL.filter((n) => want.includes(n) || want.includes(n.replace('check:', ''))) : ALL;

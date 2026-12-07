@@ -33,6 +33,13 @@
    1200px container, like S Wrapper. */
 .nav-bar { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; grid-column-gap: var(--_spacing---24); grid-row-gap: var(--_spacing---8); width: 100%; max-width: 73.9em; height: var(--_layout---nav--bar-height); margin: 0 auto; padding: 0 var(--_spacing---8) 0 var(--_spacing---24); color: var(--_colors-semantic---text--primary); pointer-events: auto; transition: max-width 400ms cubic-bezier(0.4, 0, 0.2, 1), padding 400ms cubic-bezier(0.4, 0, 0.2, 1), height 400ms cubic-bezier(0.4, 0, 0.2, 1), color 250ms ease; }
 .nav-bar.is-full { max-width: var(--_layout---container--max-width); height: 3.75em; padding: 0; }
+/* Nav Is Wide — the Nav's Width variant: the strip, the pill (1342px), the
+   full bar and the menus on the 1360 container (Container / Max Width Wide),
+   for a page whose top sections are on S Wrapper Is Wide (Home, on test). */
+.nav-strip-w.is-wide { max-width: var(--_layout---container--max-width-wide); }
+.nav-bar.is-wide { max-width: 83.875em; }
+.nav-bar.is-full.is-wide { max-width: var(--_layout---container--max-width-wide); }
+.nav-menu-body.is-wide { max-width: var(--_layout---container--max-width-wide); }
 .nav-logo { position: relative; z-index: 3; display: block; flex: none; width: 8.875em; }
 .nav-logo-image { display: block; width: 100%; height: auto; transition: opacity 250ms ease; }
 .nav-logo-image.is-dark-logo { position: absolute; top: 0; left: 0; opacity: 0; }
@@ -58,12 +65,10 @@
 .nav-burger:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
 
 /* Nav Glass — the layer behind the pill (Figma: .glass). Is Blur is Figma's
-   22px blur, Is Solid the plain fallback. liquidGL uses the same layer.
-   Is Light is the pill on a white page. Is Full takes it away at once; it
+   22px blur. Is Light is the pill on a white page. Is Full takes it away at once; it
    comes back only when the bar is a pill again (the 400ms delay). */
 .nav-glass { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; padding: 0; border: 1px solid var(--_colors---alpha--white-20); border-radius: 1.875em; background-image: linear-gradient(100deg, #ffffff29, #ffffff0d); font-size: inherit; transition: opacity 200ms ease 400ms; }
 .nav-glass.is-blur { backdrop-filter: blur(22px); }
-.nav-glass.is-solid { background-color: var(--_colors---neutral--dark-bg); }
 .nav-glass.is-light { border-color: var(--_colors---alpha--blue-20); background-color: #f4f5f7cc; background-image: none; }
 .nav-glass.is-full { opacity: 0; transition: opacity 100ms linear 0ms; }
 
@@ -149,19 +154,15 @@ html.is-nav-locked { overflow: hidden; }
   .section.nav-head, .nav-row, .nav-fill, .nav-bar, .nav-panel, .nav-menu, .nav-link-caret { transition-duration: 0.01ms; transition-delay: 0ms; }
 }
 
-/* Menu Preview — the frame around a menu on /design/menus. */
-.section.menu-page { padding-top: 13em; }
-.menu-page-head { display: flex; flex-direction: column; grid-column-gap: 0.75em; grid-row-gap: 0.75em; width: 100%; }
-.menu-preview { width: auto; margin: 0 -2.3125em; padding: 2.25em; border: 1px solid var(--_colors---neutral--border); border-radius: var(--_radius---20); background-color: #ffffff; }
-.menu-preview-head { display: flex; align-items: baseline; justify-content: space-between; grid-column-gap: 2em; grid-row-gap: 0.5em; margin-bottom: 1.25em; }
-.menu-preview-list { display: flex; flex-direction: column; grid-column-gap: 4em; grid-row-gap: 4em; width: 100%; }
-.menu-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: var(--_layout---grid--gap); grid-row-gap: var(--_layout---grid--gap); width: 100%; margin: 0; }
-.menu-step { padding: 1.5em; border-radius: var(--_radius---16); background-color: var(--_colors---neutral--surface-alt); }
-@media screen and (max-width: 991px) {
-  .menu-preview { margin: 0; }
-}
+/* Menu Preview — the frame around a menu on the design system's Menus page
+   (/design/menus), in a row of the guide. Menu Preview Screen holds the menu
+   at the navbar's width (the 1200 container), shown at 70% so it fits the
+   row with the layout it really has; from tablet down it is the menu as is. */
+.menu-preview { width: 100%; padding: 1.5em; border: 1px solid var(--_colors---neutral--border); border-radius: var(--_radius---20); background-color: #ffffff; }
+.menu-preview-screen { width: var(--_layout---container--max-width); margin: 0 auto; zoom: 0.7; }
 @media screen and (max-width: 767px) {
-  .menu-steps { grid-template-columns: minmax(0, 1fr); }
-  .menu-preview { margin: 0; padding: 1.25em; }
-  .menu-preview-head { flex-direction: column; }
+  .menu-preview { padding: 1.25em; }
+}
+@media screen and (max-width: 991px) {
+  .menu-preview-screen { width: auto; zoom: 1; }
 }

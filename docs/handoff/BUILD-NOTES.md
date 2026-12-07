@@ -38,7 +38,9 @@ Every old URL → its closest new page, from the crawl saved in discovery.
 
 ### Fix before launch
 
-- <issue> · <owner>
+- Rental page (/solutions/rental) title and meta description: approved for now (2026-12-04), confirm the final wording and keyword · project owner, client
+- Rental page stand-in copy to confirm: the four other field tabs and the feature list items (taken from the live site, shortened), AI Quoting ("TBC with Texada"), "[Link/tour TBC]", and the tours behind Take the tour · client
+- Testimonials: Figma's stock faces stand beside Dan Matthews and Curtis Nickason, and two items are placeholders. Real photos (or no photo, so the initials show) and the client's quotes · client, project owner
 
 ### Fix after launch
 

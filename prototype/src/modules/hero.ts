@@ -33,7 +33,6 @@ export function initHero() {
       t.querySelector('[data-hero-play]')?.classList.toggle('is-active', on && !wants);
     });
     const show = (i: number) => {
-      const moved = i !== now;
       now = i;
       scenes.forEach((s, k) => s.querySelectorAll('[data-hero-part]').forEach((e) => e.classList.toggle('is-active', k === i)));
       tabs.forEach((t, k) => t.classList.toggle('is-active', k === i));
@@ -43,8 +42,6 @@ export function initHero() {
       bar = fill ? fill.animate([{ transform: 'scale(0, 1)' }, { transform: 'scale(1, 1)' }], { duration: TIME, fill: 'forwards' }) : null;
       if (bar) bar.onfinish = () => show((now + 1) % scenes.length);
       play();
-      // The glass of the nav shows the hero: it has to look again.
-      if (moved) window.dispatchEvent(new CustomEvent('hero-scene'));
     };
     tabs.forEach((t, i) => t.addEventListener('click', () => {
       if (i === now) { wants = !wants; label(); play(); return; }

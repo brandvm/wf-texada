@@ -19,6 +19,7 @@
    (display contents): its photo and card lie over the whole hero, its tab
    stands in this row. Is Active is js-state. */
 .hero-scenes { display: flex; justify-content: flex-end; grid-column-gap: 0.625em; grid-row-gap: 0.625em; width: 100%; max-width: var(--_layout---container--max-width); margin: -4.8125em auto 0; pointer-events: none; }
+.hero-scenes.is-wide { max-width: var(--_layout---container--max-width-wide); } /* with the hero's S Wrapper Is Wide: the tabs end where the copy starts, 40px in */
 .hero-scene { display: contents; }
 .hero-photo { position: absolute; top: 0; left: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 800ms ease; }
 .hero-photo.is-active { opacity: 1; }
@@ -71,6 +72,497 @@
   .hero-tab-text { right: 0.375em; left: 0.5em; }
 }
 
+/* Logo Strip — the customers' logos drifting by beside the label, right
+   below the hero (Figma 726:13982), inside the container. The logos come
+   from the Customer Logos collection (Logo Strip List W is its Collection
+   List); Logo Strip Window shows them, faded at both ends by a mask (set as
+   custom properties in the Designer). On phones the label stands above
+   the logos. */
+.section.logo-strip { justify-content: center; min-height: 4.625em; padding-top: 0.84375em; padding-bottom: 0.84375em; overflow: hidden; background-color: var(--_colors---neutral--dark-bg); background-image: radial-gradient(60em 6em at 88% 100%, #12548059, #12171c00); color: var(--_colors---paper-tint--paper-64); }
+.logo-strip-inner { display: flex; align-items: center; grid-column-gap: 2.5em; grid-row-gap: 1em; width: 100%; }
+.logo-strip-label { flex: none; max-width: 13.0625em; }
+.logo-strip-window { flex: 1 1 0; min-width: 0; padding-top: 0.25em; padding-bottom: 0.25em; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-mask-image: linear-gradient(90deg, #0000, #000 4em, #000 calc(100% - 4em), #0000); mask-image: linear-gradient(90deg, #0000, #000 4em, #000 calc(100% - 4em), #0000); }
+.logo-strip-move { display: flex; align-items: center; width: max-content; opacity: 0.7; }
+.logo-strip-list-w { flex: none; }
+.logo-strip-list { display: flex; align-items: center; grid-column-gap: 4.5em; grid-row-gap: 4.5em; padding-right: 4.5em; }
+.logo-strip-item { display: flex; flex: none; align-items: center; }
+.logo-strip-logo { display: block; width: auto; max-width: none; height: 1.5em; pointer-events: none; }
+/* Logo Strip Window Is Dragging — set by logo-strip.ts while the logos are
+   dragged (js-state). */
+.logo-strip-window.is-dragging { cursor: grabbing; }
+@media screen and (max-width: 767px) {
+  .section.logo-strip { padding-top: 1.5em; padding-bottom: 1.25em; }
+  .logo-strip-inner { flex-direction: column; align-items: stretch; }
+  .logo-strip-label { max-width: none; }
+  .logo-strip-window { flex: none; }
+}
+
+/* Stat Cards — three facts, each with a moving drawing (Figma 726:14013;
+   the drawings are h1, h2 and h3 of the animated set). Each card is a
+   Stat Cards | Card component in the section's slot. The card's own text
+   sits on elements of its own, so the text classes stay as they are. On
+   tablets a card lies on its side (text left, drawing right); on phones
+   it stands. */
+.stat-cards-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: var(--_layout---grid--gap); grid-row-gap: var(--_layout---grid--gap); width: 100%; }
+.stat-card { display: flex; flex-direction: column; justify-content: space-between; grid-row-gap: 1.5em; min-height: 21.625em; padding: 1.75em 1.75em 1.6875em; overflow: hidden; border: 1px solid var(--_colors---neutral--border); border-radius: var(--_radius---12); background-color: var(--_colors-semantic---background--surface-alt); }
+.stat-card-drawing { display: flex; justify-content: center; align-items: flex-start; height: 10em; }
+.stat-card-image { display: block; width: auto; max-width: 100%; height: 100%; object-fit: contain; object-position: 50% 0%; }
+.stat-card-text { display: flex; flex-direction: column; grid-row-gap: 0.5em; color: var(--_colors-semantic---text--primary); }
+.stat-card-value { color: var(--_colors---brand--blue); }
+.stat-card-note { color: var(--_colors-semantic---text--primary); opacity: 0.72; }
+@media screen and (max-width: 991px) {
+  .stat-cards-list { grid-template-columns: minmax(0, 1fr); }
+  .stat-card { flex-direction: row-reverse; align-items: center; grid-column-gap: 2em; min-height: 0; }
+  .stat-card-drawing { flex: 1 1 0; justify-content: flex-end; align-items: center; }
+  .stat-card-text { flex: 1 1 0; }
+}
+@media screen and (max-width: 767px) {
+  .stat-card { flex-direction: column; align-items: stretch; }
+  .stat-card-drawing { flex: none; justify-content: center; }
+}
+@media screen and (max-width: 479px) {
+  .stat-card { padding: 1.25em; }
+  .stat-card-drawing { height: 9.5em; }
+}
+
+/* Challenges — the challenges beside their cards (Figma 726:14124). The
+   side (Section Head and the list) sticks while the cards go by; the one
+   whose card is in the middle of the screen opens (Challenge Entry Is
+   Active, js-state, set by challenges.ts) and its ring fills. Both lists
+   are the Challenges collection. On tablets and phones the list goes and
+   each card shows its own title and text. */
+.challenges { display: grid; grid-template-columns: 31.25em 38.75em; grid-template-rows: auto; justify-content: space-between; align-items: start; grid-column-gap: 2.5em; grid-row-gap: 3em; }
+.challenges-side { position: sticky; display: flex; flex-direction: column; grid-row-gap: 2.5em; }
+.challenge-list { display: flex; flex-direction: column; border-top: 1px solid var(--_colors---neutral--border); }
+.challenge-item { border-bottom: 1px solid var(--_colors---neutral--border); }
+.challenge-entry { display: flex; flex-direction: column; padding-top: 1.375em; padding-bottom: 1.375em; color: var(--_colors-semantic---text--primary); opacity: 0.55; transition: opacity 300ms ease; }
+.challenge-entry:hover { opacity: 0.75; }
+.challenge-entry.is-active { opacity: 1; }
+.challenge-entry-head { display: flex; align-items: center; grid-column-gap: 1em; }
+.challenge-ring { flex: none; width: 2.125em; height: 2.125em; border-radius: var(--_radius---pill); color: var(--_colors---brand--blue); }
+.challenge-entry-text { padding-top: 1em; padding-left: 3.125em; color: var(--_colors-semantic---text--secondary); }
+.challenge-cards { display: flex; flex-direction: column; grid-row-gap: 1.5em; }
+.challenge-card { border-radius: 0.625em; transition: box-shadow 400ms ease; }
+.challenge-card.is-active { box-shadow: 0 0.75em 2em #272f361f; }
+.challenge-card-media { position: relative; display: flex; justify-content: center; align-items: center; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 0.625em; background-color: var(--_colors---neutral--surface); }
+.challenge-card-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.challenge-card-drawing { position: relative; z-index: 1; width: 61%; height: auto; max-width: none; }
+.challenge-quote { position: absolute; top: 1em; right: 1em; z-index: 2; display: flex; grid-column-gap: 1em; width: 17.5625em; padding: 1em; border: 1px solid var(--_colors---neutral--field-border); border-radius: 0.625em; background-color: #ffffffcc; color: var(--_colors---brand--ink); backdrop-filter: blur(17px); }
+.challenge-quote-photo { flex: none; width: 2.75em; height: 2.75em; border-radius: var(--_radius---pill); object-fit: cover; }
+.challenge-quote-text { display: flex; flex-direction: column; justify-content: center; grid-row-gap: 0.3125em; }
+.challenge-quote-by { font-size: 0.625em; line-height: 1.4; opacity: 0.72; }
+.challenge-card-caption { display: none; }
+@media screen and (max-width: 991px) {
+  .challenges { grid-template-columns: minmax(0, 1fr); }
+  .challenges-side { position: relative; }
+  .challenge-list-w { display: none; }
+  .challenge-cards { grid-row-gap: 3em; }
+  .challenge-card.is-active { box-shadow: none; }
+  .challenge-card-media { aspect-ratio: 5 / 4; }
+  .challenge-card-caption { display: flex; flex-direction: column; grid-row-gap: 0.75em; padding-top: 1.25em; }
+}
+@media screen and (max-width: 479px) {
+  .challenge-card-media { aspect-ratio: 1 / 1; }
+  .challenge-quote { width: auto; left: 1em; }
+}
+
+/* Yard — Reservation to return, connected (Figma 737:7570, the owner's
+   recording): an equipment yard seen from above, full width, played on
+   scroll. The section sticks inside its Yard Track (three screens tall) and
+   the scroll drives it, forward and back (yard.ts): a yellow scan runs down
+   the photo as it turns dark blue (32% brightness under Figma's tint in the
+   Color blend), the headline types itself, then one unit's rental, step by
+   step: Reserved, On rent (the route draws), Returned with damage flagged,
+   Billed. Two layers of the photo's own shape (Yard Stage) hold the photo
+   and the marks, so the pins stay on their machines at any size. Without
+   the script, for reduced motion and on phones (767px and below, where
+   the track is no taller than the section), it is the finished picture. In
+   Webflow a component: Photo, Tag, Title, Title 2, the captions; the cards
+   are fixed. */
+.yard-track { position: relative; height: 300svh; }
+.section.yard { position: sticky; top: 0; justify-content: flex-start; height: clamp(40em, 100svh, 62.5em); padding-top: 9.5em; padding-bottom: 5.375em; border-radius: 1.25em; background-color: var(--_colors---neutral--dark-bg); }
+.yard-stage { position: absolute; top: 50%; left: 50%; width: max(100%, clamp(40em, 100svh, 62.5em) * 1.7768); aspect-ratio: 1672 / 941; transform: translate(-50%, -50%); }
+.yard-photo { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(32%); }
+.yard-tint { position: absolute; inset: 0; background-image: linear-gradient(180deg, #12537f99, #272f36); mix-blend-mode: color; }
+.yard-shade { position: absolute; inset: 0; background-image: linear-gradient(180deg, #12171c8c, #12171c00 30%, #12171c26 55%, #12171ceb); }
+.yard-scan { position: absolute; left: 0; right: 0; top: 0; height: 10em; background-image: linear-gradient(180deg, #fccb3000, #fccb3029 50%, #fccb3000), linear-gradient(#fccb30, #fccb30); background-position: 0 0, 0 50%; background-size: 100% 100%, 100% 2px; background-repeat: no-repeat; opacity: 0; pointer-events: none; transform: translateY(-10em); }
+.yard-route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.yard-pin { position: absolute; display: flex; justify-content: center; align-items: center; width: 1.75em; height: 1.75em; margin: -0.875em 0 0 -0.875em; border: 2px solid #ffffffd9; border-radius: var(--_radius---pill); background-color: #12171ccc; box-shadow: 0 0.25em 0.75em #00000066; }
+.yard-pin.is-a { top: 79.1%; left: 80.2%; }
+.yard-pin.is-b { top: 57.6%; left: 62.8%; }
+.yard-pin-dot { width: 0.625em; height: 0.625em; border-radius: var(--_radius---pill); background-color: #10b981; grid-area: 1 / 1; }
+.yard-pin-dot.is-ai { background-color: var(--_colors---brand--accent); }
+.yard-pin-dots { display: grid; }
+.yard-card { position: absolute; display: grid; width: max-content; white-space: nowrap; padding: 0.75em 1em 0.875em; border-radius: 0.75em; background-color: var(--_colors---brand--paper); box-shadow: 0 1em 2.5em #00000059; color: var(--_colors---brand--ink); transform: translateY(-50%); }
+.yard-card.is-a { top: 79.1%; right: calc(19.8% + 1.5em); }
+.yard-card.is-b { top: 57.6%; left: calc(62.8% + 1.5em); }
+.yard-card-state { display: flex; flex-direction: column; grid-row-gap: 0.125em; grid-area: 1 / 1; transition: opacity 400ms ease, visibility 0s; }
+.yard-card-state.is-earlier, .yard-time.is-earlier, .yard-pin-dot.is-earlier { opacity: 0; visibility: hidden; }
+.yard-card-top { display: flex; align-items: center; grid-column-gap: 0.5em; color: var(--_colors---neutral--gray); }
+.yard-badge { display: flex; align-items: center; grid-column-gap: 0.3em; padding: 0.0625em 0.5em; border-radius: var(--_radius---pill); background-color: #2eb36b1f; color: #1f8a52; }
+.yard-badge.is-ai { background-color: #fccb3033; color: #8a6608; }
+.yard-badge-dot { width: 0.375em; height: 0.375em; border-radius: var(--_radius---pill); background-color: currentColor; }
+.yard-card-line { color: var(--_colors---neutral--gray); }
+.yard-captions { position: absolute; top: 6.8125em; left: 3.625em; right: 3.625em; z-index: 2; display: flex; justify-content: space-between; grid-column-gap: 2em; color: #ffffffa6; letter-spacing: 0.08em; text-transform: uppercase; }
+.yard-times { display: grid; justify-items: end; }
+.yard-time { grid-area: 1 / 1; transition: opacity 400ms ease, visibility 0s; }
+.yard-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1.25em; max-width: 40em; }
+.yard-title { position: relative; }
+.yard-line { display: block; margin-top: 0.3em; }
+@media screen and (max-width: 991px) {
+  .section.yard { height: auto; min-height: 46em; padding-top: 9em; padding-bottom: 3em; }
+  .yard-stage { top: 10em; left: clamp(100% - max(100%, 63.96em), 50% - 0.71 * max(100%, 63.96em), 0px); width: max(100%, 63.96em); height: auto; transform: none; }
+  .yard-shade { top: 10em; bottom: auto; height: 36em; background-image: linear-gradient(180deg, #12171c, #12171c00 25%, #12171c00 70%, #12171c); }
+  .yard-captions { left: 1.5em; right: 1.5em; }
+}
+@media screen and (max-width: 767px) {
+  .yard-track { height: auto; }
+  .section.yard { position: relative; min-height: 45em; padding-top: 8em; }
+  .yard-stage { top: 15em; left: clamp(100% - max(100%, 53.3em), 50% - 0.71 * max(100%, 53.3em), 0px); width: max(100%, 53.3em); }
+  .yard-shade { top: 15em; height: 30em; }
+  .yard-captions { top: 5.5em; }
+  .yard-times { display: none; }
+  .yard-card { font-size: 0.875em; }
+}
+
+/* Solutions — the solutions as a bento of cards (Figma 726:14226). Each
+   card is a Solution Card component in the section's slot: a link with its
+   title, text and drawing. The cards wrap into rows by their Size variant,
+   as Figma lays them out at 1440: Wide (766) beside Side (414), two Thirds
+   (373) beside a Side, two Halves (590). A row is as tall as its tallest
+   card: 460 with a Wide card, 400 otherwise. Each drawing is framed to its
+   card (its file is the card's width, from the drawing's top to the card's
+   bottom), so it sits at the bottom, full width, where Figma has it.
+   Variants: Size (Third by default, Wide, Side, Half) and Dark. */
+.solutions-w { display: flex; flex-direction: column; grid-row-gap: 3.5em; }
+.solutions { display: flex; flex-wrap: wrap; grid-column-gap: var(--_layout---grid--gap); grid-row-gap: var(--_layout---grid--gap); }
+.solution-card { position: relative; display: flex; flex: 1 1 20em; flex-direction: column; grid-row-gap: 0.75em; min-height: 25em; padding: 1.75em 1.75em 0; overflow: hidden; border: 1px solid var(--_colors---neutral--border); border-radius: 0.625em; background-color: var(--_colors---neutral--surface-alt); background-image: linear-gradient(180deg, var(--_colors---neutral--surface-alt) 8%, #f9f9fb00 45%, #f9f9fb00 70%, var(--_colors---neutral--surface-alt)), radial-gradient(circle at 1px 1px, #c3c8cf 1px, #c3c8cf00 1.2px); background-size: auto, 1em 1em; color: var(--_colors-semantic---text--primary); transition: border-color 250ms ease, box-shadow 250ms ease; }
+.solution-card:hover { border-color: var(--_colors---alpha--blue-20); box-shadow: 0 0.75em 2em #272f3614; }
+.solution-card.is-wide { flex-basis: 40em; min-height: 28.75em; }
+.solution-card.is-side { flex: 0 0 25.875em; }
+.solution-card.is-half { flex-basis: 30em; }
+.solution-card.is-dark { border-color: #12171c; background-color: var(--_colors---neutral--dark-bg); background-image: radial-gradient(90% 130% at 9% 94%, #12537f59, #12537f00); color: var(--_colors---brand--paper); }
+.solution-card-head { display: flex; align-items: flex-start; grid-column-gap: 1em; }
+.solution-card-text { display: flex; flex: 1 1 0; flex-direction: column; grid-row-gap: 0.5em; }
+.solution-card-note { opacity: 0.72; }
+.solution-card:hover .arrow-tile { background-color: var(--_colors---tint--yellow-tint); }
+.solution-card-drawing { display: block; flex: none; width: calc(100% + 3.5em); max-width: none; height: auto; margin: auto -1.75em 0; }
+@media screen and (max-width: 991px) {
+  .solution-card, .solution-card.is-side, .solution-card.is-half { flex: 1 1 40%; min-height: 25em; }
+  .solution-card.is-wide { flex-basis: 100%; }
+}
+@media screen and (max-width: 767px) {
+  .solution-card, .solution-card.is-wide, .solution-card.is-side, .solution-card.is-half { flex-basis: 100%; min-height: 0; }
+}
+
+/* AI Panel — AI in Texada (Figma 726:14564): a dark panel 20px in from the
+   window's edges. Its glow and dots are one picture, ai-panel-bg.webp, drawn
+   at 2x from Figma's ellipses and dot grid; it sits at the bottom, the full
+   width, on the dark background. A centred Section Head, the Cert Badges
+   (a slot), and the AI Cards (a slot) that stick under the nav and stack as
+   the page scrolls (card-stack.ts). The cards are always white, with ink
+   text, inside the dark section. In Webflow a component: Section Head
+   props and the two slots. */
+.section.ai-panel { margin-right: 1.25em; margin-left: 1.25em; border-radius: 1.25em; overflow: clip; background-color: var(--_colors---neutral--dark-bg); background-image: url("/images/home/ai-panel-bg.webp"); background-position: 50% 100%; background-size: 100% auto; background-repeat: no-repeat; }
+.ai-panel-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 3.75em; width: 100%; }
+.ai-panel-head { display: flex; flex-direction: column; align-items: center; grid-row-gap: 2em; }
+.cert-badges { display: flex; flex-wrap: wrap; justify-content: center; grid-column-gap: 0.5em; grid-row-gap: 0.5em; }
+.cert-badge { display: flex; align-items: center; grid-column-gap: 0.5em; padding: 0.8125em 1.125em; border: 1px solid var(--_colors---alpha--white-20); border-radius: 0.25em; background-color: var(--_colors---alpha--white-10); background-image: linear-gradient(#272f3666, #272f3666); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); color: var(--_colors---brand--paper); }
+
+/* AI Card — a feature in the AI Panel's stack (Figma 726:14666): icon, title,
+   an optional stat pill (one line, Figma 867:4028), text and a button on the
+   left, a square photo with an optional drawing on it on the right. Sticky
+   from 768px up; the card behind lifts and shrinks (card-stack.ts). In
+   Webflow a component: Icon, Title, Stat (on/off), Stat Label, Text, Button
+   Label and Link, Photo, Drawing (on/off). */
+.ai-stack { display: flex; flex-direction: column; grid-row-gap: 3.75em; width: 67.375em; max-width: 100%; }
+.ai-stack-end { height: 10em; margin-top: -3.75em; }
+.ai-card { position: sticky; top: 8.5em; display: flex; justify-content: space-between; grid-column-gap: 2em; padding: 2em; border-radius: 1.25em; background-color: var(--_colors---brand--paper); box-shadow: 0 -1.25em 3.75em -0.625em #00000029; color: var(--_colors---brand--ink); transform-origin: 50% 0; }
+.ai-card-main { display: flex; flex-direction: column; align-items: flex-start; width: 27.625em; padding-left: 2.5em; }
+.ai-card-icon { display: flex; justify-content: center; align-items: center; width: 3.5em; height: 3.5em; border-radius: 0.375em; background-color: var(--_colors---tint--blue-tint); color: var(--_colors---brand--blue); }
+.ai-card-content { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 2em; margin-top: auto; padding-top: 2em; padding-bottom: 1.5em; }
+.ai-card-text { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1em; }
+.ai-card-note { opacity: 0.72; }
+.stat-pill { display: flex; align-items: center; min-height: 1.5em; padding: 0.25em 0.625em; border-radius: var(--_radius---pill); background-color: var(--_colors---neutral--surface); color: var(--_colors---brand--ink); }
+.ai-card-media { position: relative; flex: none; width: 28.125em; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 0.75em; background-color: var(--_colors---neutral--surface); }
+.ai-card-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ai-card-drawing { position: absolute; top: 32.2%; left: 3.78%; width: 51.6%; max-width: none; height: auto; }
+@media screen and (max-width: 991px) {
+  .ai-card { padding: 1.5em; grid-column-gap: 1.5em; }
+  .ai-card-main { flex: 1 1 0; width: auto; padding-left: 0; }
+  .ai-card-media { width: 45%; }
+}
+@media screen and (max-width: 767px) {
+  .section.ai-panel { margin-right: 0.75em; margin-left: 0.75em; background-size: cover; }
+  .ai-stack { grid-row-gap: 1.25em; }
+  .ai-stack-end { display: none; }
+  .ai-card { position: relative; top: 0; flex-direction: column; grid-row-gap: 1.5em; padding: 1em; }
+  .ai-card-media { width: 100%; aspect-ratio: 4 / 3; }
+  .ai-card-main { padding: 0.5em 0.5em 0; }
+  .ai-card-content { padding-top: 1.5em; padding-bottom: 0; }
+}
+
+/* Who we serve — the teams (Figma 736:7335): a CMS collection, Teams, listed
+   twice. On the left an open-and-shut list (Team): the open one is a white
+   card with its text, points, buttons and a bar of the time left; the rest
+   are rows. On the right a panel with the team's faces and a column of
+   photos (Team Photo) that slides to the open team (teams.ts); the column is
+   placed (217px down, as in Figma), so the panel is as tall as the list. The teams
+   open one after another every 8 seconds until someone picks one. Below
+   992px the panel is hidden and the open team shows its photo inside. */
+.teams-w { display: flex; flex-direction: column; grid-row-gap: 3.75em; }
+.teams { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-column-gap: 7.125em; align-items: stretch; }
+.teams-list { display: flex; flex-direction: column; grid-row-gap: 1em; overflow-anchor: none; }
+.team { position: relative; border-radius: 0.75em; transition: background-color 350ms ease, box-shadow 350ms ease; }
+.team.is-active { background-color: var(--_colors---brand--paper); box-shadow: 0 0.25em 1.5625em #7884a51a; }
+.team-tab { display: flex; align-items: center; grid-column-gap: 1em; width: 100%; padding: 0.84375em 1.5em; border-style: none; border-radius: 0.75em; background-color: transparent; color: var(--_colors---brand--ink); text-align: left; cursor: pointer; transition: padding 350ms ease; }
+.team-tab-label { opacity: 0.4; transition: opacity 250ms ease; }
+.team-icon { display: flex; flex: none; color: var(--_colors---brand--ink); opacity: 0.4; transition: opacity 250ms ease; }
+.team-tab:hover .team-tab-label, .team-tab:hover .team-icon { opacity: 0.7; }
+.team-tab:active { background-color: #272f360a; }
+.team-panel-clip { min-height: 0; overflow: hidden; }
+.team-panel-inner { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 2em; padding: 0.4375em 1.5em 2.5em; }
+.team-summary { color: var(--_colors---brand--ink); }
+.team-points { display: flex; flex-direction: column; grid-row-gap: 1em; margin-top: 0; margin-bottom: 0; padding-left: 0; list-style-type: none; }
+.team-point { display: flex; align-items: center; grid-column-gap: 1em; color: var(--_colors---brand--ink); }
+.team-check { display: flex; flex: none; color: var(--_colors---brand--blue); }
+.team-buttons { display: flex; flex-wrap: wrap; grid-column-gap: 0.5em; grid-row-gap: 0.5em; }
+.team-panel-photo { display: none; }
+.team-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 0.3125em; overflow: hidden; border-bottom-left-radius: 0.75em; border-bottom-right-radius: 0.75em; }
+.team-progress-fill { width: 100%; height: 100%; background-color: var(--_colors---brand--accent); transform: scaleX(0); transform-origin: 0 50%; }
+.teams-visual { position: relative; display: flex; flex-direction: column; align-items: center; overflow: hidden; padding: 2.125em 1.5em 0; border-radius: 0.625em; background-color: var(--_colors---neutral--surface-alt); background-image: radial-gradient(circle at 1px 1px, #c3c8cf 1px, #c3c8cf00 1.2px); background-size: 1em 1em; }
+.teams-faces { display: block; width: 16.75em; max-width: none; height: auto; }
+.teams-bar { width: 9.625em; height: 0.625em; margin-top: 0.9375em; border-radius: var(--_radius---pill); background-color: #12537f1a; }
+.team-photos { position: absolute; top: 13.5625em; left: 1.5em; right: 1.5em; }
+.team-photos-track { display: flex; flex-direction: column; grid-row-gap: 1.25em; transition: transform 650ms cubic-bezier(0.65, 0, 0.35, 1); }
+.team-photo { position: relative; display: block; overflow: hidden; aspect-ratio: 498 / 370; border-radius: 0.75em; box-shadow: 0 -1.25em 3.75em -0.625em #00000029; color: var(--_colors---brand--paper); opacity: 0.3; transition: opacity 500ms ease; }
+.team-photo.is-active { opacity: 1; }
+.team-photo.is-past { opacity: 0; }
+.team-photo-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.team-photo-shade { position: absolute; inset: 0; background-image: linear-gradient(180deg, #0000 50%, #00000059); }
+.team-photo-foot { position: absolute; left: 1.25em; right: 1.25em; bottom: 1.25em; display: flex; justify-content: space-between; align-items: center; grid-column-gap: 1em; }
+.team-photo:hover .arrow-tile { background-color: var(--_colors---tint--yellow-tint); }
+@media screen and (max-width: 991px) {
+  .teams { grid-template-columns: minmax(0, 1fr); }
+  .teams-visual { display: none; }
+  .team-panel-photo { display: block; overflow: hidden; width: 100%; max-width: 31.125em; aspect-ratio: 498 / 370; border-radius: 0.75em; }
+  .team-panel-photo-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+}
+@media screen and (max-width: 767px) {
+  .team-tab { padding-right: 1em; padding-left: 1em; }
+  .team-panel-inner { padding-right: 1em; padding-left: 1em; }
+}
+
+/* Damage Calculator — Fleet scenario (Figma 726:14863): a dark panel like
+   the AI Panel, its glow and dots one picture (calc-panel-bg.webp, centred).
+   It works (calc.ts): the yearly sum counts as the slider and the two fields
+   change. Returns a month × 12 × the share with unbilled damage × the average
+   repair. The site's Slider, with a bubble that rides the thumb, and its
+   Number fields. In Webflow a component: Section Head props, the label, the
+   button's link and the note; the starting values are the fields' own. */
+.section.calc-panel { margin: 1.25em 1.25em 0; border-radius: 1.25em; overflow: clip; background-color: var(--_colors---neutral--dark-bg); background-image: url("/images/home/calc-panel-bg.webp"); background-position: 50% 50%; background-size: cover; background-repeat: no-repeat; }
+.calc { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.calc-result { display: flex; flex-direction: column; align-items: center; grid-row-gap: 0.625em; margin-top: 4.5em; }
+.calc-label { color: var(--_colors---paper-tint--paper-64); text-align: center; }
+.calc-total-w { display: flex; align-items: baseline; grid-column-gap: 0.625em; }
+.calc-total { background-image: linear-gradient(180deg, #ffffff, #ffffff4d); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap; }
+.calc-per { color: var(--_colors---paper-tint--paper-64); }
+.calc-form { display: flex; flex-direction: column; align-items: center; grid-row-gap: 1.5em; width: 60em; max-width: 100%; margin-top: 3.5em; }
+.calc-slider { display: flex; flex-direction: column; grid-row-gap: 0.875em; width: 100%; padding-top: 2.375em; }
+.calc-bubble { position: absolute; bottom: calc(100% + 0.5em); left: 0; display: flex; grid-column-gap: 0.3em; padding: 0.4375em 0.8125em; border: 1px solid #ffffff24; border-radius: var(--_radius---pill); background-color: #ffffff0f; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--_colors---brand--paper); white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
+.calc-bubble-value { color: var(--_colors---brand--accent); }
+.calc-inputs { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; grid-column-gap: 1.25em; grid-row-gap: 0.75em; }
+.calc-input { display: flex; align-items: center; grid-column-gap: 0.625em; color: var(--_colors---paper-tint--paper-64); }
+.calc-field { flex: none; width: 5.25em; }
+.calc-field.is-wide { width: 7.25em; }
+.form-input.is-inline { height: 2.2857em; padding-left: 0.9286em; font-weight: 600; }
+.calc-dot { color: var(--_colors---paper-tint--paper-64); }
+.calc-foot { display: flex; flex-direction: column; align-items: center; grid-row-gap: 1.25em; max-width: 37.5em; margin-top: 4.5em; text-align: center; }
+.calc-note { color: var(--_colors---paper-tint--paper-64); }
+@media screen and (max-width: 767px) {
+  .section.calc-panel { margin-right: 0.75em; margin-left: 0.75em; }
+  .calc-dot { display: none; }
+  .calc-inputs { flex-direction: column; }
+}
+
+/* Resources — What's new at Texada (Figma 726:14917): on the light grey
+   section (Section Is Alt), a Section Head beside its button, and the three
+   newest Resources from the CMS: a photo card with the category and the
+   title over a dark fade at the bottom. In Webflow a component: Section Head
+   props, the button's label and link; the list is a Collection List of
+   Resources, newest first, three items. */
+.section.is-alt { background-color: var(--_colors-semantic---background--surface-alt); }
+.resources-w { display: flex; flex-direction: column; grid-row-gap: 3.5em; }
+.resources-head { display: flex; justify-content: space-between; align-items: flex-end; grid-column-gap: 2em; grid-row-gap: 1.5em; }
+.resources-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-column-gap: 0.75em; grid-row-gap: 0.75em; }
+.resource-card { position: relative; display: block; overflow: hidden; height: 30.5em; border-radius: 1em; background-color: var(--_colors---neutral--surface); color: var(--_colors---brand--paper); }
+.resource-card-img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms cubic-bezier(0.2, 0, 0, 1); }
+.resource-card:hover .resource-card-img { transform: scale(1.04); }
+.resource-card-shade { position: absolute; inset: 0; border: 1px solid #ffffff3d; border-radius: 1em; background-image: linear-gradient(180deg, #272f3600 45%, #272f36b3 75%, #272f36f2); background-repeat: no-repeat; }
+.resource-card-foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 0.75em; padding: 1.5em; }
+.tag.is-light { border-color: #272f361a; background-color: var(--_colors---tint--blue-tint); color: var(--_colors---brand--blue); }
+@media screen and (max-width: 991px) {
+  .resources-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media screen and (max-width: 767px) {
+  .resources-head { flex-direction: column; align-items: flex-start; }
+  .resources-list { grid-template-columns: minmax(0, 1fr); }
+  .resource-card { height: 26em; }
+}
+
+/* Industries — Software for equipment rental companies and dealers (Figma 726:14957, copy 867:4408): a dark
+   panel with the AI Panel's glow (the same picture, from the top), and
+   Industry Cards side by side (four on Home): one open, 687px wide at 1440,
+   with its quote, title, brand chips, text and button; the others share the
+   rest, a photo and a + (Industry Open: the whole card is the button, the +
+   is its mark) that opens them (industries.ts). Below 768px all are
+   open, one under the other. In
+   Webflow a component: Section Head props and a slot of Industry Cards;
+   each card: Photo, Quote (on/off: photo, words, name), Title, Brands (a
+   slot of Chips, on/off), Text, Button label and link. Chip is the
+   starter's class, changed: Body XS text (Figma: 13px Medium) set on the
+   class itself, so its label needs no text class of its own, and the
+   theme's secondary-button colours, so it reads on light and dark sections. */
+.section.industries-panel { margin-right: 1.25em; margin-left: 1.25em; border-radius: 1.25em; overflow: clip; background-color: var(--_colors---neutral--dark-bg); background-image: url("/images/home/ai-panel-bg.webp"); background-position: 50% 0%; background-size: 100% auto; background-repeat: no-repeat; }
+.industries-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 4em; width: 100%; }
+.industries { display: flex; grid-column-gap: 0.75em; width: 72.5em; max-width: 100%; height: 36.75em; }
+.industry-card { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 0.75em; background-color: var(--_colors---brand--ink); color: var(--_colors---brand--paper); transition: flex-basis 650ms cubic-bezier(0.65, 0, 0.35, 1), flex-grow 650ms cubic-bezier(0.65, 0, 0.35, 1); }
+.industry-card.is-open { flex: 0 1 42.9375em; }
+.industry-card-img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.industry-card-shade { position: absolute; inset: 0; background-image: linear-gradient(180deg, #12171c33, #12171c00 30%, #12171c26 55%, #12171cd9); }
+.industry-card-body { position: absolute; left: 1.5em; right: 1.5em; bottom: 1.5em; display: flex; justify-content: space-between; align-items: flex-end; grid-column-gap: 1.5em; grid-row-gap: 1.5em; }
+.industry-card-text { display: flex; flex: none; flex-direction: column; grid-row-gap: 1em; width: 22.625em; }
+.industry-card-blurb { color: #ffffffe0; }
+.industry-chips { display: flex; flex-wrap: wrap; grid-column-gap: 0.5em; grid-row-gap: 0.5em; margin-top: 0.25em; margin-bottom: 0.25em; }
+.chip { --_typography-styles---family: var(--_typography-role---family--body-extra-small); --_typography-styles---size: var(--_typography-role---size--body-extra-small); --_typography-styles---weight: var(--_typography-role---weight--body-extra-small); --_typography-styles---line-height: var(--_typography-role---line-height--body-extra-small); --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--body-extra-small); display: flex; align-items: center; padding: 0.275em 0.923em; border: 1px solid var(--_colors-semantic---button--secondary-border); border-radius: 0.3125em; background-color: var(--_colors-semantic---button--secondary-background); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--_colors-semantic---text--primary); white-space: nowrap; }
+.industry-quote { position: absolute; top: 1.5em; left: 1.5em; display: flex; align-items: center; grid-column-gap: 1em; width: 17.5625em; padding: 1.0625em; border-radius: 0.5em; background-color: #ffffffe6; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--_colors---brand--ink); }
+.industry-quote-photo { flex: none; width: 2.75em; height: 2.75em; overflow: hidden; border-radius: var(--_radius---pill); background-color: var(--_colors---neutral--surface); }
+.industry-quote-photo-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.industry-quote-text { display: flex; flex-direction: column; grid-row-gap: 0.3em; }
+.industry-quote-name { color: var(--_colors---neutral--gray); }
+.industry-open { position: absolute; inset: 0; display: flex; justify-content: flex-end; align-items: flex-end; padding: 1.5em; border-style: none; border-radius: 0.75em; background-color: #ffffff00; color: var(--_colors---brand--paper); cursor: pointer; transition: background-color 200ms ease, opacity 250ms ease; }
+.industry-open:hover { background-color: #ffffff14; }
+.industry-open:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: -3px; }
+.industry-open-mark { display: flex; justify-content: center; align-items: center; width: 2.5em; height: 2.5em; border: 1px solid #ffffff66; border-radius: var(--_radius---pill); background-color: #ffffff1f; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background-color 200ms ease, transform 200ms ease; }
+.industry-open:hover .industry-open-mark { background-color: #ffffff40; }
+.industry-open:active .industry-open-mark { transform: scale(0.92); }
+@media screen and (max-width: 991px) {
+  .industry-card { flex: 0 0 5em; }
+  .industry-card.is-open { flex: 1 1 0; }
+  .industry-card-body { flex-direction: column; align-items: flex-start; }
+}
+@media screen and (max-width: 767px) {
+  .section.industries-panel { margin-right: 0.75em; margin-left: 0.75em; }
+  .industries { flex-direction: column; grid-row-gap: 0.75em; height: auto; }
+  .industry-card, .industry-card.is-open { flex: none; min-height: 32em; }
+  .industry-card-text { width: auto; }
+  .industry-open { display: none; }
+}
+
+/* Support — How we support you (Figma 726:15024): on the left a Section Head
+   and the Support Items (a slot: icon, title, line); on the right a photo
+   panel with the Talk to an expert form on a white card. The form is a
+   Webflow Form Block with the site's fields and chips; in the prototype
+   form-send.ts stands in for its sending. In Webflow a component: Section
+   Head props, the items' slot, the panel's photo, the form's title, line,
+   button label and phone. */
+.support { display: grid; grid-template-columns: 24.375em 46.25em; justify-content: space-between; width: 100%; align-items: center; grid-column-gap: 3em; grid-row-gap: 3em; }
+.support-copy { display: flex; flex-direction: column; grid-row-gap: 2em; }
+.support-list { display: flex; flex-direction: column; border-bottom: 1px solid #272f361f; }
+.support-item { display: flex; align-items: center; grid-column-gap: 1em; padding-top: 1.625em; padding-bottom: 1.625em; border-top: 1px solid #272f361f; }
+.support-icon { display: flex; flex: none; justify-content: center; align-items: center; width: 2.5em; height: 2.5em; border: 1px solid var(--_colors---neutral--border); border-radius: 0.375em; background-color: var(--_colors---tint--blue-tint); color: var(--_colors---brand--blue); }
+.support-item-text { display: flex; flex-direction: column; grid-row-gap: 0.125em; color: var(--_colors---brand--ink); }
+.support-item-line { color: var(--_colors---neutral--gray); }
+.support-panel { display: flex; justify-content: center; align-items: center; min-height: 51.25em; padding: 5.625em 7.5em; overflow: hidden; border-radius: 1.25em; background-color: var(--_colors---brand--ink); background-image: url("/images/home/support-panel.webp"); background-position: 50% 50%; background-size: cover; }
+.support-form { display: flex; flex-direction: column; grid-row-gap: 1.125em; width: 100%; max-width: 31.25em; padding: 2.25em; border-radius: 1.25em; background-color: var(--_colors---brand--paper); box-shadow: 0 1em 2.5em #272f3614; color: var(--_colors---brand--ink); }
+.support-form-head { display: flex; flex-direction: column; grid-row-gap: 0.375em; }
+.support-form-line, .support-form-call { color: var(--_colors---neutral--gray); }
+.support-call-link { color: var(--_colors---brand--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+.support-call-link:hover { color: var(--_colors---brand--blue); }
+.support-done { display: none; flex-direction: column; align-items: flex-start; grid-row-gap: 0.75em; outline: none; }
+@media screen and (max-width: 991px) {
+  .support { grid-template-columns: minmax(0, 1fr); }
+  .support-panel { min-height: 0; padding: 3em 1.5em; }
+}
+@media screen and (max-width: 767px) {
+  .support-panel { padding: 1em; }
+  .support-form { padding: 1.5em; }
+}
+
+/* Integrations — Connect Texada to the tools you already use (Figma
+   726:15116): a dark panel, its glow and dots one picture (hub-panel-bg.webp,
+   from the bottom), a centred Section Head with two buttons, and the hub
+   drawing (h19-hub.svg, animated). In Webflow a component: Section Head
+   props, the buttons' labels and links, the drawing. */
+.section.hub-panel { margin-right: 1.25em; margin-left: 1.25em; border-radius: 1.25em; overflow: clip; background-color: var(--_colors---neutral--dark-bg); background-image: url("/images/home/hub-panel-bg.webp"); background-position: 50% 100%; background-size: 100% auto; background-repeat: no-repeat; }
+.hub-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 6.375em; width: 100%; }
+.hub-head { display: flex; flex-direction: column; align-items: center; grid-row-gap: 1.5em; }
+.hub-buttons { display: flex; flex-wrap: wrap; justify-content: center; grid-column-gap: 0.75em; grid-row-gap: 0.75em; }
+.hub-drawing { display: block; width: 65.375em; max-width: 100%; height: auto; }
+@media screen and (max-width: 767px) {
+  .section.hub-panel { margin-right: 0.75em; margin-left: 0.75em; background-size: cover; }
+  .hub-w { grid-row-gap: 3em; }
+}
+
+/* Testimonials (Figma 726:15182): a photo card with the people's photos in a
+   pill at the top and their quote at the bottom. A CMS collection
+   (Testimonials) listed three times: the card's photo (Background, under
+   one shade, fading with its quote), the people's photos and the quotes
+   (Figma 867:4632). The card is a dark Section (Section Is Dark
+   Quotes), so its words and button take the dark theme on a white page.
+   The photos are buttons; the ring round the
+   open one fills with the time, and the quotes turn (quotes.ts). A person
+   with no photo shows their initials. In Webflow a component: the button's
+   label; the three lists are Collection Lists of Testimonials. */
+.section.quotes { justify-content: space-between; width: 100%; min-height: 42.625em; padding: 2.5em; border-radius: 1.25em; background-color: var(--_colors---brand--ink); }
+.quotes-bgs { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.quotes-bgs-list { position: relative; width: 100%; height: 100%; }
+.quotes-bg-item { position: absolute; inset: 0; opacity: 0; transition: opacity 600ms ease; }
+.quotes-bg-item.is-active { opacity: 1; }
+.quotes-bg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.quotes-shade { position: absolute; inset: 0; border-radius: inherit; background-image: radial-gradient(ellipse 75% 125% at 23% 81%, #272f36e6, #272f3600); pointer-events: none; }
+.quotes-picks { position: relative; display: inline-flex; vertical-align: top; grid-column-gap: 0.25em; padding: 0.4375em; border: 1px solid var(--_colors---alpha--white-20); border-radius: var(--_radius---pill); background-color: var(--_colors---alpha--white-10); -webkit-backdrop-filter: blur(27px); backdrop-filter: blur(27px); }
+.quote-pick { position: relative; display: flex; justify-content: center; align-items: center; width: 3em; height: 3em; padding: 0; border-style: none; border-radius: var(--_radius---pill); background-color: transparent; cursor: pointer; }
+.quote-pick-photo { display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; overflow: hidden; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--blue); color: var(--_colors---brand--paper); transition: transform 200ms ease; }
+.quote-pick:hover .quote-pick-photo { transform: scale(0.94); }
+.quote-pick:active { transform: scale(0.9); }
+.quote-pick-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.quote-pick-ring { position: absolute; inset: -0.1875em; border-radius: var(--_radius---pill); color: var(--_colors---brand--accent); pointer-events: none; }
+.quotes-list { position: relative; display: grid; align-items: end; }
+.quote-item { grid-area: 1 / 1; opacity: 0; transition: opacity 500ms ease; }
+.quote-item.is-active { opacity: 1; }
+.quote { display: flex; justify-content: space-between; align-items: flex-end; grid-column-gap: 2em; grid-row-gap: 2em; margin: 0; }
+.quote-body { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 2em; max-width: 40.8125em; }
+.quote-mark { display: block; width: 6.1875em; height: auto; }
+.quote-text { margin: 0; }
+.quote-who { display: flex; flex-direction: column; grid-row-gap: 0.125em; }
+.quote-where { color: #ffffffb3; }
+@media screen and (max-width: 767px) {
+  .section.quotes { min-height: 40em; padding: 1.25em; }
+  .quotes-shade { background-image: linear-gradient(180deg, #272f3626 20%, #272f36d9 75%); }
+  .quote { flex-direction: column; align-items: flex-start; }
+  .quote-mark { width: 4em; }
+}
+
+/* CTA — Book a demo or speak with an expert (Figma 726:15274): a dark card
+   24px in from the window's edges, its glow and dots one picture
+   (cta-bg.webp), a centred Section Head, two buttons and the phone. It is a
+   Section Is Dark inside a white section, so it takes the dark theme. In
+   Webflow a component: Section Head props, the buttons' labels and links,
+   the phone. */
+.cta-w { padding: 1.5em 1.5em 0; }
+.section.cta { justify-content: center; align-items: center; min-height: 30em; padding: 4.5em 2.5em; border: 1px solid var(--_colors---alpha--white-20); border-radius: 1.25em; background-color: var(--_colors---neutral--dark-bg); background-image: url("/images/home/cta-bg.webp"); background-position: 50% 100%; background-size: cover; }
+.cta-body { display: flex; flex-direction: column; align-items: center; grid-row-gap: 1.5em; }
+.cta-buttons { display: flex; flex-wrap: wrap; justify-content: center; grid-column-gap: 1em; grid-row-gap: 0.75em; }
+.cta-call { display: flex; align-items: center; grid-column-gap: 0.5em; color: var(--_colors---paper-tint--paper-64); }
+.cta-call-link { display: flex; align-items: center; grid-column-gap: 0.3125em; color: var(--_colors---brand--paper); }
+.cta-call-link:hover { color: var(--_colors---brand--accent); }
+.cta-call-icon { display: flex; color: var(--_colors---brand--accent); }
+@media screen and (max-width: 767px) {
+  .cta-w { padding: 0.75em 0.75em 0; }
+  .section.cta { padding: 3.5em 1.25em; }
+}
+
 /* G | Footer W Is Top Space — the footer's variant with room above its card,
    as much as beside it. Base has none: the section above ends with its own
    space, or is meant to touch. In Webflow a variant of the Footer component. */
@@ -85,7 +577,7 @@
 .footer-glow { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 0; padding: 0; background-image: radial-gradient(58% 104% at 50% 128%, #12537f8c 0%, #12537f59 35%, #12537f1f 72%, #12537f00 100%); font-size: inherit; pointer-events: none; }
 .s-wrapper.footer-w { grid-column-gap: 4.25em; grid-row-gap: 4.25em; }
 .footer-top { display: flex; align-items: flex-start; justify-content: space-between; grid-column-gap: 2em; grid-row-gap: 2em; width: 100%; }
-.footer-brand { display: flex; flex-direction: column; align-items: flex-start; grid-column-gap: 1em; grid-row-gap: 1em; max-width: 18.75em; }
+.footer-brand { display: flex; flex-direction: column; align-items: flex-start; grid-column-gap: 1em; grid-row-gap: 1em; max-width: 28.5625em; }
 .footer-logo { display: block; width: 11em; }
 .footer-logo-image { display: block; width: 100%; height: auto; }
 .footer-muted { color: var(--_colors---paper-tint--paper-64); }
@@ -103,7 +595,8 @@
 .footer-link:active { color: var(--_colors---paper-tint--paper-64); }
 .footer-link:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 3px; border-radius: var(--_radius---2); }
 .footer-link-icon { display: flex; font-size: 0.75em; }
-.footer-base { width: 100%; padding-top: 1em; border-top: 1px solid var(--_colors---alpha--white-10); }
+.footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; grid-column-gap: 1.5em; grid-row-gap: 0.5em; width: 100%; padding-top: 1em; border-top: 1px solid var(--_colors---alpha--white-10); }
+.footer-legal { display: flex; flex-wrap: wrap; align-items: center; grid-column-gap: 0.5em; grid-row-gap: 0.25em; }
 @media screen and (max-width: 991px) {
   .section.footer-card { padding-top: 3.5em; }
   .footer-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; }
@@ -114,3 +607,67 @@
   .footer-top { flex-direction: column; }
   .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* repo-css: js-state — each logo's height: logo-strip.ts sets --logo-k from
+   the logo's shape and its Size field */
+[data-logo] img { height: calc(2.49em * var(--logo-k, 0.6)); }
+
+/* repo-css: js-state — challenges.ts: the side sticks in the middle of the
+   space below the nav (--nav-bottom) when it has room, 2.5em under the nav
+   when not (--sticky-h, its height); an open entry shows its text by height; the ring fills
+   with --challenge-progress, in the ring's own colour */
+@media screen and (min-width: 992px) { [data-challenges-side] { top: calc(var(--nav-bottom, 7.8125em) + max(2.5em, (100vh - var(--nav-bottom, 7.8125em) - var(--sticky-h, 100vh)) / 2)); } }
+[data-challenge-more] { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 450ms cubic-bezier(0.4, 0, 0.2, 1); }
+[data-challenge-text] { min-height: 0; overflow: hidden; }
+.is-active > [data-challenge-more] { grid-template-rows: 1fr; }
+/* repo-css: designer-cant — a conic ring with a mask */
+[data-challenge-ring] { background: conic-gradient(currentColor calc(var(--challenge-progress, 0) * 1turn), color-mix(in srgb, currentColor 16%, transparent) 0); -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 3px), #000 calc(100% - 2.5px)); mask: radial-gradient(farthest-side, #0000 calc(100% - 3px), #000 calc(100% - 2.5px)); }
+
+/* repo-css: js-state — AI Cards stick so the whole stack (a card and the
+   2.725em each card behind it lifts, --stack-lift from card-stack.ts) sits
+   in the middle of the space below the nav
+   (--nav-bottom, nav.ts) when they have room, 1.5em under it when not, and
+   always high enough to be seen whole (--sticky-h, the tallest card, from
+   card-stack.ts). */
+@media screen and (min-width: 768px) { [data-stack-card] { top: min(calc(var(--nav-bottom, 7.8125em) + max(var(--stack-lift, 2.725em) + 1.5em, var(--stack-lift, 2.725em) + (100vh - var(--nav-bottom, 7.8125em) - var(--stack-lift, 2.725em) - var(--sticky-h, 100vh)) / 2)), calc(100vh - var(--sticky-h, 0px) - 1em)); } }
+
+/* repo-css: js-state — teams.ts opens a Team: its row gets the card's top
+   space, its icon and name show in full, its panel opens by height and can
+   be reached only while open */
+.team.is-active > .team-tab { padding-top: 1.78125em; }
+.team.is-active .team-tab-label, .team.is-active .team-icon { opacity: 1; }
+[data-team-panel] { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 450ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 450ms; }
+.is-active > [data-team-panel] { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+
+/* repo-css: js-state — industries.ts opens an Industry Card: its words show
+   once it has opened, the + of the open card goes; below 768px every card
+   shows its words */
+@media screen and (min-width: 768px) {
+  [data-industry] .industry-card-body, [data-industry] .industry-quote { opacity: 0; visibility: hidden; transition: opacity 200ms ease, visibility 0s 200ms; }
+  [data-industry].is-open .industry-card-body, [data-industry].is-open .industry-quote { opacity: 1; visibility: visible; transition: opacity 400ms ease 400ms, visibility 0s 0s; }
+  [data-industry].is-open [data-industry-open] { opacity: 0; visibility: hidden; }
+}
+
+/* repo-css: designer-cant — quotes.ts: the ring round the open quote's photo
+   fills with the time (--quote-progress), a conic ring cut by a mask */
+[data-quote-pick].is-active .quote-pick-ring { background: conic-gradient(currentColor calc(var(--quote-progress, 0) * 1turn), #0000 0); -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 2px), #000 calc(100% - 1.5px)); mask: radial-gradient(farthest-side, #0000 calc(100% - 2px), #000 calc(100% - 1.5px)); }
+
+/* repo-css: js-state — yard.ts plays the yard on scroll (data-yard
+   "playing"): it writes how far the scan, the tint, the labels and the route
+   have come, and the sticky top (--yard-top); each step's parts show only
+   on their steps (Is On); the headline's letters show as they are typed */
+[data-yard] { top: var(--yard-top, 0px); }
+[data-yard="playing"] .yard-photo { filter: brightness(calc(100% - 68% * var(--yard-tint, 1))); }
+[data-yard="playing"] .yard-tint { opacity: var(--yard-tint, 1); }
+[data-yard="playing"] .yard-scan { opacity: var(--yard-scan-o, 0); transform: translateY(var(--yard-scan-y, -10em)); }
+[data-yard="playing"] .yard-captions, [data-yard="playing"] .yard-copy .tag { opacity: var(--yard-label, 1); }
+[data-yard="playing"] .yard-char:not(.is-on) { opacity: 0; }
+[data-yard="playing"] [data-yard-step] { opacity: 0; visibility: hidden; transition: opacity 450ms ease, visibility 0s 450ms; }
+[data-yard="playing"] [data-yard-step].is-on { opacity: 1; visibility: visible; transition: opacity 450ms ease, visibility 0s; }
+[data-yard="playing"] .yard-route-draw { stroke-dashoffset: calc(1 - var(--yard-route, 1)); }
+.yard-char { transition: opacity 120ms ease; }
+.yard-cursor { position: absolute; width: 0.08em; height: 1em; margin-left: 0.06em; background-color: var(--_colors---brand--accent); opacity: 0; pointer-events: none; }
+.yard-cursor.is-on { opacity: 1; }
+/* repo-css: designer-cant — with reduced motion the yard does not stick: the
+   track is as tall as the finished picture */
+@media (prefers-reduced-motion: reduce) { .yard-track { height: auto; } .section.yard { position: relative; } }

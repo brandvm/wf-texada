@@ -52,7 +52,7 @@ collected from client repos into those files.
 - Symptom: frost above 2 shows grain, and white text on the clear glass is hard to read.
 - Cause: the frost is a noise blur, and the glass adds no darkening of its own.
 - Fix: `src/modules/nav-glass.ts`: an absolute layer behind the content, frost 2, resolution 2, a 35% dark tint. Snapshot the hero only (a long page is over the texture limit), load it after idle, and keep the CSS blur for touch, reduced motion, save-data, under 4 cores and Safari (its notes call panes wider than half the window unstable there). 47 KB gzipped, its own file. Measured on one Mac (M3 Pro, Chrome): 60 frames a second, no slow frames, about 2% of a core when idle.
-- Status: open (not tested in Safari, Firefox, Windows, or over video)
+- Status: removed 2026-12-04 (the owner took liquidGL out; the pill keeps the CSS blur)
 - Found by: claude
 
 ### 2026-12-03 · A dataset marker on html matched the module's own selector
@@ -61,7 +61,7 @@ collected from client repos into those files.
 - Symptom: after start, `querySelector('[data-nav-glass]')` returned `<html>`.
 - Cause: `document.documentElement.dataset.navGlass = …` writes `data-nav-glass` on html.
 - Fix: the marker is `data-glass-ready`.
-- Status: fixed
+- Status: fixed; the module was removed with liquidGL on 2026-12-04
 - Found by: claude
 
 ### 2026-12-03 · liquidGL's canvas stays when its layer fades
@@ -70,7 +70,7 @@ collected from client repos into those files.
 - Symptom: scrolling up and down fast showed the glass behind the white bar; 7 to 8 slow frames where the bar changes shape.
 - Cause: the library draws on its own canvas, as big as the window. Fading or restyling the target element does not touch it.
 - Fix: `nav-glass.ts`: canvas and layer to opacity 0 in 100ms, then `display: none` (no box, so the library skips the frame), back after the pill has settled, `lens.destroy()` after 4 s. Freed roughly 100 MB of graphics memory (one Mac, noisy); made again without a long task. Test in `check-nav.mjs`.
-- Status: fixed
+- Status: fixed, then removed with liquidGL on 2026-12-04
 - Found by: human
 
 ### 2026-12-03 · Lenis: use its own frame loop, and wait for rest in tests
@@ -190,11 +190,138 @@ collected from client repos into those files.
 - Status: fixed
 - Found by: human
 
+### 2026-12-04 · Sticky parts under a nav that changes height
+- Area: css
+- Scope: template-candidate
+- Symptom: scrolling back up, the nav's strip slid back in and covered the style guide's sidebar and the rows' names; a section link left its heading about 110px under the nav.
+- Cause: sticky `top` and `scroll-margin-top` were fixed numbers, but this nav ends at 125px (pill under the strip), 60px (bar, strip hidden) or 107px (bar, strip shown), and moves between them in 350 to 400ms. A later theme rule also set the rows' `top` again.
+- Fix: `nav.ts` writes where the nav ends as `--nav-bottom` on html, every frame while it moves; sticky tops read it (`calc(var(--nav-bottom) + 1.5em)`). A jump aims again on every frame (Lenis `scrollTo` with `lerp`), so the nav's change on the way is absorbed; a fixed target plus a correction afterwards showed as a 47 to 65px snap at the end. On tablets and phones the strip of links sticks under the nav too: land under whichever ends lower. A test that reads positions in `requestAnimationFrame` can run before the nav's own frame and see a lag that never paints: read after the paint (`requestAnimationFrame(() => setTimeout(read))`). The sidebar's max-height must not read it: on a short page the sidebar sets the page's height, and the page grew under a click. `check-guide.mjs` watches every frame while scrolling down and back up.
+- Status: fixed
+- Found by: human
+
+### 2026-12-04 · Logos that exist only as small PNGs
+- Area: designer
+- Scope: template-candidate
+- Symptom: the customer logos in Figma (and on the live site) were 300 × 75 PNGs; the rules want SVG for logos.
+- Cause: the design was made from pictures, not the companies' vector files.
+- Fix: trace the alpha: crop to the ink, enlarge six times with a smooth filter, outline at half coverage with marching squares (crossings interpolated), simplify (Douglas-Peucker), even-odd fill. A part drawn partly see-through (one alpha value over more than 5% of the ink) becomes a second layer at that opacity. Render each SVG back and compare: 97 to 100% overlap here. Ask the client for the real files anyway.
+- Status: worked around (`prototype/scripts/trace-logo.py`; the logos in `prototype/public/images/logos/`)
+- Found by: human
+
+### 2026-12-04 · Optically even logos
+- Area: css
+- Scope: template-candidate
+- Symptom: logos in boxes of one size look uneven: a round badge tiny, filled boxes heavy.
+- Cause: equal height or equal box ignores shape and ink.
+- Fix: height ∝ (width ÷ height)^−0.4, set by a script from the image's own size, so a new CMS logo needs nothing; ink is a Size option (Smaller 0.94, Normal 1, Larger 1.1). −0.5 (equal area) made compact logos too tall.
+- Status: fixed
+- Found by: human
+
 ### 2026-12-04 · A launcher's pnpm can differ from the project's
 - Area: ci
 - Scope: template-candidate
 - Symptom: a server started by the app's launcher stopped at once: ERR_PNPM_BAD_PM_VERSION (pnpm 12.6.0, project 11.25.0).
 - Cause: Corepack in the launcher's environment brings another pnpm, and pnpm refuses to run another project's version.
 - Fix: launch configs and the scripts they start call node directly (`build.mjs`, `astro/bin/astro.mjs`, `vite/bin/vite.js`), not pnpm.
+- Status: fixed
+- Found by: claude
+
+### 2026-12-04 · A block in S Wrapper takes its content's width
+- Area: css
+- Scope: template-candidate
+- Symptom: four sections came out narrower than the container (the testimonial card 1045 of 1200) or wider than a phone (the calculator, the AI stack off centre).
+- Cause: S Wrapper is a flex row, so a child is as wide as its content: a fixed or nowrap part inside sets it.
+- Fix: the section's wrapper class has `width: 100%`. Check every child of S Wrapper at 1440 and 390.
+- Status: fixed
+- Found by: claude
+
+### 2026-12-04 · A sticky card ends flush with its stack
+- Area: css
+- Scope: template-candidate
+- Symptom: the last AI Card touched the panel's bottom edge as the stack left.
+- Cause: a sticky element stays inside its parent's content box, so a spacer added inside the stack (to hold the stacked cards a while) is where the card ends.
+- Fix: keep the section's own padding below the stack; the spacer only adds the hold.
+- Status: fixed
+- Found by: human
+
+### 2026-12-04 · Scroll anchoring inside a list that opens and shuts by itself
+- Area: css
+- Scope: template-candidate
+- Symptom: the style guide check saw the page move 6 to 8px after a click below Who we serve.
+- Cause: Chrome keeps a visible node in place when content above it changes; with the anchor inside the teams list, a team opening and another shutting moved the page while its height stayed the same. On the site, autoplay would do it under a reader.
+- Fix: `overflow-anchor: none` on the list (a custom property in Webflow); the list keeps its tallest height, so nothing below moves.
+- Status: fixed
+- Found by: claude
+
+### 2026-12-04 · A link or button with role="listitem" loses its role
+- Area: designer
+- Scope: template-candidate
+- Symptom: axe: aria-pressed not allowed on the testimonial photos.
+- Cause: the collection item's `role="listitem"` was on the button (and on links in two lists), which replaces button and link.
+- Fix: as in Webflow, the Collection Item is a div with the role; the link or button sits inside it. A stacked item (the quotes) carries the hook, the fade and `inert`, so an empty item on top cannot take the click.
+- Status: fixed
+- Found by: claude
+
+### 2026-12-04 · A class's display wins over the hidden attribute
+- Area: css
+- Scope: template-candidate
+- Symptom: the form's thank-you showed before sending.
+- Cause: `hidden` is only the browser's `display: none`; any class that sets display overrides it.
+- Fix: hidden parts are `display: none` in their class (as Webflow's own success message) and the script shows them.
+- Status: fixed
+- Found by: claude
+
+### 2026-12-04 · An SVG image's animation starts when it loads, not when it is seen
+- Area: js
+- Scope: template-candidate
+- Symptom: a play-once intro in an animated SVG (the Integrations hub) would finish before the visitor reached it: lazy images load well ahead of the screen.
+- Cause: the CSS animations in an SVG used as an `<img>` run from its load; the page cannot pause or start them.
+- Fix: `play-in-view.ts`: the image waits at opacity 0 and is replaced by a clone once a third of it is in view; a clone (or a new address) restarts it, with no new download. Left alone when already on screen at load or with reduced motion.
+- Status: fixed
+- Found by: claude
+
+### 2026-12-04 · Building the Pages site alone drops the prototype from the network copy
+- Area: ci
+- Scope: project
+- Symptom: the prototype was gone from the network address (404) while the list of pages still worked.
+- Cause: `node scripts/pages-site.mjs` rebuilds `_site/` from the built site only; the prototype goes in through `serve-pages.mjs`'s full build (build.mjs, Astro, the prototype's `build-pages.mjs`, then pages-site). Run for a test, it replaced the folder the network server serves.
+- Fix: rebuild only by restarting the "pages" server (it runs the four steps); to test the drawings, restart it rather than running pages-site alone.
+- Status: fixed (server restarted)
+- Found by: human
+
+
+### 2026-12-04 · A gradient under a border repeats into it
+- Area: css
+- Scope: template-candidate
+- Symptom: a thin dark line along the top of the resource cards.
+- Cause: a background gradient is sized to the padding box but painted under the border too, repeated; the 1px top border showed the gradient's last, near-black row through its 24% white.
+- Fix: `background-repeat: no-repeat` on a box with a border and a gradient that changes from one edge to the other (or the border elsewhere).
+- Status: fixed
+- Found by: human
+
+### 2026-12-04 · A centred sticky stack has to count every card behind
+- Area: css
+- Scope: template-candidate
+- Symptom: with four AI Cards instead of two, the finished stack sat high: 54px under the nav, 141px above the screen's bottom.
+- Cause: the sticky `top` that centres the stack allowed for one lifted card (2.725em), but each card behind lifts once per card in front.
+- Fix: `card-stack.ts` writes `--stack-lift` (the lift × cards behind, 0 for reduced motion); the `top` formula reads it. Four cards land 98px from the nav and 98px from the bottom at 1440 × 900.
+- Status: fixed
+- Found by: claude
+
+### 2026-12-04 · Playwright's reduced motion does not reach SVG images
+- Area: js
+- Scope: template-candidate
+- Symptom: a full-page screenshot with `reducedMotion: 'reduce'` showed the animated drawings empty or half drawn (no accounts, "$0.00" on the quote).
+- Cause: an SVG used as an `<img>` is a document of its own; the page's emulated `prefers-reduced-motion` does not reach its own media query, so its CSS animations ran from load and were caught a second in.
+- Fix: none needed on the site (a real reduced-motion setting reaches it). For screenshots of the finished drawings, use the library's still copies or wait a full loop.
+- Status: noted
+- Found by: claude
+
+### 2026-12-04 · The style guide's merged copy skipped pages in sub-folders
+- Area: ci
+- Scope: template-candidate
+- Symptom: none shipped; `/solutions/rental/index.html` would have been left out of the style guide's specimens and class check.
+- Cause: `proposed.mjs` copied only top-level `.html` files and folders with an `index.html` directly inside.
+- Fix: it copies every folder that holds a page at any depth.
 - Status: fixed
 - Found by: claude

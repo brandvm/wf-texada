@@ -2,6 +2,9 @@
 //   - Top of the page: a pill, 20px below the strip. After half a screen it
 //     becomes a full-width white bar with its content in the container.
 //   - The strip hides when scrolling down and comes back when scrolling up.
+//   - Where the nav ends on screen is --nav-bottom on <html> (px), kept in
+//     step frame by frame while the strip slides or the bar widens: what
+//     sticks under the nav, or lands under it after a jump, reads it.
 //   - A menu opens in two steps from the pill: full width first, then the
 //     menu. It closes in two steps too: the menu, then back to a pill (only
 //     when the page is still in its first half screen).
@@ -42,10 +45,27 @@ export function initNav() {
   const light = !hero || (hero.dataset.navTheme ? hero.dataset.navTheme !== 'dark' : !hero.classList.contains('is-dark'));
   parts.forEach((e) => e.classList.toggle('is-light', light));
   const past = () => window.scrollY >= window.innerHeight * 0.5;
+  const bar = root.querySelector<HTMLElement>('[data-nav-bar]');
+  let follow = 0;
+  const publish = () => { if (bar) document.documentElement.style.setProperty('--nav-bottom', `${Math.max(0, Math.round(bar.getBoundingClientRect().bottom))}px`); };
+  // While the nav moves (the strip's 350ms, the bar's 400ms), every frame.
+  const track = () => {
+    const until = performance.now() + (calm.matches ? 0 : 650);
+    cancelAnimationFrame(follow);
+    const step = () => { publish(); if (performance.now() < until) follow = requestAnimationFrame(step); };
+    step();
+  };
+  const setStrip = (hide: boolean) => {
+    if (head.classList.contains('is-strip-hidden') === hide) return;
+    head.classList.toggle('is-strip-hidden', hide);
+    track();
+  };
   const setFull = (on: boolean) => {
+    const changed = full !== on;
     full = on;
     parts.forEach((e) => e.classList.toggle('is-full', on));
     head.classList.toggle('is-dark', !on && !light);
+    if (changed) track();
   };
   const lock = (on: boolean) => {
     const bar = on ? window.innerWidth - document.documentElement.clientWidth : 0;
@@ -178,19 +198,21 @@ export function initNav() {
     const to = e.relatedTarget as Node | null;
     if (open && to && !root.contains(to)) closeMenu();
   });
-  root.querySelector('[data-nav-strip]')?.addEventListener('focusin', () => head.classList.remove('is-strip-hidden'));
+  root.querySelector('[data-nav-strip]')?.addEventListener('focusin', () => setStrip(false));
   root.addEventListener('click', (e) => { if ((e.target as Element).closest('[data-nav-panel] a[href^="#"]')) closeMenu(); });
 
   const onScroll = () => {
     const y = Math.max(0, window.scrollY);
     if (!open && full !== past()) setFull(past());
-    if (y < 8) head.classList.remove('is-strip-hidden');
-    else if (Math.abs(y - last) > 6) head.classList.toggle('is-strip-hidden', y > last);
+    if (y < 8) setStrip(false);
+    else if (Math.abs(y - last) > 6) setStrip(y > last);
     if (Math.abs(y - last) > 6 || y < 8) last = y;
   };
   window.addEventListener('scroll', () => { if (!document.documentElement.classList.contains('is-nav-locked')) onScroll(); }, { passive: true });
-  window.addEventListener('resize', () => { if (open) size(); else setFull(past()); });
+  window.addEventListener('resize', () => { if (open) size(); else setFull(past()); track(); });
   small.addEventListener('change', () => closeMenu());
   window.addEventListener('pageshow', (e) => { if (e.persisted) { turn++; open = null; mark(); hide(); overlay.classList.remove('is-open'); lock(false); setFull(past()); } });
   setFull(past());
+  track();
+  document.fonts?.ready.then(track);
 }

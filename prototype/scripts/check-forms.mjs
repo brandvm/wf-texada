@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const { chromium } = createRequire(path.join(root, 'package.json'))('@playwright/test');
 const { source: axe } = createRequire(path.join(root, 'package.json'))('axe-core');
-const url = 'http://127.0.0.1:5317/design/style-guide?glass=blur';
+const url = 'http://127.0.0.1:5317/design/components';
 const browser = await chromium.launch();
 const errors = [];
 let n = 0;

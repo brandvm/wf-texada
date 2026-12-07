@@ -212,15 +212,31 @@ make('h17-calculator', 'Home', 'Damage calculator', '726:14871', 1000, 360, { pa
 make('h18-faces', 'Home', 'Team faces', '736:7425', 262, 112, { pad: [0, 4, 6, 2], T: 6.5, alt: 'Three team members and the Texada mark' }, (d) => d.add(d.at(8, 6, [[0, 'face-1.webp'], [67, 'face-2.webp'], [134, 'face-3.webp']].map(([x, f], i) => d.a('right', 0.3 + i * 0.25, 0.8, d.c(x + 43.5, 43.5, 43.5, '#faf7ff') + d.img(f, x + 4, 4, 79, 79, 39.5), { by: 46 })).join('')
   + d.a('pop', 1.4, 0.6, d.loop('pulse', 2.4, d.c(221.3, 66.7, 20.3, d.grad([[0, '#333d47'], [1, INK]]), { filter: d.shadow(6.8, 15, 0.3) }) + d.mark(221.3 - 7.53, 56.7, 20)), { by: 0.3 }))));
 
-make('h19-hub', 'Home', 'Integration hub', '726:15140', 966, 430, { pad: [2, 6, 4, 4], T: 8, dark: true, alt: 'Six tools connected to Texada, with data flowing in and out' }, (d) => {
+// The intro plays once (the drawing is made with { once: true }); then only
+// the loops run: a dot along every line, data in from the left and out to the
+// right, and rings that spread from the Texada mark. Still: the finished hub.
+make('h19-hub', 'Home', 'Integration hub', '726:15140', 966, 430, { pad: [2, 40, 4, 40], T: 2.4, once: true, dark: true, alt: 'Texada in the middle, with no trade-off: deep equipment workflows, industry-specific features and breadth across the business from legacy systems; cloud-native, AI-ready and easy to learn from new entrants' }, (d) => {
   const P = ['M95.8 64H277.5C289.5 64 299.5 68 307.5 76L422.5 168.2', 'M185.8 214.5H407.5', 'M95.8 364H277.5C289.5 364 299.5 360 307.5 352L422.5 259.8', 'M548.6 168.2L663.5 76C671.5 68 681.5 64 693.5 64H875.2', 'M563.5 214H782.7', 'M548.6 259.8L663.5 352C671.5 360 681.5 364 693.5 364H875.7'];
   const N = [[65.5, 64], [155.5, 214], [65.5, 364], [906, 64], [815.5, 214], [905.5, 364]];
+  const H = [485.5, 214], LOOP = 2.2; // the hub; when the loops start
+  // What each side brings (Figma 874:10881): Texada has both, no trade-off.
+  const NAMES = ['Deep equipment workflows', 'Industry-specific features', 'Breadth across the business', 'Cloud-native', 'AI-ready', 'Easy to learn'];
   const fill = d.grad([[0, '#33383d'], [1, '#14171a']]);
   const ic = [(x, y) => d.at(x - 7, y - 6.5, d.p('M0 5.5H14M4 0V4M10 0V4M0 2.5H14V12.5H0Z', { s: '#fff', sw: 1.3, 'stroke-opacity': 0.85 })), (x, y) => d.at(x - 6.5, y - 6.5, d.p('M9.41 0C8.14 0 7 .72 6.14 1.66C5.43 2.6 5.34 4.05 5.61 5.3L.41 10.5C0 11 0 12 .41 12.5C1 13 2 13 2.41 12.5L7.61 7.3C8.86 7.6 10.2 7.4 11.24 6.76C12.3 5.9 12.91 4.8 12.91 3.5L10.61 5.8L8.41 5.2L7.81 3Z', { s: '#fff', sw: 1.3, 'stroke-opacity': 0.85 })), (x, y) => d.at(x - 5, y - 8, d.p('M3 4H7M3 7H7M0 0H10V16L8 14.7L6.3 16L5 14.7L3.6 16L2 14.7L0 16Z', { s: '#fff', sw: 1.3, 'stroke-opacity': 0.85 })), (x, y) => d.img('lg-a.webp', x - 17, y - 17, 34, 34), (x, y) => d.img('lg-b.webp', x - 17, y - 17, 34, 34), (x, y) => d.img('lg-c.webp', x - 19, y - 19, 38, 38)];
-  d.add(d.c(485.5, 214, 200, d.grad([[0, BLUE, 1], [1, BLUE, 0]], { radial: true })), [150, 112, 78].map((r, i) => d.loop('pulse', 4, d.c(485.5, 214, r, '#fff', { 'fill-opacity': [0, 0.03, 0.04][i], s: '#fff', 'stroke-opacity': [0.06, 0.07, 0.1][i] }), { delay: -i * 0.5 })).join(''),
-    P.map((p, i) => d.draw(0.3 + (i % 3) * 0.2, 1, p, { st: { s: '#fff', 'stroke-opacity': 0.18 } })).join(''), P.map((p, i) => d.follow(p, 4, 1.4 + i * 0.65, d.c(0, 0, 6, YEL, { 'fill-opacity': 0.25 }) + d.c(0, 0, 2.5, YEL))).join(''),
-    N.map(([x, y], i) => d.a('pop', 0.3 + (i % 3) * 0.2, 0.6, d.c(x, y, 30, fill, { s: '#fff', 'stroke-opacity': 0.18, filter: d.shadow(10, 26, 0.3, '#000') }) + ic[i](x, y)) + d.a('fade', 0.8 + (i % 3) * 0.2, 0.5, d.t(x, y + 43, 'Integration Name', 14, 400, '#fff', { a: 'm' }))).join(''),
-    d.c(485.5, 214, 48, fill, { s: '#fff', 'stroke-opacity': 0.18, filter: d.shadow(16, 40, 0.5, '#000') }), d.loop('pulse', 3, d.mark(485.5 - 16.57, 192, 44)), d.t(64.5, 0, 'LEGACY SYSTEMS', 11, 'mono', YEL, { a: 'm', ls: 0.06 }), d.t(906, 0, 'NEW ENTRANTS', 11, 'mono', YEL, { a: 'm', ls: 0.06 }));
+  d.add(
+    // intro: the glow, the rings, the hub
+    d.a('fade', 0, 0.9, d.c(...H, 200, d.grad([[0, BLUE, 1], [1, BLUE, 0]], { radial: true }))),
+    [150, 112, 78].map((r, i) => d.a('pop', 0.1 + (2 - i) * 0.1, 0.8, d.c(...H, r, '#fff', { 'fill-opacity': [0, 0.03, 0.04][i], s: '#fff', 'stroke-opacity': [0.06, 0.07, 0.1][i] }), { by: 0.85 })).join(''),
+    // loops: rings that spread from the hub, one after another, for good
+    [0, 1, 2].map((k) => d.loop('ripple', 3.6, d.c(...H, 48, BLUE, { 'fill-opacity': 0.12, s: '#fff', 'stroke-opacity': 0.3 }), { by: 4.2, delay: LOOP - 0.4 + k * 1.2 })).join(''),
+    // intro: the lines draw out, from the outer nodes in and from the hub out
+    P.map((p, i) => d.draw(0.5 + (i % 3) * 0.15, 0.9, p, { st: { s: '#fff', 'stroke-opacity': 0.18 } })).join(''),
+    // loops: a dot along every line
+    P.map((p, i) => d.follow(p, 3.2, LOOP + i * 0.5, d.c(0, 0, 6, YEL, { 'fill-opacity': 0.25 }) + d.c(0, 0, 2.5, YEL), { travel: 62 })).join(''),
+    N.map(([x, y], i) => d.a('pop', 0.9 + (i % 3) * 0.15, 0.6, d.c(x, y, 30, fill, { s: '#fff', 'stroke-opacity': 0.18, filter: d.shadow(10, 26, 0.3, '#000') }) + ic[i](x, y)) + d.a('fade', 1.3 + (i % 3) * 0.15, 0.5, d.t(x, y + 43, NAMES[i], 14, 400, '#fff', { a: 'm' }))).join(''),
+    d.a('pop', 0.2, 0.7, d.c(...H, 48, fill, { s: '#fff', 'stroke-opacity': 0.18, filter: d.shadow(16, 40, 0.5, '#000') }) + d.loop('pulse', 3, d.mark(H[0] - 16.57, 192, 44), { delay: LOOP })),
+    d.a('fade', 1.2, 0.6, d.t(H[0], H[1] + 62, 'NO TRADE-OFF', 14, 500, '#fff', { a: 'm', ls: 0.04 })),
+    d.a('fade', 1.4, 0.6, d.t(64.5, 0, 'LEGACY SYSTEMS', 11, 'mono', YEL, { a: 'm', ls: 0.06 }) + d.t(906, 0, 'NEW ENTRANTS', 11, 'mono', YEL, { a: 'm', ls: 0.06 })));
 });
 
 /* ------------------------------------------------ Solutions */

@@ -4,7 +4,9 @@
 //   [data-check]    checkbox, radio, switch or chip
 //   [data-number]   a text field with two arrows: data-min, data-max, data-step,
 //                   data-before ("$"), data-after ("%")
-//   [data-slider]   a range input: data-before, data-after for its value
+//   [data-slider]   a range input: data-before, data-after for its value;
+//                   an optional [data-slider-bubble] rides above the thumb,
+//                   kept inside the slider at both ends
 //   [data-file]     choose or drop files
 //   [data-count]    shows how many characters are left of a maxlength
 //   form            error messages under the field instead of the browser's bubble
@@ -64,8 +66,15 @@ export function initFormControls() {
     if (!input || !fill || !thumb || box.dataset.ready) return;
     box.dataset.ready = 'true';
     const out = box.parentElement?.querySelector<HTMLElement>('[data-slider-value]') ?? box.closest('.form-field')?.querySelector<HTMLElement>('[data-slider-value]');
+    const bubble = box.querySelector<HTMLElement>('[data-slider-bubble]');
+    let r = 0;
+    const ride = () => {
+      if (!bubble) return;
+      const em = parseFloat(getComputedStyle(box).fontSize), w = box.clientWidth, half = bubble.offsetWidth / 2;
+      bubble.style.left = `${Math.min(w - half, Math.max(half, 0.625 * em + (w - 1.25 * em) * r))}px`;
+    };
     const draw = () => {
-      const r = (Number(input.value) - Number(input.min || 0)) / (Number(input.max || 100) - Number(input.min || 0));
+      r = (Number(input.value) - Number(input.min || 0)) / (Number(input.max || 100) - Number(input.min || 0));
       // The middle of the thumb, which stays inside the track at both ends.
       const x = `calc(0.625em + (100% - 1.25em) * ${r})`;
       fill.style.width = x;
@@ -73,8 +82,10 @@ export function initFormControls() {
       const t = `${box.dataset.before ?? ''}${Number(input.value).toLocaleString('en-US')}${box.dataset.after ?? ''}`;
       if (out) out.textContent = t;
       input.setAttribute('aria-valuetext', t);
+      ride();
     };
     input.addEventListener('input', draw);
+    if (bubble) new ResizeObserver(ride).observe(box);
     input.addEventListener('focus', () => thumb.classList.toggle('is-focus', keyboard(input)));
     input.addEventListener('keydown', () => thumb.classList.add('is-focus'));
     input.addEventListener('pointerdown', () => thumb.classList.remove('is-focus'));

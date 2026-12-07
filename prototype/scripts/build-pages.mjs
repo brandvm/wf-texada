@@ -13,6 +13,16 @@ const BASE = '/wf-texada/prototype/';
 execFileSync(process.execPath, [path.join(root, 'node_modules/vite/bin/vite.js'), 'build', '--base', BASE, '--outDir', dist, '--emptyOutDir'], { cwd: root, stdio: ['ignore', 'ignore', 'inherit'] });
 fs.mkdirSync(path.join(dist, 'start'), { recursive: true });
 fs.renameSync(path.join(dist, 'start.html'), path.join(dist, 'start/index.html'));
+// An address that moved: a page that forwards to the new one (the dev
+// server redirects instead, vite.config.js › MOVED). Not a page of the site.
+for (const [from, to] of [['design/style-guide', 'design/overview']]) {
+  fs.mkdirSync(path.join(dist, from), { recursive: true });
+  fs.writeFileSync(path.join(dist, from, 'index.html'), `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Moved</title>
+<meta http-equiv="refresh" content="0; url=${BASE}${to}/"><link rel="canonical" href="${BASE}${to}/"></head>
+<body><p><a href="${BASE}${to}/">This page has moved.</a></p></body></html>
+`);
+}
 
 const files = fs.readdirSync(dist, { recursive: true }).map(String);
 const pages = files.filter((f) => f.endsWith('.html'));

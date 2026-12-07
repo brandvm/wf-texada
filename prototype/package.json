@@ -25,6 +25,7 @@
     "check:forms": "node scripts/check-forms.mjs",
     "check:rings": "node scripts/check-rings.mjs",
     "check:home": "node scripts/check-home.mjs",
+    "check:solutions": "node scripts/check-solutions.mjs",
     "check:built": "node scripts/check-built.mjs",
     "check:all": "node scripts/check-all.mjs"
   },
@@ -33,7 +34,6 @@
     "vite": "^7.0.0"
   },
   "dependencies": {
-    "lenis": "1.3.30",
-    "liquid-gl": "3.0.0"
+    "lenis": "1.3.30"
   }
 }

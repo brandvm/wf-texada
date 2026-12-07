@@ -1,0 +1,14 @@
+<!-- Tour Popup: one Webflow Component in G | Components, on pages with tours.
+     A button with data-tour-open="<id>" opens it at the frame with
+     data-tour-frame="<id>" (or the first). In Webflow each frame is an
+     Embed with the tour tool's iframe; here a still of the tour (Figma
+     867:3263) stands in for all of them. Escape, the backdrop and the close
+     button shut it, and the focus goes back to the button (tour.ts). -->
+<div class="tour-popup" role="dialog" aria-modal="true" aria-labelledby="tour-popup-title" data-tour data-component="Tour Popup">
+  <div class="tour-popup-backdrop" data-tour-close></div>
+  <div class="tour-popup-card" data-tour-card>
+    <h2 class="sr-only" id="tour-popup-title" data-tour-title>Product tour</h2>
+    <button class="tour-popup-close" type="button" aria-label="Close the tour" data-tour-close><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-x" aria-hidden="true">&nbsp;</i></div></button>
+    <div class="tour-popup-frame" data-tour-frame="contracts"><img class="tour-popup-image" src="/images/solutions/tour-contracts.webp" alt="The Create Contract screen in Texada, with contract info and customer." width="2370" height="1226" loading="lazy"></div>
+  </div>
+</div>

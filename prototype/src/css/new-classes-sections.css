@@ -1,0 +1,38 @@
+/* NEW CLASSES, to create in the Designer: parts many sections share. */
+
+/* Section Head — a section's tag, title and text (Figma: Section heading).
+   Its colours come from the section's theme, so on Section Is Dark it is
+   light. Variant Center: centred, as most Home sections: the title up to
+   608px wide and the text up to 736px, as Figma breaks them. Variant Wide:
+   no limits, for a one-line title and text (Industries). In Webflow a
+   component: Tag, Title, Text, and the variant. */
+.section-head { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1.5em; max-width: 53.375em; }
+.section-head.is-center { align-items: center; max-width: 46em; margin-right: auto; margin-left: auto; text-align: center; }
+.section-head.is-center .section-head-title { max-width: 38em; margin-right: auto; margin-left: auto; }
+.section-head-text { display: flex; flex-direction: column; grid-row-gap: 1em; color: var(--_colors-semantic---text--primary); }
+.section-head-intro { max-width: 36em; }
+.section-head.is-center .section-head-intro { max-width: 46em; margin-right: auto; margin-left: auto; }
+.section-head.is-wide, .section-head.is-wide .section-head-title, .section-head.is-wide .section-head-intro { max-width: none; }
+
+/* Tag — the small pill above a title (Figma: Announcement): accent text and
+   border on the info colour, blue on light, yellow on dark. */
+.tag { display: flex; align-items: center; height: 1.5em; padding: 0 0.75em; border: 1px solid var(--_colors-semantic---text--accent); border-radius: var(--_radius---pill); background-color: var(--_colors-semantic---background--info); color: var(--_colors-semantic---text--accent); text-transform: uppercase; white-space: nowrap; }
+
+/* Arrow Tile — the white square with an arrow on a card that is a link
+   (Figma: Icon tile, 36px, a 20px arrow). The card's hover tints it yellow
+   (Solution Card, Team Photo). Holds the Icon component, 1.25em. */
+.arrow-tile { display: flex; flex: none; justify-content: center; align-items: center; width: 2.25em; height: 2.25em; border-radius: 0.5em; background-color: var(--_colors---brand--paper); color: var(--_colors---brand--blue); transition: background-color 250ms ease; }
+
+
+/* Sr Only — text for screen readers only: kept in the page, not seen (a live
+   region, a label a design shows as an icon). */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; border: 0; white-space: nowrap; clip-path: inset(50%); }
+
+/* S Wrapper Is Wide — the container at 1360px instead of 1200 (Container /
+   Max Width Wide), for a section that should reach further out. On test on
+   Home's hero and logo strip (project owner, 2026-12-04). In Webflow a combo
+   class on S Wrapper; in a section component, a variant (Width: Wide) that
+   also widens any other row held to the container (the hero's tabs: Hero
+   Scenes Is Wide). */
+.s-wrapper.is-wide { max-width: var(--_layout---container--max-width-wide); }
+

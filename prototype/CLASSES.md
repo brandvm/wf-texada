@@ -150,6 +150,7 @@ the small news link above the title.
 holds the scenes. A Hero Scene has no box of its own
 
 - **Hero Scenes** (`.hero-scenes`) · JS state
+- **Hero Scenes Is Wide** (`.hero-scenes.is-wide`) · JS state
 - **Hero Scene** (`.hero-scene`) · JS state
 - **Hero Photo** (`.hero-photo`) · JS state
 - **Hero Photo Is Active** (`.hero-photo.is-active`) · JS state
@@ -178,6 +179,272 @@ shows a scene. On the scene that is on it pauses and plays.
 - **Hero Tab Pause Is Active** (`.hero-tab-pause.is-active`) · combo
 - **Hero Tab Fill** (`.hero-tab-fill`)
 - **Hero Tab Fill Is Active** (`.hero-tab-fill.is-active`) · combo
+### Logo Strip
+the customers' logos drifting by beside the label, right
+
+- **Section Logo Strip** (`.section.logo-strip`) · combo
+- **Logo Strip Inner** (`.logo-strip-inner`)
+- **Logo Strip Label** (`.logo-strip-label`)
+- **Logo Strip Window** (`.logo-strip-window`)
+- **Logo Strip Move** (`.logo-strip-move`)
+- **Logo Strip List W** (`.logo-strip-list-w`)
+- **Logo Strip List** (`.logo-strip-list`)
+- **Logo Strip Item** (`.logo-strip-item`)
+- **Logo Strip Logo** (`.logo-strip-logo`)
+### Logo Strip Window Is Dragging
+set by logo-strip.ts while the logos are
+
+- **Logo Strip Window Is Dragging** (`.logo-strip-window.is-dragging`) · JS state
+### Stat Cards
+three facts, each with a moving drawing (Figma 726:14013;
+
+- **Stat Cards List** (`.stat-cards-list`)
+- **Stat Card** (`.stat-card`)
+- **Stat Card Drawing** (`.stat-card-drawing`)
+- **Stat Card Image** (`.stat-card-image`)
+- **Stat Card Text** (`.stat-card-text`)
+- **Stat Card Value** (`.stat-card-value`)
+- **Stat Card Note** (`.stat-card-note`)
+### Challenges
+the challenges beside their cards (Figma 726:14124). The
+
+- **Challenges** (`.challenges`) · JS state
+- **Challenges Side** (`.challenges-side`) · JS state
+- **Challenge List** (`.challenge-list`) · JS state
+- **Challenge Item** (`.challenge-item`) · JS state
+- **Challenge Entry** (`.challenge-entry`) · JS state
+- **Challenge Entry Is Active** (`.challenge-entry.is-active`) · JS state
+- **Challenge Entry Head** (`.challenge-entry-head`) · JS state
+- **Challenge Ring** (`.challenge-ring`) · JS state
+- **Challenge Entry Text** (`.challenge-entry-text`) · JS state
+- **Challenge Cards** (`.challenge-cards`) · JS state
+- **Challenge Card** (`.challenge-card`) · JS state
+- **Challenge Card Is Active** (`.challenge-card.is-active`) · JS state
+- **Challenge Card Media** (`.challenge-card-media`) · JS state
+- **Challenge Card Photo** (`.challenge-card-photo`) · JS state
+- **Challenge Card Drawing** (`.challenge-card-drawing`) · JS state
+- **Challenge Quote** (`.challenge-quote`) · JS state
+- **Challenge Quote Photo** (`.challenge-quote-photo`) · JS state
+- **Challenge Quote Text** (`.challenge-quote-text`) · JS state
+- **Challenge Quote By** (`.challenge-quote-by`) · JS state
+- **Challenge Card Caption** (`.challenge-card-caption`) · JS state
+- **Challenge List W** (`.challenge-list-w`) · JS state
+### Yard
+Reservation to return, connected (Figma 737:7570, the owner's
+
+- **Yard Track** (`.yard-track`)
+- **Section Yard** (`.section.yard`) · combo
+- **Yard Stage** (`.yard-stage`)
+- **Yard Photo** (`.yard-photo`)
+- **Yard Tint** (`.yard-tint`)
+- **Yard Shade** (`.yard-shade`)
+- **Yard Scan** (`.yard-scan`)
+- **Yard Route** (`.yard-route`)
+- **Yard Pin** (`.yard-pin`)
+- **Yard Pin Is A** (`.yard-pin.is-a`) · combo
+- **Yard Pin Is B** (`.yard-pin.is-b`) · combo
+- **Yard Pin Dot** (`.yard-pin-dot`)
+- **Yard Pin Dot Is Ai** (`.yard-pin-dot.is-ai`) · combo
+- **Yard Pin Dots** (`.yard-pin-dots`)
+- **Yard Card** (`.yard-card`)
+- **Yard Card Is A** (`.yard-card.is-a`) · combo
+- **Yard Card Is B** (`.yard-card.is-b`) · combo
+- **Yard Card State** (`.yard-card-state`)
+- **Yard Card State Is Earlier** (`.yard-card-state.is-earlier`) · combo
+- **Yard Time Is Earlier** (`.yard-time.is-earlier`) · combo
+- **Yard Pin Dot Is Earlier** (`.yard-pin-dot.is-earlier`) · combo
+- **Yard Card Top** (`.yard-card-top`)
+- **Yard Badge** (`.yard-badge`)
+- **Yard Badge Is Ai** (`.yard-badge.is-ai`) · combo
+- **Yard Badge Dot** (`.yard-badge-dot`)
+- **Yard Card Line** (`.yard-card-line`)
+- **Yard Captions** (`.yard-captions`)
+- **Yard Times** (`.yard-times`)
+- **Yard Time** (`.yard-time`)
+- **Yard Copy** (`.yard-copy`)
+- **Yard Title** (`.yard-title`)
+- **Yard Line** (`.yard-line`)
+### Solutions
+the solutions as a bento of cards (Figma 726:14226). Each
+
+- **Solutions W** (`.solutions-w`)
+- **Solutions** (`.solutions`)
+- **Solution Card** (`.solution-card`)
+- **Solution Card Is Wide** (`.solution-card.is-wide`) · combo
+- **Solution Card Is Side** (`.solution-card.is-side`) · combo
+- **Solution Card Is Half** (`.solution-card.is-half`) · combo
+- **Solution Card Is Dark** (`.solution-card.is-dark`) · combo
+- **Solution Card Head** (`.solution-card-head`)
+- **Solution Card Text** (`.solution-card-text`)
+- **Solution Card Note** (`.solution-card-note`)
+- **Solution Card Drawing** (`.solution-card-drawing`)
+### AI Panel
+AI in Texada (Figma 726:14564): a dark panel 20px in from the
+
+- **Section Ai Panel** (`.section.ai-panel`) · combo
+- **Ai Panel W** (`.ai-panel-w`)
+- **Ai Panel Head** (`.ai-panel-head`)
+- **Cert Badges** (`.cert-badges`)
+- **Cert Badge** (`.cert-badge`)
+### AI Card
+a feature in the AI Panel's stack (Figma 726:14666): icon, title,
+
+- **Ai Stack** (`.ai-stack`)
+- **Ai Stack End** (`.ai-stack-end`)
+- **Ai Card** (`.ai-card`)
+- **Ai Card Main** (`.ai-card-main`)
+- **Ai Card Icon** (`.ai-card-icon`)
+- **Ai Card Content** (`.ai-card-content`)
+- **Ai Card Text** (`.ai-card-text`)
+- **Ai Card Note** (`.ai-card-note`)
+- **Stat Pill** (`.stat-pill`)
+- **Ai Card Media** (`.ai-card-media`)
+- **Ai Card Photo** (`.ai-card-photo`)
+- **Ai Card Drawing** (`.ai-card-drawing`)
+### Who we serve
+the teams (Figma 736:7335): a CMS collection, Teams, listed
+
+- **Teams W** (`.teams-w`)
+- **Teams** (`.teams`)
+- **Teams List** (`.teams-list`)
+- **Team** (`.team`)
+- **Team Is Active** (`.team.is-active`) · combo
+- **Team Tab** (`.team-tab`)
+- **Team Tab Label** (`.team-tab-label`)
+- **Team Icon** (`.team-icon`)
+- **Team Panel Clip** (`.team-panel-clip`)
+- **Team Panel Inner** (`.team-panel-inner`)
+- **Team Summary** (`.team-summary`)
+- **Team Points** (`.team-points`)
+- **Team Point** (`.team-point`)
+- **Team Check** (`.team-check`)
+- **Team Buttons** (`.team-buttons`)
+- **Team Panel Photo** (`.team-panel-photo`)
+- **Team Progress** (`.team-progress`)
+- **Team Progress Fill** (`.team-progress-fill`)
+- **Teams Visual** (`.teams-visual`)
+- **Teams Faces** (`.teams-faces`)
+- **Teams Bar** (`.teams-bar`)
+- **Team Photos** (`.team-photos`)
+- **Team Photos Track** (`.team-photos-track`)
+- **Team Photo** (`.team-photo`)
+- **Team Photo Is Active** (`.team-photo.is-active`) · combo
+- **Team Photo Is Past** (`.team-photo.is-past`) · combo
+- **Team Photo Img** (`.team-photo-img`)
+- **Team Photo Shade** (`.team-photo-shade`)
+- **Team Photo Foot** (`.team-photo-foot`)
+- **Team Panel Photo Img** (`.team-panel-photo-img`)
+### Damage Calculator
+Fleet scenario (Figma 726:14863): a dark panel like
+
+- **Section Calc Panel** (`.section.calc-panel`) · combo
+- **Calc** (`.calc`)
+- **Calc Result** (`.calc-result`)
+- **Calc Label** (`.calc-label`)
+- **Calc Total W** (`.calc-total-w`)
+- **Calc Total** (`.calc-total`)
+- **Calc Per** (`.calc-per`)
+- **Calc Form** (`.calc-form`)
+- **Calc Slider** (`.calc-slider`)
+- **Calc Bubble** (`.calc-bubble`)
+- **Calc Bubble Value** (`.calc-bubble-value`)
+- **Calc Inputs** (`.calc-inputs`)
+- **Calc Input** (`.calc-input`)
+- **Calc Field** (`.calc-field`)
+- **Calc Field Is Wide** (`.calc-field.is-wide`) · combo
+- **Form Input Is Inline** (`.form-input.is-inline`) · combo
+- **Calc Dot** (`.calc-dot`)
+- **Calc Foot** (`.calc-foot`)
+- **Calc Note** (`.calc-note`)
+### Resources
+What's new at Texada (Figma 726:14917): on the light grey
+
+- **Section Is Alt** (`.section.is-alt`) · combo
+- **Resources W** (`.resources-w`)
+- **Resources Head** (`.resources-head`)
+- **Resources List** (`.resources-list`)
+- **Resource Card** (`.resource-card`)
+- **Resource Card Img** (`.resource-card-img`)
+- **Resource Card Shade** (`.resource-card-shade`)
+- **Resource Card Foot** (`.resource-card-foot`)
+- **Tag Is Light** (`.tag.is-light`) · combo
+### Industries
+Software for equipment rental companies and dealers (Figma 726:14957, copy 867:4408): a dark
+
+- **Section Industries Panel** (`.section.industries-panel`) · combo
+- **Industries W** (`.industries-w`)
+- **Industries** (`.industries`)
+- **Industry Card** (`.industry-card`)
+- **Industry Card Is Open** (`.industry-card.is-open`) · combo
+- **Industry Card Img** (`.industry-card-img`)
+- **Industry Card Shade** (`.industry-card-shade`)
+- **Industry Card Body** (`.industry-card-body`)
+- **Industry Card Text** (`.industry-card-text`)
+- **Industry Card Blurb** (`.industry-card-blurb`)
+- **Industry Chips** (`.industry-chips`)
+- **Industry Quote** (`.industry-quote`)
+- **Industry Quote Photo** (`.industry-quote-photo`)
+- **Industry Quote Photo Img** (`.industry-quote-photo-img`)
+- **Industry Quote Text** (`.industry-quote-text`)
+- **Industry Quote Name** (`.industry-quote-name`)
+- **Industry Open** (`.industry-open`)
+- **Industry Open Mark** (`.industry-open-mark`)
+### Support
+How we support you (Figma 726:15024): on the left a Section Head
+
+- **Support** (`.support`)
+- **Support Copy** (`.support-copy`)
+- **Support List** (`.support-list`)
+- **Support Item** (`.support-item`)
+- **Support Icon** (`.support-icon`)
+- **Support Item Text** (`.support-item-text`)
+- **Support Item Line** (`.support-item-line`)
+- **Support Panel** (`.support-panel`)
+- **Support Form** (`.support-form`)
+- **Support Form Head** (`.support-form-head`)
+- **Support Form Line** (`.support-form-line`)
+- **Support Form Call** (`.support-form-call`)
+- **Support Call Link** (`.support-call-link`)
+- **Support Done** (`.support-done`)
+### Integrations
+Connect Texada to the tools you already use (Figma
+
+- **Section Hub Panel** (`.section.hub-panel`) · combo
+- **Hub W** (`.hub-w`)
+- **Hub Head** (`.hub-head`)
+- **Hub Buttons** (`.hub-buttons`)
+- **Hub Drawing** (`.hub-drawing`)
+- **Section Quotes** (`.section.quotes`) · combo
+- **Quotes Bgs** (`.quotes-bgs`)
+- **Quotes Bgs List** (`.quotes-bgs-list`)
+- **Quotes Bg Item** (`.quotes-bg-item`)
+- **Quotes Bg Item Is Active** (`.quotes-bg-item.is-active`) · combo
+- **Quotes Bg** (`.quotes-bg`)
+- **Quotes Shade** (`.quotes-shade`)
+- **Quotes Picks** (`.quotes-picks`)
+- **Quote Pick** (`.quote-pick`)
+- **Quote Pick Photo** (`.quote-pick-photo`)
+- **Quote Pick Img** (`.quote-pick-img`)
+- **Quote Pick Ring** (`.quote-pick-ring`)
+- **Quotes List** (`.quotes-list`)
+- **Quote Item** (`.quote-item`)
+- **Quote Item Is Active** (`.quote-item.is-active`) · combo
+- **Quote** (`.quote`)
+- **Quote Body** (`.quote-body`)
+- **Quote Mark** (`.quote-mark`)
+- **Quote Text** (`.quote-text`)
+- **Quote Who** (`.quote-who`)
+- **Quote Where** (`.quote-where`)
+### CTA
+Book a demo or speak with an expert (Figma 726:15274): a dark card
+
+- **CTA W** (`.cta-w`)
+- **Section CTA** (`.section.cta`) · combo
+- **CTA Body** (`.cta-body`)
+- **CTA Buttons** (`.cta-buttons`)
+- **CTA Call** (`.cta-call`)
+- **CTA Call Link** (`.cta-call-link`)
+- **CTA Call Icon** (`.cta-call-icon`)
 ### G | Footer W Is Top Space
 the footer's variant with room above its card,
 
@@ -202,6 +469,10 @@ the dark card at the end of every page (Figma: 24px from the
 - **Footer Link** (`.footer-link`)
 - **Footer Link Icon** (`.footer-link-icon`)
 - **Footer Base** (`.footer-base`)
+- **Footer Legal** (`.footer-legal`)
+- **Yard Char** (`.yard-char`)
+- **Yard Cursor** (`.yard-cursor`)
+- **Yard Cursor Is On** (`.yard-cursor.is-on`) · combo
 
 ## new-classes-nav.css
 
@@ -241,6 +512,13 @@ logo, links and two buttons. A 1182px pill; Is Full is the
 
 - **Nav Bar** (`.nav-bar`)
 - **Nav Bar Is Full** (`.nav-bar.is-full`) · combo
+### Nav Is Wide
+the Nav's Width variant: the strip, the pill (1342px), the
+
+- **Nav Strip W Is Wide** (`.nav-strip-w.is-wide`) · combo
+- **Nav Bar Is Wide** (`.nav-bar.is-wide`) · combo
+- **Nav Bar Is Full Is Wide** (`.nav-bar.is-full.is-wide`) · combo
+- **Nav Menu Body Is Wide** (`.nav-menu-body.is-wide`) · combo
 - **Nav Logo** (`.nav-logo`)
 - **Nav Logo Image** (`.nav-logo-image`)
 - **Nav Logo Image Is Dark Logo** (`.nav-logo-image.is-dark-logo`) · combo
@@ -267,7 +545,6 @@ the layer behind the pill (Figma: .glass). Is Blur is Figma's
 
 - **Nav Glass** (`.nav-glass`)
 - **Nav Glass Is Blur** (`.nav-glass.is-blur`) · combo
-- **Nav Glass Is Solid** (`.nav-glass.is-solid`) · combo
 - **Nav Glass Is Light** (`.nav-glass.is-light`) · combo
 - **Nav Glass Is Full** (`.nav-glass.is-full`) · combo
 ### Nav Panel
@@ -312,15 +589,171 @@ button and phone number; one component, used in every menu
 - **Nav Strip Link Is Contact** (`.nav-strip-link.is-contact`) · combo
 - **Is Nav Locked** (`.is-nav-locked`)
 ### Menu Preview
-the frame around a menu on /design/menus.
+the frame around a menu on the design system's Menus page
 
-- **Section Menu Page** (`.section.menu-page`) · combo
-- **Menu Page Head** (`.menu-page-head`)
 - **Menu Preview** (`.menu-preview`)
-- **Menu Preview Head** (`.menu-preview-head`)
-- **Menu Preview List** (`.menu-preview-list`)
-- **Menu Steps** (`.menu-steps`)
-- **Menu Step** (`.menu-step`)
+- **Menu Preview Screen** (`.menu-preview-screen`)
+
+## new-classes-sections.css
+
+### Section Head
+a section's tag, title and text (Figma: Section heading).
+
+- **Section Head Is Center** (`.section-head.is-center`) · combo
+- **Section Head Text** (`.section-head-text`)
+- **Section Head Intro** (`.section-head-intro`)
+- **Section Head Is Wide** (`.section-head.is-wide`) · combo
+### Tag
+the small pill above a title (Figma: Announcement): accent text and
+
+- **Tag** (`.tag`)
+### Arrow Tile
+the white square with an arrow on a card that is a link
+
+- **Arrow Tile** (`.arrow-tile`)
+### Sr Only
+text for screen readers only: kept in the page, not seen (a live
+
+- **SR Only** (`.sr-only`)
+### S Wrapper Is Wide
+the container at 1360px instead of 1200 (Container /
+
+## new-classes-solutions.css
+
+### Feature Rows
+a product's modules (Figma 867:1913): a strip of tabs, one
+
+- **Feature Rows** (`.feature-rows`)
+- **Feature Tabs** (`.feature-tabs`)
+- **Feature Tab** (`.feature-tab`)
+- **Feature Tab Is Active** (`.feature-tab.is-active`) · combo
+- **Feature Tab Label** (`.feature-tab-label`)
+- **Feature Tab Track** (`.feature-tab-track`)
+- **Feature Tab Fill** (`.feature-tab-fill`)
+### Feature Row
+one module: tag, title, text and two buttons beside a photo
+
+- **Feature Row** (`.feature-row`)
+- **Feature Row Is Reverse** (`.feature-row.is-reverse`) · combo
+- **Feature Row Copy** (`.feature-row-copy`)
+- **Feature Row Text** (`.feature-row-text`)
+- **Feature Row Note** (`.feature-row-note`)
+- **Feature Row Actions** (`.feature-row-actions`)
+- **Feature Visual** (`.feature-visual`)
+- **Feature Visual Is Tall** (`.feature-visual.is-tall`) · combo
+- **Feature Visual Photo** (`.feature-visual-photo`)
+- **Feature Visual Drawing** (`.feature-visual-drawing`)
+- **Feature Visual Drawing Is Tour** (`.feature-visual-drawing.is-tour`) · combo
+- **Feature Visual Drawing Is Store** (`.feature-visual-drawing.is-store`) · combo
+### Feature Cards
+counter operations (Figma 867:2163): a centred Section
+
+- **Feature Cards W** (`.feature-cards-w`)
+- **Feature Cards** (`.feature-cards`)
+### Feature Card
+a title, a text and a moving drawing at its foot, on the
+
+- **Feature Card** (`.feature-card`)
+- **Feature Card Text** (`.feature-card-text`)
+- **Feature Card Note** (`.feature-card-note`)
+- **Feature Card Drawing** (`.feature-card-drawing`)
+- **Feature Card Drawing Is Bleed** (`.feature-card-drawing.is-bleed`) · combo
+### Tabs
+field teams (Figma 867:2266): a title, a row of Pill Tabs and their
+
+- **Tabs W** (`.tabs-w`)
+- **Pill Tabs W** (`.pill-tabs-w`)
+- **Pill Tabs** (`.pill-tabs`)
+### Pill Tab
+an icon and a label; the open one is blue. In Webflow a
+
+- **Pill Tab** (`.pill-tab`)
+- **Pill Tab Is Active** (`.pill-tab.is-active`) · combo
+- **Pill Tab Fill** (`.pill-tab-fill`)
+- **Tab Panels** (`.tab-panels`)
+### Tab Panel
+a title and text beside a photo with a drawing on it. The
+
+- **Tab Panel** (`.tab-panel`)
+- **Tab Panel Is Active** (`.tab-panel.is-active`) · combo
+- **Tab Panel Copy** (`.tab-panel-copy`)
+- **Tab Panel Visual** (`.tab-panel-visual`)
+- **Tab Panel Photo** (`.tab-panel-photo`)
+- **Tab Panel Drawing** (`.tab-panel-drawing`)
+- **Tab Panel Drawing Is Help** (`.tab-panel-drawing.is-help`) · combo
+- **Tab Panel Drawing Is Card** (`.tab-panel-drawing.is-card`) · combo
+### AI Features
+AI on a product page (Figma 867:2418): the AI Panel's dark
+
+- **Ai Features** (`.ai-features`)
+### AI Feature Card
+a photo with a drawing, then the icon, title, chip
+
+- **Ai Feature** (`.ai-feature`)
+- **Ai Feature Media** (`.ai-feature-media`)
+- **Ai Feature Photo** (`.ai-feature-photo`)
+- **Ai Feature Drawing** (`.ai-feature-drawing`)
+- **Ai Feature Drawing Is Damage** (`.ai-feature-drawing.is-damage`) · combo
+- **Ai Feature Drawing Is Voice** (`.ai-feature-drawing.is-voice`) · combo
+- **Ai Feature Body** (`.ai-feature-body`)
+- **Ai Feature Text** (`.ai-feature-text`)
+### Feature List
+a Section Head and a list of Feature Items beside a photo
+
+- **Feature List W** (`.feature-list-w`)
+- **Feature List W Is Reverse** (`.feature-list-w.is-reverse`) · combo
+- **Feature List Copy** (`.feature-list-copy`)
+- **Feature List** (`.feature-list`)
+- **Feature List Visual** (`.feature-list-visual`)
+- **Feature List Photo** (`.feature-list-photo`)
+- **Feature List Drawing** (`.feature-list-drawing`)
+- **Feature List Drawing Is Calendar** (`.feature-list-drawing.is-calendar`) · combo
+- **Feature List Drawing Is Window** (`.feature-list-drawing.is-window`) · combo
+### Feature Item
+an icon and title that open its text and button; a line
+
+- **Feature Item** (`.feature-item`)
+- **Feature Item Tab** (`.feature-item-tab`)
+- **Feature Item Icon** (`.feature-item-icon`)
+- **Feature Item Panel** (`.feature-item-panel`)
+- **Feature Item Clip** (`.feature-item-clip`)
+- **Feature Item Actions** (`.feature-item-actions`)
+- **Feature Item Inner** (`.feature-item-inner`)
+- **Feature Item Progress** (`.feature-item-progress`)
+- **Feature Item Fill** (`.feature-item-fill`)
+### FAQ
+questions and answers (Figma 867:2772): a Section Head beside a slot
+
+- **FAQ** (`.faq`)
+- **FAQ Head** (`.faq-head`)
+- **FAQ List** (`.faq-list`)
+### FAQ Item
+a question that opens its answer; its + turns into a –. In
+
+- **FAQ Item** (`.faq-item`)
+- **FAQ Q** (`.faq-q`)
+- **FAQ Toggle** (`.faq-toggle`)
+- **FAQ Icon** (`.faq-icon`)
+- **FAQ Icon Bar** (`.faq-icon-bar`)
+- **FAQ Icon Bar Is V** (`.faq-icon-bar.is-v`) · combo
+- **FAQ Panel** (`.faq-panel`)
+- **FAQ Panel Clip** (`.faq-panel-clip`)
+- **FAQ Panel Inner** (`.faq-panel-inner`)
+### CTA Faces
+two faces above the CTA's title, in place of its tag
+
+- **CTA Faces** (`.cta-faces`)
+- **CTA Face** (`.cta-face`)
+### Tour Popup
+the product tour, over the page (Figma 867:3263). Its frames
+
+- **Tour Popup** (`.tour-popup`)
+- **Tour Popup Is Open** (`.tour-popup.is-open`) · combo
+- **Tour Popup Backdrop** (`.tour-popup-backdrop`)
+- **Tour Popup Card** (`.tour-popup-card`)
+- **Tour Popup Close** (`.tour-popup-close`)
+- **Tour Popup Image** (`.tour-popup-image`)
+- **Is Tour Open** (`.is-tour-open`)
 
 ## new-classes.css
 
