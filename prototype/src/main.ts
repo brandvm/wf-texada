@@ -34,6 +34,7 @@ import { initStyleGuideNav } from './modules/style-guide-nav';
 import { initTabs } from './modules/tabs';
 import { initTeams } from './modules/teams';
 import { initTimeline } from './modules/timeline';
+import { initSteps } from './modules/steps';
 import { initTour } from './modules/tour';
 import { initYard } from './modules/yard';
 
@@ -76,6 +77,7 @@ function boot() {
   run('tabs', initTabs);
   run('faq', initFaq);
   run('timeline', initTimeline);
+  run('steps', initSteps);
   run('leaders', initLeaders);
   run('tour', initTour);
   run('play-in-view', initPlayInView);

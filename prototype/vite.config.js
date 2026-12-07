@@ -14,6 +14,7 @@ const pages = {
   solutionsRental: 'solutions/rental/index.html', // Solutions template, Rental Management
   requestDemo: 'request-demo/index.html', // Request a Demo (Figma 2103:8489)
   about: 'about/index.html', // About (Figma 2106:8644)
+  integrations: 'integrations/index.html', // Integrations & APIs (Figma 2106:6156); the URL is not set yet
 };
 
 // The design system's pages (pnpm style-guide writes one per group:

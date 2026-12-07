@@ -599,6 +599,54 @@ the dark card at the end of every page (Figma: 24px from the
 - **Yard Cursor** (`.yard-cursor`)
 - **Yard Cursor Is On** (`.yard-cursor.is-on`) · combo
 
+## new-classes-integrations.css
+
+- **Section Hero Is Drawing** (`.section.hero.is-drawing`) · combo
+- **Hero Split** (`.hero-split`)
+- **Hero Drawing W** (`.hero-drawing-w`)
+- **Hero Drawing** (`.hero-drawing`)
+- **Tab Panel Erp Panel** (`.tab-panel.erp-panel`) · combo
+- **Erp Copy** (`.erp-copy`)
+- **Erp Head** (`.erp-head`)
+- **Erp Logo Box** (`.erp-logo-box`)
+- **Erp Logo** (`.erp-logo`)
+- **Erp Title** (`.erp-title`)
+- **Erp Actions** (`.erp-actions`)
+- **Erp Visual** (`.erp-visual`)
+- **Erp Photo** (`.erp-photo`)
+- **Erp Drawing** (`.erp-drawing`)
+- **Check List** (`.check-list`)
+- **Check Item** (`.check-item`)
+- **Connect W** (`.connect-w`)
+- **Connect Cards** (`.connect-cards`)
+- **Connect Card** (`.connect-card`)
+- **Connect Card Dots** (`.connect-card-dots`)
+- **Connect Card Text** (`.connect-card-text`)
+- **Connect Card Media** (`.connect-card-media`)
+- **Connect Drawing** (`.connect-drawing`)
+- **Connect Card Fade** (`.connect-card-fade`)
+- **Steps W** (`.steps-w`)
+- **Steps** (`.steps`)
+- **Step** (`.step`)
+- **Step Marker** (`.step-marker`)
+- **Step Number** (`.step-number`)
+- **Step Number Is Active** (`.step-number.is-active`) · combo
+- **Step Line** (`.step-line`)
+- **Step Line Fill** (`.step-line-fill`)
+- **Step Line Fill Is Active** (`.step-line-fill.is-active`) · combo
+- **Dev CTA** (`.dev-cta`)
+- **Dev CTA Copy** (`.dev-cta-copy`)
+- **Dev Features** (`.dev-features`)
+- **Dev Feature** (`.dev-feature`)
+- **Dev Feature Dot** (`.dev-feature-dot`)
+- **Dev CTA Actions** (`.dev-cta-actions`)
+- **Dev Code** (`.dev-code`)
+- **Dev Code Drawing** (`.dev-code-drawing`)
+- **Badges W** (`.badges-w`)
+- **Badge Cards** (`.badge-cards`)
+- **Badge Card** (`.badge-card`)
+- **Badge Icon** (`.badge-icon`)
+
 ## new-classes-nav.css
 
 ### Nav Overlay

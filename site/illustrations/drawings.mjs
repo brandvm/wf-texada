@@ -1,5 +1,6 @@
-// All 45 drawings. Numbers come from the Figma layers named in `figma`.
+// All 51 drawings. Numbers come from the Figma layers named in `figma`.
 // Titles and paragraphs of the cards are left out: in Webflow they are text.
+import fs from 'node:fs';
 import { Drawing, INK, GREY, BLUE, YEL, GREEN, AMBER, LINE, TINT, CREAM, textWidth } from './lib.mjs';
 
 const list = [];
@@ -301,16 +302,42 @@ const HV = [10, 26, 34, 22, 30, 40, 18, 36, 44, 24, 30, 16, 38, 46, 28, 20, 34, 
 make('c4-voice', 'Hero cards', 'Voice note to clean note', '775:7915', 392, 336, { pad: [2, 2, 4, 2], T: 7.5, alt: 'A voice note becomes a clean written note' }, (d) => hero(d, heroHead(d, 'Work order', 'Voice note → clean note', 38, 'AI', AMBER) + d.loop('pulse', 1.4, d.c(35, 112, 11, YEL) + d.p('M32.5 107.5V116.5L39.5 112Z', { f: INK })) + wave(d, 56, 112, HV, 8.5, 4, 15, INK, '#d5dae0', 0.4, 2.6) + d.count(0.4, 2.6, [0, 3, 6, 9, 12, 15, 18], (v) => d.t(296, 146, `0:${String(v).padStart(2, '0')}`, 11, 600, GREY, { a: 'e' })) + d.r(24, 168, 272, 44, '#f7f8fa', { rx: 10 }) + d.a('growX', 3, 0.7, d.r(38, 181, 190, 6, '#c9ced4', { rx: 3 })) + d.a('growX', 3.5, 0.5, d.r(38, 193, 130, 6, '#e1e5ea', { rx: 3 })) + d.a('pop', 4, 0.45, d.c(274, 190, 9, INK)) + d.draw(4.3, 0.3, 'M270.2 190.2l2.6 2.6l4.8-5', { st: { s: '#fff', sw: 1.6 } }) + d.t(24, 232, 'Goes on the invoice · demo data', 10, 400, GREY, { o: 0.8 })));
 
 /* ------------------------------------------------ Integrations */
-make('i1-partners', 'Integrations', 'Partner tiles', '764:1434', 523, 523, { pad: [2, 2, 2, 2], T: 8, dark: true, alt: 'Partner tools around the Texada mark' }, (d) => {
-  const S = 161.6, g = d.grad([[0, '#1a2127'], [1, '#12171c']]);
-  const T = [[90.4, 0, '#4da8bf', [0.7, 0.9]], [271.1, 0, '#6548e3', [0.3, 0.8]], [361.4, 180.7, '#ef2921', [0.15, 0.5]], [271.1, 361.4, '#59a45c', [0.3, 0.25]], [90.4, 361.4, '#e47937', [0.7, 0.25]], [0, 180.7, '#fec40e', [0.85, 0.5]]];
-  const inner = [(x, y) => d.c(x + S / 2, y + S / 2, 32.8, '#54bad1') + d.t(x + S / 2, y + S / 2 - 8.4, 'DBS', 13.7, 600, '#fff', { a: 'm' }), (x, y) => d.img('dynamics.webp', x + 30, y + 30, 101.8, 101.8), (x, y) => d.img('agco-mark.webp', x + 46, y + 39.5, 69.8, 58, 0, { fit: 'xMidYMid meet' }) + d.img('agco-word.webp', x + 46, y + 103, 69.8, 16, 0, { fit: 'xMidYMid meet' }), (x, y) => d.c(x + S / 2, y + S / 2, 32.8, '#59a659') + d.t(x + S / 2, y + S / 2 - 6.7, 'Logo', 11, 600, '#fff', { a: 'm' }), (x, y) => d.c(x + S / 2, y + S / 2, 32.8, '#e57335') + d.t(x + S / 2, y + S / 2 - 6.7, 'Logo', 11, 600, '#fff', { a: 'm' }), (x, y) => d.img('cat.webp', x + 28.4, y + 28.8, 104.1, 104.1)];
-  T.forEach(([x, y, c, [cx, cy]], i) => { const glow = d.grad([[0, c, 0.4], [1, c, 0]], { radial: true, cx, cy, r: 0.7 });
-    d.add(d.a('pop', 0.8 + i * 0.16, 0.6, d.r(x, y, S, S, g, { rx: 24.6, s: '#fff', 'stroke-opacity': 0.12 }) + d.r(x, y, S, S, glow, { rx: 24.6, o: 0.6 }) + d.a('fade', 2 + i * 0.5, 0.5, d.only(2 + i * 0.5, 2.9 + i * 0.5, d.r(x, y, S, S, glow, { rx: 24.6, s: c, sw: 1.6 }))) + inner[i](x, y), { by: 0.75, ease: 'cubic-bezier(.16,1,.3,1)' })); });
-  d.add(d.a('pop', 0.2, 0.7, d.r(180.7, 180.7, S, S, '#12171c', { rx: 24.6, s: '#fff', 'stroke-opacity': 0.14 }) + d.loop('glow', 3, d.r(180.7, 180.7, S, S, d.grad([[0, BLUE, 0.75], [1, BLUE, 0]], { radial: true, cx: 0.5, cy: 0.5, r: 0.62 }), { rx: 24.6 })) + d.loop('pulse', 3, d.c(261.5, 261.5, 46, d.grad([[0, '#33383d'], [1, '#14171a']]), { s: '#fff', 'stroke-opacity': 0.18 }) + d.mark(261.5 - 15.44, 241, 41)), { by: 0.8, ease: 'cubic-bezier(.16,1,.3,1)' }));
+// Traced logo files in img/ (one or two flat colours), placed by their viewBox.
+const art = (d, file, x, y, w, h, fill) => { const s = fs.readFileSync(new URL(`./img/${file}`, import.meta.url), 'utf8'); const [, , vw, vh] = s.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
+  const k = Math.min(w / vw, h / vh), inner = s.replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, ''); return d.at(x + (w - vw * k) / 2, y + (h - vh * k) / 2, fill ? inner.replace(/fill="#f[ef]f[ef]f[ef]"/g, `fill="${fill}"`) : inner, k); };
+const GEAR = 'M23.1631 10.667L30.1142 3.71602C31.1555 2.67461 32.844 2.67461 33.8854 3.71602L40.8363 10.667H50.6664C52.1392 10.667 53.3331 11.8609 53.3331 13.3336V23.1637L60.284 30.1147C61.3254 31.1561 61.3254 32.8446 60.284 33.8859L53.3331 40.8369V50.667C53.3331 52.1398 52.1392 53.3337 50.6664 53.3337H40.8363L33.8854 60.2846C32.844 61.3259 31.1555 61.3259 30.1142 60.2846L23.1631 53.3337H13.333C11.8603 53.3337 10.6664 52.1398 10.6664 50.667V40.8369L3.71543 33.8859C2.67402 32.8446 2.67402 31.1561 3.71543 30.1147L10.6664 23.1637V13.3336C10.6664 11.8609 11.8603 10.667 13.333 10.667H23.1631ZM31.9998 40.0003C36.4179 40.0003 39.9998 36.4185 39.9998 32.0003C39.9998 27.5819 36.4179 24.0003 31.9998 24.0003C27.5814 24.0003 23.9997 27.5819 23.9997 32.0003C23.9997 36.4185 27.5814 40.0003 31.9998 40.0003Z';
+const AI_ICON = 'M86.6647 73.4762C87.5834 73.8733 88.5031 74.2681 89.4175 74.6749C89.3485 74.8514 89.2754 75.026 89.1982 75.1983C84.4309 75.6255 79.9156 78.0706 77.0122 82.1725C71.0102 81.5464 66.3328 76.513 66.3328 70.3966C66.3328 63.8567 71.6803 58.5551 78.2768 58.5551C81.7635 58.5551 84.9015 60.0363 87.0849 62.3986C84.7393 63.4126 83.0549 65.4142 83.0549 68.0282C83.0549 70.3812 84.4911 72.5366 86.6647 73.4762ZM81.0345 98.6889C83.0454 94.3819 83.1672 89.2817 81.0357 84.7377C84.5835 79.8978 91.3181 78.3987 96.6607 81.4568C102.373 84.727 104.331 91.9686 101.032 97.6322C97.7342 103.296 90.4292 105.237 84.7166 101.967C83.2238 101.112 81.9876 99.9867 81.0345 98.6889ZM64.5969 79.9335C67.3539 83.8136 71.748 86.468 76.7834 86.9099C79.2367 92.3762 77.1787 98.9082 71.8361 101.966C66.1233 105.236 58.8184 103.296 55.5202 97.6322C52.2219 91.9684 54.1792 84.7261 59.892 81.4561C61.3849 80.6016 62.9865 80.1029 64.5969 79.9335ZM89.9259 69.7178L88.5745 69.1339C87.5853 68.7065 87.5853 67.3499 88.5745 66.9226L89.9259 66.3386C92.3352 65.2978 94.2537 63.423 95.3031 61.0836L96.1103 59.2846C96.5467 58.3119 97.9745 58.3119 98.4109 59.2846L99.1727 60.983C100.249 63.3826 102.239 65.2909 104.73 66.3139L106.155 66.9136C107.172 67.3315 107.172 68.725 106.155 69.1429L104.73 69.7425C102.239 70.7655 100.249 72.6739 99.1727 75.0735L98.4109 76.7718C97.9745 77.7448 96.5467 77.7448 96.1103 76.7718L95.3031 74.9728C94.2537 72.6335 92.3352 70.7587 89.9259 69.7178Z';
+make('i1-partners', 'Integrations', 'Partner tiles', '2106:6201', 523, 523, { pad: [2, 2, 2, 2], T: 8, dark: true, alt: 'Texada in the middle of the ERPs it connects to: Caterpillar DBS, Microsoft Dynamics, AGCO and CAT' }, (d) => {
+  const S = 161.56, R = 24.64, C = 180.72;
+  const glass = (flip) => d.grad([[0, '#12171c', flip ? 0.2 : 0.5], [1, '#12171c', flip ? 0.5 : 0.2]], { x1: 0, y1: 0, x2: 1, y2: 0 });
+  const glow = (c) => d.grad([[0, c, 0.2], [0.45, c, 0.11], [1, c, 0]], { radial: true, cx: 0.5, cy: 0.5, r: 0.5 });
+  const edge = d.grad([[0, '#fff', 0.2], [0.48, '#fff', 0.02], [1, '#fff', 0]], { x1: 0, y1: 0, x2: 0.88, y2: 1 });
+  // x, y, glass flipped, glow colour and centre (in the tile), border, contents
+  const T = [
+    [90.36, 0, false, '#2f7fd8', [125, 125.4], true, (x, y) => d.img('dynamics.webp', x + 29.47, y + 29.58, 101.76, 101.76)],
+    [270.92, 0, false, '#f2c10e', [35.5, 125.4], true, (x, y) => art(d, 'caterpillar.svg', x + 25.08, y + 62.07, 114.47, 19.48) + d.t(x + 120.58, y + 84.25, 'DBS', 16.35, 600, '#fff', { a: 'm' })],
+    [361.44, 180.72, false, '#ef2921', [21.3, 80.8], true, (x, y) => art(d, 'agco-mark.svg', x + 45.6, y + 39.4, 69.81, 57.98) + art(d, 'agco-word.svg', x + 45.6, y + 99.7, 69.81, 21.3)],
+    [271.08, 361.44, false, '#00d0ff', [37.2, 36.4], 'edge', (x, y) => d.at(x, y, d.p(AI_ICON, { f: d.grad([[0, '#53b8cf'], [1, '#006992']]) }))],
+    [90.36, 361.28, true, '#f2c10e', [140.2, 36.8], true, (x, y) => art(d, 'cat.svg', x + 28.4, y + 28.71, 104.13, 104.13)],
+    [0, 180.72, true, '#e57335', [125.4, 79.1], false, (x, y) => d.at(x + S / 2 - 32.14, y + S / 2 - 32.22, d.p(GEAR, { f: d.grad([[0, '#e57335'], [1, '#9d3c07']]) }))],
+  ];
+  T.forEach(([x, y, flip, c, [gx, gy], border, inner], i) => { const box = d.r(x, y, S, S, '#fff', { rx: R });
+    d.add(d.a('pop', 0.8 + i * 0.16, 0.6, d.r(x, y, S, S, glass(flip), { rx: R }) + d.clip(box, d.loop('glow', 4, d.c(x + gx, y + gy, 132, glow(c))))
+      + (border ? d.r(x + 0.5, y + 0.5, S - 1, S - 1, 'none', { rx: R - 0.5, s: border === 'edge' ? edge : '#fff', 'stroke-opacity': border === 'edge' ? undefined : 0.2 }) : '')
+      + d.a('fade', 1.6 + i * 0.25, 0.6, inner(x, y)), { by: 0.75, ease: 'cubic-bezier(.16,1,.3,1)' })); });
+  const hub = d.grad([[0, BLUE, 0.8], [1, BLUE, 0]], { radial: true, cx: 0.5, cy: 0.5, r: 0.5 });
+  d.add(d.a('pop', 0.2, 0.7, d.r(C, C, S, S, '#12171c', { rx: R }) + d.clip(d.r(C, C, S, S, '#fff', { rx: R }), d.loop('glow', 3, d.c(C + S / 2, C + S / 2, 104, hub)))
+    + d.r(C + 0.5, C + 0.5, S - 1, S - 1, 'none', { rx: R - 0.5, s: '#fff', 'stroke-opacity': 0.2 })
+    + d.loop('pulse', 3, d.c(C + 79.78, C + 79.78, 46.15, d.grad([[0, '#33383d', 0.85], [1, '#14171a', 0.85]]), { s: '#fff', 'stroke-opacity': 0.16, sw: 0.96, filter: d.shadow(15.4, 38.5, 0.6, '#000', [C + 33.63, C + 33.63, 92.3, 92.3]) }) + d.mark(C + 33.63 + 26.92, C + 33.63 + 18.75, 52.49)), { by: 0.8, ease: 'cubic-bezier(.16,1,.3,1)' }));
 });
 
-make('i2-checklist', 'Integrations', 'Connector checklist', '764:1589', 280, 200, { T: 6, alt: 'DBS to Texada checklist' }, (d) => d.add(d.at(12, 10, d.card(0, 0, 256, 168, 16, { s: LINE, sh: [6, 18, 0.07] }) + d.t(25, 25, 'DBS', 11, 500, BLUE, { ls: 0.02 }) + d.a('right', 0.4, 0.6, d.t(58, 25, '→', 11, 500, BLUE), { by: 10 }) + d.t(78, 25, 'TEXADA', 11, 500, BLUE, { ls: 0.02 }) + ['Lorem ipsum dolor', 'Sit amet consectetur', 'Adipiscing elit sed'].map((s, i) => d.a('pop', 0.7 + i * 0.6, 0.45, d.c(35, 61.5 + i * 35, 8.3, YEL)) + d.draw(1 + i * 0.6, 0.3, `M31.4 ${61.7 + i * 35}l2.7 2.6l4.9-5`, { st: { s: INK, sw: 1.7 } }) + d.a('right', 0.8 + i * 0.6, 0.5, d.t(55, 50 + i * 35, s, 15, 500, INK, { ls: -0.03, lh: 23 }), { by: 10 })).join(''))));
+// The checklist on the ERP photo, one per connector (the tab's name → Texada).
+const checklist = (id, name, figma) => make(id, 'Integrations', `Connector checklist (${name})`, figma, 280, 200, { T: 6, alt: `${name} to Texada: three things that sync` }, (d) => { const ax = 25 + textWidth(name, 11, 500, 0.02) + 9;
+  d.add(d.at(12, 10, d.card(0, 0, 256, 168, 16, { s: LINE, sh: [6, 18, 0.07] }) + d.t(25, 25, name, 11, 500, BLUE, { ls: 0.02 }) + d.a('right', 0.4, 0.6, d.t(ax, 25, '→', 11, 500, BLUE), { by: 10 }) + d.t(ax + 20, 25, 'TEXADA', 11, 500, BLUE, { ls: 0.02 }) + ['Lorem ipsum dolor', 'Sit amet consectetur', 'Adipiscing elit sed'].map((s, i) => d.a('pop', 0.7 + i * 0.6, 0.45, d.c(35, 61.5 + i * 35, 8.3, YEL)) + d.draw(1 + i * 0.6, 0.3, `M31.4 ${61.7 + i * 35}l2.7 2.6l4.9-5`, { st: { s: INK, sw: 1.7 } }) + d.a('right', 0.8 + i * 0.6, 0.5, d.t(55, 50 + i * 35, s, 15, 500, INK, { ls: -0.03, lh: 23 }), { by: 10 })).join(''))); });
+checklist('i2-checklist', 'DBS', '2106:6354');
+checklist('i2-dynamics', 'DYNAMICS', '2106:6354');
+checklist('i2-cat', 'CAT', '2106:6354');
+checklist('i2-agco', 'AGCO', '2106:6354');
 
 make('i3-steps', 'Integrations', 'Setup steps', '764:1631', 1200, 60, { T: 9, alt: 'Four setup steps filling one after another' }, (d) => [0, 1, 2, 3].forEach((i) => { const x = 10 + i * 301, at = 0.4 + i * 1.5;
   d.add(d.r(x + 52, 29, 233, 2, LINE), d.c(x + 20, 30, 20, '#f4f5f7'), i === 0 ? '' : d.t(x + 20, 21, String(i + 1), 15, 600, INK, { a: 'm' }));
@@ -327,6 +354,23 @@ make('i4-code', 'Integrations', 'API code window', '764:1679', 568, 292, { T: 8.
     d.add(`<g clip-path="url(#${id})">${d.t(x, y, s, 11, 'mono', c, { o })}</g>`); stops.push([t, x, y], [t + dur, x + w + 2, y]); t += dur + 0.12; });
   d.add(d.move([...stops, [8.3, stops.at(-1)[1], stops.at(-1)[2]]], d.loop('blink', 0.9, d.r(0, 0, 6, 14, YEL)), { ease: 'linear', hide: true }));
 });
+
+// Ways to connect: the pictures in the three cards (330 × 300 at 1440). The
+// frame has room around it for the cards' shadows.
+const SH = [8, 24, 0.1, '#262e36'], WPAD = [10, 40, 40, 40];
+const synced = (d, x, y, at) => { const w = 8 + 6 + 5 + textWidth('Synced', 13, 500) + 8; return d.a('pop', at, 0.45, d.r(x - w, y, w, 26.3, GREEN, { rx: 13.15, 'fill-opacity': 0.12 }) + d.loop('blink', 1.8, d.c(x - w + 11, y + 13.15, 3, GREEN)) + d.t(x - w + 19, y + 3, 'Synced', 13, 500, GREEN, { lh: 20.3 })); };
+make('i5-connectors', 'Integrations', 'ERP connectors list', '2106:6382', 330, 300, { T: 7, pad: WPAD, alt: 'DBS, Microsoft Dynamics, CAT and AGCO, each synced with Texada' }, (d) => ['DBS', 'Microsoft Dynamics', 'CAT', 'AGCO'].forEach((s, i) => { const y = 62 + i * 58;
+  d.add(d.a('up', 0.3 + i * 0.3, 0.6, d.card(9, y, 310, 48, 12, { sh: SH }) + d.r(21, y + 10, 28, 28, '#f4f5f7', { rx: 8 }) + d.t(59, y + 16.1, s, 13, 600, INK)), synced(d, 307, y + 10.85, 1.7 + i * 0.35)); }));
+make('i6-api', 'Integrations', 'API response card', '2106:6417', 330, 300, { T: 7, pad: WPAD, alt: 'A GET request to the API answered 200 OK, with its JSON' }, (d) => { const x = 34, y = 42, w = 260, gw = textWidth('GET', 11, 'mono') + 16, ok = textWidth('200 OK', 13, 500) + 16;
+  const L = [['{', GREY], ['  "lorem": "ipsum",', INK], ['  "dolor": "sit amet",', INK], ['  "status": "synced"', INK], ['}', GREY]];
+  d.add(d.a('up', 0.3, 0.6, d.card(x, y, w, 177.5, 12, { sh: SH }) + d.clip(d.r(x, y, w, 177.5, '#fff', { rx: 12 }), d.r(x, y, w, 50, '#f4f5f7')) + d.r(x + 14, y + 15, gw, 20.3, BLUE, { rx: 6 }) + d.t(x + 22, y + 18, 'GET', 11, 'mono', '#fff') + d.t(x + 22 + gw, y + 18, '/api/[endpoint]', 11, 'mono', INK)),
+    d.a('pop', 1.3, 0.45, d.r(x + w - 14 - ok, y + 12, ok, 26.3, GREEN, { rx: 13.15, 'fill-opacity': 0.12 }) + d.t(x + w - 14 - ok / 2, y + 15, '200 OK', 13, 500, GREEN, { a: 'm', lh: 20.3 })),
+    L.map(([s, c], i) => d.a('right', 1.7 + i * 0.25, 0.45, d.t(x + 14, y + 64 + i * 20.3, s, 11, 'mono', c), { by: 8 })).join('')); });
+make('i7-custom', 'Integrations', 'Custom connector flow', '2106:6438', 330, 300, { T: 7, pad: WPAD, alt: 'Your system connects to Texada through a custom connector' }, (d) => { const cx = 164;
+  const box = (y, label, tile, at) => { const w = 14 + 28 + 10 + textWidth(label, 13, 600) + 14, x = cx - w / 2; return d.a('pop', at, 0.5, d.card(x, y, w, 52, 12, { sh: SH }) + tile(x + 14, y + 12) + d.t(x + 52, y + 18.1, label, 13, 600, INK), { by: 0.85 }); };
+  const line = (y, at) => d.a('growY', at, 0.4, d.p(`M${cx} ${y + 2}V${y + 26}`, { s: YEL, sw: 2, 'stroke-dasharray': '3 4', 'stroke-linecap': 'butt' }), { org: 'top' });
+  const cw = textWidth('Custom connector', 13, 600) + 24;
+  d.add(box(56, 'Your system', (x, y) => d.r(x, y, 28, 28, '#f4f5f7', { rx: 8 }), 0.3), line(108, 0.9), d.a('pop', 1.3, 0.5, d.r(cx - cw / 2, 136, cw, 28, YEL, { rx: 14 }) + d.t(cx, 142, 'Custom connector', 13, 600, INK, { a: 'm' })), line(164, 1.8), box(192, 'Texada', (x, y) => d.r(x, y, 28, 28, '#12171c', { rx: 8 }) + d.mark(x + 8, y + 6, 15.88), 2.2)); });
 
 /* ------------------------------------------------ Request a Demo */
 make('d1-progress', 'Request a Demo', 'Step progress bar', '786:8684', 570, 30, { T: 9, alt: 'Step 1 of 4' }, (d) => { const N = ['STEP 1 OF 4 · INTERESTS', 'STEP 2 OF 4 · YOUR BUSINESS', 'STEP 3 OF 4 · YOUR DETAILS', 'STEP 4 OF 4 · PICK A TIME'];

@@ -1,0 +1,95 @@
+/* Integrations & APIs (Figma 2106:6156, Texada Software Internal): the Page
+   Hero's Drawing variant, ERP Tabs (Rental's Tabs with ERP Panels), Connect
+   Cards, Steps, Developer CTA and Badge Cards. Logo Strip, FAQ and CTA are
+   reused as they are. Sizes are Figma's at 1440, in em of 16px. */
+
+/* Page Hero, variant Drawing: no photo of its own (the Photo prop holds the
+   dark glow), the copy beside a drawing, both centred in the hero. */
+.section.hero.is-drawing { justify-content: center; min-height: auto; padding-top: 10.8125em; padding-bottom: 6.1875em; }
+.hero-split { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; grid-column-gap: 3em; grid-row-gap: 2.5em; width: 100%; }
+.hero-drawing-w { flex: none; width: 32.9375em; max-width: 100%; margin-right: -0.125em; }
+.hero-drawing { display: block; width: 100%; height: auto; }
+
+/* ERP Panel: a Tab Panel without its card. Logo box, title, Check Items and
+   two buttons beside a square photo with a drawing. In Webflow a component:
+   Logo, Logo Text (on/off), Title, Text, a slot of Check Items, Button 1 and
+   2 (Label, Link), Photo, Drawing. */
+.tab-panel.erp-panel { grid-column-gap: 2.5em; padding: 0; border-style: none; background-color: #ffffff00; }
+.erp-copy { display: flex; flex: 1 1 0; flex-direction: column; align-items: flex-start; grid-row-gap: 2.5em; min-width: 0; }
+.erp-head { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1.5em; width: 100%; }
+.erp-logo-box { display: flex; align-items: flex-end; grid-column-gap: 0.375em; padding: 1em; border: 1px solid var(--_colors---neutral--border); border-radius: var(--_radius---8); background-color: #f9f9fb; color: var(--_colors---brand--ink); }
+.erp-logo { display: block; width: auto; max-width: 12em; height: 2.375em; object-fit: contain; object-position: 0% 50%; }
+.erp-title { display: flex; flex-direction: column; grid-row-gap: 1em; color: var(--_colors---brand--ink); }
+.erp-actions { display: flex; flex-wrap: wrap; grid-column-gap: 0.5em; grid-row-gap: 0.5em; }
+.erp-visual { position: relative; flex: none; width: 41.6875em; max-width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 1.25em; background-color: var(--_colors---neutral--surface); }
+.erp-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.erp-drawing { position: absolute; top: 69.72%; left: 1.35%; width: 41.98%; max-width: none; height: auto; pointer-events: none; }
+
+/* Check Item: a tick and a line. In Webflow a component: Text. */
+.check-list { display: flex; flex-direction: column; grid-row-gap: 1em; width: 100%; max-width: 29.375em; }
+.check-item { display: flex; align-items: center; grid-column-gap: 0.5em; color: var(--_colors-semantic---text--secondary); }
+
+/* Connect Cards: a Section Head and three cards. A Connect Card is a title,
+   text, an optional small button and a drawing at its foot that fades into
+   the card. In Webflow a component: Title, Text, Button (on/off: Label,
+   Link), Drawing. */
+.connect-w { display: flex; flex-direction: column; grid-row-gap: 3.5em; width: 100%; }
+.connect-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 1.25em; grid-row-gap: 1.25em; width: 100%; }
+.connect-card { position: relative; display: flex; flex-direction: column; height: 28.75em; padding: 2em 1.75em 0; overflow: hidden; border: 1px solid #dfe2e699; border-radius: var(--_radius---12); background-color: var(--_colors---neutral--surface); color: var(--_colors---brand--ink); }
+.connect-card-dots { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background-image: radial-gradient(circle, #cfd4da 1px, #cfd4da00 1.5px); background-size: 0.75em 0.75em; opacity: 0.6; pointer-events: none; }
+.connect-card-text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 0.75em; }
+.connect-card-media { position: relative; z-index: 1; flex: none; align-self: center; width: 100%; max-width: 20.625em; margin-top: 0.75em; }
+.connect-drawing { display: block; width: 124.24%; max-width: none; height: auto; margin: -3.03% 0 0 -12.12%; }
+.connect-card-fade { position: absolute; right: 0; bottom: 0; left: 0; z-index: 2; height: 5.375em; background-image: linear-gradient(180deg, #f4f5f700, var(--_colors---neutral--surface)); pointer-events: none; }
+
+/* Steps: How it works. A Step is a number, a line to the next, a title and
+   text. In Webflow a component: Number, Title, Text. steps.ts lights the
+   numbers and fills the lines in turn. */
+.steps-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 3.5em; width: 100%; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 1.25em; grid-row-gap: 2.5em; width: 100%; }
+.step { display: flex; flex-direction: column; grid-row-gap: 0.875em; color: var(--_colors---brand--ink); }
+.step-marker { display: flex; align-items: center; grid-column-gap: 0.75em; }
+.step-number { display: flex; flex: none; justify-content: center; align-items: center; width: 2.5em; height: 2.5em; border-radius: var(--_radius---pill); background-color: var(--_colors---neutral--surface); transition: background-color 400ms ease; }
+.step-number.is-active { background-color: var(--_colors---brand--yellow); }
+.step-line { position: relative; flex: 1 1 0; height: 2px; overflow: hidden; background-color: var(--_colors---neutral--border); }
+.step-line-fill { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background-color: var(--_colors---brand--yellow); transform: scaleX(0); transform-origin: 0% 50%; transition: transform 1000ms cubic-bezier(.65, 0, .35, 1) 300ms; }
+.step-line-fill.is-active { transform: scaleX(1); }
+
+/* Developer CTA: the CTA's dark card, copy on the left and a code window on
+   the right. In Webflow a component: Section Head props, a slot of Feature
+   lines, Button 1 and 2, Drawing. */
+.dev-cta { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; grid-column-gap: 3em; grid-row-gap: 2.5em; width: 100%; max-width: 75em; }
+.dev-cta-copy { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1.25em; max-width: 30.875em; }
+.dev-features { display: flex; flex-direction: column; grid-row-gap: 0.625em; }
+.dev-feature { display: flex; align-items: center; grid-column-gap: 0.625em; color: var(--_colors---brand--white); }
+.dev-feature-dot { flex: none; width: 0.375em; height: 0.375em; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--yellow); }
+.dev-cta-actions { display: flex; flex-wrap: wrap; grid-column-gap: 1em; grid-row-gap: 0.75em; margin-top: 0.25em; }
+.dev-code { flex: none; width: 35.5em; max-width: 100%; aspect-ratio: 568 / 408; overflow: hidden; border-radius: 1.25em; background-color: var(--_colors---neutral--dark-bg); }
+.dev-code-drawing { display: block; width: 100%; height: auto; }
+
+/* Badge Cards: Security. A Badge Card is an icon, a title and text. In
+   Webflow a component: Icon, Title, Text. */
+.badges-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 3.5em; width: 100%; }
+.badge-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 1.25em; grid-row-gap: 1.25em; width: 100%; }
+.badge-card { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 0.875em; padding: 2em; border: 1px solid var(--_colors---neutral--border); border-radius: 1.25em; background-color: var(--_colors---brand--white); color: var(--_colors---brand--ink); }
+.badge-icon { display: flex; justify-content: center; align-items: center; width: 2.75em; height: 2.75em; border-radius: var(--_radius---12); background-color: var(--_colors---tint--blue-tint); color: var(--_colors---brand--blue); }
+
+@media screen and (max-width: 991px) {
+  .section.hero.is-drawing { padding-top: 9em; padding-bottom: 4em; }
+  .hero-split { flex-direction: column; align-items: flex-start; }
+  .hero-drawing-w { align-self: center; width: 26em; margin-right: 0; }
+  .tab-panel.erp-panel { padding: 0; }
+  .erp-visual { width: 100%; max-width: 41.6875em; }
+  .connect-cards { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
+  .dev-cta { flex-direction: column; align-items: flex-start; }
+  .dev-code { width: 100%; max-width: 35.5em; }
+  .badge-cards { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+}
+@media screen and (max-width: 767px) {
+  .tab-panel.erp-panel { padding: 0; }
+}
+@media screen and (max-width: 479px) {
+  .hero-drawing-w { width: 100%; }
+  .steps { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+}
