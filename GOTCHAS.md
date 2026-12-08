@@ -694,3 +694,12 @@ collected from client repos into those files.
 - Fix: for performance runs, block `challenges.cloudflare.com` (`page.route(...).abort()`). With it blocked, the area idles at 1%. Check a real browser with the Performance panel before changing anything on the site.
 - Status: noted
 - Found by: claude
+
+### 2026-12-08 · A look a script picks shows wrong in the Designer
+- Area: designer
+- Scope: template-candidate
+- Symptom: on every page without a dark hero, the Designer showed the nav's white text and white logo on a white page; the status pill (white text on 10% white) was invisible on staging too. /design/sections also had a white-on-white nav on staging, because nav.ts took a sample hero on the page for the page's own.
+- Cause: nav.ts chooses light or dark from the first `[data-hero]` and adds Is Light; the canvas runs no scripts, so it shows the markup's dark look.
+- Fix: G | Nav W variants Dark (base), Light, Wide Dark, Wide Light; G | Page W's option is Nav Look, default Light, set to Dark only on pages that open on a dark hero (Home: Wide Dark, /design/overview). A component has one variant list, so two choices (width, theme) multiply into four. The Light variants copy the Is Light combos, and switch the head's Is Dark chain to the light color mode with `set_style_variable_mode` plus `variant_id` (works on a combo chain). Variant props can't be renamed or given a new default through the API: chip › Edit settings in the Designer. The pill's background is Neutral/Dark BG, readable on both.
+- Status: fixed, published to staging 2026-12-08; the Wide Light rule in `src/styles.css` went in with it
+- Found by: human

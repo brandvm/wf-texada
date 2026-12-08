@@ -319,13 +319,15 @@ html.is-nav-locked {
 }
 
 /* repo-css: js-state — nav.ts adds Is Full to the bar when it turns into
-   the full bar. In G | Nav W's Wide variant (class w-variant-11ff0967…)
-   the full bar stands on the wide container, as in the prototype's
-   .nav-bar.is-full.is-wide. Webflow's combo Nav Bar › Is Full sets the
-   normal container and wins over the variant; the Designer can't style a
-   variant together with a class a script adds. 85em = Container/Max Width
-   Wide: change both together. */
-.nav-bar.is-full.w-variant-11ff0967-7f5b-985c-418f-09179e498ccd {
+   the full bar. In G | Nav W's Wide Dark and Wide Light variants (classes
+   w-variant-11ff0967… and w-variant-3b390b47…) the full bar stands on the
+   wide container, as in the prototype's .nav-bar.is-full.is-wide.
+   Webflow's combo Nav Bar › Is Full sets the normal container and wins
+   over the variant; the Designer can't style a variant together with a
+   class a script adds. 85em = Container/Max Width Wide: change both
+   together. */
+.nav-bar.is-full.w-variant-11ff0967-7f5b-985c-418f-09179e498ccd,
+.nav-bar.is-full.w-variant-3b390b47-1e44-e48d-2f55-c92ffbffeac2 {
   max-width: 85em;
 }
 
