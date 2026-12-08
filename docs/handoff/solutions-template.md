@@ -151,7 +151,7 @@ the prototype's dev server has no launch entry in this session.
 | --- | --- | --- | --- | --- | --- | --- |
 | Page Hero | Sections | 89fc6579-f96d-c659-e593-31ab03991601 | Photo; Title; Text; Pill (Show, Tag, Text, Link); Buttons (1 and 2: Label, Link) | none | none | built, on /design/sections |
 | Feature Rows | Sections | ae860893-3e43-ea8d-30a2-0ad74af0ffb7 | none | none | slots Tabs (Feature Tab) and Rows (Feature Row), same order | built, on /design/sections |
-| Feature Row | Section Parts | f59cb574-987c-4ef4-f88b-9e16a1d6134f | Anchor ID; Tag; Title; Text; Buttons (Button 1 Label, Link, Show Tour Button, Tour Button Label); Media (Photo, Show Drawing, Drawing, Drawing Description); Quote (Show, Quote, By, Photo) | Media Right (base), Media Left, Tall Storefront Media Right, Tall Storefront Media Left | none | built |
+| Feature Row | Section Parts | f59cb574-987c-4ef4-f88b-9e16a1d6134f | Anchor ID; Tag; Title; Text; Buttons (Button 1 Label, Link, Show Tour Button, Tour Button Label, Tour ID → `data-tour-open` on Tour Button W); Media (Photo, Show Drawing, Drawing, Drawing Description); Quote (Show, Quote, By, Photo) | Media Right (base), Media Left, Tall Storefront Media Right, Tall Storefront Media Left | none | built |
 | Feature Tab | Section Parts | 7a4e5d66-091e-5bd0-d5e4-5cd9cceebc80 | Label; Link (#anchor) | none | none | built |
 | Feature Cards | Sections | 00954b45-47eb-751e-7263-e357d3d1d7c4 | Show Chip; Chip; Heading; Text (to the Section Head inside) | none | slot Cards | built, on /design/sections |
 | Feature Card | Section Parts | 77f4d8d8-dd24-af12-d308-8c65dad19d15 | Title; Text; Show Drawing; Drawing; Drawing Description | Drawing at Bottom (base), Drawing Bleeds Left | none | built |
@@ -164,4 +164,11 @@ the prototype's dev server has no launch entry in this session.
 | Feature Item | Section Parts | be68446f-af5b-1b5c-53e3-0ebe75c5a68c | Icon; Title; Text; Panel ID (panel id and the tab's aria-controls); Show Button; Button Label; Button Link; Button Icon; Button Icon Before; Button Icon After | none | none | built |
 | FAQ | Sections | 2431e181-cfd1-cf6c-e6d0-ef77da4571c9 | Show Chip; Chip; Heading; Show Text; Text | none | slot Items (FAQ Item) | built, on /design/sections |
 | FAQ Item | Section Parts | f8a1b8c4-4756-8e79-7df8-9ba0d4d0d715 | Question; Answer; Panel ID (panel id and the toggle's aria-controls) | none | none | built |
-| Tour Popup | G \| Components | | | | | not built: the tours don't exist yet (HANDOFF) and `tour.ts` is not in the bundle, so it would be an empty, hidden shell. MANUAL-TODO N stays open |
+| Tour Popup | G \| Components | 19c32f7c-7c25-2cd0-ef7c-709c4fcee8a2 | none; slot Tours (class Slot Contents) | none | none | built 2026-12-08, last in Body on Rental. Dialog with backdrop, sr-only title (tour.ts names it "<Tag> tour"), close button (DOM button, Icon ph ph-x) |
+| Tour Frame | Section Parts | 4e483ccc-0f2b-0daa-0faf-9cf698957da4 | Tour ID → `data-tour-frame`; Media (Image, Image Description) | none | none | built; one in Rental's Tours slot (contracts, still image `tour-contracts.webp`). With no frame for a row's Tour ID the first opens. The real tour embeds: MANUAL-TODO N |
+
+
+### 2026-12-08 · Shared components changed with the owner's OK
+
+- **CTA** (f16073e1-6dce-47ba-01e0-64a1586e9546): new props Show Button 2 (Buttons, default on; a Slot Contents div around Button 2 carries the visibility), Show Faces (Faces, default off), Face 1, Face 2 (images `cta-face-1.webp`, `cta-face-2.webp`, decorative). The faces row is the first child of Cta Body, so Cta Body's 1.5em gap gives the prototype's 24px. Rental: Show Button 2 off, Show Faces on.
+- **Section Head › Center** (variant d4af510c-…): D2 max-width 16em (main), 19em (medium), 21.7143em (tiny) = 608px at the D2's 38, 32 and 28px.

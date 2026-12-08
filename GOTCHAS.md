@@ -578,6 +578,15 @@ collected from client repos into those files.
 - Status: fixed (the sidebar's Current state is a Designer step)
 - Found by: claude
 
+### 2026-12-08 · A slot in a definition can't take an element moved into it
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `move_element` of a Tour Frame instance into a new ComponentSlot inside the Tour Popup definition answered "An internal error occurred". Building the popup "after" G | Page W on the page also failed ("Cannot insert elements directly into a component instance").
+- Cause: the API reads an instance id as a parent, and a slot inside a definition takes no moved children.
+- Fix: build page-level parts with `append` on the Body. Leave the slot empty in the definition and fill it on the page instance (`data_component_builder` insert_in_slot with the slot's display name). Each page then holds its own items (one Tour Frame per tour), which is what an editor needs anyway.
+- Status: worked around
+- Found by: claude
+
 ### 2026-12-08 · webflow.js scrolls to every in-page link, even after preventDefault
 - Area: js
 - Scope: template-candidate
@@ -605,7 +614,6 @@ collected from client repos into those files.
 - Status: noted
 - Found by: claude
 
-
 ### 2026-12-08 · Background images in imported styles kept the prototype's paths
 - Area: designer
 - Scope: template-candidate
@@ -614,3 +622,48 @@ collected from client repos into those files.
 - Fix: upload each file (Data API, see the image upload entry) and set `background-image` to its `cdn.prod.website-files.com` URL. After an import, query styles for `url("/` and `url("./` and fix any match before publishing.
 - Status: fixed
 - Found by: claude
+
+### 2026-12-08 · A max-width in em on the heading itself counts its own font size
+- Area: designer
+- Scope: template-candidate
+- Symptom: centred section titles never wrapped like the prototype (736px wide instead of 608).
+- Cause: the prototype sets `max-width: 38em` on a 16px wrapper around the D2; in Webflow the variant put 38em on the D2, whose font is 38px: 1444px.
+- Fix: on the D2, max-width = wanted px ÷ its font size at each breakpoint where the size changes (16em, 19em, 21.7143em). When an import drops a wrapper, check every em width that moved onto a text element.
+- Status: fixed, published to staging 2026-12-08
+- Found by: claude
+
+### 2026-12-08 · Link blocks are capped at their parent's width
+- Area: designer
+- Scope: template-candidate
+- Symptom: mega menu and phone menu labels wrapped where the prototype's stayed on one line.
+- Cause: Webflow's `.w-inline-block` sets `max-width: 100%` on every Link Block; the prototype's `<a>` had none.
+- Fix: `max-width: none` on the Nav Item class. Check any link block whose label wraps differently from the prototype.
+- Status: fixed
+- Found by: claude
+
+### 2026-12-08 · Forms keep a 15px margin under them
+- Area: designer
+- Scope: template-candidate
+- Symptom: the Support form's card stood 15px taller than the prototype's.
+- Cause: Webflow's `.w-form` has `margin-bottom: 15px`.
+- Fix: margin-bottom 0 on the form wrapper's class.
+- Status: fixed
+- Found by: claude
+
+### 2026-12-08 · Custom properties (`--x`) can't be set on a class or a variant
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `set_variant_styles` with `--nav-full-max` answered "Invalid style property"; in the Designer's Custom properties field, a `--` name autocompleted to `max-block-size`, and Escape or leaving the field cleared it.
+- Cause: neither the API nor the Style panel takes a custom property name.
+- Fix: write the literal value, or, when it must combine a variant with a class a script adds, a `js-state` rule in `src/styles.css` (the wide nav bar: `.nav-bar.is-full.w-variant-…`, 85em).
+- Status: worked around
+- Found by: claude
+
+### 2026-12-08 · Pinned full-screen sections capped at 62.5em leave a gap on tall windows
+- Area: css
+- Scope: template-candidate
+- Symptom: Home's Yard and About's timeline stopped 140px short of the window at 2548 × 1310, showing the page under them; the Yard also had a 20px radius and, on tablets, stopped at 46em on a 1180px screen.
+- Cause: `clamp(40em, 100svh, 62.5em)` (a cap meant to keep the drawing readable) and `height: auto; min-height: 46em` at 991.
+- Fix: a pin is `max(40em, 100svh)` with no radius; at 991 `min-height: max(46em, 100svh)`, and the photo's width grows with the height (`max(100%, 63.96em, (100svh - 10em) * 1.7768)`) so it reaches the bottom. Measure pinned sections at a tall window (2560 × 1440) as well as 1440 × 900.
+- Status: fixed in the prototype and Webflow (Yard), published to staging 2026-12-08
+- Found by: human
