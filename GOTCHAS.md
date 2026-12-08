@@ -514,3 +514,12 @@ collected from client repos into those files.
 - Fix: the frame class Sg Live W styled in Webflow. A second esbuild entry pair, `src/style-guide.ts` and `src/style-guide.css` → `dist/style-guide.*`. `src/modules/style-guide-loader.ts` in the main bundle fetches them from `WFC.source` with the main bundle's cache key, only when the page has `.sg-content`. Other pages load nothing extra (index.js +0.9 KB). No loader.html change. The `?embed=1` side of the framed page is `embed-frame.ts` in the main bundle. `glide.ts` closes the distance itself until Lenis is ported. Tested on the published page with the bundle served from local dist/: label, frame-sized button, start/stop, hover/pressed demos, demo links and forms, no errors; Home loads only index.js and styles.css.
 - Status: fixed, waits for push
 - Found by: human
+
+### 2026-12-08 · Style guide classes kept the generated base values
+- Area: designer
+- Scope: template-candidate
+- Symptom: every /design page looked off against the prototype: flex instead of the 12-column frame and 9-column rows, titles too big and too light, eyebrows without their pill, chips and tables grey, button pair demos stacked, webclips 220px.
+- Cause: the sg-* classes were made from the generator's plain `sg.css`; the theme's overrides (`style-guide-theme.css`) and the prototype-only `prototype.css` rules never reached Webflow. Rules that style a child from a parent combo (`.sg-do.is-dont .sg-do-mark`, `.section.is-dark .sg-state-name`, `.sg-list li::before`) have no Designer form, and image width/height attributes are refused by the API ("reserved attribute name").
+- Fix: 33 classes synced from the prototype's computed styles at 1440/991/767/479; child rules became combos or classes on the child (`Sg Do Mark › Is Dont`, `Sg State Name › Is Light`, `Sg Row Meta › Is Wide`, `Sg List Item` with its ::before set through the API: content `"\"\""`), images got classes (`Sg Brand Image`, `› Is Clip`, `Sg Logo Image`). Child-combinator, `:has()` and cqw sizing went to `src/style-guide.css`. Checked on staging at 1440 on all 7 pages. Better in the template: build the Webflow classes from the themed CSS, not the generator's base.
+- Status: fixed (the sidebar's Current state is a Designer step)
+- Found by: claude

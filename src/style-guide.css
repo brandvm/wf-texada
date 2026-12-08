@@ -136,6 +136,26 @@
   color: #14613a;
 }
 
+/* repo-css: designer-cant — specimen sizing: a frame demo's content scales
+   with the frame (child combinator, cqw), and a page preview holding a
+   hero takes the hero's shape (:has) and its height (a site class inside a
+   style guide one). Motion samples stop for reduced motion. */
+.sg-frame-demo > * {
+  font-size: calc(100cqw / 90);
+}
+.sg-preview:has(.hero) {
+  height: auto;
+  aspect-ratio: 1440 / 841;
+}
+.sg-preview .section.hero {
+  min-height: 43em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sg-motion-dot {
+    animation-duration: 0.01ms !important;
+  }
+}
+
 /* repo-css: designer-cant — state demos (/design/components, "Every
    state"): a class on the demo wrapper shows the hover or pressed look on
    the C | Button inside it, a descendant selector into a component. Reads
