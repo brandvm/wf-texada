@@ -667,3 +667,21 @@ collected from client repos into those files.
 - Fix: a pin is `max(40em, 100svh)` with no radius; at 991 `min-height: max(46em, 100svh)`, and the photo's width grows with the height (`max(100%, 63.96em, (100svh - 10em) * 1.7768)`) so it reaches the bottom. Measure pinned sections at a tall window (2560 × 1440) as well as 1440 × 900.
 - Status: fixed in the prototype and Webflow (Yard), published to staging 2026-12-08
 - Found by: human
+
+### 2026-12-08 · Looping SVG drawings kept Home busy after they were read
+- Area: perf
+- Scope: template-candidate
+- Symptom: Home felt low-fps. With the page still, the browser used up to 36% of a core at the Solutions bento and 16 to 21% at the stat cards and the hub (2548 × 1310, dpr 2). About 20 animated SVG drawings were on screen at once, each looping forever.
+- Cause: an SVG used as an `<img>` runs its own CSS animations from the moment it loads. `infinite` keeps them repainting even when nobody is looking, and the page can't pause them.
+- Fix: `prototype/scripts/play-once.mjs` (`--write`) gives every loop a finite count, so each drawing plays its story once and freezes on the full frame before it fades out (most stop at 5 to 9 s). Ambient loops in a drawing with a one-off intro (h19 hub) run whole cycles until the intro ends. `play-in-view.ts` replays a drawing by swapping in a clone of its `<img>`, which needs no new download. It does this when the drawing comes into view, when its scene or tab becomes active, and on hover over its card (at most once every 5 s). Webflow assets can't be replaced in place, so the new files were uploaded as new assets. Every reference was then repointed: the component defaults, the instance overrides on each page, and the CMS image fields (CMS keeps a copy of its own). Measured after: 1 to 8% at those places. The logo strip also kept moving off screen, and now eases to a stop.
+- Status: fixed, published to staging 2026-12-08
+- Found by: human
+
+### 2026-12-08 · Turnstile in automated Chromium burns CPU in bursts
+- Area: perf
+- Scope: template-candidate
+- Symptom: Home's lower part still showed spikes of 60 to 100% of a core about every 10 s in a Playwright window, with nothing on the page animating.
+- Cause: the Support form's bot protection (Cloudflare Turnstile, added by Webflow). A browser under automation never gets a token, so the frame keeps working. A real visitor's browser probably gets one and goes quiet, but this has not been measured.
+- Fix: for performance runs, block `challenges.cloudflare.com` (`page.route(...).abort()`). With it blocked, the area idles at 1%. Check a real browser with the Performance panel before changing anything on the site.
+- Status: noted
+- Found by: claude

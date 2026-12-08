@@ -67,7 +67,7 @@ export function initLogoStrip() {
       const dt = Math.min(0.05, (now - last) / 1000 || 0);
       last = now;
       if (!drag) {
-        const drift = still.matches || hover ? 0 : dir * SPEED * scale();
+        const drift = still.matches || hover || !seen ? 0 : dir * SPEED * scale();
         v += (drift - v) * Math.min(1, dt * EASE);
         x += v * dt;
       }
