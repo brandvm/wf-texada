@@ -133,8 +133,8 @@
     }
 }
 /* Site tree: connector lines. Each item draws its own piece of the vertical
-   line and an elbow to its row; the last item stops at its elbow. 1.125rem
-   is the middle of a row (min-h-9 = 2.25rem). */
+   line and an elbow to its card; the last item stops at its elbow. 1.5rem
+   is the middle of a card's title line (row padding + chevron margin). */
 .tree, .tree-list { list-style: none; margin: 0; padding: 0; }
 .tree-list { padding-left: 1.5rem; margin-left: 0.75rem; }
 .tree-list > .tree-item { position: relative; }
@@ -147,8 +147,8 @@
   pointer-events: none;
 }
 .tree-list > .tree-item::before { top: 0; bottom: 0; border-left-width: 1px; }
-.tree-list > .tree-item:last-child::before { bottom: auto; height: 1.125rem; }
-.tree-list > .tree-item::after { top: 1.125rem; width: 1.25rem; border-top-width: 1px; }
+.tree-list > .tree-item:last-child::before { bottom: auto; height: 1.5rem; }
+.tree-list > .tree-item::after { top: 1.5rem; width: 1.25rem; border-top-width: 1px; }
 
 /* Site tree, top-down: Home's stem drops to a row of columns; each column
    draws its half of the bar and its own drop, so the bar spans from the

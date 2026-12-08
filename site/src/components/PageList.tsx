@@ -10,9 +10,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { AddPage, ChangesBar } from './Changes';
+import FigmaNotes from './FigmaNotes';
 import SiteTree from './SiteTree';
 import { cn } from '@/lib/utils';
 import { listChanges, merge, setField, show, undoPage, type Field, type Row, type Value } from '@/lib/changes';
+import { figmaFor, figmaText } from '@/lib/figma';
 import { DECISIONS, LIVE_SITE, liveGroup, PAGES, VERSION } from '@/lib/pages';
 import { useStore } from '@/lib/useStore';
 
@@ -37,6 +39,7 @@ export default function PageList() {
   const [decisions, setDecisions] = useState<string[]>([]);
   const [facets, setFacets] = useState<Record<Facet, string[]>>({ type: [], source: [], live: [], hidden: [] });
   const [questions, setQuestions] = useState(false);
+  const [figma, setFigma] = useState(false);
   const [mine, setMine] = useState(false);
   const [sort, setSort] = useState<{ key: SortKey; up: boolean } | null>(null);
   const [page, setPage] = useState(0);
@@ -51,6 +54,7 @@ export default function PageList() {
     setDecisions(u.getAll('decision'));
     setFacets({ type: u.getAll('type'), source: u.getAll('source'), live: u.getAll('live'), hidden: u.getAll('hidden') });
     setQuestions(u.has('questions'));
+    setFigma(u.has('figma'));
     const v = u.get('view');
     if (v === 'tree' || v === 'nav') setView(v);
     const m = matchMedia('(max-width: 1239px)');
@@ -66,9 +70,10 @@ export default function PageList() {
     decisions.forEach((d) => u.append('decision', d));
     FACETS.forEach(({ key }) => facets[key].forEach((v) => u.append(key, v)));
     if (questions) u.set('questions', '1');
+    if (figma) u.set('figma', '1');
     if (view !== 'list') u.set('view', view);
     history.replaceState(null, '', u.size ? `?${u}` : location.pathname);
-  }, [ready, q, decisions, facets, questions, view]);
+  }, [ready, q, decisions, facets, questions, figma, view]);
 
   const rows = useMemo(() => merge(PAGES, store), [store]);
   const changes = useMemo(() => listChanges(PAGES, store), [store]);
@@ -79,13 +84,14 @@ export default function PageList() {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     return rows.filter((r) => {
       if (questions && !r.question) return false;
+      if (figma && !figmaFor(r.id).length) return false;
       if (mine && !changedRow(r)) return false;
       if (!FACETS.every(({ key }) => !facets[key].length || facets[key].includes(facetOf(r, key)))) return false;
       if (!words.length) return true;
-      const text = `${r.title} ${r.url} ${r.type} ${r.decision} ${r.outcome} ${r.note} ${r.question} ${r.source} ${r.live}`.toLowerCase();
+      const text = `${r.title} ${r.url} ${r.type} ${r.decision} ${r.outcome} ${r.note} ${r.question} ${r.source} ${r.live} ${figmaText(r.id)}`.toLowerCase();
       return words.every((w) => text.includes(w));
     });
-  }, [rows, q, facets, questions, mine]);
+  }, [rows, q, facets, questions, figma, mine]);
   const found = useMemo(() => {
     const list = decisions.length ? pool.filter((r) => decisions.includes(r.decision)) : pool;
     if (!sort) return list;
@@ -96,15 +102,16 @@ export default function PageList() {
   const pages = Math.max(1, Math.ceil(found.length / SIZE));
   const at = Math.min(page, pages - 1);
   const shown = found.slice(at * SIZE, (at + 1) * SIZE);
-  useEffect(() => setPage(0), [q, decisions, facets, questions, mine, sort]);
+  useEffect(() => setPage(0), [q, decisions, facets, questions, figma, mine, sort]);
   const go = (n: number) => { setPage(n); top.current?.scrollIntoView({ block: 'start' }); };
 
   const set = (r: Row, f: Field, v: Value) => update((s) => setField(s, r.base ?? r, f, v));
   const undo = (id: string) => update((s) => undoPage(s, id));
-  const filtered = !!(q || decisions.length || questions || mine || FACETS.some(({ key }) => facets[key].length));
-  const clear = () => { setQ(''); setDecisions([]); setFacets({ type: [], source: [], live: [], hidden: [] }); setQuestions(false); setMine(false); };
+  const filtered = !!(q || decisions.length || questions || figma || mine || FACETS.some(({ key }) => facets[key].length));
+  const clear = () => { setQ(''); setDecisions([]); setFacets({ type: [], source: [], live: [], hidden: [] }); setQuestions(false); setFigma(false); setMine(false); };
   const toSort = (key: SortKey) => setSort((s) => (s?.key !== key ? { key, up: true } : s.up ? { key, up: false } : null));
   const openQuestions = rows.filter((r) => r.question).length;
+  const withFigma = rows.filter((r) => figmaFor(r.id).length).length;
 
   return (
     <div className={cn('mx-auto max-w-[1600px] px-4 pt-6 sm:px-6 lg:px-8', changes.length ? 'pb-32' : 'pb-12')}>
@@ -157,13 +164,16 @@ export default function PageList() {
       <div ref={top} className="mt-4 flex scroll-mt-4 flex-wrap items-center gap-2">
         <div className="relative w-full sm:w-72">
           <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
-          <Input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search pages, URLs, notes" aria-label="Search" className="h-9 pl-8" />
+          <Input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search pages, URLs, notes, comments" aria-label="Search" className="h-9 pl-8" />
         </div>
         {FACETS.map(({ key, label }) => (
           <FacetMenu key={key} label={label} rows={rows} facet={key} picked={facets[key]} onPick={(v) => setFacets((f) => ({ ...f, [key]: v }))} />
         ))}
         <Button variant={questions ? 'default' : 'outline'} size="lg" aria-pressed={questions} onClick={() => setQuestions((v) => !v)}>
           Needs an answer <span className="tabular-nums opacity-70">{openQuestions}</span>
+        </Button>
+        <Button variant={figma ? 'default' : 'outline'} size="lg" aria-pressed={figma} onClick={() => setFigma((v) => !v)} title="Pages with Figma comments about them. For reference only.">
+          Figma comments <span className={cn('tabular-nums', !figma && 'opacity-70')}>{withFigma}</span>
         </Button>
         {(changes.length > 0 || mine) && (
           <Button variant={mine ? 'default' : 'outline'} size="lg" aria-pressed={mine} onClick={() => setMine((v) => !v)}>
@@ -356,6 +366,7 @@ function NotesCell(props: CellProps) {
     <div className="grid gap-2">
       {r.question && <p className="rounded-md bg-brand-tint px-2 py-1.5 text-xs break-words"><b className="font-semibold">Needs an answer:</b> {r.question}</p>}
       <TextCell {...props} f="note" placeholder={r.question ? 'Type the answer' : 'Add a note'} />
+      <FigmaNotes id={r.id} />
     </div>
   );
 }
@@ -367,7 +378,7 @@ function Card({ r, editing, set, undo }: CellProps & { undo: (id: string) => voi
       <PageCell r={r} undo={undo} />
       <DecisionCell r={r} editing={editing} set={set} />
       <div><h3 className="mb-1 text-xs font-semibold text-muted-foreground">Final outcome</h3><TextCell r={r} f="outcome" editing={editing} set={set} /></div>
-      {(editing || r.note || r.question) && <div><h3 className="mb-1 text-xs font-semibold text-muted-foreground">Notes and answers</h3><NotesCell r={r} editing={editing} set={set} /></div>}
+      {(editing || r.note || r.question || figmaFor(r.id).length > 0) && <div><h3 className="mb-1 text-xs font-semibold text-muted-foreground">Notes and answers</h3><NotesCell r={r} editing={editing} set={set} /></div>}
       <p className="text-xs text-muted-foreground">{r.source} · {r.live}</p>
     </li>
   );

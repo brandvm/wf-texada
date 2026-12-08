@@ -1,16 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronRight, CornerDownRight, ExternalLink, Search, Star } from 'lucide-react';
+import { ChevronRight, CornerDownRight, ExternalLink, MessageSquareText, Search, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
+import FigmaNotes from './FigmaNotes';
+import { figmaFor } from '@/lib/figma';
 import type { Row } from '@/lib/changes';
 import { LIVE_SITE } from '@/lib/pages';
 import { buildNavTree, buildTree, size, STATUSES, type TreeNode } from '@/lib/tree';
 
 const BIG = 8;
 const statusOf = (s: string) => STATUSES.find((x) => x.name === s);
+/** Figma comments on a page, or on a navbar link that has no page yet. */
+const commentsOf = (n: TreeNode) => figmaFor(n.page?.id ?? (n.kind === 'stub' ? `nav:${n.label}` : undefined));
 
 /** Keys of nodes that start open: Home, the sections, and anything small that isn't CMS. */
 function startOpen(root: TreeNode) {
@@ -58,7 +62,7 @@ export default function SiteTree({ rows, mode = 'sitemap' }: { rows: Row[]; mode
           {mode === 'navbar'
             ? <>The same {count} pages, arranged as the prototype's navbar: Home, then each menu and its links, then the bar's buttons. Pages no menu links to are under "Not in the navbar", by sitemap section. A link marked "No page yet" has no page in the list.</>
             : <>{count} pages, arranged as the Search Plan's sitemap: Home, then its sections.</>}{' '}
-          Click a page for its details. Redirected and deleted pages are not drawn; the arrow badge on a page lists the old URLs that redirect to it.
+          Click a card for the page's details. Redirected and deleted pages are not drawn; the arrow badge on a page lists the old URLs that redirect to it.
         </p>
 
         <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Show only one status">
@@ -96,13 +100,11 @@ export default function SiteTree({ rows, mode = 'sitemap' }: { rows: Row[]; mode
           {filtering && <p className="text-sm text-muted-foreground" aria-live="polite">{found ? `${found} ${found === 1 ? 'page' : 'pages'}` : 'No pages match.'}</p>}
         </div>
 
-        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground"><span><span className="font-medium text-violet-700">Purple titles</span> are CMS in Webflow: a collection, or an item in one. The others are static pages.</span><span>Scroll sideways to see every section.</span></p>
+        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground"><span><span className="font-medium text-violet-700">Purple titles</span> and the CMS tag are CMS in Webflow: a collection, or an item in one. The others are static pages.</span><span>Scroll sideways to see every section.</span></p>
         <div ref={box} className="mt-2 mx-[calc(50%-50vw)] w-screen overflow-x-auto border-y bg-muted/30 px-4 py-6 sm:px-6 lg:px-8">
           <div className="org" role="tree" aria-label="Pages of the new site">
             <div className="flex flex-col items-center" role="treeitem" aria-expanded aria-level={1}>
-              <div className="rounded-xl border-2 border-foreground bg-background px-6 py-3 shadow-sm">
-                <Title n={root} big />
-              </div>
+              <Title n={root} big />
               {shown.children.length > 0 && <span className="org-stem" aria-hidden />}
               <ul className="org-row" role="group">
                 {shown.children.map((g) => (
@@ -111,7 +113,7 @@ export default function SiteTree({ rows, mode = 'sitemap' }: { rows: Row[]; mode
                       <span className="text-sm font-semibold">{g.label}</span>
                       <span className="text-xs text-muted-foreground tabular-nums">{size(g)}</span>
                     </div>
-                    <ul className="tree-list w-60" role="group">
+                    <ul className="tree-list w-64" role="group">
                       {g.children.map((c) => <Node key={c.key} n={c} open={open} toggle={toggle} all={filtering} depth={3} />)}
                     </ul>
                   </li>
@@ -133,11 +135,11 @@ function Node({ n, open, toggle, all, depth }: { n: TreeNode; open: Set<string>;
       <div className="flex min-h-9 items-start gap-2 py-1.5">
         {has ? (
           <button type="button" onClick={() => toggle(n.key)} disabled={all} aria-label={`${isOpen ? 'Collapse' : 'Expand'} ${n.label}, ${size(n)} pages`}
-            className="grid size-6 shrink-0 place-items-center rounded-md border bg-background outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-60">
+            className="mt-1.5 grid size-6 shrink-0 place-items-center rounded-md border bg-background outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-60">
             <ChevronRight className={cn('size-4 transition-transform', isOpen && 'rotate-90')} aria-hidden />
           </button>
-        ) : <span className="flex size-6 shrink-0 items-center" aria-hidden><span className="h-px w-3.5 bg-muted-foreground/45" /></span>}
-        <span className="min-w-0 flex-1 pt-px"><Title n={n} /></span>
+        ) : <span className="mt-1.5 flex size-6 shrink-0 items-center" aria-hidden><span className="h-px w-3.5 bg-muted-foreground/45" /></span>}
+        <div className="min-w-0 flex-1"><Title n={n} /></div>
       </div>
       {isOpen && (
         <ul className="tree-list" role="group">
@@ -148,59 +150,69 @@ function Node({ n, open, toggle, all, depth }: { n: TreeNode; open: Set<string>;
   );
 }
 
-/** Title (opens the details), status, and the redirect badge. */
+/** A page as a card: the title (the whole card opens the details), its path, then its tags. */
 function Title({ n, big }: { n: TreeNode; big?: boolean }) {
   const s = statusOf(n.status);
+  const comments = commentsOf(n).length;
+  const path = n.page ? n.page.url || 'URL not set yet' : n.kind === 'stub' ? 'No page yet' : '';
+  const tags = !!(s || n.cms || comments || n.redirectsFrom.length);
   return (
-    <span className={cn('flex flex-wrap items-center gap-x-2 gap-y-1', big && 'justify-center')}>
+    <div className={cn('group relative rounded-lg border bg-background text-left shadow-xs transition-[border-color,box-shadow] hover:border-foreground/40 hover:shadow-md has-[button[data-card]:focus-visible]:ring-3 has-[button[data-card]:focus-visible]:ring-ring/50',
+      big ? 'min-w-64 border-2 border-foreground px-5 py-3 text-center' : 'px-2.5 py-2', n.kind === 'stub' && 'border-dashed bg-muted/40 shadow-none')}>
       <Popover>
         <PopoverTrigger asChild>
-          <button type="button" title="Details"
-            className={cn('rounded text-left underline-offset-2 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50', big ? 'text-lg font-bold' : 'text-sm font-medium', n.cms && 'text-violet-700')}>
-            {n.label}
+          <button type="button" data-card aria-label={`${n.label}: details`}
+            className={cn('flex w-full items-start gap-1 text-left outline-none after:absolute after:inset-0 after:rounded-lg after:content-[\'\']', big ? 'justify-center text-lg font-bold' : 'text-sm font-semibold leading-snug', n.cms && 'text-violet-700')}>
+            <span className="min-w-0 break-words underline-offset-2 group-hover:underline">{n.label}</span>
+            {!big && <ChevronRight className="mt-0.5 ml-auto size-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />}
           </button>
         </PopoverTrigger>
         <PopoverContent className="w-80 text-sm" align="start">
           <Details n={n} />
         </PopoverContent>
       </Popover>
-      {s && (
-        <span className={cn('inline-flex items-center gap-1.5 rounded-full border px-2 py-px text-xs whitespace-nowrap', s.tag ?? 'bg-background')}>
-          {s.tag ? <Star className="size-3 fill-current" aria-hidden /> : <span className={cn('size-1.5 rounded-full', s.dot)} aria-hidden />}{s.name}
-        </span>
+      {path && (
+        <p className={cn('mt-0.5 font-mono text-[11px] leading-tight break-all text-muted-foreground', big && 'text-center', n.page && !n.page.url && 'italic')}>{path}</p>
       )}
-      {n.kind === 'stub' && (
-        <span className="inline-flex items-center rounded-full border border-dashed px-2 py-px text-xs whitespace-nowrap text-muted-foreground">No page yet</span>
+      {tags && (
+        <div className={cn('mt-2 flex flex-wrap items-center gap-1', big && 'justify-center')}>
+          {s && (
+            <span className={cn('inline-flex items-center gap-1.5 rounded-full border px-2 py-px text-xs whitespace-nowrap', s.tag ?? 'bg-background')}>
+              {s.tag ? <Star className="size-3 fill-current" aria-hidden /> : <span className={cn('size-1.5 rounded-full', s.dot)} aria-hidden />}{s.name}
+            </span>
+          )}
+          {n.cms && (
+            <span className="inline-flex items-center rounded-full border border-violet-300 bg-violet-100 px-2 py-px text-xs font-medium whitespace-nowrap text-violet-800"
+              title={n.cms === 'collection' ? 'A CMS collection in Webflow' : 'An item in a CMS collection in Webflow'}>
+              {n.cms === 'collection' ? 'CMS collection' : 'CMS'}
+            </span>
+          )}
+          {comments > 0 && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-dashed bg-background px-1.5 py-px text-xs text-muted-foreground tabular-nums"
+              title={`${comments} Figma ${comments === 1 ? 'comment' : 'comments'} about this page. Click the card to read them.`}>
+              <MessageSquareText className="size-3" aria-hidden />{comments}<span className="sr-only"> Figma {comments === 1 ? 'comment' : 'comments'}</span>
+            </span>
+          )}
+          {n.redirectsFrom.length > 0 && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button type="button" aria-label={`${n.redirectsFrom.length === 1 ? '1 old URL redirects' : `${n.redirectsFrom.length} old URLs redirect`} here: ${n.redirectsFrom.join(', ')}`}
+                  className="relative z-10 inline-flex items-center gap-1 rounded-full border bg-background px-1.5 py-px text-xs text-muted-foreground tabular-nums outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50">
+                  <CornerDownRight className="size-3" aria-hidden />{n.redirectsFrom.length}
+                </button>
+              </TooltipTrigger>
+              <TooltipContent className="block max-w-sm">
+                <p className="font-semibold">{n.redirectsFrom.length === 1 ? '1 old URL redirects here' : `${n.redirectsFrom.length} old URLs redirect here`}</p>
+                <ul className="mt-1 font-mono">
+                  {n.redirectsFrom.slice(0, 12).map((u) => <li key={u} className="break-all">{u}</li>)}
+                  {n.redirectsFrom.length > 12 && <li className="font-sans opacity-80">and {n.redirectsFrom.length - 12} more (click the card for all)</li>}
+                </ul>
+              </TooltipContent>
+            </Tooltip>
+          )}
+        </div>
       )}
-      {n.cms && (
-        <span className="inline-flex items-center rounded-full border border-violet-300 bg-violet-100 px-2 py-px text-xs font-medium whitespace-nowrap text-violet-800"
-          title={n.cms === 'collection' ? 'A CMS collection in Webflow' : 'An item in a CMS collection in Webflow'}>
-          {n.cms === 'collection' ? 'CMS collection' : 'CMS'}
-        </span>
-      )}
-      {n.redirectsFrom.length > 0 && (
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button type="button" aria-label={`${n.redirectsFrom.length === 1 ? '1 old URL redirects' : `${n.redirectsFrom.length} old URLs redirect`} here: ${n.redirectsFrom.join(', ')}`}
-              className="inline-flex items-center gap-1 rounded-full border bg-background px-1.5 py-px text-xs text-muted-foreground tabular-nums outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50">
-              <CornerDownRight className="size-3" aria-hidden />{n.redirectsFrom.length}
-            </button>
-          </TooltipTrigger>
-          <TooltipContent className="block max-w-sm">
-            <p className="font-semibold">{n.redirectsFrom.length === 1 ? '1 old URL redirects here' : `${n.redirectsFrom.length} old URLs redirect here`}</p>
-            <ul className="mt-1 font-mono">
-              {n.redirectsFrom.slice(0, 12).map((u) => <li key={u} className="break-all">{u}</li>)}
-              {n.redirectsFrom.length > 12 && <li className="font-sans opacity-80">and {n.redirectsFrom.length - 12} more (click the title for all)</li>}
-            </ul>
-          </TooltipContent>
-        </Tooltip>
-      )}
-      {n.page && (
-        <span className={cn('order-last basis-full font-mono text-[11px] leading-tight break-all text-muted-foreground', big && 'text-center')}>
-          {n.page.url || 'URL not set yet'}
-        </span>
-      )}
-    </span>
+    </div>
   );
 }
 
@@ -226,6 +238,7 @@ function Details({ n }: { n: TreeNode }) {
       <dl className="mt-2 grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-1.5">
         {rows.flatMap(([k, v]) => [<dt key={`${k}-t`} className="text-xs text-muted-foreground">{k}</dt>, <dd key={`${k}-d`} className="min-w-0">{v}</dd>])}
       </dl>
+      <FigmaNotes list={commentsOf(n)} className="mt-3 max-h-72 overflow-auto" />
       <div className="mt-3 flex flex-wrap gap-3 text-xs">
         {live && <a href={live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline underline-offset-2">Open the live page <ExternalLink className="size-3" aria-hidden /></a>}
         {p && <a href={`?q=${encodeURIComponent(p.url || p.title)}`} className="underline underline-offset-2">Find it in the list of pages</a>}

@@ -1,0 +1,186 @@
+{
+  "source": "Figma comments on the Texada Software file that touch which pages exist, their URLs, names or place in the menu. Read on 2026-12-08. For reference only: they change no decision in this list (PROJECT-RULES §6). Each comment is a short summary; the link opens the thread in Figma.",
+  "file": "https://www.figma.com/file/8rsnSAWdDse8jt7xT1JyZA",
+  "comments": [
+    {
+      "on": ["/ai/"],
+      "who": "Erin Stephenson", "date": "2026-11-16", "status": "Open", "thread": "2010510232",
+      "text": "Wants an AI page on the site and in the navbar, covering the whole AI offering: the Ascend Platform (AI native, a core differentiator), AI Damage Detection, Quoting, Sales Assistant, Service Tech Assistant, e-Commerce Assistant, and Insights and Analytics (coming soon)."
+    },
+    {
+      "on": ["/ai/", "/solutions/rental/"],
+      "who": "Erin Stephenson", "date": "2026-11-20", "status": "Open", "thread": "2014188047",
+      "text": "Each AI feature gets an anchor on the AI page and is also mentioned on the solution page it belongs to. For example, AI Damage Detection and Quoting also appear as Rental Management features."
+    },
+    {
+      "on": ["/ai/", "/ai-damage-detection/"],
+      "who": "Erin Stephenson", "date": "2026-11-30", "status": "Open", "thread": "2028557672",
+      "text": "/ai-damage-detection/ stays its own feature page, kept as is. The new AI in Texada page gets its own URL."
+    },
+    {
+      "on": ["/ai/"],
+      "who": "Erin Stephenson", "date": "2026-11-16", "status": "Resolved", "thread": "2010552367",
+      "text": "The AI card on the home page should point to the broader AI page, not only AI Damage Detection. It could call out the new Ascend platform (\"Ascend AI\")."
+    },
+    {
+      "on": ["/ai/"],
+      "who": "Brand Vision", "date": "2026-12-08", "status": "Open", "thread": "2039228489",
+      "text": "The label was changed from \"Ascend AI\" to \"AI in Texada\"."
+    },
+    {
+      "on": ["/ai/"],
+      "who": "Matt", "date": "2026-12-08", "status": "Open", "thread": "2039391176",
+      "text": "Change \"Ascend AI\" to \"AI in Texada Ascend\"."
+    },
+    {
+      "on": ["/ai-damage-detection/"],
+      "who": "Erin Stephenson", "date": "2026-11-16", "status": "Resolved", "thread": "2010510705",
+      "text": "Said AI Damage Detection should be part of Rental Management instead of its own page. Erin's later comment (30 Nov) keeps it as its own page."
+    },
+    {
+      "on": ["/analytics/"],
+      "who": "Erin Stephenson", "date": "2026-11-16", "status": "Open", "thread": "2010514356",
+      "text": "This product is coming soon. Include it on the site, but say it is coming soon. Erin later confirmed (20 Nov) it sits under both the Solutions and AI nav groups."
+    },
+    {
+      "on": ["/analytics/"],
+      "who": "Erin Stephenson", "date": "2026-11-20", "status": "Open", "thread": "2014188047",
+      "text": "Should have its own Solutions page, linked from its section and from the navbar."
+    },
+    {
+      "on": ["/analytics/"],
+      "who": "Matt", "date": "2026-11-20", "status": "Open", "thread": "2017871589",
+      "text": "The name is \"Insight & Action\". Earlier comments called it Insights & Analytics and Insights & Actions; Erin's latest reply also says Insights & Action."
+    },
+    {
+      "on": ["/equipment-rental-sales-app/"],
+      "who": "Erin Stephenson", "date": "2026-11-16", "status": "Resolved", "thread": "2010512878",
+      "text": "Sales Management should include Field Sales Tracker and CRM."
+    },
+    {
+      "on": ["/equipment-rental-sales-app/"],
+      "who": "Erin Stephenson", "date": "2026-11-16", "status": "Resolved", "thread": "2010552951",
+      "text": "Sales Management holds two products, Field Sales Tracker and CRM. Use the Sales Management headline, not one product's name."
+    },
+    {
+      "on": ["/equipment-rental-sales-app/", "/equipment-dealer-crm/"],
+      "who": "Erin Stephenson", "date": "2026-11-30", "status": "Open", "thread": "2028570245",
+      "text": "/equipment-dealer-crm/ stays its own feature page, linked from Industries > Equipment Dealer. Sales Management likely needs its own URL, such as /sales-management/, linking to /equipment-dealer-crm/ and /equipment-rental-sales-app/. (This list makes /equipment-rental-sales-app/ the Sales Management page today.)"
+    },
+    {
+      "on": ["/equipment-rental-software-rental-management/"],
+      "who": "Erin Stephenson", "date": "2026-11-30", "status": "Open", "thread": "2028558299",
+      "text": "Pinned on a URL in the Figma sitemap: \"This URL should be used for the Industries >> Rental Companies page.\" Open the thread to see which URL. On 7 Dec Mari asked whether the content and structure can be taken from that page for now; no answer yet."
+    },
+    {
+      "on": ["/equipment-dealership-software/"],
+      "who": "Erin Stephenson", "date": "2026-11-16", "status": "Resolved", "thread": "2010516046",
+      "text": "The dealer selector should also list Sany and Agco, plus a general option for dealers not listed."
+    },
+    {
+      "on": ["/equipment-dealership-software/"],
+      "who": "Erin Stephenson", "date": "2026-11-30", "status": "Open", "thread": "2028570245",
+      "text": "Link to /equipment-dealer-crm/ from this page (Industries > Equipment Dealer)."
+    },
+    {
+      "on": ["new:cat-dealers", "/equipment-quoting/", "/equipment-monitoring/", "/texada-parts-service-quoter/", "/service-agreement-quoting/", "/texada-customer-order-to-invoice/", "/crm-core/", "/dealer-growth-platform-solution/"],
+      "who": "Erin Stephenson", "date": "2026-11-20", "status": "Open", "thread": "2017633259",
+      "text": "Will the CAT pages show in the Industries navbar group, or be linked from a CAT landing page?"
+    },
+    {
+      "on": ["new:cat-dealers", "/equipment-quoting/", "/equipment-monitoring/", "/texada-parts-service-quoter/", "/service-agreement-quoting/", "/texada-customer-order-to-invoice/", "/crm-core/", "/dealer-growth-platform-solution/"],
+      "who": "Erin Stephenson", "date": "2026-11-20", "status": "Open", "thread": "2017660749",
+      "text": "The CAT pages must at least be nested under CAT in the menu. Or list CAT in the OEM selector and link the pages from there."
+    },
+    {
+      "on": ["new:cat-dealers", "/equipment-dealership-software/", "/equipment-quoting/", "/equipment-monitoring/", "/texada-parts-service-quoter/", "/service-agreement-quoting/", "/texada-customer-order-to-invoice/", "/crm-core/", "/dealer-growth-platform-solution/"],
+      "who": "Mari", "date": "2026-11-20", "status": "Open", "thread": "2017660749",
+      "text": "Plan: a \"CAT Dealer Solutions\" column in the Industries mega menu lists all 7 pages, not a seventh top-level menu item. CAT is also an option on the Equipment Dealers page, linking to the same 7 pages. Asked whether the column belongs in the Solutions mega menu instead; no answer yet."
+    },
+    {
+      "on": ["/construction-equipment-fleet-management-software/"],
+      "who": "Erin Stephenson", "date": "2026-11-16", "status": "Resolved", "thread": "2010516461",
+      "text": "Industries needs a Construction section."
+    },
+    {
+      "on": ["/construction-equipment-fleet-management-software/", "/"],
+      "who": "Erin Stephenson", "date": "2026-11-16", "status": "Resolved", "thread": "2010543969",
+      "text": "The home page's industry cards need a card for Construction."
+    },
+    {
+      "on": ["/partners/", "new:integrations", "nav:Partners overview", "nav:Software partners", "nav:Service partners"],
+      "who": "Erin Stephenson", "date": "2026-11-16", "status": "Open", "thread": "2010523926",
+      "text": "The partners section should cover software partners and also service partners that are not technical integrations (accounting, finance, implementation consultants); it may need a new title. Filters: software partners by category, search by category and name; service partners by service type, product line (Texada Ascend, Equipment CRM, FST) and region (USA, Canada, Australia, New Zealand, Other). Remove \"AI applications\". Link out to partner websites."
+    },
+    {
+      "on": ["/partners/", "nav:Partners overview", "nav:Software partners", "nav:Service partners"],
+      "who": "Erin Stephenson", "date": "2026-11-20", "status": "Open", "thread": "2010523926",
+      "text": "Ideally each partner has its own profile page on the Texada site, linking to their website. The filters apply to all partners."
+    },
+    {
+      "on": ["/partners/", "nav:Partners overview", "nav:Software partners", "nav:Service partners"],
+      "who": "Matt", "date": "2026-11-20", "status": "Open", "thread": "2017662310",
+      "text": "Rename the section \"Partner Ecosystem\" (\"Marketplace\" is also an industry term). New categories must be easy to add. Rename \"Service Partners\" to something like \"Industry Partners\"; maybe a \"Partner Type\" filter (Software, Industry, Accounting partners)."
+    },
+    {
+      "on": ["new:integrations", "/erp-integrations/", "/partners/", "nav:Partners overview"],
+      "who": "Erin Stephenson", "date": "2026-11-20", "status": "Open", "thread": "2010511661",
+      "text": "These are 2 separate pages. \"Integrations & APIs\" is a Solutions page with technical content on how Texada connects to ERPs and other systems. \"Partners & Integrations\" (navbar) is the partner ecosystem, like HubSpot's or Procore's app marketplace."
+    },
+    {
+      "on": ["new:integrations", "/erp-integrations/"],
+      "who": "Erin Stephenson", "date": "2026-11-16", "status": "Open", "thread": "2010511661",
+      "text": "Wants an Integrations & APIs page under Solutions, for technical integrations (existing dealer management software, ERPs)."
+    },
+    {
+      "on": ["new:integrations"],
+      "who": "Mari", "date": "2026-11-13", "status": "Open", "thread": "2007734408",
+      "text": "The home page shows a few integration logos; the full list goes on an All Integrations page."
+    },
+    {
+      "on": ["/about/"],
+      "who": "Erin Stephenson", "date": "2026-11-16", "status": "Resolved", "thread": "2010525912",
+      "text": "Highlight affiliations with industry groups (ARA, AED, MHEDA): their own page, or a section on the home page or another page. Mari suggested a section on About, right after \"Why Texada\"."
+    },
+    {
+      "on": ["/about/"],
+      "who": "Erin Stephenson", "date": "2026-11-16", "status": "Resolved", "thread": "2010526396",
+      "text": "Include a section on the senior leadership team, with links to their LinkedIn profiles."
+    },
+    {
+      "on": ["/about/", "/solutions/rental/"],
+      "who": "Matt", "date": "2026-12-07", "status": "Open", "thread": "2037643538",
+      "text": "FAQ versions: the top one goes on About/Solutions, the bottom one on Rental Management."
+    },
+    {
+      "on": ["/", "/about/"],
+      "who": "Matt", "date": "2026-12-07", "status": "Open", "thread": "2035581392",
+      "text": "No FAQ on the home page: Mari advised against it (already covered, and the page is long) and Matt agreed, as long as the FAQs are on other pages (Solutions, About) where LLMs can find them."
+    },
+    {
+      "on": ["/"],
+      "who": "Matt", "date": "2026-12-08", "status": "Open", "thread": "2039396706",
+      "text": "Featured resources on the home page are dynamic: the latest blog, news or content, not a fixed set."
+    },
+    {
+      "on": ["/"],
+      "who": "Erin Stephenson", "date": "2026-11-26", "status": "Open", "thread": "2019713049",
+      "text": "Aligned on the home page design concept; go ahead and build the design system around it."
+    },
+    {
+      "on": ["/rental-roi-calculator/"],
+      "who": "Mari", "date": "2026-11-18", "status": "Resolved", "thread": "2010540734",
+      "text": "The ROI view by company size (Erin liked it) fits best on the full ROI Calculator page, so the home page doesn't overwhelm people."
+    },
+    {
+      "on": ["/resources/"],
+      "who": "Erin Stephenson", "date": "2026-11-16", "status": "Resolved", "thread": "2010526876",
+      "text": "\"We should put this under Resources.\" Open the thread to see which item it is pinned to."
+    },
+    {
+      "on": ["nav:Events and trade shows"],
+      "who": "Erin Stephenson", "date": "2026-11-16", "status": "Resolved", "thread": "2010524469",
+      "text": "Include a page for upcoming events and trade shows Texada will attend."
+    }
+  ]
+}
