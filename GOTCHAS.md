@@ -27,6 +27,15 @@ collected from client repos into those files.
 
 <!-- Add new entries here, newest first. -->
 
+### 2026-12-08 · The "Made in Webflow" badge covered the page status pill
+- Area: css
+- Scope: template-candidate
+- Symptom: on webflow.io staging the fixed "Made in Webflow" badge sits bottom right, over the status pill every page carries.
+- Cause: Webflow adds the badge (`.w-webflow-badge`) to every page of a site on a free or starter plan. webflow.js injects it at runtime, so the Designer can't select or hide it.
+- Fix: `src/styles.css` §03 hides it with `display: none !important` (`repo-css: override-webflow`, asked for by the owner on 2026-12-08). Once the site is on a paid site plan, turn the badge off in Site settings › General instead and remove the rule. Check on staging that it really hides: webflow.js sets inline styles on the badge.
+- Status: open. On 2026-12-08 the published staging pages had no badge in the DOM at all, so the rule is a guard for now and its effect is not yet seen.
+- Found by: claude
+
 ### 2026-12-03 · Style guide demos: what made them annoying, and the fix
 - Area: js
 - Scope: template-candidate

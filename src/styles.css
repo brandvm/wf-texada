@@ -291,6 +291,13 @@ svg {
   display: contents;
 }
 
+/* repo-css: override-webflow — the "Made in Webflow" badge sits bottom right,
+   on top of the page status pill. The owner asked for it hidden (2026-12-08);
+   see GOTCHAS.md. A paid site plan can turn it off in Site settings instead. */
+.w-webflow-badge {
+  display: none !important;
+}
+
 /* ============================================================
    04. DOCUMENT STATE
    ============================================================ */
