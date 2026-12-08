@@ -1,5 +1,5 @@
 {
- "version": "2026-12-07",
+ "version": "2026-12-08",
  "pages": [
   {
    "id": "/",
@@ -684,8 +684,8 @@
    "hidden": false,
    "source": "Search Plan",
    "live": "Live",
-   "note": "",
-   "question": "The Search Plan gives no URL for CAT dealers. What is it?"
+   "note": "The Excel disagrees with itself: its CAT Pages tab keeps this as a landing page (\"we run campaigns based on SAQ to Work Order\"); its Product Pages tab redirects it to CAT Dealers. Redirected for now.",
+   "question": "Follow-up: Texada asked to keep it as a campaign landing page. Keep it, or redirect? Also: The Search Plan gives no URL for CAT dealers. What is it?"
   },
   {
    "id": "/service-agreement-quoting/",
@@ -1006,8 +1006,8 @@
    "hidden": false,
    "source": "Search Plan",
    "live": "Live",
-   "note": "",
-   "question": "The Search Plan gives no URL for CAT dealers. What is it?"
+   "note": "The Excel disagrees with itself: its Landing Pages tab redirects this to CAT Dealers; its CAT Pages tab redirects it to the Marketing Integrator page. It goes to CAT Dealers for now, as /marketing-integrator/ does, so there is no chain.",
+   "question": "Follow-up: if /marketing-integrator/ is kept, should this redirect there instead? Also: The Search Plan gives no URL for CAT dealers. What is it?"
   },
   {
    "id": "/aed-smart-email-writing/",
@@ -1314,8 +1314,22 @@
    "hidden": false,
    "source": "Search Plan",
    "live": "Live",
-   "note": "",
-   "question": "The Search Plan gives no URL for CAT dealers. What is it?"
+   "note": "The Excel disagrees with itself: its CAT Pages tab keeps this as a landing page (Marketing Integrator campaigns may run on it); its Landing Pages tab redirects it to CAT Dealers. Redirected for now.",
+   "question": "Follow-up: Texada asked to keep it as a campaign landing page. Keep it, or redirect? Also: The Search Plan gives no URL for CAT dealers. What is it?"
+  },
+  {
+   "id": "/platform/",
+   "url": "/platform/",
+   "title": "Texada Ascend: The All-New Texada Platform",
+   "type": "Landing page",
+   "decision": "Keep as is",
+   "outcome": "Stays as it is, at the same URL. Hidden from Google.",
+   "to": "/platform/",
+   "hidden": true,
+   "source": "Excel: Landing Pages",
+   "live": "Live",
+   "note": "Not in the Search Plan; added from the Excel (8 Dec). Hidden from Google on the live site today.",
+   "question": ""
   },
   {
    "id": "/referral-program-template-rental/",
