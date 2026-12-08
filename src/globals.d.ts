@@ -20,5 +20,9 @@ declare global {
       source?: string;
     };
     Webflow?: { env?: (mode: string) => boolean };
+    // The Lenis instance smooth-scroll.ts made (null or absent when off).
+    // Read it through modules/lenis-instance.ts: style-guide.js is a
+    // separate bundle and reads the same object from here.
+    wfcLenis?: import('lenis').default | null;
   }
 }

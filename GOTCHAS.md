@@ -577,3 +577,40 @@ collected from client repos into those files.
 - Fix: 33 classes synced from the prototype's computed styles at 1440/991/767/479; child rules became combos or classes on the child (`Sg Do Mark › Is Dont`, `Sg State Name › Is Light`, `Sg Row Meta › Is Wide`, `Sg List Item` with its ::before set through the API: content `"\"\""`), images got classes (`Sg Brand Image`, `› Is Clip`, `Sg Logo Image`). Child-combinator, `:has()` and cqw sizing went to `src/style-guide.css`. Checked on staging at 1440 on all 7 pages. Better in the template: build the Webflow classes from the themed CSS, not the generator's base.
 - Status: fixed (the sidebar's Current state is a Designer step)
 - Found by: claude
+
+### 2026-12-08 · webflow.js scrolls to every in-page link, even after preventDefault
+- Area: js
+- Scope: template-candidate
+- Symptom: a click on a Challenges entry (given `href="#challenge-<slug>"` by challenges.ts) glided towards the card, then the page jumped on and left the card under the nav (top 0 instead of 100px).
+- Cause: webflow.js listens for clicks on `a[href*="#"]` on the document and runs its own smooth scroll to the target. It ignores `event.defaultPrevented`. With `href="#"` it did nothing, so the prototype never showed it.
+- Fix: a module that moves the page itself for an in-page link calls `stopPropagation()` as well as `preventDefault()` in the link's own handler.
+- Status: fixed
+- Found by: claude
+
+### 2026-12-08 · Two bundles, one Lenis: the instance lives on window
+- Area: js
+- Scope: template-candidate
+- Symptom: none shipped. glide.ts is bundled into both index.js and style-guide.js. With `export let lenis` in smooth-scroll.ts, style-guide.js would read its own copy of that variable, which is always null.
+- Cause: esbuild bundles each entry point on its own, so module state is not shared between two entry files.
+- Fix: smooth-scroll.ts stores the instance on `window.wfcLenis` (typed in globals.d.ts). Every reader uses `getLenis()` from `modules/lenis-instance.ts`, which imports Lenis only as a type, so the library stays out of style-guide.js (12.5 KB).
+- Status: fixed
+- Found by: claude
+
+### 2026-12-08 · A Turnstile form can't be sent from headless Playwright
+- Area: ci
+- Scope: template-candidate
+- Symptom: the Support form's submit button stayed `disabled` with `w-form-loading`, and Cloudflare's iframe logged `%c%d` console errors.
+- Cause: the site has Webflow's bot protection (Turnstile). The button waits for a token, and headless Chromium never gets one.
+- Fix: don't try to get past it. Test the checks with `form.reportValidity()`, and the thank-you by doing to the DOM what webflow.js does after a send (form hidden, `.w-form-done` shown). Ignore console messages from `challenges.cloudflare.com`.
+- Status: noted
+- Found by: claude
+
+
+### 2026-12-08 · Background images in imported styles kept the prototype's paths
+- Area: designer
+- Scope: template-candidate
+- Symptom: six dark sections (CTA, AI Panel, Industries, Hub, Calc, Support) were flat #12171c on staging; the classes looked right in the API.
+- Cause: the classes came from the prototype CSS with `url("/images/home/…")`. Webflow keeps the text as given, so the published CSS asks webflow.io for a path that 404s, and nothing warns.
+- Fix: upload each file (Data API, see the image upload entry) and set `background-image` to its `cdn.prod.website-files.com` URL. After an import, query styles for `url("/` and `url("./` and fix any match before publishing.
+- Status: fixed
+- Found by: claude

@@ -305,6 +305,28 @@ html.is-loading {
   overflow: hidden;
 }
 
+/* repo-css: js-state — nav.ts: the page behind an open menu does not
+   scroll (Lenis is stopped too). */
+html.is-nav-locked {
+  overflow: hidden;
+}
+
+/* repo-css: js-state — tour.ts: the page behind the open Tour Popup does
+   not scroll (Lenis is stopped too). */
+html.is-tour-open {
+  overflow: hidden;
+}
+
+/* repo-css: js-state — focus-mode.ts: html.is-pointer is set by a mouse,
+   trackpad, pen or finger and removed by Tab and the arrow keys, so focus
+   rings show for the keyboard only (PROJECT-RULES §7). :focus also covers
+   Webflow's own [data-wf-focus-visible] polyfill. */
+html.is-pointer :focus,
+html.is-pointer :focus-visible,
+html.is-pointer :focus-within {
+  outline: none !important;
+}
+
 /* ============================================================
    05. COMPONENTS & MOTION
    ============================================================ */
@@ -465,6 +487,169 @@ html.is-loading {
 /* The list indent and the first/last-child margin trims already live in
    §03 — that is where the rest of the Rich Text patching sits, and its
    versions also cover the wrapper div Webflow sometimes nests. */
+
+/* The rules below style the parts of a component by the state class its
+   script puts on the component's root (Is Active, Is Open). The root's own
+   look lives in Webflow on its combo (.team.is-active, .faq-item.is-open
+   …); the Designer can't style a child by its parent's class, so only that
+   part is here. Colours stay in Webflow: a child that changes colour uses
+   `inherit` and takes it from the root's combo. */
+
+/* repo-css: js-state — teams.ts opens a Team (Home, Who we serve) or a
+   Feature Item (Feature List): its panel opens by height and can be
+   reached only while open; a Team's row gets the card's top space and its
+   icon and name show; a Feature Item's icon shows and its title takes the
+   colour of .feature-item.is-active */
+[data-team-panel] { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 450ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 450ms; }
+.is-active > [data-team-panel] { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.team.is-active > .team-tab { padding-top: 1.78125em; }
+.team.is-active .team-tab-label, .team.is-active .team-icon { opacity: 1; }
+.feature-item.is-active > .feature-item-tab { color: inherit; }
+.feature-item.is-active .feature-item-icon { opacity: 1; transform: none; }
+
+/* repo-css: js-state — feature-tabs.ts: the strip of tabs sticks under the
+   nav (--nav-bottom, nav.ts); the lit tab shows its bar and a bold label */
+[data-feature-tabs] { position: sticky; top: var(--nav-bottom, 0px); z-index: 5; }
+.feature-tab.is-active .feature-tab-track { opacity: 1; }
+.feature-tab.is-active .body-l { font-weight: 700; }
+
+/* repo-css: js-state — faq.ts opens an FAQ Item by height; the + turns into
+   a –, and the question's foot space shrinks to Figma's 10px gap */
+[data-faq-panel] { grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 450ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 450ms; }
+.is-open > [data-faq-panel] { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.faq-item.is-open .faq-icon-bar.is-v { transform: rotate(180deg) scaleX(0); opacity: 0; }
+.faq-item.is-open .faq-toggle { padding-bottom: 0.625em; }
+
+/* repo-css: js-state — tour.ts opens the Tour Popup: the card rises in and
+   only the chosen tour's frame shows (the page lock is in §04) */
+.tour-popup-card { transform: translateY(1.5em) scale(0.98); transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tour-popup.is-open .tour-popup-card { transform: none; }
+[data-tour-frame]:not(.is-active) { display: none; }
+
+/* ---- Home: the section modules (src/modules/*.ts) ----
+   Rules from the prototype (prototype/src/css/new-classes-home.css, the
+   repo-css blocks at its end), checked against the published Webflow CSS:
+   only what Webflow does not have and the Designer cannot express. The
+   modules find their parts by data-* attributes, so these do too. */
+
+/* repo-css: js-state — logo-strip.ts and logo-fit.ts set --logo-k on each
+   logo from its shape and its Size field; the height follows it. */
+[data-logo] img {
+  height: calc(2.49em * var(--logo-k, 0.6));
+}
+
+/* repo-css: js-state — challenges.ts: the side sticks in the middle of the
+   space below the nav (--nav-bottom, nav.ts) when it has room, 2.5em under
+   the nav when not (--sticky-h, its height); an open entry (Is Active)
+   shows its text by height. */
+@media screen and (min-width: 992px) {
+  [data-challenges-side] {
+    top: calc(var(--nav-bottom, 7.8125em) + max(2.5em, (100vh - var(--nav-bottom, 7.8125em) - var(--sticky-h, 100vh)) / 2));
+  }
+}
+[data-challenge-more] {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 450ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+[data-challenge-text] {
+  min-height: 0;
+  overflow: hidden;
+}
+.is-active > [data-challenge-more] {
+  grid-template-rows: 1fr;
+}
+
+/* repo-css: designer-cant — conic-gradient, color-mix() and a mask: the
+   entry's ring fills with --challenge-progress (challenges.ts). */
+[data-challenge-ring] {
+  background: conic-gradient(currentColor calc(var(--challenge-progress, 0) * 1turn), color-mix(in srgb, currentColor 16%, transparent) 0);
+  -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 3px), #000 calc(100% - 2.5px));
+  mask: radial-gradient(farthest-side, #0000 calc(100% - 3px), #000 calc(100% - 2.5px));
+}
+
+/* repo-css: js-state — card-stack.ts: AI Cards stick so the whole stack (a
+   card and the 2.725em each card behind it lifts, --stack-lift) sits in the
+   middle of the space below the nav (--nav-bottom) when it has room, 1.5em
+   under it when not, and always high enough to be seen whole (--sticky-h,
+   the tallest card). */
+@media screen and (min-width: 768px) {
+  [data-stack-card] {
+    top: min(calc(var(--nav-bottom, 7.8125em) + max(var(--stack-lift, 2.725em) + 1.5em, var(--stack-lift, 2.725em) + (100vh - var(--nav-bottom, 7.8125em) - var(--stack-lift, 2.725em) - var(--sticky-h, 100vh)) / 2)), calc(100vh - var(--sticky-h, 0px) - 1em));
+  }
+}
+
+/* Who we serve (teams.ts): its js-state rules are in the block above
+   (with feature-tabs, faq and tour). */
+
+/* repo-css: js-state — industries.ts opens an Industry Card (Is Open): its
+   words show once it has opened, the + of the open card goes; below 768px
+   every card shows its words. */
+@media screen and (min-width: 768px) {
+  [data-industry] .industry-card-body,
+  [data-industry] .industry-quote {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 200ms ease, visibility 0s 200ms;
+  }
+  [data-industry].is-open .industry-card-body,
+  [data-industry].is-open .industry-quote {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 400ms ease 400ms, visibility 0s 0s;
+  }
+  [data-industry].is-open [data-industry-open] {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* repo-css: designer-cant — conic-gradient and a mask: the ring round the
+   open quote's photo fills with --quote-progress (quotes.ts). */
+[data-quote-pick].is-active .quote-pick-ring {
+  background: conic-gradient(currentColor calc(var(--quote-progress, 0) * 1turn), #0000 0);
+  -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 2px), #000 calc(100% - 1.5px));
+  mask: radial-gradient(farthest-side, #0000 calc(100% - 2px), #000 calc(100% - 1.5px));
+}
+
+/* repo-css: js-state — yard.ts plays the yard on scroll (data-yard
+   "playing"): it writes how far the scan, the tint, the labels and the
+   route have come, and the sticky top (--yard-top); each step's parts show
+   only on their steps (Is On); the headline's letters show as they are
+   typed. .yard-char and .yard-cursor themselves are Webflow classes. */
+[data-yard] {
+  top: var(--yard-top, 0px);
+}
+[data-yard="playing"] .yard-photo {
+  filter: brightness(calc(100% - 68% * var(--yard-tint, 1)));
+}
+[data-yard="playing"] .yard-tint {
+  opacity: var(--yard-tint, 1);
+}
+[data-yard="playing"] .yard-scan {
+  opacity: var(--yard-scan-o, 0);
+  transform: translateY(var(--yard-scan-y, -10em));
+}
+[data-yard="playing"] .yard-captions,
+[data-yard="playing"] .yard-copy .tag {
+  opacity: var(--yard-label, 1);
+}
+[data-yard="playing"] .yard-char:not(.is-on) {
+  opacity: 0;
+}
+[data-yard="playing"] [data-yard-step] {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 450ms ease, visibility 0s 450ms;
+}
+[data-yard="playing"] [data-yard-step].is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 450ms ease, visibility 0s;
+}
+[data-yard="playing"] .yard-route-draw {
+  stroke-dashoffset: calc(1 - var(--yard-route, 1));
+}
 
 /* ============================================================
    06. UTILITIES
@@ -660,6 +845,33 @@ html.is-loading {
   .image-w:hover img,
   .button-link:hover .icon {
     transform: none;
+  }
+}
+
+/* repo-css: designer-cant — prefers-reduced-motion: the yard does not
+   stick; its track is as tall as the finished picture (yard.ts does not
+   run). */
+@media (prefers-reduced-motion: reduce) {
+  .yard-track {
+    height: auto;
+  }
+  .section.yard {
+    position: relative;
+  }
+}
+
+/* repo-css: designer-cant — prefers-reduced-motion: the nav (nav.ts) keeps
+   the same states with no movement. */
+@media (prefers-reduced-motion: reduce) {
+  .section.nav-head,
+  .nav-row,
+  .nav-fill,
+  .nav-bar,
+  .nav-panel,
+  .nav-menu,
+  .nav-link-caret {
+    transition-duration: 0.01ms;
+    transition-delay: 0ms;
   }
 }
 
