@@ -22,7 +22,7 @@
    the number of steps, written by the script; each takes 60% of a screen.
    In Webflow the height is a custom property with the same calc(). */
 .section.timeline { height: calc(100svh + (var(--timeline-steps, 6) - 1) * 60svh); padding: 0; overflow: visible; background-color: #0f1417; }
-.timeline-sticky { position: sticky; top: 0; height: 100svh; min-height: 40em; max-height: 62.5em; overflow: clip; }
+.timeline-sticky { position: sticky; top: 0; height: max(40em, 100svh); overflow: clip; }
 .timeline-list { display: contents; }
 .timeline-items { display: contents; }
 .timeline-step { position: absolute; top: 0; right: 0; bottom: 0; left: 0; visibility: hidden; opacity: 0; transition: opacity 600ms ease, visibility 0s 600ms; }
