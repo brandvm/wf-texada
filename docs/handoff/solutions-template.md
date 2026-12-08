@@ -1,0 +1,167 @@
+# Solutions template: pages and sections
+
+Started 2026-12-07. Tracks the Solutions template from Figma to Webflow.
+Rental Management is built first. The other Solutions pages come later.
+
+Sources:
+- Figma file `kpJZRRE0XDLR6PcCJ4MoxR`: the template `2106:366` ("Rental
+  Management · Solutions template"). Page "New pages" (`2001:8245`) holds
+  the older Rental frame `2005:2799`, a frame per Solutions page, and the
+  note `2014:19131` ("Solutions pages (one layout, 7 pages)").
+- Prototype: `prototype/solutions/rental/index.html` (approved), its CSS in
+  `prototype/src/css/new-classes-solutions.css` and the shared sheets.
+- The component spec is in `HANDOFF.md` › Components.
+- Pages and URLs: `site/src/data/pages.json`, which follows the Search Plan
+  (PROJECT-RULES §6). Figma decides no URL.
+
+## 1. Pages on this template
+
+Figma's note `2014:19131` says which products get a Solutions page:
+Rental Management, Service & Parts, Financial Management, Sales Management
+(Field Sales Tracker), eCommerce and Customer Portal, Analytics, AI.
+Insight & Action is not shown until it ships. Figma also draws an
+Integrations & APIs page in the same layout (`2037:2921`).
+
+| Page | URL (pages.json) | Title in pages.json | Status in pages.json | Figma frame | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Rental Management | `/solutions/rental/` | Solutions: Rental | Keep, same URL. "Becomes Solutions > Rental Management." Source: Excel | `2106:366` (template), `2005:2799` | Built in this pass. Two landing pages redirect to it. |
+| Service & Parts Management | **Not decided.** Two candidates: `/service-management/` and `/solutions/service/` | Service management; Solutions: Service | Both Keep, both "Becomes Service & Parts". Source: Search Plan | `2035:2848` | Open question in pages.json: which one is kept, and which redirects? Eight more rows redirect to Service & Parts with "URL not set". |
+| Financial Management | `/payments/` | Texada Pay | Keep, same URL. "Becomes Financial Management." Source: Search Plan | `2035:4014` | |
+| Sales Management (Field Sales Tracker & CRM) | `/equipment-rental-sales-app/` | Field Sales Tracker | Keep, same URL. "Becomes Solutions > Sales Management." Source: Excel | `2036:2881` | `/solutions/sales/` merges into it. `/equipment-dealer-crm/` stays, and the Sales page links to it. |
+| eCommerce and Customer Portal | `/ecommerce/` | eCommerce | Keep, same URL, "as eCommerce and Customer Portal". Source: Excel | `2036:4146` | |
+| Analytics / Insight & Action | `/analytics/` | Analytics | Keep, same URL. "Becomes Insight & Action." Source: Search Plan | none | Figma says Insight & Action is not shown until it ships. The menu shows it as "coming soon" with no link. Owner to say whether it uses this template. |
+| AI | `/ai/` | AI in Texada | New page at this URL. Source: Excel | none on this template | Figma lists AI among the products, but `/ai/` is its own overview page. Not counted here until the owner says so. |
+| Integrations & APIs | **No URL in pages.json** | — | — | `2037:2921` | In the Solutions menu and footer with `#`. The plan gives no URL. Not invented here. |
+
+Main keywords, from Figma's note (Ahrefs, Nov 11, 2026), for reference only:
+Rental Management none (the homepage owns the general rental terms);
+Service & Parts "heavy equipment repair software"; Financial "rental
+billing software"; Sales "field sales software"; eCommerce "equipment
+rental website builder"; Analytics "equipment utilization software".
+
+## 2. Sections
+
+Columns: the Figma node in the template `2106:366`; whether the approved
+prototype has it; its state in Webflow (component / plain markup / no);
+which Solutions pages use it in Figma (R Rental, S Service & Parts,
+F Financial, M Sales, E eCommerce, I Integrations & APIs).
+
+### Template sections, in page order
+
+| # | Section | Figma node (2106:366) | In prototype | In Webflow | Solutions pages (Figma) | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Page Hero (with Hero \| Pill, C \| Button ×2) | `2106:367` | yes, `Page Hero` | see build status below | R S F M E I | Home's hero classes, one photo. Parallax is an Interaction (MANUAL-TODO C). |
+| 2 | Logo Strip | `2106:425` | yes, `Logo Strip` | component (Home) | R S F M E I | Reused. Its Collection List is MANUAL-TODO D/W. |
+| 3 | Feature Rows (strip of tabs + Feature Row ×3) | `2106:456` (rows `2106:569`, `2106:588`, `2106:612`) | yes, `Feature Rows`, `Feature Row` | see build status below | R S F M E | Tabs link to the rows' ids. Take the tour opens the Tour Popup. |
+| 4 | Damage Calculator | `2106:647` | yes, `Damage Calculator` | component (Home) | R (S and M have their own ROI calculators: `2035:3129`, `2036:3162`) | Reused as is. Figma's copy on Rental is a "Fleet scenario" revenue calculator; the approved prototype kept Home's damage calculator. |
+| 5 | Feature Cards (Section Head + Feature Card ×4) | `2106:701` | yes, `Feature Cards`, `Feature Card` | see build status below | R S F M E ("Optimize every service operation", "Simplify your payment process", "Boosts sales performance", "Customer Access Portal") | |
+| 6 | Tabs (Section Head + Pill Tab ×5 + Tab Panel ×5) | `2106:804` | yes, `Tabs`, `Tab Panel` (pill tabs are plain buttons) | see build status below | R S ("Designed for technicians"), M ("Field Sales Tracker") | |
+| 7 | AI Features (Section Head + AI Feature Card ×2 + button) | `2106:957` | yes, `AI Features`, `AI Feature Card` | see build status below | R | The AI Panel's classes. |
+| 8 | Feature List | `2106:1186` | yes, `Feature List` + `Feature Item` ×4 | see build status below | R, M ("Customer experience", "Scalable platform"), I (bento `2068:3395`) | |
+| 9 | Feature List, Media Left | `2106:1231` | yes, `Feature List` with `is-reverse` | see build status below | R, M | A variant of 8, not its own component. |
+| 10 | Testimonials (Proof) | `2106:1277` | yes, `Testimonials` | component (Home) | R S F M E | Reused. Its lists are MANUAL-TODO H/W. |
+| 11 | FAQ (Section Head + FAQ Item ×9) | `2106:1369` | yes, `FAQ`, `FAQ Item` | see build status below | R M, I ("Technical FAQ") | FAQPage schema goes in the page's head code (MANUAL-TODO M). |
+| 12 | Resources | `2106:1420` | yes, `Resources` | component (Home) | R M | Reused. Its list is MANUAL-TODO G/W. |
+| 13 | CTA (Demo prompt) | `2106:1460` | yes, `CTA` | component (Home) | R S F M E I | Reused. |
+| 14 | Footer | `2106:1494` | yes (G \| Page W) | component | all | Top Space variant: G \| Page W › Footer Top Space. |
+| — | Tour Popup | Figma `2026:21168` ("POPUP", on "New pages") | yes, `partials/tour.html` | see build status below | R (pages with tours) | One frame per tour; the tours are still to come (HANDOFF). |
+
+### Sections on other Solutions pages only (not in the Rental template)
+
+| Section | Figma node | Page | In prototype | In Webflow | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Service ROI Calculator | `2035:3129` | S | no | no | Same frame as Rental's calculator, other copy. Probably the Damage Calculator with props, or a variant. |
+| Field Sales ROI Calculator | `2036:3162` | M | no | no | As above. |
+| Ways to connect | `2063:3035` | I | no | no | New. |
+| How it works (setup steps) | `2063:3057` | I | no | no | New. |
+| For developers (API) | `2063:3091` | I | no | no | New. |
+| Security & reliability | `2063:3130` | I | no | no | New. |
+| Solutions bento (Ramp style) | `2068:3395` | I | no | no | Check against Feature List and Home's Solutions bento before building. |
+
+### Page sections rows (the `/design/sections` page in Webflow)
+
+The Webflow session finished Page sections with 23 rows. Rows 1–15 are
+instances of the Home components. Rows 16–23 came in as plain markup and
+must become components (the instances of the components below replace
+them).
+
+| Row | Section | State before this pass | Component | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Hero | component | Hero | Home |
+| 2 | Logo Strip | component | Logo Strip | |
+| 3 | Stat Cards | component | Stat Cards | Home |
+| 4 | Challenges | component | Challenges | Home |
+| 5 | Yard | component | Yard | Home |
+| 6 | Solutions | component | Solutions | Home |
+| 7 | AI Panel | component | AI Panel | Home |
+| 8 | Who We Serve | component | Who We Serve | Home |
+| 9 | Damage Calculator | component | Damage Calculator | Home, Rental |
+| 10 | Resources | component | Resources | Home, Rental |
+| 11 | Industries | component | Industries | Home |
+| 12 | Support | component | Support | Home |
+| 13 | Integrations | component | Integrations | Home |
+| 14 | Testimonials | component | Testimonials | Home, Rental |
+| 15 | CTA | component | CTA | Home, Rental |
+| 16 | Page Hero | plain markup | Page Hero | Rental |
+| 17 | Feature Rows | plain markup | Feature Rows, Feature Row | Rental |
+| 18 | Feature Cards | plain markup | Feature Cards, Feature Card | Rental |
+| 19 | Tabs | plain markup | Tabs, Pill Tab, Tab Panel | Rental |
+| 20 | AI Features | plain markup | AI Features, AI Feature Card | Rental |
+| 21 | Feature List | plain markup | Feature List, Feature Item | Rental |
+| 22 | Feature List Is Reverse | plain markup | Feature List (variant Media Left) | Rental |
+| 23 | FAQ | plain markup | FAQ, FAQ Item | Rental |
+
+The row order follows the prototype's `sg:start` blocks (Home's 15, then
+the Rental page's 8). The Webflow session's notes list the names of rows
+16–23; rows 1–15 are taken from its Home component list.
+
+## 3. Build status in Webflow (Rental Management)
+
+Filled in as the build goes. Webflow page: **Rental Management**
+(`6b181f1ef1636092ec6a8a7e`), slug `rental` in the folder `solutions`,
+published to staging only at `/solutions/rental` (MANUAL-TODO AH done). Its G \| Main holds
+the 13 sections in the prototype's order, all instances, filled with the
+prototype's copy and images; G \| Page W › Footer Top Space = Top Space;
+SEO title and description set; the FAQPage JSON-LD set through the API
+(page schema markup).
+
+Combos the variants replaced, now on no element (leave them until the
+other Solutions pages are built, then clean up, MANUAL-TODO AE): Is Tour,
+Is Card, Is Damage, Is Voice, Is Reverse, Is Calendar, Is Window, and the
+state combos Is Active / Is Open, which the scripts set.
+
+Staging checks, 2026-12-08, on `https://wf-texada.webflow.io/rental` (first
+published at the root by mistake, then moved to `/solutions/rental` and
+republished; links and anchors re-run there): wf:a11y no violations; wf:overflow
+nothing past the right edge at 13 widths; wf:anchors the three Feature Row
+anchors land at all four widths; wf:outline one H1, H2 per section, H3 for
+cards, tab panels and resources. wf:seo first found no og:title,
+og:description or og:image: fixed (title and description copy the SEO
+fields, the image is the hero photo), 0 findings after republishing.
+wf:html: `ph-router` (Pill Tab "Access Work Orders") is not in the
+Phosphor font, so the icon was blank, in the prototype too: the Pill Tab's
+default Icon (and its tooltip) and the prototype now use
+`ph-fill ph-clipboard-text`. Its "variant without its class" lines are base variants,
+which carry no class (Home has 281 of them). wf:links: the 404s are pages
+not built yet; the nav's link to `/solutions/rental` now resolves; the
+`#` links are rows AD and AJ. wf:pass not run yet: the paths now match, but
+the prototype's dev server has no launch entry in this session.
+
+| Component | Group | Webflow id | Props | Variants | Lists | State |
+| --- | --- | --- | --- | --- | --- | --- |
+| Page Hero | Sections | 89fc6579-f96d-c659-e593-31ab03991601 | Photo; Title; Text; Pill (Show, Tag, Text, Link); Buttons (1 and 2: Label, Link) | none | none | built, on /design/sections |
+| Feature Rows | Sections | ae860893-3e43-ea8d-30a2-0ad74af0ffb7 | none | none | slots Tabs (Feature Tab) and Rows (Feature Row), same order | built, on /design/sections |
+| Feature Row | Section Parts | f59cb574-987c-4ef4-f88b-9e16a1d6134f | Anchor ID; Tag; Title; Text; Buttons (Button 1 Label, Link, Show Tour Button, Tour Button Label); Media (Photo, Show Drawing, Drawing, Drawing Description); Quote (Show, Quote, By, Photo) | Media Right (base), Media Left, Tall Storefront Media Right, Tall Storefront Media Left | none | built |
+| Feature Tab | Section Parts | 7a4e5d66-091e-5bd0-d5e4-5cd9cceebc80 | Label; Link (#anchor) | none | none | built |
+| Feature Cards | Sections | 00954b45-47eb-751e-7263-e357d3d1d7c4 | Show Chip; Chip; Heading; Text (to the Section Head inside) | none | slot Cards | built, on /design/sections |
+| Feature Card | Section Parts | 77f4d8d8-dd24-af12-d308-8c65dad19d15 | Title; Text; Show Drawing; Drawing; Drawing Description | Drawing at Bottom (base), Drawing Bleeds Left | none | built |
+| Tabs | Sections | ce27bf1c-5e05-edd9-4112-e25dd845ae31 | Show Chip; Chip; Heading; Text; Tabs Name (aria-label) | none | slots Tabs (Pill Tab) and Panels (Tab Panel), same number and order | built, on /design/sections |
+| Pill Tab | Section Parts | cefcd149-77ea-4489-febb-a61d687745fb | Label; Icon | none | none | built (a real button) |
+| Tab Panel | Section Parts | 3708b4d4-6d66-b2f0-ccab-5c782916edb2 | Title; Text; Media (Photo, Show Drawing, Drawing, Drawing Description) | Drawing Centred (base), Drawing at Top | none | built |
+| AI Features | Sections | b33c0ab9-d2a8-9d46-bf43-6fa1e8013a92 | Show Chip; Chip; Heading; Text; Button Label; Button Link | none | slot Cards (AI Feature Card) | built, on /design/sections |
+| AI Feature Card | Section Parts | fa8e1378-0db7-a869-8640-cc4f4476aeda | Icon; Title; Show Stat; Stat; Text; Media (Photo, Photo Description, Show Drawing, Drawing, Drawing Description) | Small Drawing (base), Wide Drawing | none | built |
+| Feature List | Sections | fc70961b-37f4-69a2-3d6d-0c4e26f4efbd | Show Chip; Chip; Heading; Show Text; Text; List Name (aria-label); Photo; Photo Description; Show Drawing; Drawing; Drawing Description | Media Right Calendar Drawing (base), Media Left Window Drawing, Media Left Calendar Drawing, Media Right Window Drawing | slot Items (Feature Item) | built, on /design/sections (both rows) |
+| Feature Item | Section Parts | be68446f-af5b-1b5c-53e3-0ebe75c5a68c | Icon; Title; Text; Panel ID (panel id and the tab's aria-controls); Show Button; Button Label; Button Link; Button Icon; Button Icon Before; Button Icon After | none | none | built |
+| FAQ | Sections | 2431e181-cfd1-cf6c-e6d0-ef77da4571c9 | Show Chip; Chip; Heading; Show Text; Text | none | slot Items (FAQ Item) | built, on /design/sections |
+| FAQ Item | Section Parts | f8a1b8c4-4756-8e79-7df8-9ba0d4d0d715 | Question; Answer; Panel ID (panel id and the toggle's aria-controls) | none | none | built |
+| Tour Popup | G \| Components | | | | | not built: the tours don't exist yet (HANDOFF) and `tour.ts` is not in the bundle, so it would be an empty, hidden shell. MANUAL-TODO N stays open |

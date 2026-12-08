@@ -515,6 +515,60 @@ collected from client repos into those files.
 - Status: fixed, waits for push
 - Found by: human
 
+### 2026-12-08 · Looks an editor picks: variants on the base class, not combos
+- Area: designer
+- Scope: template-candidate
+- Symptom: the prototype's looks were combos (Feature List Is Reverse, Is Calendar, Is Window; Tab Panel Is Card; Feature Visual Is Tour; AI Feature Drawing Is Damage/Is Voice). As combos, an editor would need a class name to switch them (PROJECT-RULES §2).
+- Cause: the prototype writes a look as a class; a Webflow component picks a look with a variant.
+- Fix: take the combo off the element, put the default look on the base class, and give each other look a variant with `set_variant_styles`, at main and again at medium and small wherever the base class has values there. The combos are left on no element; clean up after the other Solutions pages (MANUAL-TODO AE).
+- Status: fixed on the Rental components
+- Found by: claude
+
+### 2026-12-08 · remove_attribute "id" leaves the element's DOM id
+- Area: mcp
+- Scope: template-candidate
+- Symptom: after `remove_attribute` with "id", the imported sections still had their prototype id, so every instance of the new component would repeat it.
+- Cause: the DOM id is an element setting, not a custom attribute, though `query_elements` lists it under `attributes.id`.
+- Fix: `set_settings` key "domId" with `clear: true`. For an id the editor sets, make a prop of type id and bind domId to it; the same prop can feed another element's `aria-controls` through the attributes setting with a `value_binding` (Feature Item, FAQ Item: one Panel ID prop keeps the panel's id and the toggle's aria-controls in step).
+- Status: worked around
+- Found by: claude
+
+### 2026-12-08 · On/off for a nested button: a wrapper div, not the instance
+- Area: mcp
+- Scope: template-candidate
+- Symptom: Take the tour and the Feature Item button had to be optional, but `set_visibility` refuses a component instance, and adding a Show prop to C | Button would change a shared component.
+- Cause: visibility can only be bound on plain elements.
+- Fix: wrap the C | Button instance in a div with the class Slot Contents (`display: contents`, so the layout is unchanged) and bind the div's visibility to the section's Show prop.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-08 · FAQPage JSON-LD needs no head code
+- Area: mcp
+- Scope: template-candidate
+- Symptom: MANUAL-TODO M listed the FAQ schema as head code to paste by hand.
+- Cause: assumed only custom code could carry it.
+- Fix: `data_pages_tool` `bulk_update_pages_schema_markup` takes the JSON-LD as an object and Webflow writes it in the page head. Read it back with `query_pages_schema_markup`. The FAQ text lives twice (FAQ Item props and the schema): change both.
+- Status: fixed on Rental Management
+- Found by: claude
+
+### 2026-12-08 · A dropped connection can leave a call half done or not done
+- Area: mcp
+- Scope: template-candidate
+- Symptom: ECONNRESET and timeouts on `create_prop`, queries and long batches.
+- Cause: the connection drops; the call may or may not have run.
+- Fix: read the state first (`get_component` with props, a `component_filter` query), then repeat only what is missing. A repeated `create_prop` that had run makes a second prop with a suffixed name.
+- Status: noted
+- Found by: claude
+
+### 2026-12-08 · wf:preflight lists classes Webflow already has
+- Area: ci
+- Scope: project
+- Symptom: `pnpm wf:preflight /solutions/rental` asked for 182 new classes to be created before an import, though the Rental components already use them in Webflow.
+- Cause: it compares with `prototype/webflow-snapshot/`, taken before the Solutions build.
+- Fix: refresh the snapshot before trusting its class list; its importer notes (buttons become Links, img attributes dropped) still apply.
+- Status: open
+- Found by: claude
+
 ### 2026-12-08 · Style guide classes kept the generated base values
 - Area: designer
 - Scope: template-candidate
