@@ -210,9 +210,11 @@
 .yard-title { position: relative; }
 .yard-line { display: block; margin-top: 0.3em; }
 @media screen and (max-width: 991px) {
-  .section.yard { height: auto; min-height: 46em; padding-top: 9em; padding-bottom: 3em; }
-  .yard-stage { top: 10em; left: clamp(100% - max(100%, 63.96em), 50% - 0.71 * max(100%, 63.96em), 0px); width: max(100%, 63.96em); height: auto; transform: none; }
-  .yard-shade { top: 10em; bottom: auto; height: 36em; background-image: linear-gradient(180deg, #12171c, #12171c00 25%, #12171c00 70%, #12171c); }
+  .section.yard { height: auto; min-height: max(46em, 100svh); padding-top: 9em; padding-bottom: 3em; }
+  /* The photo grows with the window's height, so it reaches the bottom of a
+     section that fills a tall tablet screen. */
+  .yard-stage { top: 10em; left: clamp(100% - max(100%, 63.96em, (100svh - 10em) * 1.7768), 50% - 0.71 * max(100%, 63.96em, (100svh - 10em) * 1.7768), 0px); width: max(100%, 63.96em, (100svh - 10em) * 1.7768); height: auto; transform: none; }
+  .yard-shade { top: 10em; bottom: 0; height: auto; background-image: linear-gradient(180deg, #12171c, #12171c00 25%, #12171c00 70%, #12171c); }
   .yard-captions { left: 1.5em; right: 1.5em; }
 }
 @media screen and (max-width: 767px) {

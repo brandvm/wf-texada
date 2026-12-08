@@ -311,6 +311,17 @@ html.is-nav-locked {
   overflow: hidden;
 }
 
+/* repo-css: js-state — nav.ts adds Is Full to the bar when it turns into
+   the full bar. In G | Nav W's Wide variant (class w-variant-11ff0967…)
+   the full bar stands on the wide container, as in the prototype's
+   .nav-bar.is-full.is-wide. Webflow's combo Nav Bar › Is Full sets the
+   normal container and wins over the variant; the Designer can't style a
+   variant together with a class a script adds. 85em = Container/Max Width
+   Wide: change both together. */
+.nav-bar.is-full.w-variant-11ff0967-7f5b-985c-418f-09179e498ccd {
+  max-width: 85em;
+}
+
 /* repo-css: js-state — tour.ts: the page behind the open Tour Popup does
    not scroll (Lenis is stopped too). */
 html.is-tour-open {
