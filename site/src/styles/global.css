@@ -132,3 +132,48 @@
     @apply font-sans;
     }
 }
+/* Site tree: connector lines. Each item draws its own piece of the vertical
+   line and an elbow to its row; the last item stops at its elbow. 1.125rem
+   is the middle of a row (min-h-9 = 2.25rem). */
+.tree, .tree-list { list-style: none; margin: 0; padding: 0; }
+.tree-list { padding-left: 1.5rem; margin-left: 0.75rem; }
+.tree-list > .tree-item { position: relative; }
+.tree-list > .tree-item::before,
+.tree-list > .tree-item::after {
+  content: '';
+  position: absolute;
+  left: -1.5rem;
+  border-color: color-mix(in oklab, var(--muted-foreground) 45%, transparent);
+  pointer-events: none;
+}
+.tree-list > .tree-item::before { top: 0; bottom: 0; border-left-width: 1px; }
+.tree-list > .tree-item:last-child::before { bottom: auto; height: 1.125rem; }
+.tree-list > .tree-item::after { top: 1.125rem; width: 1.25rem; border-top-width: 1px; }
+
+/* Site tree, top-down: Home's stem drops to a row of columns; each column
+   draws its half of the bar and its own drop, so the bar spans from the
+   first column's middle to the last one's. */
+.org { display: flex; justify-content: center; min-width: max-content; }
+.org-stem { display: block; width: 1px; height: 1.5rem; background: color-mix(in oklab, var(--muted-foreground) 45%, transparent); }
+.org-row { display: flex; align-items: flex-start; list-style: none; margin: 0; padding: 0; }
+.org-col { position: relative; padding: 1.5rem 0.75rem 0; }
+.org-col::before,
+.org-col::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 1.5rem;
+  border-color: color-mix(in oklab, var(--muted-foreground) 45%, transparent);
+  border-top-width: 1px;
+  pointer-events: none;
+}
+.org-col::before { right: 50%; }
+.org-col::after { left: 50%; border-left-width: 1px; }
+.org-col:first-child::before,
+.org-col:last-child::after { border-top-width: 0; }
+.org-col:last-child::before { border-right-width: 1px; border-top-right-radius: 0.5rem; }
+.org-col:first-child::after { border-top-left-radius: 0.5rem; }
+.org-col:only-child::before { display: none; }
+.org-col:only-child::after { border-top-width: 0; border-radius: 0; }
+.org-col:last-child:not(:only-child)::after { display: none; }

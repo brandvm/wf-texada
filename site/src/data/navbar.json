@@ -1,0 +1,78 @@
+{
+  "source": "The prototype's navbar (prototype/partials/nav.html and partials/menus/), 2026-12-08. Menu links still set to # are matched to their page by name; a link with no page in the list has no url or id.",
+  "columns": [
+    {
+      "name": "Solutions",
+      "links": [
+        { "label": "Rental Management", "url": "/solutions/rental/" },
+        { "label": "Service & Parts Management", "url": "/service-management/" },
+        { "label": "Financial Management", "url": "/payments/" },
+        { "label": "Sales Management (Field Sales Tracker & CRM)", "url": "/equipment-rental-sales-app/" },
+        { "label": "eCommerce and Customer Portal", "url": "/ecommerce/" },
+        { "label": "Insight & Action", "url": "/analytics/" },
+        { "label": "Integrations & APIs", "id": "new:integrations" }
+      ]
+    },
+    {
+      "name": "Industries",
+      "links": [
+        { "group": "Industries", "links": [
+          { "label": "Rental companies", "url": "/equipment-rental-software-rental-management/" },
+          { "label": "Equipment dealers", "url": "/equipment-dealership-software/" },
+          { "label": "Construction", "url": "/construction-equipment-fleet-management-software/" }
+        ] },
+        { "group": "CAT dealer solutions", "links": [
+          { "label": "Equipment Quoting", "url": "/equipment-quoting/" },
+          { "label": "Equipment Monitoring", "url": "/equipment-monitoring/" },
+          { "label": "Parts & Service Quoter", "url": "/texada-parts-service-quoter/" },
+          { "label": "Service Agreement Quoting", "url": "/service-agreement-quoting/" },
+          { "label": "Order to Invoice", "url": "/texada-customer-order-to-invoice/" },
+          { "label": "CRM Core", "url": "/crm-core/" },
+          { "label": "Dealer Growth Platform", "url": "/dealer-growth-platform-solution/" }
+        ] }
+      ]
+    },
+    {
+      "name": "AI",
+      "links": [
+        { "label": "AI", "url": "/ai/" }
+      ]
+    },
+    {
+      "name": "Partners & Integrations",
+      "links": [
+        { "label": "Partners overview" },
+        { "label": "Software partners" },
+        { "label": "Service partners" },
+        { "label": "Become a partner" }
+      ]
+    },
+    {
+      "name": "Resources",
+      "links": [
+        { "label": "Blog", "url": "/blog/" },
+        { "label": "News", "url": "/news/" },
+        { "label": "Webinars", "url": "/webinars/" },
+        { "label": "Events and trade shows" },
+        { "label": "Ebooks, white papers and infographics", "url": "/resources/" },
+        { "label": "Case studies", "url": "/case-studies/" },
+        { "label": "ROI calculator", "url": "/rental-roi-calculator/" }
+      ]
+    },
+    {
+      "name": "About",
+      "links": [
+        { "label": "About (The Texada Tale)", "url": "/about/" },
+        { "label": "Careers", "url": "/careers/" },
+        { "label": "Contact", "url": "/contact/" }
+      ]
+    },
+    {
+      "name": "Buttons in the bar",
+      "links": [
+        { "label": "Speak with an expert", "url": "/speak-with-an-expert/" },
+        { "label": "Request a demo", "url": "/request-demo/" }
+      ]
+    }
+  ]
+}

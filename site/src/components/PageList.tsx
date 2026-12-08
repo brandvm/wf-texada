@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { AddPage, ChangesBar } from './Changes';
+import SiteTree from './SiteTree';
 import { cn } from '@/lib/utils';
 import { listChanges, merge, setField, show, undoPage, type Field, type Row, type Value } from '@/lib/changes';
 import { DECISIONS, LIVE_SITE, liveGroup, PAGES, VERSION } from '@/lib/pages';
@@ -40,6 +41,7 @@ export default function PageList() {
   const [sort, setSort] = useState<{ key: SortKey; up: boolean } | null>(null);
   const [page, setPage] = useState(0);
   const [phone, setPhone] = useState(false);
+  const [view, setView] = useState<'list' | 'tree' | 'nav'>('list');
   const top = useRef<HTMLDivElement>(null);
 
   // Filters live in the address, so a filtered list can be shared.
@@ -49,6 +51,8 @@ export default function PageList() {
     setDecisions(u.getAll('decision'));
     setFacets({ type: u.getAll('type'), source: u.getAll('source'), live: u.getAll('live'), hidden: u.getAll('hidden') });
     setQuestions(u.has('questions'));
+    const v = u.get('view');
+    if (v === 'tree' || v === 'nav') setView(v);
     const m = matchMedia('(max-width: 1239px)');
     const on = () => setPhone(m.matches);
     on();
@@ -62,8 +66,9 @@ export default function PageList() {
     decisions.forEach((d) => u.append('decision', d));
     FACETS.forEach(({ key }) => facets[key].forEach((v) => u.append(key, v)));
     if (questions) u.set('questions', '1');
+    if (view !== 'list') u.set('view', view);
     history.replaceState(null, '', u.size ? `?${u}` : location.pathname);
-  }, [ready, q, decisions, facets, questions]);
+  }, [ready, q, decisions, facets, questions, view]);
 
   const rows = useMemo(() => merge(PAGES, store), [store]);
   const changes = useMemo(() => listChanges(PAGES, store), [store]);
@@ -127,6 +132,16 @@ export default function PageList() {
         </p>
       )}
 
+      <div className="mt-6 inline-flex rounded-lg border p-1" role="group" aria-label="View">
+        {(['list', 'tree', 'nav'] as const).map((v) => (
+          <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}
+            className={cn('h-8 rounded-md px-3 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50', view === v ? 'bg-foreground text-background' : 'hover:bg-muted')}>
+            {v === 'list' ? 'List of pages' : v === 'tree' ? 'New site' : 'New site by navbar'}
+          </button>
+        ))}
+      </div>
+
+      {view !== 'list' ? <SiteTree key={view} rows={rows} mode={view === 'nav' ? 'navbar' : 'sitemap'} /> : <>
       <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter by decision">
         <Chip on={!decisions.length} onClick={() => setDecisions([])} count={pool.length}>All</Chip>
         {DECISIONS.map((d) => {
@@ -208,6 +223,8 @@ export default function PageList() {
           <Button variant="outline" size="lg" disabled={at >= pages - 1} onClick={() => go(at + 1)}>Next <ChevronRight aria-hidden /></Button>
         </nav>
       )}
+
+      </>}
 
       {changes.length > 0 && <ChangesBar store={store} update={update} changes={changes} />}
     </div>
