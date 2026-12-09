@@ -364,7 +364,7 @@ function NotesCell(props: CellProps) {
   const { r } = props;
   return (
     <div className="grid gap-2">
-      {r.question && <p className="rounded-md bg-brand-tint px-2 py-1.5 text-xs break-words"><b className="font-semibold">Needs an answer:</b> {r.question}</p>}
+      {r.question && <p className="rounded-md bg-brand-tint px-2 py-1.5 text-xs [overflow-wrap:anywhere]"><b className="font-semibold">Needs an answer:</b> {r.question}</p>}
       <TextCell {...props} f="note" placeholder={r.question ? 'Type the answer' : 'Add a note'} />
       <FigmaNotes id={r.id} />
     </div>
