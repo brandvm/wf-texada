@@ -61,7 +61,7 @@ export default function SiteTree({ rows, mode = 'sitemap' }: { rows: Row[]; mode
         <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
           {mode === 'navbar'
             ? <>The same {count} pages, arranged as the prototype's navbar: Home, then each menu and its links, then the bar's buttons. Pages no menu links to are under "Not in the navbar", by sitemap section. A link marked "No page yet" has no page in the list.</>
-            : <>{count} pages, arranged as the Search Plan's sitemap: Home, then its sections.</>}{' '}
+            : <>{count} pages, arranged as the sitemap sheet: Home, then its clusters.</>}{' '}
           Click a card for the page's details. Redirected and deleted pages are not drawn; the arrow badge on a page lists the old URLs that redirect to it.
         </p>
 
@@ -224,7 +224,7 @@ function Details({ n }: { n: TreeNode }) {
   const rows: [string, React.ReactNode][] = [];
   rows.push(['URL', p ? (p.url ? <span className="font-mono text-xs break-all">{p.url}</span> : 'Not set yet') : n.kind === 'stub' ? 'This menu link has no page in the list of pages yet. Its link in the prototype is #.' : 'A group of pages, not a page']);
   if (s) rows.push(['Status', `${s.name}. ${s.means}`]);
-  if (n.plan) rows.push(['Search Plan', n.plan]);
+  if (n.plan) rows.push(['Sitemap sheet', n.plan]);
   if (p?.outcome) rows.push(['What happens', p.outcome]);
   if (p?.title && p.title !== n.label) rows.push(['Title today', p.title]);
   if (p) rows.push(['Google', p.hidden === true ? 'Hidden from Google' : 'Shown in Google']);

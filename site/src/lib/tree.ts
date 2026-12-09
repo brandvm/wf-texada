@@ -11,11 +11,9 @@ export const CMS_TYPES = ['Blog post', 'News post', 'Webinar', 'Ebook or paper',
 /** What happens to a page in the new site, as the tree shows it. */
 export const STATUSES: { name: string; dot: string; means: string; tag?: string }[] = [
   { name: 'Designed by us', dot: 'bg-yellow-400', means: 'One of the 10 pages we design and develop new.', tag: 'border-yellow-400 bg-yellow-300 font-semibold text-black' },
-  { name: 'New', dot: 'bg-emerald-500', means: 'Not on the live site today.' },
-  { name: 'Rebuilt', dot: 'bg-sky-600', means: 'Rebuilt or moved into a new template, same content.' },
-  { name: 'Light refresh', dot: 'bg-teal-500', means: 'Kept, with a lighter update for its keyword.' },
-  { name: 'Keep as is', dot: 'bg-slate-400', means: 'Moves to the new site as it is.' },
-  { name: 'Keep as is with CMS', dot: 'bg-violet-500', means: 'Moves as it is, as a CMS collection in Webflow or an item in one.' },
+  { name: 'Keep as is', dot: 'bg-slate-400', means: 'Moves to the new site as it is, same URL.' },
+  { name: 'Keep as is with CMS', dot: 'bg-violet-500', means: 'Moves as it is, same URL, as a CMS collection in Webflow or an item in one.' },
+  { name: 'Keep as is, hidden', dot: 'bg-zinc-300', means: 'Moves as it is, same URL, hidden from Google search (ad, onboarding, referral, review site and demo library pages).' },
   { name: 'Open question', dot: 'bg-red-400', means: 'Still waiting on an answer; see the details.' },
 ];
 
@@ -26,7 +24,7 @@ export interface TreeNode {
   label: string;
   url: string;
   status: string;
-  /** The Search Plan's own wording for the item, when it lists it. */
+  /** The sitemap sheet's own status for the item. */
   plan?: string;
   page?: Page;
   /** Old URLs that redirect to this page. */
@@ -42,8 +40,8 @@ const norm = (u: string) => (u && !u.endsWith('/') && !u.includes('.') ? `${u}/`
 const depth = (u: string) => u.split('/').filter(Boolean).length;
 
 /**
- * The new site as the Search Plan's sitemap draws it: Home, then its menu
- * sections, then their pages. Pages the sitemap table doesn't name are
+ * The new site as the sitemap sheet draws it: Home, then its clusters,
+ * then their pages. Pages the Full Sitemap tab doesn't name one by one are
  * placed by URL prefix or kind (sitemap.json); any page still unplaced lands
  * in "Not placed yet", so every page that stays or is new is in the tree.
  */
@@ -62,8 +60,7 @@ export function buildTree(pages: Page[]): { root: TreeNode; count: number } {
     placed.add(p.id);
     return { key: p.id, kind: 'page', label, url: p.url, status, plan, page: p, redirectsFrom: p.url ? from.get(norm(p.url)) ?? [] : [], children: [] };
   };
-  const childStatus = (p: Page, parent: string) =>
-    p.decision === 'New page' ? 'New' : p.decision === 'Not decided' ? 'Open question' : parent === 'Rebuilt' ? 'Rebuilt' : 'Keep as is';
+  const childStatus = (p: Page, _parent: string) => (p.decision === 'Not decided' ? 'Open question' : 'Keep as is');
 
   /** Nests pages under the deepest page whose URL starts theirs. */
   const nest = (list: Page[], parentStatus: string, top: TreeNode[]) => {
@@ -117,7 +114,9 @@ export function buildTree(pages: Page[]): { root: TreeNode; count: number } {
   const mark = (n: TreeNode) => {
     n.cms = isItem(n) ? 'item' : n.children.some(isItem) ? 'collection' : undefined;
     if (n.cms && n.status === 'Keep as is') n.status = 'Keep as is with CMS';
+    if (n.status === 'Keep as is' && n.page?.hidden) n.status = 'Keep as is, hidden';
     n.children.forEach(mark);
+    if (n.kind === 'group' && n.status === 'Keep as is' && n.children.length && n.children.every((c) => c.status === 'Keep as is, hidden')) n.status = 'Keep as is, hidden';
   };
   mark(root);
   return { root, count: kept.length };

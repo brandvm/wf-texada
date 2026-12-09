@@ -1,95 +1,98 @@
 {
-  "source": "Search Plan, sitemap table (2026-12-08). Sections, items and statuses only. Pages the table does not list are placed by kind; see note on each.",
-  "home": { "url": "/", "status": "Designed by us", "plan": "Redesigned" },
+  "source": "Website Sitemap sheet, Full Sitemap tab and Texada's answers on Open Decisions (2026-12-09): its clusters, groups and statuses. Redesign is Designed by us; Existing is Keep as is.",
+  "home": { "url": "/", "status": "Designed by us", "plan": "Redesign" },
   "sections": [
     {
-      "name": "Main pages",
+      "name": "Core pages",
       "items": [
-        { "name": "Rental companies", "url": "/equipment-rental-software-rental-management/", "status": "New", "plan": "New page at today's URL" },
-        { "name": "Equipment dealers", "url": "/equipment-dealership-software/", "status": "New", "plan": "New page at today's URL" },
-        { "name": "CAT dealers", "id": "new:cat-dealers", "status": "New", "plan": "New page, URL to be set" },
-        { "name": "Construction", "url": "/construction-equipment-fleet-management-software/", "status": "Keep as is", "plan": "Kept as is" }
+        { "name": "About (The Texada Tale)", "url": "/about/", "status": "Designed by us", "plan": "Redesign" },
+        { "name": "Request a demo", "url": "/request-demo/", "status": "Designed by us", "plan": "Redesign" },
+        { "name": "Speak with an expert", "url": "/speak-with-an-expert/", "status": "Keep as is", "plan": "Existing" },
+        { "name": "Contact", "url": "/contact/", "status": "Keep as is", "plan": "Existing" },
+        { "name": "Careers", "url": "/careers/", "status": "Keep as is", "plan": "Existing" },
+        { "name": "Support", "url": "/support/", "status": "Keep as is", "plan": "Existing" }
       ]
     },
     {
       "name": "Solutions",
       "items": [
-        { "name": "Rental Management", "url": "/solutions/rental/", "status": "Designed by us", "plan": "Redesigned" },
-        { "name": "Service & Parts", "url": "/service-management/", "status": "Designed by us", "plan": "Redesigned" },
-        { "name": "Service & Parts (second URL)", "url": "/solutions/service/", "status": "Open question", "plan": "Not in the sitemap table: the list says it also becomes Service & Parts" },
-        { "name": "Financial Management", "url": "/payments/", "status": "Designed by us", "plan": "Redesigned" },
-        { "name": "Sales (Field Sales Tracker)", "url": "/equipment-rental-sales-app/", "status": "Designed by us", "plan": "Redesigned" },
-        { "name": "Equipment dealer CRM", "url": "/equipment-dealer-crm/", "status": "Light refresh", "plan": "Kept, light refresh" },
-        { "name": "eCommerce and Customer Portal", "url": "/ecommerce/", "status": "Designed by us", "plan": "Redesigned" }
+        { "name": "Rental Management", "url": "/solutions/rental/", "status": "Designed by us", "plan": "Redesign" },
+        { "name": "Service & Parts Management", "url": "/service-management/", "status": "Designed by us", "plan": "Redesign" },
+        { "name": "Financial Management", "url": "/payments/", "status": "Designed by us", "plan": "Redesign" },
+        { "name": "Sales Management", "url": "/equipment-rental-sales-app/", "status": "Designed by us", "plan": "Redesign" },
+        { "name": "Equipment dealer CRM", "url": "/equipment-dealer-crm/", "status": "Keep as is", "plan": "Existing" },
+        { "name": "eCommerce and Customer Portal", "url": "/ecommerce/", "status": "Designed by us", "plan": "Redesign" },
+        { "name": "Integrations & APIs", "url": "/erp-integrations/", "status": "Designed by us", "plan": "Redesign" },
+        { "name": "Analytics (Insight & Action)", "url": "/analytics/", "status": "Keep as is", "plan": "Existing" }
       ]
     },
     {
-      "name": "AI, data and connections",
+      "name": "AI",
       "items": [
-        { "name": "AI page", "url": "/ai/", "status": "Designed by us", "plan": "Redesigned, new URL" },
-        { "name": "AI Damage Detection", "url": "/ai-damage-detection/", "status": "Light refresh", "plan": "Kept, light update" },
-        { "name": "Insight & Action", "url": "/analytics/", "status": "Designed by us", "plan": "Redesigned" },
-        { "name": "Integrations", "id": "new:integrations", "status": "New", "plan": "New page, URL to be set" }
+        { "name": "AI in Texada", "url": "/ai/", "status": "Designed by us", "plan": "Redesign, new URL" },
+        { "name": "AI Damage Detection", "url": "/ai-damage-detection/", "status": "Keep as is", "plan": "Existing" }
       ]
     },
     {
-      "name": "Company",
+      "name": "Industries",
       "items": [
-        { "name": "About", "url": "/about/", "status": "Designed by us", "plan": "Redesigned" },
-        { "name": "Request a demo", "url": "/request-demo/", "status": "Designed by us", "plan": "Redesigned" },
-        { "name": "Speak with an expert", "url": "/speak-with-an-expert/", "status": "Keep as is", "plan": "Kept live" },
-        { "name": "Customer page", "url": "/support/", "status": "New", "plan": "New page" },
-        { "name": "Careers", "url": "/careers/", "status": "Keep as is", "plan": "Moves as is" },
-        { "name": "Contact", "url": "/contact/", "status": "Keep as is", "plan": "Moves as is" }
+        { "name": "Equipment rental software", "url": "/equipment-rental-software-rental-management/", "status": "Keep as is", "plan": "Existing" },
+        { "name": "Equipment dealership software", "url": "/equipment-dealership-software/", "status": "Keep as is", "plan": "Existing" },
+        { "name": "Construction fleet management", "url": "/construction-equipment-fleet-management-software/", "status": "Keep as is", "plan": "Existing" },
+        { "name": "CAT dealers (for now)", "url": "/cat-texada/", "status": "Keep as is", "plan": "Existing. The CAT Dealers page for now; the other CAT pages redirect here (Texada, Decision 2)" }
       ]
     },
     {
-      "name": "Resources",
+      "name": "Partners & Integrations",
       "items": [
-        { "name": "Blog", "url": "/blog/", "status": "Keep as is", "plan": "Moves as is", "prefixes": ["/blog/", "/uncategorized/"] },
-        { "name": "News", "url": "/news/", "status": "Keep as is", "plan": "Moves as is", "prefixes": ["/news/"] },
-        { "name": "Webinars", "url": "/webinars/", "status": "Keep as is", "plan": "Moves as is", "prefixes": ["/webinar/"] },
-        { "name": "Resources", "url": "/resources/", "status": "Keep as is", "plan": "Moves as is", "prefixes": ["/ebooks/", "/infographics/", "/white-papers/"] },
-        { "name": "Case studies", "url": "/case-studies/", "status": "Rebuilt", "plan": "Moves into a new template", "prefixes": ["/case-studies/"] },
-        { "name": "ROI calculator", "url": "/rental-roi-calculator/", "status": "Rebuilt", "plan": "Rebuilt" }
+        { "name": "Partners", "url": "/partners/", "status": "Keep as is", "plan": "Existing" }
       ]
     },
     {
       "name": "Other product pages",
       "items": [
-        { "name": "Equipment Quoting", "url": "/equipment-quoting/", "status": "Keep as is", "plan": "Moves as is" },
-        { "name": "Equipment Monitoring", "url": "/equipment-monitoring/", "status": "Keep as is", "plan": "Moves as is" },
-        { "name": "CRM Core", "url": "/crm-core/", "status": "Keep as is", "plan": "Moves as is" },
-        { "name": "Customer Order to Invoice", "url": "/texada-customer-order-to-invoice/", "status": "Keep as is", "plan": "Moves as is" },
-        { "name": "Parts & Service Quoter", "url": "/texada-parts-service-quoter/", "status": "Keep as is", "plan": "Moves as is" },
-        { "name": "Service Agreement Quoting", "url": "/service-agreement-quoting/", "status": "Keep as is", "plan": "Moves as is" },
-        { "name": "CustomerTRAX", "url": "/customertrax-by-texada-redirect/", "status": "Keep as is", "plan": "Kept live" },
-        { "name": "Dealer Growth Platform", "url": "/dealer-growth-platform-solution/", "status": "Keep as is", "plan": "Kept until the new product names launch" },
-        { "name": "Rental Growth Platform pages", "id": "group:rental-growth", "status": "Open question", "plan": "Not in the sitemap table" },
-        { "name": "Document Designer", "url": "/document-designer/", "status": "Keep as is", "plan": "Kept as is" },
-        { "name": "Comparison pages", "status": "Keep as is", "plan": "Move as is", "urls": ["/texada-vs-point-of-rental/", "/texada-vs-quipli/", "/texada-vs-rentalman/", "/texada-vs-dynamics365/", "/texada-vs-salesforce/", "/texada-vs-xapt/"] }
+        { "name": "Equipment Quoting", "url": "/equipment-quoting/", "status": "Keep as is", "plan": "Existing" },
+        { "name": "Equipment Monitoring", "url": "/equipment-monitoring/", "status": "Keep as is", "plan": "Existing" },
+        { "name": "CRM Core", "url": "/crm-core/", "status": "Keep as is", "plan": "Existing" },
+        { "name": "Customer Order to Invoice", "url": "/texada-customer-order-to-invoice/", "status": "Keep as is", "plan": "Existing" },
+        { "name": "Parts & Service Quoter", "url": "/texada-parts-service-quoter/", "status": "Keep as is", "plan": "Existing" },
+        { "name": "Service Agreement Quoting", "url": "/service-agreement-quoting/", "status": "Keep as is", "plan": "Existing" },
+        { "name": "Dealer Growth Platform", "url": "/dealer-growth-platform-solution/", "status": "Keep as is", "plan": "Existing" },
+        { "name": "Document Designer", "url": "/document-designer/", "status": "Keep as is", "plan": "Existing, hidden from Google (Texada, Decision 4)" },
+        { "name": "Platform", "url": "/platform/", "status": "Keep as is", "plan": "Existing" },
+        { "name": "CustomerTRAX", "url": "/customertrax-by-texada-redirect/", "status": "Keep as is", "plan": "Existing" }
       ]
     },
     {
-      "name": "Hidden from Google",
+      "name": "Resources",
       "items": [
-        { "name": "Active ad landing pages", "status": "Keep as is", "plan": "Kept live, hidden", "urls": ["/dealer/", "/branded-texada/", "/discover-texada/", "/rental-campaign/"] },
-        { "name": "Campaign and event pages", "status": "Keep as is", "plan": "Kept as is. /platform/ and /welcome-to-equipped26/ are placed here by kind.", "urls": ["/ascend-discovery/", "/spe/", "/tpl/", "/platform/", "/welcome-to-equipped26/"] },
-        { "name": "Customer onboarding pages", "status": "Keep as is", "plan": "Kept, hidden", "types": ["Customer onboarding"] },
-        { "name": "Referral, demo library and review site pages", "status": "Keep as is", "plan": "Kept, hidden", "types": ["Demo library"], "urls": ["/partner-portal/", "/altitude-equipment-referral/", "/referral-program-template-rental/", "/discover-texada-software-welcome-g2-feature/", "/texada-g2-welcome/"] },
-        { "name": "Form confirmation pages", "status": "Keep as is", "plan": "Kept, hidden", "urls": ["/thank-you-general/", "/equipped24-payment-confirmation/"] }
+        { "name": "Resources", "url": "/resources/", "status": "Keep as is", "plan": "Existing", "prefixes": ["/ebooks/", "/infographics/", "/white-papers/"] },
+        { "name": "Blog", "url": "/blog/", "status": "Keep as is", "plan": "Existing", "prefixes": ["/blog/", "/uncategorized/"] },
+        { "name": "News", "url": "/news/", "status": "Keep as is", "plan": "Existing", "prefixes": ["/news/"] },
+        { "name": "Webinars", "url": "/webinars/", "status": "Keep as is", "plan": "Existing", "prefixes": ["/webinar/"] },
+        { "name": "Case studies", "url": "/case-studies/", "status": "Keep as is", "plan": "Existing", "prefixes": ["/case-studies/"] },
+        { "name": "EQUIPPED’26", "url": "/welcome-to-equipped26/", "status": "Keep as is", "plan": "Existing" },
+        { "name": "ROI calculator", "url": "/rental-roi-calculator/", "status": "Keep as is", "plan": "Existing" },
+        { "name": "Comparison pages", "status": "Keep as is", "plan": "Existing", "urls": ["/texada-vs-dynamics365/", "/texada-vs-point-of-rental/", "/texada-vs-quipli/", "/texada-vs-rentalman/", "/texada-vs-salesforce/", "/texada-vs-xapt/"] }
       ]
     },
     {
-      "name": "Legal",
+      "name": "Landing pages",
       "items": [
-        { "name": "Legal pages", "status": "Keep as is", "plan": "Not in the sitemap table; placed by kind", "types": ["Legal page"] }
+        { "name": "Active ad landing pages", "status": "Keep as is", "plan": "Existing (hidden)", "urls": ["/dealer/", "/branded-texada/", "/discover-texada/", "/rental-campaign/"] },
+        { "name": "Campaign pages kept as is", "status": "Keep as is", "plan": "Existing, hidden from Google (Texada, Decision 4)", "urls": ["/ascend-discovery/", "/saq-to-work-order/", "/marketing-integrator/", "/spe/", "/tpl/"] },
+        { "name": "Demo library pages", "status": "Keep as is", "plan": "Existing (hidden)", "urls": ["/equipment-crm-mobile-demo-library/", "/equipment-service-mobile-demo-library/", "/rental-management-demo-library/"] },
+        { "name": "Referral pages", "status": "Keep as is", "plan": "Existing (hidden)", "urls": ["/altitude-equipment-referral/", "/partner-portal/", "/referral-program-template-rental/"] },
+        { "name": "Review site pages", "status": "Keep as is", "plan": "Existing (hidden)", "urls": ["/discover-texada-software-welcome-g2-feature/", "/texada-g2-welcome/"] },
+        { "name": "Customer onboarding pages", "status": "Keep as is", "plan": "Existing (hidden)", "prefixes": ["/equipment-crm-onboarding/", "/service-management-onboarding/", "/service-rental-financials-onboarding/"] }
       ]
     },
     {
-      "name": "Files",
+      "name": "Files, system and legal",
       "items": [
-        { "name": "PDF files", "id": "group:pdfs", "status": "Keep as is", "plan": "Kept", "types": ["PDF"] }
+        { "name": "PDF files", "id": "group:pdfs", "status": "Keep as is", "plan": "Existing", "types": ["PDF"] },
+        { "name": "Form confirmation pages", "status": "Keep as is", "plan": "Existing", "urls": ["/equipped24-payment-confirmation/", "/thank-you-general/"] },
+        { "name": "Legal pages (footer)", "status": "Keep as is", "plan": "Existing", "urls": ["/field-sales-tracker-privacy-policy/", "/legalentity/", "/privacy-policy-apac/", "/privacy-policy-eu/", "/privacy-policy-na/", "/privacy-policy/"] }
       ]
     }
   ]

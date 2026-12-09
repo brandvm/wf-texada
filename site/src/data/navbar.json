@@ -1,5 +1,5 @@
 {
-  "source": "The prototype's navbar (prototype/partials/nav.html and partials/menus/), 2026-12-08. Menu links still set to # are matched to their page by name; a link with no page in the list has no url or id.",
+  "source": "The prototype's navbar (prototype/partials/nav.html and partials/menus/), 2026-12-08. Links set to their page per the sitemap sheet (2026-12-09). Menu links still set to # are matched to their page by name; a link with no page in the list has no url or id.",
   "columns": [
     {
       "name": "Solutions",
@@ -10,7 +10,7 @@
         { "label": "Sales Management (Field Sales Tracker & CRM)", "url": "/equipment-rental-sales-app/" },
         { "label": "eCommerce and Customer Portal", "url": "/ecommerce/" },
         { "label": "Insight & Action", "url": "/analytics/" },
-        { "label": "Integrations & APIs", "id": "new:integrations" }
+        { "label": "Integrations & APIs", "url": "/erp-integrations/" }
       ]
     },
     {
@@ -41,7 +41,7 @@
     {
       "name": "Partners & Integrations",
       "links": [
-        { "label": "Partners overview" },
+        { "label": "Partners overview", "url": "/partners/" },
         { "label": "Software partners" },
         { "label": "Service partners" },
         { "label": "Become a partner" }
