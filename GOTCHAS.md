@@ -703,3 +703,12 @@ collected from client repos into those files.
 - Fix: G | Nav W variants Dark (base), Light, Wide Dark, Wide Light; G | Page W's option is Nav Look, default Light, set to Dark only on pages that open on a dark hero (Home: Wide Dark, /design/overview). A component has one variant list, so two choices (width, theme) multiply into four. The Light variants copy the Is Light combos, and switch the head's Is Dark chain to the light color mode with `set_style_variable_mode` plus `variant_id` (works on a combo chain). Variant props can't be renamed or given a new default through the API: chip › Edit settings in the Designer. The pill's background is Neutral/Dark BG, readable on both.
 - Status: fixed, published to staging 2026-12-08; the Wide Light rule in `src/styles.css` went in with it
 - Found by: human
+
+### 2026-12-10 · Copies of one animated SVG image share one animation
+- Area: js
+- Scope: template-candidate
+- Symptom: on Rental's Feature Rows, scrolling to the next row made the row above (still on screen) go blank and draw its card again.
+- Cause: four rows show the same `s2-pay-tour.svg`. Chrome runs one animation per image address, so `play-in-view.ts` restarting the next row's copy (a clone of the `<img>`) restarted every copy. A different `#fragment` does not separate them; a different query does.
+- Fix: `play-in-view.ts` gives each copy of a file after the first its own address (`?copy=2`, `?copy=3`…) at start. That is one download per extra copy; restarts still need none. Hover replays now also need a mouse that moves (and no scroll in the last 200ms), so cards sliding under a still pointer don't count as hover.
+- Status: fixed, not pushed
+- Found by: human

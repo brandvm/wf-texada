@@ -9,11 +9,14 @@
 //   - Shown: when an element around it turns Is Active (a hero scene, a tab
 //     panel, a challenge, a team), so a scene that opens shows it playing.
 //   - Hover: pointing at its card with a mouse plays it again, at most once
-//     every few seconds.
+//     every few seconds. Only a mouse that moves counts: scrolling slides
+//     cards under a still pointer, and the browser reports that as an
+//     enter, which restarted drawings while the page went by.
 // With reduced motion nothing is restarted (the files have their own still).
 const NAME = /(^|[/_])[a-z]\d+-[a-z0-9-]+\.svg([?#]|$)/i;
 const AGAIN = 5000; // ms before a hover may replay a drawing
 const ON = 'is-active';
+const STILL = 200; // ms after a scroll in which the pointer can't hover
 
 type Drawing = { img: HTMLImageElement; t: number; waiting: boolean };
 
@@ -23,6 +26,18 @@ export function initPlayInView() {
     .filter((img) => img.hasAttribute('data-play-in-view') || NAME.test(img.getAttribute('src') ?? ''))
     .map((img) => ({ img, t: performance.now(), waiting: false }));
   if (!drawings.length) return;
+
+  // Copies of one file share one animation in the browser, also under
+  // another #fragment: restarting one restarted every copy on the page
+  // (Rental's rows use one drawing four times, and a row went blank as the
+  // next came in). Each copy after the first gets an address of its own.
+  const seen = new Map<string, number>();
+  drawings.forEach(({ img }) => {
+    const src = img.getAttribute('src') ?? '';
+    const n = (seen.get(src) ?? 0) + 1;
+    seen.set(src, n);
+    if (n > 1) img.src = `${src}${src.includes('?') ? '&' : '?'}copy=${n}`;
+  });
 
   const restart = (d: Drawing) => {
     const fresh = d.img.cloneNode() as HTMLImageElement;
@@ -68,6 +83,9 @@ export function initPlayInView() {
   });
   under.forEach((_, el) => mo.observe(el, { attributes: true, attributeFilter: ['class'], attributeOldValue: true }));
 
+  let scrolled = 0;
+  addEventListener('scroll', () => { scrolled = performance.now(); }, { passive: true });
+
   // Hover: on the nearest card around it (a class ending in -card), or its
   // parent.
   drawings.forEach((d) => {
@@ -75,8 +93,12 @@ export function initPlayInView() {
     for (let el = d.img.parentElement; el && el !== document.body; el = el.parentElement) {
       if (Array.from(el.classList).some((c) => c === 'card' || c.endsWith('-card'))) { card = el; break; }
     }
-    card?.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'mouse' || d.waiting || performance.now() - d.t < AGAIN) return;
+    let inside = false;
+    card?.addEventListener('pointerleave', () => { inside = false; });
+    card?.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || inside || (!e.movementX && !e.movementY)) return;
+      inside = true;
+      if (d.waiting || performance.now() - scrolled < STILL || performance.now() - d.t < AGAIN) return;
       restart(d);
     });
   });
