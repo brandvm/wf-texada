@@ -37,30 +37,30 @@ try {
   // feature rows: the strip sticks under the nav, lights the row in the middle and fills its bar; a click glides to a row
   const tabsAt = async () => p.evaluate(() => { const t = [...document.querySelectorAll('[data-feature-tab]')]; return { on: t.findIndex((x) => x.classList.contains('is-active')), fill: t.map((x) => new DOMMatrix(getComputedStyle(x.querySelector('[data-feature-fill]')).transform).a), top: Math.round(document.querySelector('[data-feature-tabs]').getBoundingClientRect().top), nav: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-bottom')) }; });
   const rowTop = (id) => p.evaluate((id) => document.getElementById(id).getBoundingClientRect().top + scrollY, id);
-  await p.evaluate(async (y) => { scrollTo(0, y); }, (await rowTop('contracts')) - 300); await p.waitForTimeout(700);
+  await p.evaluate(async (y) => { scrollTo(0, y); }, (await rowTop('quote')) - 300); await p.waitForTimeout(700);
   let t = await tabsAt();
   assert.equal(t.on, 0); assert.ok(t.fill[0] > 0 && t.fill[0] < 1 && t.fill[1] === 0, JSON.stringify(t));
   const f0 = t.fill[0];
   await p.evaluate(() => scrollBy(0, 200)); await p.waitForTimeout(500);
   t = await tabsAt(); assert.ok(t.on === 0 && t.fill[0] > f0, `fills as the row goes by: ${JSON.stringify(t)}`);
   assert.ok(Math.abs(t.top - t.nav) <= 1, `sticks under the nav: ${t.top} / ${t.nav}`);
-  await p.click('[data-feature-tab][href="#online-rentals"]'); await p.waitForTimeout(2600);
+  await p.click('[data-feature-tab][href="#check-out"]'); await p.waitForTimeout(2600);
   t = await tabsAt();
-  const landed = await p.evaluate(() => { const bar = document.querySelector('[data-feature-tabs]').getBoundingClientRect(); return Math.round(document.getElementById('online-rentals').getBoundingClientRect().top - bar.bottom); });
+  const landed = await p.evaluate(() => { const bar = document.querySelector('[data-feature-tabs]').getBoundingClientRect(); return Math.round(document.getElementById('check-out').getBoundingClientRect().top - bar.bottom); });
   assert.ok(t.on === 2 && landed >= 24 && landed <= 40, `glide: tab ${t.on}, ${landed}px under the strip`);
   ok('feature rows: the tabs stick under the nav, the row in the middle lights its tab and fills its bar; a click glides it under the strip');
 
   // tour popup: opens from Take the tour, focus inside, Tab stays inside, Escape shuts it and gives the focus back
-  await p.evaluate(() => { const b = document.querySelector('[data-tour-open="reservations"]'); b.scrollIntoView({ block: 'center' }); });
+  await p.evaluate(() => { const b = document.querySelector('[data-tour-open="reserve"]'); b.scrollIntoView({ block: 'center' }); });
   await p.waitForTimeout(400);
-  await p.focus('[data-tour-open="reservations"]'); await p.keyboard.press('Enter'); await p.waitForTimeout(600);
+  await p.focus('[data-tour-open="reserve"]'); await p.keyboard.press('Enter'); await p.waitForTimeout(600);
   let tp = await p.evaluate(() => { const pop = document.querySelector('[data-tour]'); return { open: pop.classList.contains('is-open'), vis: getComputedStyle(pop).visibility, focus: document.activeElement.getAttribute('aria-label'), name: document.querySelector('[data-tour-title]').textContent, locked: document.documentElement.classList.contains('is-tour-open'), frame: !!pop.querySelector('[data-tour-frame].is-active') }; });
-  assert.deepEqual(tp, { open: true, vis: 'visible', focus: 'Close the tour', name: 'Reservations tour', locked: true, frame: true });
+  assert.deepEqual(tp, { open: true, vis: 'visible', focus: 'Close the tour', name: 'Reserve tour', locked: true, frame: true });
   await p.keyboard.press('Tab'); await p.keyboard.press('Tab');
   assert.ok(await p.evaluate(() => !!document.activeElement.closest('[data-tour]')), 'Tab stays inside');
   await p.keyboard.press('Escape'); await p.waitForTimeout(500);
   tp = await p.evaluate(() => ({ open: document.querySelector('[data-tour]').classList.contains('is-open'), vis: getComputedStyle(document.querySelector('[data-tour]')).visibility, back: document.activeElement.dataset.tourOpen, locked: document.documentElement.classList.contains('is-tour-open') }));
-  assert.deepEqual(tp, { open: false, vis: 'hidden', back: 'reservations', locked: false });
+  assert.deepEqual(tp, { open: false, vis: 'hidden', back: 'reserve', locked: false });
   ok('tour popup: Take the tour opens it named for its row, the focus goes in and stays in, Escape shuts it and gives the focus back');
 
   // tabs (field teams): turn by themselves from 992px up; a click restarts; arrows move; only the open panel is reachable

@@ -11,7 +11,8 @@
    Webflow a component: a slot of Feature Rows; the tabs are a Collection or
    a slot of links to the rows' ids (feature-tabs.ts lights them and fills
    their bars). */
-.feature-rows { display: flex; flex-direction: column; grid-row-gap: 7em; width: 100%; }
+.feature-rows-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 3.5em; width: 100%; }
+.feature-rows { display: flex; flex-direction: column; grid-row-gap: 4em; width: 100%; }
 .feature-tabs { display: flex; width: 100%; border: 1px solid var(--_colors---neutral--border); background-color: var(--_colors---brand--white); }
 .feature-tab { position: relative; display: flex; flex: 1 1 0; flex-direction: column; height: 4.75em; border-left: 1px solid var(--_colors---neutral--border); color: var(--_colors---neutral--gray); transition: background-color 300ms ease, color 300ms ease; }
 .feature-tab:first-child { border-left-style: none; }
@@ -28,7 +29,7 @@
    the tour button opens), Photo, Drawing, Quote (on/off). */
 .feature-row { display: flex; justify-content: space-between; align-items: center; grid-column-gap: 5em; grid-row-gap: 2.5em; }
 .feature-row.is-reverse { flex-direction: row-reverse; }
-.feature-row-copy { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 2em; width: 35em; max-width: 100%; }
+.feature-row-copy { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 2em; width: 35em; max-width: 100%; padding-left: 4.375em; padding-right: 4.375em; }
 .feature-row-text { display: flex; flex-direction: column; grid-row-gap: 1em; max-width: 30em; color: var(--_colors---brand--ink); }
 .feature-row-note { color: var(--_colors---neutral--gray); }
 .feature-row-actions { display: flex; flex-wrap: wrap; grid-column-gap: 1em; grid-row-gap: 0.75em; }
@@ -37,15 +38,18 @@
 .feature-visual-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
 .feature-visual-drawing { position: absolute; display: block; max-width: none; height: auto; }
 .feature-visual-drawing.is-tour { top: 29.3%; left: 9.8%; width: 80.7%; }
-.feature-visual-drawing.is-store { top: 7.8%; left: 0; width: 100%; }
+.feature-visual-drawing.is-store { top: 11.25%; left: 10.7%; width: 78.6%; }
 @media screen and (max-width: 991px) {
-  .feature-rows { grid-row-gap: 5em; }
+  .feature-rows { grid-row-gap: 4em; }
   .feature-row { grid-column-gap: 2.5em; }
   .feature-row-copy, .feature-visual { flex: 1 1 0; width: auto; }
+  .feature-row-copy { padding-left: 0; padding-right: 0; }
 }
 @media screen and (max-width: 767px) {
   .feature-rows { grid-row-gap: 3.5em; }
-  .feature-tab { height: 3.75em; }
+  .feature-tabs { overflow-x: auto; scrollbar-width: none; }
+  .feature-tab { flex: 1 0 auto; height: 3.75em; }
+  .feature-tab-label { padding: 0 1em; white-space: nowrap; }
   .feature-row, .feature-row.is-reverse { flex-direction: column; align-items: flex-start; }
   .feature-row-copy, .feature-visual { flex: none; width: 100%; }
 }
@@ -97,9 +101,11 @@
 .tab-panel { display: flex; justify-content: space-between; align-items: center; grid-column-gap: 5em; grid-row-gap: 2em; padding: 3em 3em 3em 3.5em; border: 1px solid var(--_colors---neutral--border); border-radius: 1.25em; background-color: var(--_colors---neutral--surface-alt); opacity: 0; visibility: hidden; transition: opacity 450ms ease, visibility 0s 450ms; grid-area: 1 / 1; }
 .tab-panel.is-active { opacity: 1; visibility: visible; transition: opacity 450ms ease, visibility 0s 0s; }
 .tab-panel-copy { display: flex; flex-direction: column; grid-row-gap: 1.5em; max-width: 30.875em; color: var(--_colors---brand--ink); }
+.tab-panel-actions { display: flex; flex-wrap: wrap; grid-column-gap: 1em; grid-row-gap: 0.75em; padding-top: 0.5em; }
 .tab-panel-visual { position: relative; flex: none; width: 32.5em; max-width: 100%; aspect-ratio: 520 / 360; overflow: hidden; border-radius: 1em; background-color: var(--_colors---neutral--surface); }
 .tab-panel-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
 .tab-panel-drawing { position: absolute; display: block; max-width: none; height: auto; }
+.tab-panel-drawing.is-full { top: 0; left: 0; width: 100%; }
 .tab-panel-drawing.is-help { top: 9%; left: 27%; width: 46%; }
 .tab-panel-drawing.is-card { top: 50%; left: 50%; width: 62%; transform: translate(-50%, -50%); }
 @media screen and (max-width: 991px) {
@@ -114,21 +120,27 @@
 /* AI Features — AI on a product page (Figma 867:2418): the AI Panel's dark
    card, with two AI Feature Cards and a button. In Webflow a component:
    Section Head props, a slot of AI Feature Cards, Button Label and Link. */
-.ai-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column-gap: 1.25em; grid-row-gap: 1.25em; width: 100%; }
+.ai-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-column-gap: 1.25em; grid-row-gap: 1.25em; width: 100%; }
 
 /* AI Feature Card — a photo with a drawing, then the icon, title, chip
    (Stat, on or off), text. In Webflow a component: Photo, Drawing, Icon,
    Title, Stat (on/off: Label), Text. */
-.ai-feature { display: flex; flex-direction: column; grid-row-gap: 1em; padding: 2em; border: 1px solid var(--_colors---alpha--white-10); border-radius: 0.875em; background-color: var(--_colors---brand--white); color: var(--_colors---brand--ink); }
-.ai-feature-media { position: relative; aspect-ratio: 524 / 321; overflow: hidden; border-radius: 0.75em; background-color: var(--_colors---neutral--surface); }
+.ai-feature { display: flex; flex-direction: column; grid-row-gap: 1em; padding: 2.0625em; border: 1px solid var(--_colors---alpha--white-10); border-radius: 0.875em; background-color: var(--_colors---brand--white); color: var(--_colors---brand--ink); }
+.ai-feature-media { position: relative; aspect-ratio: 337 / 257; overflow: hidden; border-radius: 0.75em; background-color: var(--_colors---neutral--surface); }
 .ai-feature-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
 .ai-feature-drawing { position: absolute; display: block; max-width: none; height: auto; }
-.ai-feature-drawing.is-damage { top: 3%; left: 2.5%; width: 39%; }
-.ai-feature-drawing.is-voice { top: 7%; left: 2.5%; width: 47.7%; }
-.ai-feature-body { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1em; }
+.ai-feature-drawing.is-full { top: 0; left: 0; width: 100%; }
+.ai-feature-drawing.is-damage { top: 9%; left: 5%; width: 60%; }
+.ai-feature-drawing.is-voice { top: 9.3%; left: 5%; width: 73.6%; }
+.ai-feature-body { display: flex; flex-direction: column; flex-grow: 1; align-items: flex-start; grid-row-gap: 1em; }
+.ai-feature-actions { display: flex; padding-top: 0.5em; }
 .ai-feature-text { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1em; }
+@media screen and (max-width: 991px) {
+  .ai-features { grid-template-columns: minmax(0, 1fr); max-width: 36em; }
+  .ai-feature { padding: 1.5em; }
+  .ai-feature-media { aspect-ratio: 524 / 321; }
+}
 @media screen and (max-width: 767px) {
-  .ai-features { grid-template-columns: minmax(0, 1fr); }
   .ai-feature { padding: 1em; }
 }
 
@@ -143,6 +155,7 @@
 .feature-list-visual { position: relative; flex: none; width: 40.75em; max-width: 100%; aspect-ratio: 652 / 628; overflow: hidden; border-radius: 1.5em; background-color: #21202a; }
 .feature-list-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
 .feature-list-drawing { position: absolute; display: block; max-width: none; height: auto; }
+.feature-list-drawing.is-full { top: 0; left: 0; width: 100%; }
 .feature-list-drawing.is-calendar { top: 15.9%; left: 15.3%; width: 84.7%; }
 .feature-list-drawing.is-window { top: 22%; left: 4%; width: 92%; }
 @media screen and (max-width: 991px) {
@@ -245,3 +258,18 @@
 .tour-popup.is-open .tour-popup-card { transform: none; }
 html.is-tour-open { overflow: hidden; }
 [data-tour-frame]:not(.is-active) { display: none; }
+
+/* Text Link — a link inside running text (FAQ answers, AI card text).
+   In Webflow a class on the Link, set in the Designer. */
+.text-link { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.text-link:hover { text-decoration-thickness: 2px; }
+
+/* Hero Card — a product card on the hero photo (Figma 2279:5444: 316 × 228
+   at 1073, 527 of a 1440 × 840 hero). Placed and sized with the photo, like
+   the Home hero cards. The drawing's card (328 wide at 26, 18 of 380 × 280)
+   is scaled to Figma's 316. */
+.hero-glass { position: absolute; z-index: 1; top: calc(50% + 89.7 * max(0.069444vw, 0.118906svh)); left: calc(50% + 328 * max(0.069444vw, 0.118906svh)); width: calc(366 * max(0.069444vw, 0.118906svh)); pointer-events: none; }
+.hero-glass-img { display: block; width: 100%; max-width: none; height: auto; }
+@media screen and (max-width: 991px) {
+  .hero-glass { display: none; }
+}

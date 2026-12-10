@@ -1,6 +1,7 @@
 // All 51 drawings. Numbers come from the Figma layers named in `figma`.
 // Titles and paragraphs of the cards are left out: in Webflow they are text.
 import fs from 'node:fs';
+import rental2279 from './rental-2279.mjs';
 import { Drawing, INK, GREY, BLUE, YEL, GREEN, AMBER, LINE, TINT, CREAM, textWidth } from './lib.mjs';
 
 const list = [];
@@ -291,6 +292,10 @@ make('s11-contracts', 'Solutions', 'Contracts window', '699:13082', 600, 350, { 
 /* ------------------------------------------------ Hero cards */
 const hero = (d, s) => d.add(d.at(36, 26, d.card(0, 0, 320, 260, 18, { sh: [20, 50, 0.1] }) + s));
 const heroHead = (d, a, b, w, label, color) => d.t(24, 22, a, 12, 400, GREY) + d.t(24, 40, b, 16, 700) + d.r(296 - w, 24, w, 18, color, { rx: 9, 'fill-opacity': 0.12 }) + d.loop('blink', 1.8, d.c(296 - w + 11, 33, 3, color)) + d.t(296 - w + 19, 27, label, 10, 600, color);
+
+// Rental Management, Figma 2279 (2026-12-10): the cards on the field, AI, fleet and billing photos.
+rental2279(make, { scan });
+
 make('c1-availability', 'Hero cards', 'Availability card', '775:7859', 392, 336, { pad: [2, 2, 4, 2], T: 7, alt: 'Two telehandlers available at branch B' }, (d) => hero(d, heroHead(d, 'Telehandler 10K', 'Availability', 50, 'LIVE', GREEN) + d.count(0.8, 0.7, [0, 1, 2], (v) => d.t(24, 86, String(v), 56, 700)) + d.a('up', 1.4, 0.6, d.t(24, 160, 'units at Branch B · 12 km', 12, 500, GREY)) + d.a('right', 2.4, 0.6, d.t(24, 180, '↗ Quote sent', 12, 600, BLUE), { by: 10 })
   + d.p('M190 196H300M190 148H300', { s: LINE, 'stroke-dasharray': '3 4' }) + d.a('growY', 0.4, 0.6, d.r(194, 190, 24, 6, LINE, { rx: 3 })) + d.a('growY', 0.6, 0.9, d.r(233, 118, 24, 78, YEL, { rx: 8 })) + d.a('growY', 0.8, 0.7, d.r(272, 158, 24, 38, '#d3e0ea', { rx: 8 })) + d.a('pop', 1.4, 0.5, d.loop('ping', 2, d.c(245, 118, 6, INK)) + d.c(245, 118, 5, '#fff', { s: INK, sw: 2 }))
   + d.t(206, 212, 'A', 11, 500, GREY, { a: 'm' }) + d.t(245, 212, 'B', 11, 600, INK, { a: 'm' }) + d.t(284, 212, 'C', 11, 500, GREY, { a: 'm' }) + d.t(24, 232, '00:42 · demo data', 10, 400, GREY, { o: 0.8 })));
