@@ -127,14 +127,16 @@ export default function rental2279(make, { scan, inventory }) {
   // AI Damage Detection: the scan finds new damage on the check-in photo.
   make('r8-damage', 'Rental', 'Damage detection card', '2279:6291', 337, 257, { T: 7.5, alt: 'New damage flagged in under 3 minutes on a check-in photo; 5% more damage found' }, (d) => {
     const P = [175.2, 136.3, 127.9, 63.3];
-    const card = d.r(166.7, 127.8, 145, 119, '#fff', { rx: 6, s: '#dfe2e6', sw: 0.66, filter: d.shadow(10.5, 40, 0.2, '#272f36', [166.7, 127.8, 145, 119]) })
+    const card = d.r(166.7, 127.8, 145, 119, '#fff', { rx: 6, s: '#dfe2e6', sw: 0.66, filter: d.shadow(8, 26, 0.18, '#272f36', [166.7, 127.8, 145, 119]) })
       + d.img('damage-telehandler.webp', ...P, 4.1)
       + scan(d, 244.4, 159.4, 39.5, 27.7, 1.6, { photo: P, rx: 1, sw: 0.6 })
       + d.a('pop', 2.1, 0.45, d.r(243.8, 145.6, 30.9, 9.6, YEL, { rx: 2.6 }) + d.t(259.25, 146.9, '< 3 min', 5.93, 700, INK, { a: 'm' }), { by: 0.5 })
       + d.a('up', 2.4, 0.5, d.r(175.2, 206.2, 14.5, 14.5, TINT, { rx: 3.1 }) + d.loop('pulse', 1.6, warn(d, 179.6, 210.9, 5.8, 0.65)) + d.t(196.3, 209, 'New damage flagged', 7.58, 600), { by: 4 })
       + d.a('up', 2.6, 0.5, d.t(175.2, 226.5, 'More damage found', 5.73, 500) + d.r(282.1, 223.1, 21, 13.8, TINT, { rx: 2.4 })
         + d.count(2.7, 0.9, [0, 1, 2, 3, 4, 5], (n) => d.t(292.6, 225.5, `+${n}%`, 7.25, 700, BLUE, { a: 'm' })), { by: 4 });
-    d.add(d.a('up', 0.1, 0.7, dmgRow(d, 178.5, 117, 122.8, 25.6, 0.91) + dmgRow(d, 171.9, 122.2, 135.9, 28.4, 1.09) + card, { by: 10 }));
+    // Raised 22 and left 4 from Figma's place, with a tighter shadow, so the
+    // shadow ends inside the picture (the photo's box clips it on the page).
+    d.add(d.at(-4, -22, d.a('up', 0.1, 0.7, dmgRow(d, 178.5, 117, 122.8, 25.6, 0.91) + dmgRow(d, 171.9, 122.2, 135.9, 28.4, 1.09) + card, { by: 10 })));
   });
 
   /* ---------------------------------------------- Fleet and billing: the windows on the photos */
@@ -203,7 +205,7 @@ export default function rental2279(make, { scan, inventory }) {
       + d.t(9, mid(167, 10.2), 'Total Charges', 10.2, 500, MUTED) + d.count(1.8, 1.3, ease(4805.57, 12), (n) => d.t(230, mid(167, 10.2), money(n), 10.2, 600, MUTED, { a: 'e' }))
       + d.only(3.2, 7.2, d.r(4, 158, 229, 18, YEL, { rx: 3, 'fill-opacity': 0.16 }))
       + d.p('M9 183H230', { s: LINE, sw: 0.7 }) + d.t(9, mid(200, 9.4), 'Trade Discount %', 9.4, 500, MUTED) + d.r(172, 191, 57, 17, '#fff', { rx: 2, s: '#dfe3e8', sw: 0.6 }) + d.t(222, mid(200, 8.6), '0', 8.6, 500, MUTED, { a: 'e' });
-    return d.a('up', 0.1, 0.7, win(d, 24, 250, 237, 233, body, { bar: 0, rx: 8, sh: [17, 44, 0.18] }), { by: 16 });
+    return d.a('up', 0.1, 0.7, win(d, 24, 250, 237, 233, body, { bar: 0, rx: 8, sh: [12, 28, 0.16] }), { by: 16 });
   });
 
   // Swaps and breakdowns: the menu search finds every contract screen.
@@ -220,7 +222,7 @@ export default function rental2279(make, { scan, inventory }) {
         + d.r(196, c - 0.5, 22.5, 11, '#e6f4ea', { rx: 1.6 }) + d.t(207.25, mid(c + 5, 6.2), 'Rent', 6.2, 600, '#2a7a45', { a: 'm' })
         + d.p(`M8 ${c + 21.6}H228`, { s: '#eef0f2', sw: 0.6 }), { by: 4 })).join('')
       + d.only(2.6, 7.2, d.r(8, 82.5, 220, 31, BLUE, { 'fill-opacity': 0.06 }));
-    return d.a('up', 0.1, 0.7, win(d, 23, 250, 238, 234, body, { bar: 0, rx: 7, sh: [14, 36, 0.18] }), { by: 16 });
+    return d.a('up', 0.1, 0.7, win(d, 23, 250, 238, 234, body, { bar: 0, rx: 7, sh: [12, 28, 0.16] }), { by: 16 });
   });
 
   // Instant quotes: the quote screens, each with its code.
@@ -264,7 +266,8 @@ export default function rental2279(make, { scan, inventory }) {
       + d.a('up', 1.3, 0.7, win(d, 260.6, 261.7, 299.4, 228.3, d.at(-3, 13, inventory(d, 0, 0, 1, 1.6), 0.926), { bar: 17.6, rx: 9.6, sh: [14, 35, 0.22] }), { by: 20 });
   });
 
-  // Billing 2, Bill on time: the list of contracts.
+  // Billing 2, Bill on time: the list of contracts. The window ends under the
+  // 7th row (Figma runs it past the picture), so it and its shadow fit.
   bento('r17-contract-list', 'Contracts list', '2279:7772', 'The Contracts screen: contracts 10000238 to 10000248, dates out and location 010 Guelph', (d) => {
     const ROWS = [['10000248', '2026-11-01 22:30...', '2026-11-01'], ['10000247', '2026-11-01 01:28...', '2026-10-31'], ['10000246', '2026-10-31 03:27...', '2026-10-30'], ['10000245', '2026-10-30 17:17...', '2026-10-30'], ['10000244', '2026-10-30 15:40...', '2026-10-30'], ['10000243', '2026-10-30 04:03...', '2026-10-30'], ['10000242', '2026-10-30 03:12...', '2026-10-30'], ['10000241', '2026-10-30 03:08...', '2026-10-30'], ['10000240', '2026-10-30 02:50...', '2026-10-30'], ['10000239', '2026-10-30 02:47...', '2026-10-30'], ['10000238', '2026-10-29 00:10...', '2026-10-29']];
     const G = '#5b6570', box = (x, y, w, h) => d.r(x, y, w, h, '#fff', { rx: 6, s: '#d5dae0', sw: 1.2 });
@@ -287,7 +290,7 @@ export default function rental2279(make, { scan, inventory }) {
       + d.only(4.7, 7.3, d.r(30, 476, 815, 55, YEL, { 'fill-opacity': 0.16 }))
       + ROWS.map(([n, cr, out], i) => { const y = 339 + i * 55;
         return d.a('up', 0.5 + i * 0.1, 0.5, d.t(45, mid(y, 16.5), n, 16.5, 500, INK) + d.t(262, mid(y, 16.5), cr, 16.5, 500, INK) + d.t(449, mid(y, 16.5), out, 16.5, 500, INK) + d.t(654, mid(y, 16.5), '010 — Guelph', 16.5, 500, INK) + d.p(`M30 ${y + 27.5}H845`, { s: '#e6e9ed', sw: 1 }), { by: 8 }); }).join('');
-    return d.a('up', 0.1, 0.8, win(d, 83.9, 160, 484.2, 493, d.at(0, 24.2, c, 0.55), { bar: 24.2, rx: 13.2, sh: [20, 48, 0.22] }), { by: 24 });
+    return d.a('up', 0.1, 0.8, win(d, 83.9, 160, 484.2, 407.3, d.at(0, 24.2, c, 0.55), { bar: 24.2, rx: 13.2, sh: [18, 44, 0.2] }), { by: 24 });
   });
 
   // Billing 3, No double entry: the service summary feeds the contract totals.
