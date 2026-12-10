@@ -671,6 +671,15 @@ html.is-pointer :focus-within {
   stroke-dashoffset: calc(1 - var(--yard-route, 1));
 }
 
+/* repo-css: designer-cant — :has(): a Feature List with one scene per item
+   (Feature List Scene in its Scenes slot) shows the first scene until
+   teams.ts marks the open item's scene Is Active. A per-instance class on
+   the first scene can't be set in Webflow. */
+.feature-list-visual:not(:has(.feature-list-scene.is-active)) .feature-list-scene:first-child {
+  opacity: 1;
+  visibility: visible;
+}
+
 /* ============================================================
    06. UTILITIES
    ============================================================ */

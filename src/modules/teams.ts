@@ -6,6 +6,9 @@
 //   [data-team-panel]  what opens: text, points, buttons
 //   [data-team-fill]   the bar along the open card's bottom: the time left
 //   [data-team-track]  the column of photos
+//   [data-team-scene]  or: a picture per team anywhere in the same section
+//                      (a Feature List's photo and drawing); the open
+//                      team's turns Is Active, the rest are inert
 // From 992px up the teams open one after another every eight seconds (below
 // it the list grows and shrinks as a team opens, which would move the page
 // under a reader, so a team opens only when tapped). Picking a team opens it
@@ -21,6 +24,7 @@ export function initTeams() {
   document.querySelectorAll<HTMLElement>('[data-teams]').forEach((root) => {
     const teams = Array.from(root.querySelectorAll<HTMLElement>('[data-team]'));
     const photos = Array.from(root.querySelectorAll<HTMLElement>('[data-team-photo]'));
+    const scenes = Array.from((root.closest('section') ?? root).querySelectorAll<HTMLElement>('[data-team-scene]'));
     const track = root.querySelector<HTMLElement>('[data-team-track]');
     const tabs = teams.map((t) => t.querySelector<HTMLButtonElement>('[data-team-tab]'));
     if (!teams.length || tabs.some((t) => !t)) return;
@@ -33,7 +37,10 @@ export function initTeams() {
     const holds = new Set<string>();
     let bar: Animation | null = null;
 
-    const list = teams[0].parentElement;
+    // the box around the teams: in Webflow they sit in a slot's own div,
+    // which is display: contents and so can't hold a height
+    let list = teams[0].parentElement;
+    while (list && list !== root && getComputedStyle(list).display === 'contents') list = list.parentElement;
     const keep = () => { // the list's height with its tallest team open
       if (!list) return;
       list.style.minHeight = '';
@@ -53,6 +60,7 @@ export function initTeams() {
         tabs[k]!.setAttribute('aria-expanded', String(k === i));
       });
       photos.forEach((p, k) => { p.classList.toggle('is-active', k === i); p.classList.toggle('is-past', k < i); p.inert = k !== i; });
+      scenes.forEach((p, k) => { p.classList.toggle('is-active', k === i); p.inert = k !== i; });
       slide();
       bar?.cancel();
       const fill = teams[i].querySelector<HTMLElement>('[data-team-fill]');
@@ -71,5 +79,10 @@ export function initTeams() {
     show(now);
     keep();
     document.fonts?.ready.then(keep);
+    // measure again once a panel has finished opening: in Webflow the first
+    // team opens here, by script, so at start its panel is still shut
+    teams.forEach((t) => t.querySelector('[data-team-panel]')?.addEventListener('transitionend', (e) => {
+      if (e.target === e.currentTarget && t === teams[now]) keep();
+    }));
   });
 }

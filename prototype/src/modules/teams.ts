@@ -37,7 +37,10 @@ export function initTeams() {
     const holds = new Set<string>();
     let bar: Animation | null = null;
 
-    const list = teams[0].parentElement;
+    // the box around the teams: in Webflow they sit in a slot's own div,
+    // which is display: contents and so can't hold a height
+    let list = teams[0].parentElement;
+    while (list && list !== root && getComputedStyle(list).display === 'contents') list = list.parentElement;
     const keep = () => { // the list's height with its tallest team open
       if (!list) return;
       list.style.minHeight = '';
@@ -76,5 +79,10 @@ export function initTeams() {
     show(now);
     keep();
     document.fonts?.ready.then(keep);
+    // measure again once a panel has finished opening: in Webflow the first
+    // team opens here, by script, so at start its panel is still shut
+    teams.forEach((t) => t.querySelector('[data-team-panel]')?.addEventListener('transitionend', (e) => {
+      if (e.target === e.currentTarget && t === teams[now]) keep();
+    }));
   });
 }

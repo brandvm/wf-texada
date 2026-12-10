@@ -172,3 +172,18 @@ the prototype's dev server has no launch entry in this session.
 
 - **CTA** (f16073e1-6dce-47ba-01e0-64a1586e9546): new props Show Button 2 (Buttons, default on; a Slot Contents div around Button 2 carries the visibility), Show Faces (Faces, default off), Face 1, Face 2 (images `cta-face-1.webp`, `cta-face-2.webp`, decorative). The faces row is the first child of Cta Body, so Cta Body's 1.5em gap gives the prototype's 24px. Rental: Show Button 2 off, Show Faces on.
 - **Section Head › Center** (variant d4af510c-…): D2 max-width 16em (main), 19em (medium), 21.7143em (tiny) = 608px at the D2's 38, 32 and 28px.
+
+### 2026-12-10 · Rental brought up to the prototype the owner approved on 2026-12-10
+
+Not published yet. Changes since commit `a43ae69`:
+
+- **Page Hero**: new props Show Card (default off), Card, Card Description; a Hero Glass div (Hero Glass Img) at the grid's right edge, hidden from 991 down. Rental: on, drawing `h4-inventory.svg`. Open Graph image `hero-rental`.
+- **Feature Rows**: new props Show Head, Tag, Title, Tabs Name; a Feature Rows W wrapper holds an optional centred Section Head. Rental: five steps (Quote, Reserve, Check out, Deliver, Return), each with a Talk to an Expert button.
+- **Utilization Calculator** (new, Sections, c196ba1b-1be1-301c-1185-6a7b8867536b): a copy of Damage Calculator with Rental's fleet scenario (units × daily rate × utilization gain). It replaces Damage Calculator on Rental; Home keeps Damage Calculator.
+- **Tab Panel**: new variant Drawing Full Size; props Show Button, Button Label, Button Link (Tab Panel Actions). Rental: all five panels.
+- **AI Feature Card**: new variant Full Drawing; Wide Drawing retuned. AI Features: three cards on Rental (r6, r7, r8).
+- **Feature List**: new prop Show Photo and a slot Scenes. **Feature List Scene** (new, Section Parts, 6ad4f2b4-2085-04c6-67dc-52a924a6a453; Photo, Show Drawing, Drawing, Drawing Description): one per item, same order; `teams.ts` shows the open item's scene. A list with scenes has Show Photo and Show Drawing off. Repo CSS (`:has()`) shows the first scene before the script runs. Rental: both lists, four scenes each, new copy and buttons.
+- Classes: Feature Rows gap, Feature Row Copy padding, phone Feature Tabs scroll, AI Features three columns (one from 991), Feature List Scene (+ Is Active), Feature List Drawing › Is Full, Hero Glass, Hero Glass Img, Tab Panel Actions.
+- Published to staging 2026-12-10 with the owner's OK; checks with the local bundle: wf:a11y no violations (1440, 390), wf:overflow nothing past the edge at 13 widths, wf:anchors the five steps land (1440, 390), one H1. Scenes switch on click, first scene shows at load, hero card 366px at 1440 and hidden on phones, calculator $410,625, no console errors. `teams.ts` fixed (GOTCHAS 2026-12-10): Feature Lists now 505px as in the prototype. wf:pass: 820 and 667 within 2px; at 1440 three gaps left: the AI card 3 link (AM, 23px), the Testimonials quote (AL), and line breaks: the prototype's P14 in `proposed.css` (balance on headings, pretty on body text) is not in Webflow yet.
+- Hero pill shows an arrow (it is a link on every Page Hero); the prototype's has none. Needs a Show Arrow or link option on the shared Hero | Pill.
+- Open: MANUAL-TODO AL (Testimonials), AM (links inside text), AN (`#` links).

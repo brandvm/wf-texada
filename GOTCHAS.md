@@ -349,7 +349,7 @@ collected from client repos into those files.
 - Scope: template-candidate
 - Symptom: `asset_tool.upload_image_by_url` answered "Unable to connect to Webflow Designer" while variables, classes, components, props and CMS all worked.
 - Cause: the upload is a Designer-surface tool; it runs through the Webflow MCP app inside an open Designer tab.
-- Fix: build components with empty images first, then upload in one batch once the person has the Designer app open (MANUAL-TODO S), and set the images and image props. Better, 2026-12-07: the Data API needs no Designer. `data_assets_tool` `create_asset` (file name, MD5 hex of the bytes) returns `uploadUrl` and `uploadDetails`; POST them as multipart form fields with the file under `file` (curl `--form-string` for each field, `-F file=@…`): 201, then the asset id and CDN URL are in the create result. 25 style guide images went up this way in one batch.
+- Fix: build components with empty images first, then upload in one batch once the person has the Designer app open (MANUAL-TODO S), and set the images and image props. Better, 2026-12-07: the Data API needs no Designer. `data_assets_tool` `create_asset` (file name, MD5 hex of the bytes) returns `uploadUrl` and `uploadDetails`; POST them as multipart form fields with the file under `file` (curl `--form-string` for each field, `-F file=@…`): 201, then the asset id and CDN URL are in the create result. 25 style guide images went up this way in one batch. 2026-12-10: `uploadDetails` comes back with camelCase keys (`xAmzAlgorithm`, `xAmzCredential`, `xAmzDate`, `xAmzSignature`, `policy`, `successActionStatus`, `contentType`, `cacheControl`); sent under those names S3 answers 403 AccessDenied for every file. Send them as `X-Amz-Algorithm`, `X-Amz-Credential`, `X-Amz-Date`, `X-Amz-Signature`, `Policy`, `success_action_status`, `Content-Type`, `Cache-Control` (`acl`, `bucket`, `key` as they are): 37 Rental files then gave 201.
 - Status: worked around (Data API upload)
 - Found by: claude
 
@@ -712,3 +712,12 @@ collected from client repos into those files.
 - Fix: `play-in-view.ts` gives each copy of a file after the first its own address (`?copy=2`, `?copy=3`…) at start. That is one download per extra copy; restarts still need none. Hover replays now also need a mouse that moves (and no scroll in the last 200ms), so cards sliding under a still pointer don't count as hover.
 - Status: fixed, not pushed
 - Found by: human
+
+### 2026-12-10 · A script that measures an item's parent finds the slot's div
+- Area: js
+- Scope: template-candidate
+- Symptom: on staging Rental's Feature Lists were 23px shorter than the prototype: the list never kept the height of its tallest item.
+- Cause: `teams.ts` put `min-height` on `teams[0].parentElement`. In Webflow the items sit in a slot, rendered as a div with Slot Contents (`display: contents`), which can't hold a height. And the first item opens by script there (the prototype's markup has it open), so at start the open panel is still shut and the measured height is too small.
+- Fix: walk up past `display: contents` ancestors to the list's own box, and measure again on the open panel's `transitionend`. Any module that reads or sizes an item's parent needs the same walk.
+- Status: fixed
+- Found by: claude
