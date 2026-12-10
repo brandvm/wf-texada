@@ -272,7 +272,10 @@ html.is-tour-open { overflow: hidden; }
    at 1073, 527 of a 1440 × 840 hero). Placed and sized with the photo, like
    the Home hero cards. The drawing's card (328 wide at 26, 18 of 380 × 280)
    is scaled to Figma's 316. */
-.hero-glass { position: absolute; z-index: 1; top: calc(50% + 89.7 * max(0.069444vw, 0.118906svh)); left: calc(50% + 328 * max(0.069444vw, 0.118906svh)); width: calc(366 * max(0.069444vw, 0.118906svh)); pointer-events: none; }
+/* The card sits in the hero's S Wrapper: its right edge on the grid, its foot
+   level with the copy's. Width follows the viewport (Figma: 366px at 1440),
+   capped at 40% of the grid so it never reaches the copy. */
+.hero-glass { position: absolute; z-index: 1; right: 0; bottom: 0; width: min(25.4167vw, 40%); pointer-events: none; }
 .hero-glass-img { display: block; width: 100%; max-width: none; height: auto; }
 @media screen and (max-width: 991px) {
   .hero-glass { display: none; }
