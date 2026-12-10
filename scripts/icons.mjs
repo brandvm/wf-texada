@@ -24,7 +24,7 @@ const pathkit = require.resolve('pathkit-wasm/bin/pathkit.js');
 const PathKit = await require(pathkit)({ wasmBinary: fs.readFileSync(path.join(path.dirname(pathkit), 'pathkit.wasm')) });
 const FAMILY = 'Texada Icons';
 const dir = path.join(root, 'icons');
-const list = (w) => (fs.existsSync(path.join(dir, w)) ? fs.readdirSync(path.join(dir, w)).filter((f) => f.endsWith('.svg')).map((f) => f.slice(0, -4)).sort() : []);
+const list = (w) => (fs.existsSync(path.join(dir, w)) ? fs.readdirSync(path.join(dir, w)).filter((f) => f.endsWith('.svg') && !f.startsWith('._')).map((f) => f.slice(0, -4)).sort() : []);
 const names = list('regular');
 const filled = new Set(list('fill'));
 for (const n of filled) if (!names.includes(n)) throw new Error(`icons/fill/${n}.svg has no icons/regular/${n}.svg`);

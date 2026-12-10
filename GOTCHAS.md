@@ -340,7 +340,7 @@ collected from client repos into those files.
 - Scope: template-candidate
 - Symptom: `node scripts/proposed.mjs guide` stopped with "no section called ._accessibility".
 - Cause: on exFAT, macOS writes a `._<name>` metadata file next to every file it touches; the generator copied them into its merged copy and read `._accessibility.html` as a page.
-- Fix: `proposed.mjs` builds its merged copy in the system temp folder (not `prototype/.proposed` on the drive) and skips every `._*` file when copying and reading pages.
+- Fix: `proposed.mjs` builds its merged copy in the system temp folder (not `prototype/.proposed` on the drive) and skips every `._*` file when copying and reading pages. 2026-12-10: `scripts/icons.mjs` stopped the same way ("._connector": use small letters); it now skips `._*` files too.
 - Status: fixed
 - Found by: claude
 
