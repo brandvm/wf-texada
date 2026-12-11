@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-11 · Webflow's default blockquote and figcaption styles reach every quote class
+- Area: designer
+- Scope: template-candidate
+- Symptom: the Testimonials quote on Home and Rental had a grey 5px bar on its left, 10px 20px padding, and its D3 came out 36px instead of 32px at 1440 (the quote 12% taller than the prototype).
+- Cause: Webflow's default stylesheet styles every `blockquote` (border-left 5px #e2e2e2, padding 10px 20px, font-size 18px, line-height 22px). The prototype's `.quote-text` only reset the margin, because a browser's own blockquote has no padding or border; an em-sized heading inside then scales from 18px.
+- Fix: Quote Text resets padding, border-left, font-size and line-height (inherit) in Webflow. The `figcaption` default (margin-top 5px, text-align center) made the quote 5px taller and centred the name: Quote Who resets both. Any class on a `blockquote`, `figure` or `figcaption` needs the same; `wf:compare` shows it as a font size off by 12.5%.
+- Status: fixed in Webflow, not published
+- Found by: claude
+
 ### 2026-12-11 · Turning a text prop into Rich Text, and the p tag's em size inside it
 - Area: mcp
 - Scope: template-candidate
