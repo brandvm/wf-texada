@@ -680,6 +680,63 @@ html.is-pointer :focus-within {
   visibility: visible;
 }
 
+/* ---- CMS hubs and templates (Blog, Resources, News, Case Studies,
+   Webinars, eBooks, White Papers, Infographics). Classes, states, tag
+   styles in Rich Text, the TOC fade and the sticky offsets are Webflow
+   styles. Only what Webflow can't store is here, with no Webflow
+   variable names. ---- */
+
+/* repo-css: js-state — hubspot-form.ts sets data-hs-adapt; Phone waits
+   for the HubSpot form's definition. */
+form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
+
+/* repo-css: designer-cant — a parent's hover styling a child. */
+.blog-reset:hover .blog-reset-text,
+.post-back:hover .post-back-text,
+.legacy-resource-card:hover .legacy-resource-card-more .body-s,
+.post-more-link:hover .body-s,
+.webinar-more-item:hover .webinar-more-link .body-s {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.legacy-resource-card:hover .legacy-resource-card-img { transform: scale(1.04); }
+
+/* repo-css: designer-cant — -webkit-line-clamp and -webkit-box (the API
+   drops them, the Style panel has no control). */
+.legacy-resource-card-text,
+.webinar-more-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+}
+.legacy-resource-card-text { -webkit-line-clamp: 4; }
+.webinar-more-text { -webkit-line-clamp: 3; }
+
+/* repo-css: designer-cant — parts of imported post bodies the Designer
+   can't select: the first child, table cells (in an embed) and a list
+   item that only wraps a nested list (:has()). Cell borders take the
+   colour of Rt Table Wrap's border through inherit. */
+.rich-text > :first-child { margin-top: 0; }
+.rt-table,
+.rt-table tbody,
+.rt-table thead,
+.rt-table tr { border-color: inherit; }
+.rt-table td,
+.rt-table th {
+  padding: 0.75em 1em;
+  border-bottom: 1px solid;
+  border-color: inherit;
+  text-align: left;
+  vertical-align: top;
+}
+.rt-table tr:last-child td { border-bottom: 0; }
+/* repo-css: designer-cant — ::marker and a row inside an embedded table.
+   Reads two Webflow variables by name, approved by the owner on
+   2026-12-11 (GOTCHAS): rename them in Webflow and update them here. */
+.rich-text li::marker { color: var(--_colors-semantic---text--accent); }
+.rt-table tr:first-child td { background-color: var(--_colors-semantic---background--surface-alt); }
+.rich-text li:has(> ul:only-child) { padding-left: 0; list-style: none; }
+.rich-text li:has(> ul:only-child) > ul { margin: 0; padding-left: 0; }
+
 /* ============================================================
    06. UTILITIES
    ============================================================ */

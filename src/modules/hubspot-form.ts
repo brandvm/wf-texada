@@ -1,0 +1,132 @@
+// Sends a form built from the design system's fields to a HubSpot form,
+// through HubSpot's Forms API (v3, public: no key, only the form's ids), so
+// the page needs no HubSpot embed and its iframe. Submissions land in
+// HubSpot as the embedded form's did, with the page and the visitor's
+// HubSpot cookie (hutk) when there is one.
+//
+// Markup:
+//   form[data-hubspot-form="<portal id>/<form guid>"]
+//   input[data-hs-field="<object type>/<property>"]   0-1 contact, 0-2 company
+//     (a hidden input sends a fixed value, e.g. form_submit_type)
+//   form[data-form-redirect="<url>"]   optional: the thank-you page to open
+//     after a send (the HubSpot form's own redirect, e.g. /thank-you-general/)
+//   [data-form-done]   shown after a send (the form is hidden)
+//   [data-form-fail]   shown when HubSpot refuses or the network fails
+//   form[data-hs-adapt]  one template for many HubSpot forms (eBooks, White
+//     Papers): the fields are .form-field[data-hs-role="firstname|lastname|
+//     email|phone|company"], and on load the form's public definition sets
+//     each one's HubSpot property, whether it is required (the label's *),
+//     hides the ones the form doesn't have (phone shows only when it does),
+//     and adds the form's hidden fields (e.g. form_submit_type). If the
+//     definition can't be read, the markup's defaults are sent.
+// The browser's own checks run first (form-controls.ts shows the messages),
+// so a submit event means every required field is filled.
+//
+// Dry run: on this computer, the local network, Webflow staging
+// (*.webflow.io) and GitHub Pages (*.github.io) nothing is sent; the payload
+// goes to the console and the thank-you shows (no redirect). Add
+// ?hubspot=send to send for real (it creates a real contact in Texada's
+// HubSpot). Only the production domain sends without it.
+// Webflow: the form block stays a Webflow form; this listener runs first
+// (capture) and stops webflow.js from sending it to Webflow.
+
+type HsField = { objectTypeId: string; name: string; value: string };
+type HsDef = { name: string; objectTypeId: string; label: string; required: boolean; hidden: boolean; selectedOptions?: string[]; defaultValue?: string };
+
+// The HubSpot properties each role can be, in the order they're looked for.
+const ROLES: Record<string, string[]> = { firstname: ['firstname'], lastname: ['lastname'], email: ['email'], phone: ['phone', 'mobilephone'], company: ['company', 'name'] };
+
+// Fit the form's fields to its HubSpot definition (see data-hs-adapt above).
+async function adapt(form: HTMLFormElement, portal: string, guid: string) {
+  try {
+    const res = await fetch(`https://forms.hsforms.com/embed/v3/form/${portal}/${guid}/json`);
+    if (!res.ok) return;
+    const data = await res.json();
+    const defs: HsDef[] = (data.form ?? data).formFieldGroups.flatMap((g: { fields: HsDef[] }) => g.fields);
+    form.querySelectorAll<HTMLElement>('[data-hs-role]').forEach((box) => {
+      const input = box.querySelector<HTMLInputElement>('[data-hs-field]');
+      const label = box.querySelector<HTMLElement>('[data-label]');
+      const def = defs.find((d) => !d.hidden && ROLES[box.dataset.hsRole!]?.includes(d.name));
+      if (!input) return;
+      if (!def) { box.style.display = 'none'; input.disabled = true; input.required = false; return; }
+      box.style.display = '';
+      input.disabled = false;
+      input.dataset.hsField = `${def.objectTypeId}/${def.name}`;
+      input.required = def.required;
+      // The template's own wording, with the form's *; phone takes the form's
+      // label ("Phone" or "Phone number"), since it only shows with it.
+      if (label) label.textContent = `${box.dataset.hsRole === 'phone' ? def.label : label.textContent!.replace(/\*$/, '')}${def.required ? '*' : ''}`;
+    });
+    form.querySelectorAll('input[type="hidden"][data-hs-field]').forEach((i) => i.remove());
+    defs.filter((d) => d.hidden).forEach((d) => {
+      const value = d.selectedOptions?.join(';') || d.defaultValue || '';
+      if (!value) return;
+      const i = Object.assign(document.createElement('input'), { type: 'hidden', name: d.name, value });
+      i.dataset.hsField = `${d.objectTypeId}/${d.name}`;
+      form.append(i);
+    });
+  } catch { /* keep the markup's fields */ } finally {
+    form.dataset.hsAdapt = 'done';
+  }
+}
+
+const ENDPOINT = 'https://api.hsforms.com/submissions/v3/integration/submit';
+const LOCAL = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[::1\]$)/;
+const STAGING = /\.(webflow\.io|github\.io)$/;
+
+// The page's address without the prototype's switch or a jump.
+const pageUri = () => { const u = new URL(location.href); u.searchParams.delete('hubspot'); u.hash = ''; return u.href; };
+
+export function initHubspotForm() {
+  document.querySelectorAll<HTMLFormElement>('form[data-hubspot-form]').forEach((form) => {
+    const [portal, guid] = (form.dataset.hubspotForm ?? '').split('/');
+    if (!portal || !guid) return;
+    const box = form.parentElement!;
+    const done = box.querySelector<HTMLElement>('[data-form-done]');
+    const fail = box.querySelector<HTMLElement>('[data-form-fail]');
+    const button = form.querySelector<HTMLButtonElement>('[type="submit"]');
+    const live = (!LOCAL.test(location.hostname) && !STAGING.test(location.hostname)) || new URLSearchParams(location.search).get('hubspot') === 'send';
+    const ready = form.hasAttribute('data-hs-adapt') ? adapt(form, portal, guid) : Promise.resolve();
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (form.dataset.sending) return;
+      form.dataset.sending = 'true';
+      if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
+      if (fail) fail.style.display = 'none';
+      await ready;
+
+      const fields: HsField[] = [...form.querySelectorAll<HTMLInputElement>('[data-hs-field]')]
+        .filter((i) => !i.disabled && i.value.trim())
+        .map((i) => { const [objectTypeId, name] = i.dataset.hsField!.split('/'); return { objectTypeId, name, value: i.value.trim() }; });
+      const hutk = document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/)?.[1];
+      const payload = { fields, context: { pageUri: pageUri(), pageName: document.title, ...(hutk ? { hutk } : {}) } };
+
+      let ok = false;
+      try {
+        if (live) {
+          const res = await fetch(`${ENDPOINT}/${portal}/${guid}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          ok = res.ok;
+        } else {
+          console.info('[hubspot-form] dry run: not sent (add ?hubspot=send to send)', `${ENDPOINT}/${portal}/${guid}`, payload);
+          await new Promise((r) => setTimeout(r, 300));
+          ok = true;
+        }
+      } catch { ok = false; }
+
+      delete form.dataset.sending;
+      if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
+      const redirect = form.dataset.formRedirect;
+      if (ok && redirect && live) { location.assign(redirect); return; }
+      if (ok && redirect) console.info('[hubspot-form] dry run: would open', redirect);
+      if (ok && done) {
+        form.style.display = 'none';
+        done.style.display = 'block';
+        done.focus();
+      } else if (!ok && fail) {
+        fail.style.display = 'flex';
+      }
+    }, { capture: true });
+  });
+}

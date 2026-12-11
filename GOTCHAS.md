@@ -25,6 +25,52 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-11 · CMS lists on the canvas, inside components and inside links
+- Area: mcp
+- Scope: template-candidate
+- Symptom: the Blog list showed "This collection does not contain any items" on the canvas; nested Categories lists in the card were refused; the card link pointed nowhere; the `fs-list-*` attributes were missing after the import.
+- Cause: (1) the canvas shows no Draft items, and every item made through the API is a Draft unless told otherwise. (2) Webflow refuses a Collection List inside a Link ("Collection List Wrapper can not be placed in a Link"). (3) `static_link {mode: "collectionPage"}` sets the type but leaves Page on "Choose a collection page", and reads back the same either way. (4) The WHTML importer drops every `fs-*` attribute (it keeps `data-*` and `aria-*`). (5) Removing a nested list's Empty State element removed the whole nested list. (6) A CMS list can't be bound inside a component definition through the API.
+- Fix: (1) set imported items `isDraft: false` (ready to publish, not live) with the owner's OK. (2) Put nested lists beside the link in the Collection Item, which takes `position: relative` (Legacy Resource Item). (3) Pick "Current <Item>" in the Designer: Settings › Page. (4) Re-add `fs-*` with `set_attributes` after every import. (5) Empty the Empty State's child instead of the Empty State. (6) Give the component a slot and build the Collection List in it on the page, where the API binds it.
+- Also: Finsweet List takes its pagination box and page buttons only from inside the Collection List Wrapper, where Webflow allows nothing of ours (\"Div Block can not be placed in a Collection List Wrapper\"); otherwise it uses Webflow's hidden native pagination and shows no page numbers. And past 100 items it needs that native Next link and page count (Show page count on). `src/modules/finsweet.ts` moves the nav into the wrapper before Finsweet starts, with the native pagination first inside it; the wrapper carries Blog List Wrap for the gap. Checked on staging: 15 pages, 129 posts.
+- Status: worked around on /blog
+- Found by: claude
+
+### 2026-12-11 · Post bullets and the first table row read Webflow variables by name
+- Area: css
+- Scope: project
+- Symptom: the prototype's accent bullets and tinted first row in post tables can't be styled in Webflow.
+- Cause: the Designer can't select `::marker`, and the tables in imported posts sit in embeds, so no row inside them can be selected.
+- Fix: two rules in `src/styles.css` §05 read `--_colors-semantic---text--accent` and `--_colors-semantic---background--surface-alt` by name, approved by the owner on 2026-12-11 (AGENTS.md CSS policy item 4). Renaming those variables in Webflow breaks only these two looks: update the names in `src/styles.css`.
+- Status: fixed, not pushed
+- Found by: human
+
+### 2026-12-11 · Rich Text tag styles: nest in the Designer, fill through the API
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `update_style` with style "figure" and parent "Rich Text" answered "Style \"Rich Text > figure\" not found"; the API can't make a nested tag selector.
+- Cause: a selector like `.rich-text h2` is made in the Designer: select the tag inside a Rich Text, pick "All H2 Headings" in the style selector, then "Nest selector inside of Rich Text".
+- Fix: nest each tag once in the Designer (a Rich Text made with `data_element_builder` type RichText arrives with Webflow's sample content: every heading, lists, link, bold, quote). Then `update_style` with `style_name` the tag and `parent_style_names: ["Rich Text"]` sets values, breakpoints, hover and `var()` links. A WHTML import of `<div class="rich-text w-richtext">` gives a plain Block, not a Rich Text. Figures need a real image in the Rich Text first.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-11 · The Current state shows only on a link to a page
+- Area: designer
+- Scope: template-candidate
+- Symptom: the state menu of a link to `#` had no Current; the API's pseudo list has none either. Finsweet List v2 marks the page button with `w--current`.
+- Cause: the Designer shows Current only for a link that points to the page being edited.
+- Fix: link the sample to its own page (`set_link` linkType page), select it: the Current chip appears on its own. Set colours with the swatch, which opens a variable search with focus. Don't type into the Custom properties value field: the click didn't take focus, and the keystrokes ran Designer shortcuts (comment mode, the Settings tab). Nothing changed, checked through the API.
+- Status: done for Blog Page
+- Found by: claude
+
+### 2026-12-11 · Which vendor properties the style API takes
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `-webkit-mask-image` and `-webkit-box-orient` were refused ("Invalid style property"); `-webkit-line-clamp` returned success but was not stored; `line-clamp` was refused.
+- Cause: the API takes only properties the Designer knows.
+- Fix: `mask-image` works unprefixed (Post Toc List › Is More). The line clamp stays in `src/styles.css` (designer-cant). After any call with an unusual property, read the style back: a success can hide a dropped property.
+- Status: noted
+- Found by: claude
+
 <!-- Add new entries here, newest first. -->
 
 ### 2026-12-08 · The "Made in Webflow" badge covered the page status pill
