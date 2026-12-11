@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-11 · Turning a text prop into Rich Text, and the p tag's em size inside it
+- Area: mcp
+- Scope: template-candidate
+- Symptom: FAQ answers and AI card texts needed inline links. A prop's type can't be changed. Inside the new Rich Text the words came out 6% smaller (14.06px instead of 15px). Adding a link inside a rich text prop's paragraph through the builder answered "Elements cannot be added to Paragraph elements", and a nested Paragraph with children left Webflow's lorem ipsum paragraph behind.
+- Cause: the `p` tag style sets its size in em, so inside a Body M box it multiplies Body M's size. The builder can't nest inline elements in a rich text paragraph, and the Designer can't select the paragraph of a rich text prop inside a component, so it can't nest a selector there either.
+- Fix: create a richText prop, add a RichText element next to the old text (`data_element_builder`), bind its `richText` setting to the prop, copy every instance's value (`set_component_instance_prop_values` type richText; check `instanceCount` against the instances found on each page), remove the old element and prop, and rename the new prop. Give the Rich Text a combo `Body M › Is Rich` with `font-size: inherit` (and `Body M › Is Regular › Is Rich`): the p's em then lands on Body M's size, checked equal at 2560, 1440, 991, 767 and 390. Setting the whole prop again with `rich_text_inner_text` clears a stray paragraph. Inline links are a Designer step: select the words, add the link.
+- Status: done 2026-12-11 (not published)
+- Found by: claude
+
 ### 2026-12-11 · A component whose root is a link can't become a plain box by a switch
 - Area: mcp
 - Scope: template-candidate
