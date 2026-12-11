@@ -3,13 +3,29 @@
 // The options are the select's own (in Webflow: the field's settings), so an
 // editor never touches this. The select keeps the value and sends it. On
 // phones and tablets the phone's own picker opens: it is easier to use there.
+//   data-multiple on the select (an attribute in Webflow, which has no
+//   setting for it) lets visitors tick several options; the panel stays
+//   open, and the first, empty option clears them all. It keeps this
+//   dropdown on touch screens too: a phone's own multiple picker shows a
+//   count, not the field's look.
 import { icon, id, make, panel } from './form-panel';
 
+// What the closed field says when several options are ticked.
+const several = (picked: HTMLOptionElement[]) => `${picked[0].textContent?.trim()} +${picked.length - 1}`;
+
 export function initFormSelect() {
-  if (matchMedia('(hover: none) and (pointer: coarse)').matches) return;
+  const touch = matchMedia('(hover: none) and (pointer: coarse)').matches;
+  document.querySelectorAll<HTMLSelectElement>('select[data-multiple]').forEach((select) => {
+    if (select.multiple) return;
+    select.multiple = true;
+    [...select.options].forEach((o) => { o.selected = false; });
+  });
   document.querySelectorAll<HTMLElement>('[data-select]').forEach((box) => {
     const select = box.querySelector('select');
-    if (!select || select.multiple || box.dataset.ready) return;
+    if (!select || box.dataset.ready) return;
+    const multi = select.multiple && select.hasAttribute('data-multiple');
+    if (select.multiple && !multi) return;
+    if (touch && !multi) return;
     box.dataset.ready = 'true';
     const search = box.dataset.select === 'search';
     const label = box.closest('label');
@@ -56,6 +72,7 @@ export function initFormSelect() {
     const list = make('div', 'form-list');
     list.id = `${key}-list`;
     list.setAttribute('role', 'listbox');
+    if (multi) list.setAttribute('aria-multiselectable', 'true');
     list.setAttribute('aria-label', caption?.textContent?.trim() || 'Options');
     list.tabIndex = -1;
     const none = make('div', 'form-empty body-s', 'Nothing found');
@@ -69,14 +86,15 @@ export function initFormSelect() {
     let typedAt = 0;
     const shown = () => rows.filter((r) => r.el.style.display !== 'none' && !r.option.disabled);
     const sync = () => {
-      const o = select.selectedOptions[0];
-      value.textContent = o?.textContent?.trim() || ' ';
+      const picked = [...select.selectedOptions].filter((x) => x.value !== '');
+      const o = multi ? (picked.length ? picked[0] : select.options[0]) : select.selectedOptions[0];
+      value.textContent = (multi && picked.length > 1 ? several(picked) : o?.textContent?.trim()) || ' ';
       value.classList.toggle('is-filled', !!o && o.value !== '');
       rows.forEach((r) => {
         // The empty option clears the field, so it only shows once there is
         // something to clear.
         if (r.option.value === '') r.el.style.display = select.value === '' ? 'none' : '';
-        const on = r.option === o && r.option.value !== '';
+        const on = (multi ? r.option.selected : r.option === o) && r.option.value !== '';
         r.el.classList.toggle('is-selected', on);
         r.el.querySelector('.form-option-mark')?.classList.toggle('is-selected', on);
         r.el.setAttribute('aria-selected', String(on));
@@ -148,11 +166,24 @@ export function initFormSelect() {
       button.classList.add('is-open');
       caret?.classList.add('is-open');
       find?.focus({ preventScroll: true });
-      const now = rows.findIndex((r) => r.option === select.selectedOptions[0]);
+      const now = rows.findIndex((r) => r.option === [...select.selectedOptions].find((x) => !multi || x.value !== ''));
       if (now >= 0) go(now); else step(1, -1);
     };
     const close = (focus = true) => { if (focus && p.el.contains(document.activeElement)) button.focus({ preventScroll: true }); p.close(); };
     const pick = (option: HTMLOptionElement) => {
+      if (multi) {
+        // Tick or untick, and keep the panel open; the empty option clears.
+        const had = [...select.selectedOptions].some((x) => x.value !== '');
+        if (option.value === '') [...select.options].forEach((x) => { x.selected = false; });
+        else option.selected = !option.selected;
+        sync();
+        button.focus({ preventScroll: true });
+        if (option.value === '') { p.close(); if (!had) return; }
+        else p.place();
+        select.dispatchEvent(new Event('input', { bubbles: true }));
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        return;
+      }
       const changed = !option.selected;
       option.selected = true;
       sync();
@@ -188,7 +219,7 @@ export function initFormSelect() {
       else if (e.key === 'Home' && e.target !== find) { stop(); step(-9999); }
       else if (e.key === 'End' && e.target !== find) { stop(); step(9999); }
       else if (e.key === 'Enter' || (e.key === ' ' && e.target !== find)) { stop(); const r = rows[active]; if (r && r.el.style.display !== 'none') pick(r.option); else close(); }
-      else if (e.key === 'Tab') { const r = rows[active]; if (r && r.el.style.display !== 'none') pick(r.option); else close(); }
+      else if (e.key === 'Tab') { const r = rows[active]; if (!multi && r && r.el.style.display !== 'none') pick(r.option); else close(false); }
       else if (e.target !== find && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { stop(); type(e.key.toLowerCase()); }
     };
     button.addEventListener('keydown', keys);

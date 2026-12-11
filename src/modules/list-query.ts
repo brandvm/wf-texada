@@ -70,15 +70,27 @@ const fire = (el: Field) => {
 const wordOf = (el: HTMLOptionElement | HTMLInputElement) =>
   el.dataset.queryValue ?? (el instanceof HTMLOptionElement && el.index === 0 ? '' : el.value);
 
-// One address parameter: a text field, a select, or a group of radios.
+// One address parameter: a text field, a select, a group of radios, or a
+// select with several options ticked (data-multiple, form-select.ts): its
+// words go in the address joined by commas, and each gets its own chip.
 class Param {
   constructor(readonly name: string, readonly fields: Field[]) {}
   get radios() { return this.fields.filter((f): f is HTMLInputElement => f instanceof HTMLInputElement && f.type === 'radio'); }
   get applied() { return this.fields.some((f) => f.hasAttribute('data-query-applied')); }
   get search() { return this.fields[0] instanceof HTMLInputElement && this.fields[0].type === 'search'; }
+  get multi() { const f = this.fields[0]; return f instanceof HTMLSelectElement && f.multiple ? f : null; }
+  // The ticked options of a multiple select, the empty one left out.
+  get picked() { return this.multi ? [...this.multi.selectedOptions].filter((o) => wordOf(o)) : []; }
+  // One entry per chip: its label and how to remove it.
+  chips(): { label: string; remove: () => void }[] {
+    const m = this.multi;
+    if (m) return this.picked.map((o) => ({ label: o.textContent?.trim() ?? '', remove: () => { o.selected = false; fire(m); } }));
+    return this.word() ? [{ label: this.label(), remove: () => this.clear() }] : [];
+  }
   word() {
     const f = this.fields[0];
     if (this.radios.length) { const r = this.radios.find((x) => x.checked); return r ? wordOf(r) : ''; }
+    if (this.multi) return this.picked.map(wordOf).join(',');
     if (f instanceof HTMLSelectElement) { const o = f.selectedOptions[0]; return o ? wordOf(o) : ''; }
     return f.value.trim();
   }
@@ -98,6 +110,12 @@ class Param {
       r.checked = true;
       return r;
     }
+    if (this.multi) {
+      const want = new Set(word.split(',').filter(Boolean));
+      let changed = false;
+      [...this.multi.options].forEach((o) => { const on = !!wordOf(o) && want.has(wordOf(o)); if (o.selected !== on) { o.selected = on; changed = true; } });
+      return changed ? f : null;
+    }
     if (f instanceof HTMLSelectElement) {
       const o = [...f.options].find((x) => wordOf(x) === word);
       if (!o || f.value === o.value) return null;
@@ -110,7 +128,7 @@ class Param {
   }
   clear() {
     const f = this.fields[0];
-    const el = this.radios.length ? this.set(wordOf(this.radios[0])) : f instanceof HTMLSelectElement ? this.set(wordOf(f.options[0])) : this.set('');
+    const el = this.radios.length ? this.set(wordOf(this.radios[0])) : this.multi ? this.set('') : f instanceof HTMLSelectElement ? this.set(wordOf(f.options[0])) : this.set('');
     if (el) fire(el);
   }
 }
@@ -135,7 +153,7 @@ export function initListQuery() {
       // The applied row: one removable chip per filter in use.
       const drawApplied = (glide = true) => {
         if (!row || !rowList) return;
-        const used = params.filter((p) => p.applied && p.word());
+        const used = params.filter((p) => p.applied).flatMap((p) => p.chips());
         // Shutting: the old chips stay while the row glides away (it is hidden
         // after). Opening: the chips go in first, so the height is right.
         if (!used.length) { showRow(row, false, glide); return; }
@@ -143,11 +161,11 @@ export function initListQuery() {
           const b = document.createElement('button');
           b.type = 'button';
           b.className = 'form-chip is-checked list-applied-chip';
-          b.setAttribute('aria-label', `Remove ${p.label()}`);
+          b.setAttribute('aria-label', `Remove ${p.label}`);
           b.innerHTML = '<div class="body-xs is-one-line"></div><div class="form-chip-mark is-checked"><div class="icon"><i class="icon-glyph ph ph-x" aria-hidden="true">&nbsp;</i></div></div>';
-          b.querySelector('.body-xs')!.textContent = p.label();
+          b.querySelector('.body-xs')!.textContent = p.label;
           b.addEventListener('click', async () => {
-            p.clear();
+            p.remove();
             await settle();
             update();
             // The chip is gone: keep the keyboard in the row.
@@ -170,6 +188,8 @@ export function initListQuery() {
         const page = list.currentPage.value;
         if (page > 1) url.searchParams.set('page', String(page));
         else url.searchParams.delete('page');
+        // Several tags read better as crm,productivity than crm%2Cproductivity.
+        url.search = url.search.replace(/%2C/gi, ',');
         if (url.href !== location.href) history.replaceState(history.state, '', url);
       };
       const update = () => { write(); drawApplied(); };
