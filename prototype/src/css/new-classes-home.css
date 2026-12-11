@@ -33,7 +33,18 @@
 .hero-card-w.is-right-low { top: calc(50% + 13.5 * max(0.069444vw, 0.118906svh)); left: calc(50% + 265 * max(0.069444vw, 0.118906svh)); }
 .hero-card-w.is-right-high { top: calc(50% + -81.5 * max(0.069444vw, 0.118906svh)); left: calc(50% + 294 * max(0.069444vw, 0.118906svh)); }
 .hero-card-w.is-left { top: calc(50% + -102.5 * max(0.069444vw, 0.118906svh)); left: calc(50% + -148 * max(0.069444vw, 0.118906svh)); }
-.hero-card-w.is-center { top: calc(50% + -107.5 * max(0.069444vw, 0.118906svh)); left: calc(50% + -59 * max(0.069444vw, 0.118906svh)); }
+/* Job site (Figma 2209:14695): the route map, 178 wide; its drawing is 198 units with the shadow margin. */
+.hero-card-w.is-center-left { top: calc(50% + -88.5 * max(0.069444vw, 0.118906svh)); left: calc(50% + -113 * max(0.069444vw, 0.118906svh)); width: max(13.7499vw, 23.5434svh); transform: translate(-5.051%, calc(-3.141% + 0.75em)); }
+.hero-card-w.is-center-left.is-active { transform: translate(-5.051%, -3.141%); }
+/* Yard (Figma 2209:14728): the inventory card, 209 wide, inside its 380 × 280 drawing. */
+.hero-card-w.is-center { top: calc(50% + -62.93 * max(0.069444vw, 0.118906svh)); left: calc(50% + -39.43 * max(0.069444vw, 0.118906svh)); width: max(16.8041vw, 28.7729svh); transform: translate(-6.842%, calc(-6.429% + 0.75em)); }
+.hero-card-w.is-center.is-active { transform: translate(-6.842%, -6.429%); }
+/* Repair (Figma 2209:14762): the service summary, 270 wide, inside its 414 × 276 drawing. */
+.hero-card-w.is-right { top: calc(50% + -47.2 * max(0.069444vw, 0.118906svh)); left: calc(50% + 340 * max(0.069444vw, 0.118906svh)); width: max(22.0554vw, 37.7645svh); transform: translate(-7.971%, calc(-9.42% + 0.75em)); }
+.hero-card-w.is-right.is-active { transform: translate(-7.971%, -9.42%); }
+/* A wide, short card (Rental period): drawn at Figma's size, so it is wider and its shadow margin is smaller. */
+.hero-card-w.is-right-wide { top: calc(50% + -71.5 * max(0.069444vw, 0.118906svh)); left: calc(50% + 261 * max(0.069444vw, 0.118906svh)); width: max(24.5833vw, 42.0927svh); transform: translate(-2.825%, calc(-5.769% + 0.75em)); }
+.hero-card-w.is-right-wide.is-active { transform: translate(-2.825%, -5.769%); }
 
 /* Hero Tab — shows a scene. On the scene that is on it pauses and plays. */
 .hero-tab { position: relative; z-index: 2; flex: none; width: 8em; height: 4.8125em; padding: 0; overflow: hidden; border: 1px solid var(--_colors---alpha--white-20); border-radius: var(--_radius---12); background-color: var(--_colors---brand--ink); color: #ffffff; text-align: left; cursor: pointer; pointer-events: auto; transition: border-color 300ms ease; }
@@ -56,7 +67,8 @@
 .hero-tab-fill.is-active { opacity: 1; }
 @media screen and (max-width: 991px) {
   /* A tall screen crops the photo at the sides: the card keeps to the top right. */
-  .hero-card-w, .hero-card-w.is-right-low, .hero-card-w.is-right-high, .hero-card-w.is-left, .hero-card-w.is-center { top: 22%; right: 2.5em; left: auto; width: 15.2308em; }
+  .hero-card-w, .hero-card-w.is-right-low, .hero-card-w.is-right-high, .hero-card-w.is-left, .hero-card-w.is-center, .hero-card-w.is-right-wide, .hero-card-w.is-center-left, .hero-card-w.is-right { top: 22%; right: 2.5em; left: auto; width: 15.2308em; }
+  .hero-card-w.is-right-wide { width: 21.5em; }
   .hero-scenes { margin-top: 1.75em; }
   .hero-tab { flex: 1; width: auto; min-width: 0; height: 4.25em; }
 }
@@ -148,6 +160,8 @@
 .challenge-card-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
 .challenge-card-drawing { position: relative; z-index: 1; width: 61%; height: auto; max-width: none; }
 .challenge-quote { position: absolute; top: 1em; right: 1em; z-index: 2; display: flex; grid-column-gap: 1em; width: 17.5625em; padding: 1em; border: 1px solid var(--_colors---neutral--field-border); border-radius: 0.625em; background-color: #ffffffcc; color: var(--_colors---brand--ink); backdrop-filter: blur(17px); }
+/* Is Left (Figma 2209:11966 card 1): the quote at the top left, wider. */
+.challenge-quote.is-left { right: auto; left: 1em; width: 21.5625em; }
 .challenge-quote-photo { flex: none; width: 2.75em; height: 2.75em; border-radius: var(--_radius---pill); object-fit: cover; }
 .challenge-quote-text { display: flex; flex-direction: column; justify-content: center; grid-row-gap: 0.3125em; }
 .challenge-quote-by { font-size: 0.625em; line-height: 1.4; opacity: 0.72; }
@@ -162,8 +176,9 @@
   .challenge-card-caption { display: flex; flex-direction: column; grid-row-gap: 0.75em; padding-top: 1.25em; }
 }
 @media screen and (max-width: 479px) {
-  .challenge-card-media { aspect-ratio: 1 / 1; }
-  .challenge-quote { width: auto; left: 1em; }
+  /* Taller, with the quote along the bottom: on a phone it would cover the drawing at the top. */
+  .challenge-card-media { aspect-ratio: 4 / 5; }
+  .challenge-quote, .challenge-quote.is-left { top: auto; right: 0.75em; bottom: 0.75em; left: 0.75em; width: auto; padding: 0.75em; }
 }
 
 /* Yard — Reservation to return, connected (Figma 737:7570, the owner's
@@ -180,7 +195,7 @@
    Webflow a component: Photo, Tag, Title, Title 2, the captions; the cards
    are fixed. */
 .yard-track { position: relative; height: 300svh; }
-.section.yard { position: sticky; top: 0; justify-content: flex-start; height: max(40em, 100svh); padding-top: 9.5em; padding-bottom: 5.375em; border-radius: 0; background-color: var(--_colors---neutral--dark-bg); }
+.section.yard { position: sticky; top: 0; justify-content: flex-end; height: max(40em, 100svh); padding-top: 9.5em; padding-bottom: 5.375em; border-radius: 0; background-color: var(--_colors---neutral--dark-bg); }
 .yard-stage { position: absolute; top: 50%; left: 50%; width: max(100%, max(40em, 100svh) * 1.7768); aspect-ratio: 1672 / 941; transform: translate(-50%, -50%); }
 .yard-photo { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(32%); }
 .yard-tint { position: absolute; inset: 0; background-image: linear-gradient(180deg, #12537f99, #272f36); mix-blend-mode: color; }
@@ -203,14 +218,18 @@
 .yard-badge.is-ai { background-color: #fccb3033; color: #8a6608; }
 .yard-badge-dot { width: 0.375em; height: 0.375em; border-radius: var(--_radius---pill); background-color: currentColor; }
 .yard-card-line { color: var(--_colors---neutral--gray); }
-.yard-captions { position: absolute; top: 6.8125em; left: 3.625em; right: 3.625em; z-index: 2; display: flex; justify-content: space-between; grid-column-gap: 2em; color: #ffffffa6; letter-spacing: 0.08em; text-transform: uppercase; }
+.yard-captions { position: absolute; top: 6.8125em; left: 3.625em; right: 3.625em; z-index: 2; display: flex; justify-content: flex-end; grid-column-gap: 2em; color: #ffffffa6; letter-spacing: 0.08em; text-transform: uppercase; }
 .yard-times { display: grid; justify-items: end; }
 .yard-time { grid-area: 1 / 1; transition: opacity 400ms ease, visibility 0s; }
 .yard-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1.25em; max-width: 40em; }
 .yard-title { position: relative; }
-.yard-line { display: block; margin-top: 0.3em; }
+.yard-headline { margin: 0; }
+/* The section's h2, set as body text (Figma: 16px Regular, 1.6, white 70%),
+   20px under the big line, which is a paragraph styled D2. */
+.yard-line { margin: 1.25em 0 0; font-family: var(--_typography-role---family--body); font-size: var(--_typography-scale---size--16); font-weight: var(--_typography-scale---weight--regular); line-height: 1.6; letter-spacing: 0; text-transform: none; color: #ffffffb3; }
 @media screen and (max-width: 991px) {
-  .section.yard { height: auto; min-height: max(46em, 100svh); padding-top: 9em; padding-bottom: 3em; }
+  /* The cards sit low on the photo here, so the header stays at the top. */
+  .section.yard { justify-content: flex-start; height: auto; min-height: max(46em, 100svh); padding-top: 9em; padding-bottom: 3em; }
   /* The photo grows with the window's height, so it reaches the bottom of a
      section that fills a tall tablet screen. */
   .yard-stage { top: 10em; left: clamp(100% - max(100%, 63.96em, (100svh - 10em) * 1.7768), 50% - 0.71 * max(100%, 63.96em, (100svh - 10em) * 1.7768), 0px); width: max(100%, 63.96em, (100svh - 10em) * 1.7768); height: auto; transform: none; }
@@ -288,7 +307,7 @@
 .stat-pill { display: flex; align-items: center; min-height: 1.5em; padding: 0.25em 0.625em; border-radius: var(--_radius---pill); background-color: var(--_colors---neutral--surface); color: var(--_colors---brand--ink); }
 .ai-card-media { position: relative; flex: none; width: 28.125em; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 0.75em; background-color: var(--_colors---neutral--surface); }
 .ai-card-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
-.ai-card-drawing { position: absolute; top: 32.2%; left: 3.78%; width: 51.6%; max-width: none; height: auto; }
+.ai-card-drawing { position: absolute; bottom: 5.2%; left: 3.78%; width: 75.5556%; max-width: none; height: auto; }
 @media screen and (max-width: 991px) {
   .ai-card { padding: 1.5em; grid-column-gap: 1.5em; }
   .ai-card-main { flex: 1 1 0; width: auto; padding-left: 0; }
@@ -519,9 +538,17 @@
 .section.quotes { justify-content: space-between; width: 100%; min-height: 42.625em; padding: 2.5em; border-radius: 1.25em; background-color: var(--_colors---brand--ink); }
 .quotes-bgs { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
 .quotes-bgs-list { position: relative; width: 100%; height: 100%; }
-.quotes-bg-item { position: absolute; inset: 0; opacity: 0; transition: opacity 600ms ease; }
-.quotes-bg-item.is-active { opacity: 1; }
+.quotes-bg-item { position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity 600ms ease, visibility 0s linear 600ms; }
+.quotes-bg-item.is-active { visibility: visible; opacity: 1; transition: opacity 600ms ease, visibility 0s; }
 .quotes-bg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Progressive blur (Figma's "2nd" slides): the same photo again, blurred,
+   and faded out towards the right with a mask. Same file, so no second
+   download; a still layer, painted once, not a backdrop-filter that is
+   worked out again on every frame. Hidden slides are visibility: hidden,
+   so at most two blurred layers exist (during the cross-fade). In Webflow:
+   a second image bound to the same Background field; mask-image is a
+   custom property. */
+.quotes-bg.is-blur { filter: blur(1.5em); -webkit-mask-image: linear-gradient(90deg, #000 28%, #0000 68%); mask-image: linear-gradient(90deg, #000 28%, #0000 68%); }
 .quotes-shade { position: absolute; inset: 0; border-radius: inherit; background-image: radial-gradient(ellipse 75% 125% at 23% 81%, #272f36e6, #272f3600); pointer-events: none; }
 .quotes-picks { position: relative; display: inline-flex; vertical-align: top; grid-column-gap: 0.25em; padding: 0.4375em; border: 1px solid var(--_colors---alpha--white-20); border-radius: var(--_radius---pill); background-color: var(--_colors---alpha--white-10); -webkit-backdrop-filter: blur(27px); backdrop-filter: blur(27px); }
 .quote-pick { position: relative; display: flex; justify-content: center; align-items: center; width: 3em; height: 3em; padding: 0; border-style: none; border-radius: var(--_radius---pill); background-color: transparent; cursor: pointer; }
@@ -542,6 +569,7 @@
 @media screen and (max-width: 767px) {
   .section.quotes { min-height: 40em; padding: 1.25em; }
   .quotes-shade { background-image: linear-gradient(180deg, #272f3626 20%, #272f36d9 75%); }
+  .quotes-bg.is-blur { -webkit-mask-image: linear-gradient(0deg, #000 30%, #0000 62%); mask-image: linear-gradient(0deg, #000 30%, #0000 62%); }
   .quote { flex-direction: column; align-items: flex-start; }
   .quote-mark { width: 4em; }
 }

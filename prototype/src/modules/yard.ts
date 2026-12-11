@@ -78,7 +78,8 @@ export function initYard() {
         chars.forEach((c, i) => c.classList.toggle('is-on', i < n));
         typed = n;
         const last = chars[n - 1];
-        if (last) { cursor.style.left = `${last.offsetLeft + last.offsetWidth}px`; cursor.style.top = `${last.offsetTop}px`; }
+        // The cursor takes the size of the line it is on (big headline, then the h2 under it).
+        if (last) { cursor.style.fontSize = getComputedStyle(last).fontSize; cursor.style.left = `${last.offsetLeft + last.offsetWidth}px`; cursor.style.top = `${last.offsetTop}px`; }
       }
       cursor.classList.toggle('is-on', t > 0 && t < 1);
       const s = AT.filter((a) => p >= a).length - 1;

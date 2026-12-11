@@ -31,14 +31,14 @@ try {
   assert.ok(Math.abs(b.pill[1] - 520) <= 2 && // the confirmed copy (867:3391): three lines of text under the title
      Math.abs(b.cta[1] + b.cta[3] - 801) <= 1, `pill ${b.pill} buttons ${b.cta}`);
   assert.deepEqual([b.tab[2], b.tab[3], b.last[0] + b.last[2], b.tab[1] + b.tab[3]], [128, 77, b.wrap[0] + b.wrap[2], 801]);
-  // the drawing's white card starts 38 and 28 of its 396 units in
-  const k = b.card[2] / 396; assert.ok(Math.abs(b.card[0] + 38 * k - 985) <= 3 && Math.abs(b.card[1] + 28 * k - 434) <= 3, `card ${b.card}`); assert.ok(Math.abs(320 * k - 197) <= 1);
+  // the first scene's drawing (Rental period, Figma 2209:11855): its white card starts 10 and 6 of its 354 units in, 334 wide
+  const k = b.card[2] / 354; assert.ok(Math.abs(b.card[0] + 10 * k - 981) <= 3 && Math.abs(b.card[1] + 6 * k - 349) <= 3, `card ${b.card}`); assert.ok(Math.abs(334 * k - 334) <= 1);
   ok('hero at 1440: title, pill, buttons, tabs and card as in Figma, on the hero\'s container');
   // the card grows and moves with the photo, on every desktop screen
   for (const [w, h] of [[1200, 800], [1440, 700], [1680, 1050], [1920, 1080], [2560, 1440]]) {
     await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(250);
-    const c = await p.evaluate(() => { const i = document.querySelector('.hero-photo.is-active'), r = i.getBoundingClientRect(), s = Math.max(r.width / 1440, r.height / 841), k = document.querySelector('.hero-card-w.is-active').getBoundingClientRect(); return { s, w: k.width * 320 / 396, x: k.left + k.width * 38 / 396 - (r.left + r.width / 2), y: k.top + k.width * 28 / 396 - (r.top + r.height / 2), right: k.right <= innerWidth }; });
-    assert.ok(Math.abs(c.w / c.s - 197) < 4 && Math.abs(c.x / c.s - 265) < 6 && Math.abs(c.y / c.s - 13.5) < 6 && c.right, `${w} × ${h}: ${JSON.stringify(c)}`);
+    const c = await p.evaluate(() => { const i = document.querySelector('.hero-photo.is-active'), r = i.getBoundingClientRect(), s = Math.max(r.width / 1440, r.height / 841), k = document.querySelector('.hero-card-w.is-active').getBoundingClientRect(); return { s, w: k.width * 334 / 354, x: k.left + k.width * 10 / 354 - (r.left + r.width / 2), y: k.top + k.width * 6 / 354 - (r.top + r.height / 2), right: k.right <= innerWidth }; });
+    assert.ok(Math.abs(c.w / c.s - 334) < 4 && Math.abs(c.x / c.s - 261) < 6 && Math.abs(c.y / c.s + 71.5) < 6 && c.right, `${w} × ${h}: ${JSON.stringify(c)}`);
   }
   await p.setViewportSize({ width: 1440, height: 841 }); await p.waitForTimeout(200);
   ok('the card grows and moves with the photo from 1200 to 2560');
