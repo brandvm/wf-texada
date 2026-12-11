@@ -680,6 +680,14 @@ html.is-pointer :focus-within {
   visibility: visible;
 }
 
+/* repo-css: designer-cant — sibling combinator: Hero | Pill holds a link
+   version (shown by its Is Link prop) and a plain version (Hero Pill Is
+   Static). Webflow can bind visibility to a switch but not to its
+   opposite, so the plain one hides itself while the link one is there. */
+.hero-pill + .hero-pill.is-static {
+  display: none;
+}
+
 /* ---- CMS hubs and templates (Blog, Resources, News, Case Studies,
    Webinars, eBooks, White Papers, Infographics). Classes, states, tag
    styles in Rich Text, the TOC fade and the sticky offsets are Webflow

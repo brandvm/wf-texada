@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-11 · A component whose root is a link can't become a plain box by a switch
+- Area: mcp
+- Scope: template-candidate
+- Symptom: Hero | Pill had to be a link with an arrow on some pages and plain text on others (Rental). Building a plain version beside its root answered "Missing element"; Webflow can't change a Link's tag, and visibility binds to a switch but never to its opposite.
+- Cause: a component's root has no parent inside the definition, and Webflow has no "not" for a boolean binding.
+- Fix: build the new tree on a page (a Slot Contents div holding the Link and a plain Hero Pill Is Static div), `transform_element_to_component`, bind the link's visibility to Is Link, and hide the plain one with `.hero-pill + .hero-pill.is-static { display: none }` in `src/styles.css` (designer-cant). Then put the new instance in each parent definition (`insert_component_instance` prepend into the wrapper, since nothing goes next to an instance), bind its props to the parent's, remove the old instance, and unregister the old component once its instance count is 0. Until the bundle with the rule is on staging, the canvas and the published page show both versions where Is Link is on: push before publishing.
+- Status: done 2026-12-11 (not pushed, not published)
+- Found by: human
+
 ### 2026-12-11 · Forms and select options through the importer
 - Area: mcp
 - Scope: template-candidate
