@@ -25,6 +25,52 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-11 · Copy and paste in the Designer keeps CMS bindings inside a component
+- Area: designer
+- Scope: template-candidate
+- Symptom: a second copy of a CMS-bound element inside a component definition (the Challenges quote on the left, a blurred copy of the Testimonials background) would need every binding set again by hand, since the API has no CMS context there.
+- Cause: none; the Designer's clipboard carries the bindings and the conditional visibility with the element.
+- Fix: in Claude in Chrome, open the component (edit icon in the Components panel), select the element (the Navigator finds elements the canvas hides), cmd+c, select the parent through the breadcrumb, cmd+v (the copy is appended). Then give the copy its combo through the API (`set_style` with the component scope) and change its visibility condition in Settings. Checked: the copies render bound text and images on staging. The API reads back no CMS bindings for either the original or the copy, so check on the canvas or the published page.
+- Also: `text-wrap-style` (balance, pretty) is accepted by `update_style` on tag styles and classes. There is no `figcaption` tag style until the Designer makes one.
+- Status: done 2026-12-11
+- Found by: claude
+
+### 2026-12-11 · A variant's transform beats a script's Is Active combo
+- Area: designer
+- Scope: template-candidate
+- Symptom: the Home hero cards needed one offset per scene (a variant each), but the script-added `.hero-card-w.is-active` moves the card with `transform` too.
+- Cause: variant styles publish as `.hero-card-w.is-right-low:where(.w-variant-<id>)`, the same specificity as the base combo and later in the stylesheet, so a variant `transform` would win over Is Active and the card would never rise.
+- Fix: put each variant's offset in the individual `translate` property (the style API takes it) and keep `transform` on Hero Card W and Is Active for the rise only. The two compose. Any variant that sets a property a script's state class also sets has the same trap.
+- Status: fixed in Webflow (Hero | Scene)
+- Found by: claude
+
+### 2026-12-11 · CMS images through the API: url is required, and the CMS makes its own copy
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `update_collection_items` with an image field `{fileId, alt}` answered "Expected value to have a 'url' field".
+- Cause: the CMS imports the file from its URL into its own asset (the read-back shows a new fileId under the CMS's folder), so a file id alone is not enough.
+- Fix: send `{fileId, url, alt}` with the asset's URL (the Data API upload URL works). To keep an image as it is, leave the field out. A changed site asset never reaches the CMS: update every CMS field that shows it.
+- Status: noted
+- Found by: claude
+
+### 2026-12-11 · A look per CMS item can't be a variant
+- Area: designer
+- Scope: template-candidate
+- Symptom: the first Challenges card has its quote top left, the others top right. The brief asked for a variant, but the cards are items of one Collection List inside the Challenges component, and a variant applies to the whole instance.
+- Cause: Webflow can't bind a class or a variant to a CMS field, and conditional visibility inside a component definition can only be set in the Designer.
+- Fix: a Switch field on the collection (Quote On Left) and the combo Challenge Quote › Is Left, both made through the API. In the Designer: copy the quote block, give the copy Is Left, and set conditional visibility on both (Quote is set, and Quote On Left on or off). The editor flips a switch, never a class.
+- Status: done 2026-12-11 (the Designer step through Claude in Chrome: copy and paste keeps every CMS binding of the copy)
+- Found by: claude
+
+### 2026-12-11 · Option field choices can't be added or renamed through the API
+- Area: mcp
+- Scope: template-candidate
+- Symptom: Home's resource cards needed the categories Case Study, Webinar and E-book; the Resources Category field has Blog, Webinars and E-books.
+- Cause: `update_collection_field` takes only the name, help text and required flag.
+- Fix: edit the choices in the CMS collection settings, then set each item's Category through the API.
+- Status: done 2026-12-11 in the collection settings (renaming a choice keeps its id, so items keep their value)
+- Found by: claude
+
 ### 2026-12-11 · Webflow's default blockquote and figcaption styles reach every quote class
 - Area: designer
 - Scope: template-candidate
