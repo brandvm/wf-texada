@@ -15,7 +15,6 @@
 // A click on the pagination glides back to [data-list-query-top="<instance>"]
 // (the filters), under the nav: Finsweet's own scroll anchor lands under the
 // nav's strip, which comes back while the page moves up.
-import { loadAttribute } from './finsweet';
 import { glideTo } from './glide';
 
 type Ref<T> = { value: T };
@@ -27,6 +26,38 @@ type ListInstance = {
   triggerHook: (hook: 'filter' | 'sort' | 'pagination') => Promise<unknown>;
 };
 
+type FsQueue = { push: (...items: [string, (result: unknown) => void][]) => void };
+const onFinsweet = (name: string, callback: (result: unknown) => void) => {
+  const w = window as typeof window & { FinsweetAttributes?: FsQueue };
+  (w.FinsweetAttributes ||= [] as unknown as FsQueue).push([name, callback]);
+};
+
+// The applied row opens and shuts in a short glide (height, the parent's
+// gap above it, opacity), so the list under it moves instead of jumping.
+// With reduced motion it switches at once.
+const rowAnims = new WeakMap<HTMLElement, Animation>();
+function showRow(row: HTMLElement, on: boolean, glide = true) {
+  if (row.classList.contains('is-active') === on && !rowAnims.has(row)) return;
+  rowAnims.get(row)?.cancel();
+  rowAnims.delete(row);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  row.classList.add('is-active');
+  const parent = row.parentElement;
+  const gap = parent ? parseFloat(getComputedStyle(parent).rowGap) || 0 : 0;
+  const cs = getComputedStyle(row);
+  const open = { height: `${row.offsetHeight}px`, marginTop: '0px', paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, borderTopWidth: cs.borderTopWidth, opacity: 1 };
+  const shut = { height: '0px', marginTop: `${-gap}px`, paddingTop: '0px', paddingBottom: '0px', borderTopWidth: '0px', opacity: 0 };
+  if (still || !glide) { row.classList.toggle('is-active', on); return; }
+  row.style.overflow = 'hidden';
+  const anim = row.animate(on ? [shut, open] : [open, shut], { duration: 280, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+  rowAnims.set(row, anim);
+  anim.onfinish = () => {
+    rowAnims.delete(row);
+    row.style.overflow = '';
+    row.classList.toggle('is-active', on);
+  };
+}
+
 type Field = HTMLInputElement | HTMLSelectElement;
 
 const fire = (el: Field) => {
@@ -34,17 +65,32 @@ const fire = (el: Field) => {
   el.dispatchEvent(new Event('change', { bubbles: true }));
 };
 
-const wordOf = (el: HTMLOptionElement | HTMLInputElement) => el.dataset.queryValue ?? el.value;
+// A select's first option is its default and stays out of the address when
+// it says nothing itself: Webflow can't put attributes on options.
+const wordOf = (el: HTMLOptionElement | HTMLInputElement) =>
+  el.dataset.queryValue ?? (el instanceof HTMLOptionElement && el.index === 0 ? '' : el.value);
 
-// One address parameter: a text field, a select, or a group of radios.
+// One address parameter: a text field, a select, a group of radios, or a
+// select with several options ticked (data-multiple, form-select.ts): its
+// words go in the address joined by commas, and each gets its own chip.
 class Param {
   constructor(readonly name: string, readonly fields: Field[]) {}
   get radios() { return this.fields.filter((f): f is HTMLInputElement => f instanceof HTMLInputElement && f.type === 'radio'); }
   get applied() { return this.fields.some((f) => f.hasAttribute('data-query-applied')); }
   get search() { return this.fields[0] instanceof HTMLInputElement && this.fields[0].type === 'search'; }
+  get multi() { const f = this.fields[0]; return f instanceof HTMLSelectElement && f.multiple ? f : null; }
+  // The ticked options of a multiple select, the empty one left out.
+  get picked() { return this.multi ? [...this.multi.selectedOptions].filter((o) => wordOf(o)) : []; }
+  // One entry per chip: its label and how to remove it.
+  chips(): { label: string; remove: () => void }[] {
+    const m = this.multi;
+    if (m) return this.picked.map((o) => ({ label: o.textContent?.trim() ?? '', remove: () => { o.selected = false; fire(m); } }));
+    return this.word() ? [{ label: this.label(), remove: () => this.clear() }] : [];
+  }
   word() {
     const f = this.fields[0];
     if (this.radios.length) { const r = this.radios.find((x) => x.checked); return r ? wordOf(r) : ''; }
+    if (this.multi) return this.picked.map(wordOf).join(',');
     if (f instanceof HTMLSelectElement) { const o = f.selectedOptions[0]; return o ? wordOf(o) : ''; }
     return f.value.trim();
   }
@@ -64,6 +110,12 @@ class Param {
       r.checked = true;
       return r;
     }
+    if (this.multi) {
+      const want = new Set(word.split(',').filter(Boolean));
+      let changed = false;
+      [...this.multi.options].forEach((o) => { const on = !!wordOf(o) && want.has(wordOf(o)); if (o.selected !== on) { o.selected = on; changed = true; } });
+      return changed ? f : null;
+    }
     if (f instanceof HTMLSelectElement) {
       const o = [...f.options].find((x) => wordOf(x) === word);
       if (!o || f.value === o.value) return null;
@@ -76,7 +128,7 @@ class Param {
   }
   clear() {
     const f = this.fields[0];
-    const el = this.radios.length ? this.set(wordOf(this.radios[0])) : f instanceof HTMLSelectElement ? this.set(wordOf(f.options[0])) : this.set('');
+    const el = this.radios.length ? this.set(wordOf(this.radios[0])) : this.multi ? this.set('') : f instanceof HTMLSelectElement ? this.set(wordOf(f.options[0])) : this.set('');
     if (el) fire(el);
   }
 }
@@ -91,25 +143,29 @@ export function initListQuery() {
     const rowList = row?.querySelector<HTMLElement>('[data-list-applied-list]');
     form.addEventListener('submit', (e) => e.preventDefault());
 
-    loadAttribute('list').then((result) => {
+    // Finsweet loads in its own file (finsweet-loader.ts); its standard
+    // queue hands over the List instances once they exist.
+    onFinsweet('list', (result) => {
       const lists = (Array.isArray(result) ? result : []) as ListInstance[];
       const list = lists.find((l) => l.instance === name) ?? lists[0];
       if (!list) return;
 
       // The applied row: one removable chip per filter in use.
-      const drawApplied = () => {
+      const drawApplied = (glide = true) => {
         if (!row || !rowList) return;
-        const used = params.filter((p) => p.applied && p.word());
-        row.classList.toggle('is-active', used.length > 0);
+        const used = params.filter((p) => p.applied).flatMap((p) => p.chips());
+        // Shutting: the old chips stay while the row glides away (it is hidden
+        // after). Opening: the chips go in first, so the height is right.
+        if (!used.length) { showRow(row, false, glide); return; }
         rowList.replaceChildren(...used.map((p) => {
           const b = document.createElement('button');
           b.type = 'button';
           b.className = 'form-chip is-checked list-applied-chip';
-          b.setAttribute('aria-label', `Remove ${p.label()}`);
+          b.setAttribute('aria-label', `Remove ${p.label}`);
           b.innerHTML = '<div class="body-xs is-one-line"></div><div class="form-chip-mark is-checked"><div class="icon"><i class="icon-glyph ph ph-x" aria-hidden="true">&nbsp;</i></div></div>';
-          b.querySelector('.body-xs')!.textContent = p.label();
+          b.querySelector('.body-xs')!.textContent = p.label;
           b.addEventListener('click', async () => {
-            p.clear();
+            p.remove();
             await settle();
             update();
             // The chip is gone: keep the keyboard in the row.
@@ -117,6 +173,7 @@ export function initListQuery() {
           });
           return b;
         }));
+        showRow(row, true, glide);
       };
 
       let applying = true;
@@ -131,6 +188,8 @@ export function initListQuery() {
         const page = list.currentPage.value;
         if (page > 1) url.searchParams.set('page', String(page));
         else url.searchParams.delete('page');
+        // Several tags read better as crm,productivity than crm%2Cproductivity.
+        url.search = url.search.replace(/%2C/gi, ',');
         if (url.href !== location.href) history.replaceState(history.state, '', url);
       };
       const update = () => { write(); drawApplied(); };
@@ -148,7 +207,7 @@ export function initListQuery() {
         const el = word ? p.set(word) : null;
         if (el) fire(el);
       });
-      drawApplied();
+      drawApplied(false);
       const page = Number(query.get('page'));
       // Filters render on the next frames; the page is set once they have.
       // Finsweet skips a page change while a filter or sort is still running,

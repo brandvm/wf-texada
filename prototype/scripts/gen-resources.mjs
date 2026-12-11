@@ -170,7 +170,7 @@ const resourcesHub = page({
             <form class="form blog-filters" action="#" aria-label="Filter resources" fs-list-element="filters" fs-list-instance="resources" data-list-query="resources">
               <div class="blog-filter-group">
                 ${sel('Category', 'Category', [['', 'All Categories'], ...RES_TYPES], 'fs-list-field="type" data-query="type" data-query-applied')}
-                ${sel('Tags', 'Tags', [['', 'All Tags'], ...RES_TAGS.map((c) => [c, cats[c]])], 'fs-list-field="category" data-query="category" data-query-applied')}
+                ${sel('Tags', 'Tags', [['', 'All Tags'], ...RES_TAGS.map((c) => [c, cats[c]])], 'fs-list-field="category" data-query="category" data-query-applied data-multiple')}
                 ${sel('Sort', 'Sort', SORT, 'fs-list-element="sort-trigger" fs-list-instance="resources" data-query="sort"')}
               </div>
               <div class="form-field blog-filter is-search">

@@ -41,8 +41,10 @@ function host(): Host {
     modules: {},
     process: new Set(),
     load: loadAttribute,
+    // Callbacks may come before the attribute starts (list-query runs
+    // before this module starts it): each waits on its entry's promise.
     push(...items) {
-      for (const [name, callback] of items) void this.modules[name]?.loading?.then(callback);
+      for (const [name, callback] of items) void pending(this, name).loading!.then(callback);
     },
     destroy() {
       for (const name in this.modules) this.modules[name]?.destroy?.();
@@ -53,19 +55,24 @@ function host(): Host {
   return h;
 }
 
+function pending(h: Host, name: string): Entry {
+  const entry = (h.modules[name] ||= {});
+  entry.loading ||= new Promise((resolve) => (entry.resolve = resolve));
+  return entry;
+}
+
 // Start one attribute (once per page) and resolve with its result, e.g. the
 // List instances. Other modules can await it: loadAttribute('list').
 export function loadAttribute(name: string): Promise<unknown> {
   const h = host();
-  const entry = (h.modules[name] ||= {});
-  if (h.process.has(name)) return entry.loading ?? Promise.resolve();
+  const entry = pending(h, name);
+  if (h.process.has(name)) return entry.loading!;
   h.process.add(name);
-  entry.loading = new Promise((resolve) => (entry.resolve = resolve));
   const importer = registry[name];
   if (!importer) {
     console.warn(`[finsweet] "${name}" is not bundled: run pnpm finsweet add ${name}`);
     entry.resolve?.(undefined);
-    return entry.loading;
+    return entry.loading!;
   }
   void importer()
     .then(async ({ init, version }) => {
@@ -86,7 +93,7 @@ export function loadAttribute(name: string): Promise<unknown> {
       console.warn(`[finsweet] ${name} unavailable`, error);
       entry.resolve?.(undefined);
     });
-  return entry.loading;
+  return entry.loading!;
 }
 
 // Elements carrying each registered attribute this page uses (any
