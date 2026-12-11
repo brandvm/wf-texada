@@ -14,8 +14,18 @@ const pages = {
   solutionsRental: 'solutions/rental/index.html', // Solutions template, Rental Management
   requestDemo: 'request-demo/index.html', // Request a Demo (Figma 2103:8489)
   about: 'about/index.html', // About (Figma 2106:8644)
-  integrations: 'integrations/index.html', // Integrations & APIs (Figma 2106:6156); the URL is not set yet
+  'erp-integrations': 'erp-integrations/index.html', // Integrations & APIs (Figma 2106:6156), at its URL in the list of pages
 };
+
+// The CMS hubs and their items (written by scripts/gen-blog.mjs and
+// scripts/gen-resources.mjs): <hub>/ and <hub>/<slug>/, as each collection's
+// template in Webflow. Webinars live at /webinar/<slug> (the hub is /webinars).
+for (const hub of ['blog', 'news', 'case-studies', 'webinars', 'webinar', 'resources', 'ebooks', 'white-papers', 'infographics']) {
+  for (const d of existsSync(resolve(root, hub)) ? ['', ...readdirSync(resolve(root, hub))] : []) {
+    const f = d ? `${hub}/${d}/index.html` : `${hub}/index.html`;
+    if (!d.startsWith('._') && existsSync(resolve(root, f))) pages[`${hub}_${d}`.replace(/\W/g, '_')] = f;
+  }
+}
 
 // The design system's pages (pnpm style-guide writes one per group:
 // design/overview, design/foundations …), and any other design/ page.

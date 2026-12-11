@@ -61,6 +61,8 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 | Resources | Name, Category (option: Blog, Webinars, E-books), Thumbnail (image), Date; each item's own page (URL not decided) | Home › Resources: the three newest |
 | Testimonials | Name, Company, Quote, Photo (image, on or off: no photo shows the Initials field), Initials, Background (image: the card's photo while this quote shows), Case Study (link), Order | Home › Testimonials: listed three times, the card's photos, the photos in the pill and the quotes. No page of its own |
 
+The content collections (Blog, News, Case Studies, Webinars, eBooks, White Papers, Infographics, with Authors and Categories) come from the CSVs in `CMS Import/` outside this repo; its README gives each column's field type. Their hubs and item pages are built in the prototype (`prototype/scripts/gen-blog.mjs`, `gen-resources.mjs`). Build with them, as they are on the live site: the three thank-you pages the eBook and White Paper forms open, `/thank-you-general/`, `/thank-you-rental/` and `/thank-you-dealer/` (the last two are not in the Sitemap sheet; project owner, 2026-12-10).
+
 ## Components to make
 
 | Component | Used on | Props | Behaviour inside |
@@ -202,6 +204,7 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 - 2026-12-04 · Home's SEO (project owner): title “Heavy Equipment Software for Rentals & Dealers | Texada Software”; meta description and the Organization schema's description “Texada Software makes heavy equipment software for rental companies and dealers. More than 350 equipment businesses across North America run on Texada.” In Webflow: page settings (title, description) and the page's head code (the JSON-LD).
 - 2026-12-04 · The Integrations hub (h19) plays its intro once, as it comes into view, then only loops: a dot along every line and rings spreading from the Texada mark (project owner). The drawing library has a play-once mode for intros (`{ once: true }`); the proof of concepts page has the same file.
 - 2026-12-04 · The yard after Challenges (Figma 737:7570) follows the owner's recording: the photo turns dark blue under a yellow scan, the headline types itself ("One connected system / for your entire rental operation", as in Figma's text layers), then Mini excavator 2041 goes Reserved → On rent (the route draws) and Excavator 2087 Returned (AI) → Billed, with the time in the top caption. It plays on scroll (project owner): the section sticks in a track three screens tall and the scroll drives it both ways. The header is at the top (project owner); on tablets and phones the yard image sits under it. White cards as in the recording, not Figma's dark ones.
+- 2026-12-11 · Approved for the Webflow build (project owner): the CMS pages in the prototype, the hubs and item pages of Blog, Resources, News, Case Studies, Webinars, eBooks, White Papers and Infographics, with the CMS Import CSVs. Webflow work starts on them in its own session (rule 3).
 - 2026-12-07 · Approved for the Webflow build (project owner): the Design system (the 7 /design/ pages, the variable changes P1 to P11 in `prototype/scripts/proposed.mjs`, the classes in `prototype/CLASSES.md`), Menus, and Home. The Solutions template (/solutions/rental) is not approved yet. Webflow work starts on these in its own session (rule 3); the Design system's style guide page waits for the wf-template style guide pull request (rule 5).
 - 2026-12-04 · On test (project owner): a wider container, 1360px at 1440 (new variable Layout › Container / Max Width Wide, 85em, in P5), as S Wrapper Is Wide, on Home's hero and Logo Strip. The hero's tabs row has its own limit, so it takes Hero Scenes Is Wide with it: the copy and the tabs both sit 40px in. The Nav widens with them on Home (project owner): its Width variant, Wide, puts the strip, the pill (1342px), the full bar and the menus on 1360 (`main data-nav="wide"` in the prototype). The other sections and the design system pages stay on 1200.
 
@@ -211,6 +214,7 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 | --- | --- | --- |
 | Heading component | not built | one per level (H1 in the hero, H2, H3): size as variants on one single class, since Webflow has no property for the level |
 | Menu links to pages the Excel does not decide | "#" | project owner |
+| Webinar registration pages `/uncategorized/five-stops-to-eight-field-sales-playbook/` and `/uncategorized/equipped-qa-handle/` | left out of the CMS import | client |
 
 ## Stand-in assets and placeholders
 

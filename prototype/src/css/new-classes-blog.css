@@ -1,0 +1,162 @@
+/* New classes: Blog hub and Blog Post template (blog/, scripts/gen-blog.mjs).
+   Made of the design system's own parts: Section, S Wrapper, Tag, Section
+   Head, Button, Text Field, Select, the type classes and the CTA. */
+
+/* Page Hero Banner (listing hubs). Its height is the scroll at which nav.ts
+   turns the pill into the bar (half the window) plus the pill's bottom while
+   scrolling down (4.875em), so its edge meets the nav as the nav changes. */
+.section.hero.is-banner { justify-content: center; min-height: calc(50svh + 4.875em); padding-top: 6.5em; padding-bottom: 1.5em; }
+.hero-shade.is-even { background-image: linear-gradient(0deg, #12171ca6, #12171ca6), linear-gradient(180deg, #12171c8c 0%, #12171c00 30%); }
+.hero-banner-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; grid-row-gap: 1.25em; width: 100%; }
+.hero-banner-title { display: flex; justify-content: center; align-items: center; grid-column-gap: 0.6em; margin: 0; font-size: clamp(1.5em, 8vw, 4.5em); line-height: 1; }
+.hero-banner-logo { display: block; width: auto; height: 1em; }
+.hero-banner-bar { display: block; width: 0.09em; height: 0.92em; border-radius: var(--_radius---pill); background-color: var(--_colors-semantic---button--background); }
+.hero-banner-name { color: var(--_colors-semantic---button--background); font-size: 1.1em; font-weight: 700; letter-spacing: 0.01em; line-height: 0.8; text-transform: uppercase; }
+
+/* Blog List: filters, count, the cards, the empty state and the pages. */
+.section.blog-list-section { padding-top: 3.5em; }
+.blog-list-w { display: flex; flex-direction: column; grid-row-gap: 2.5em; width: 100%; }
+/* Tags and Sort together, small, on the left; Search on the right, one card wide: the same three columns as the cards (Resources List). */
+.blog-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; align-items: end; grid-column-gap: 0.75em; grid-row-gap: 0.75em; width: 100%; }
+
+.blog-filter-group { display: flex; grid-column: 1 / span 2; grid-column-gap: 0.75em; grid-row-gap: 0.75em; }
+.blog-filter-group > .blog-filter { width: 14em; }
+.blog-filter.is-search { grid-column: 3; }
+/* Applied filters: shown only while a filter is in use (is-active, js-state). */
+.blog-applied { display: none; flex-wrap: wrap; align-items: center; grid-column-gap: 0.75em; grid-row-gap: 0.5em; padding-top: 1.25em; border-top: 1px solid var(--_colors-semantic---border--subtle); }
+.blog-applied.is-active { display: flex; }
+.blog-applied-label { color: var(--_colors-semantic---text--secondary); }
+.blog-applied-list { display: flex; flex-wrap: wrap; grid-column-gap: var(--_spacing---8); grid-row-gap: var(--_spacing---8); }
+.list-applied-chip { font: inherit; cursor: pointer; }
+.list-applied-chip:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+.blog-reset { display: flex; align-items: center; grid-column-gap: 0.375em; margin-left: auto; border-radius: var(--_radius---4); color: var(--_colors-semantic---text--accent); text-decoration: none; white-space: nowrap; }
+/* repo-css: designer-cant — the words underline when the link (icon included) is hovered. */
+.blog-reset:hover .blog-reset-text { text-decoration: underline; text-underline-offset: 0.15em; }
+.blog-reset:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+.blog-count { color: var(--_colors-semantic---text--secondary); }
+.blog-list-wrap { display: flex; flex-direction: column; grid-row-gap: 2.5em; width: 100%; }
+.blog-list { grid-template-rows: auto; }
+
+/* Legacy Resources Card: the live site's resource card (cover on top, its
+   first category over the cover's corner, the title under it, left-aligned), made
+   of the design system's parts: Tag, D5, the page surface, Border Subtle,
+   radius 16. For CMS items whose cover is a wide graphic with its own
+   headline (blog, news, webinars). */
+.legacy-resource-card { display: flex; flex-direction: column; overflow: hidden; height: 100%; border: 1px solid var(--_colors-semantic---border--subtle); border-radius: var(--_radius---16); background-color: var(--_colors-semantic---background--page); color: var(--_colors-semantic---text--primary); text-decoration: none; transition: border-color 200ms ease, box-shadow 200ms ease; }
+.legacy-resource-card:hover { border-color: var(--_colors-semantic---form--hover); box-shadow: 0 0.75em 2em -1em #272f3633; }
+.legacy-resource-card:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 4px; }
+.legacy-resource-card-media { position: relative; overflow: hidden; aspect-ratio: 2 / 1; flex: none; background-color: var(--_colors-semantic---background--surface); }
+.legacy-resource-card-img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms cubic-bezier(0.2, 0, 0, 1); }
+.legacy-resource-card:hover .legacy-resource-card-img { transform: scale(1.04); }
+.legacy-resource-card-tag { position: absolute; top: 1em; left: 1em; }
+.legacy-resource-card-body { display: flex; align-items: flex-start; flex: 1; padding: 1.5em 1.5em 1.75em; text-align: left; }
+
+/* The hidden fields Finsweet reads in each Legacy Resources Card. */
+.related-current { display: none; }
+.blog-card-fields { display: none; }
+
+.blog-empty { display: flex; flex-direction: column; align-items: center; grid-row-gap: 0.5em; padding: 4em 1.5em; border: 1px dashed var(--_colors-semantic---border--subtle); border-radius: var(--_radius---16); color: var(--_colors-semantic---text--secondary); text-align: center; }
+.blog-empty .d5 { color: var(--_colors-semantic---text--primary); }
+.blog-empty-icon { font-size: 1.5em; color: var(--_colors-semantic---text--accent); }
+
+.blog-pagination { display: flex; justify-content: center; align-items: center; grid-column-gap: 0.75em; }
+.blog-pages { display: flex; align-items: center; grid-column-gap: 0.375em; }
+.blog-page, .blog-page-step { display: flex; align-items: center; justify-content: center; grid-column-gap: 0.375em; min-width: 2.75em; height: 2.75em; padding: 0 0.75em; border: 1px solid var(--_colors-semantic---border--subtle); border-radius: var(--_radius---pill); background-color: var(--_colors-semantic---background--page); color: var(--_colors-semantic---text--primary); text-decoration: none; transition: background-color 200ms ease, border-color 200ms ease; }
+.blog-page:hover, .blog-page-step:hover { border-color: var(--_colors-semantic---form--hover); }
+.blog-page:focus-visible, .blog-page-step:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+.blog-page.w--current { border-color: var(--_colors-semantic---button--background); background-color: var(--_colors-semantic---button--background); color: var(--_colors-semantic---button--text); }
+.blog-page-step.is-list-pagination-disabled { opacity: 0.4; pointer-events: none; }
+.blog-page-dots { padding: 0 0.25em; color: var(--_colors-semantic---text--secondary); }
+
+/* Post Head: back link, topics, title, date and author, cover. */
+.section.post-head { padding-top: 10em; padding-bottom: 2.5em; }
+.post-head-w { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1.25em; width: 100%; }
+.post-title { max-width: 18em; }
+.post-meta { display: flex; flex-wrap: wrap; grid-column-gap: 0.5em; color: var(--_colors-semantic---text--secondary); }
+.post-cover { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; margin-top: 1em; border: 1px solid var(--_colors-semantic---border--subtle); border-radius: var(--_radius---20); object-fit: cover; }
+
+/* Post Body: outline and share beside the Rich Text. */
+.section.post-body-section { padding-top: 1.5em; }
+/* On the site grid (G | Grid W): 12 columns, the outline in 1 to 3, column 4 left empty, the post in 5 to 12. */
+.post-layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: var(--_layout---grid--gap); grid-row-gap: 2em; width: 100%; }
+.post-layout > .rich-text { grid-column: 5 / span 8; }
+/* The aside never runs past the window: it is as tall as the room under the nav at most, and the Table of Contents gives up height first (it scrolls). */
+.post-aside { grid-column: 1 / span 3; position: sticky; top: calc(var(--nav-bottom, 6em) + 1.5em); display: flex; flex-direction: column; grid-row-gap: 2em; align-self: start; max-height: calc(100svh - var(--nav-bottom, 6em) - 3em); }
+.post-toc { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 9em; }
+.post-form, .post-share { flex: none; }
+.post-aside-label { margin-bottom: 0.75em; color: var(--_colors-semantic---text--secondary); }
+.post-toc-list { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; grid-row-gap: 0.25em; margin: 0; padding: 0; list-style: none; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+/* repo-css: js-state, designer-cant (mask-image) — fades the list's foot while more of it is below (post-toc.ts adds is-more). */
+.post-toc-list.is-more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3em), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 3em), transparent); }
+/* Back to the hub. */
+.post-back { display: inline-flex; align-items: center; grid-column-gap: 0.375em; border-radius: var(--_radius---4); color: var(--_colors-semantic---text--accent); text-decoration: none; }
+.post-back:hover .post-back-text { text-decoration: underline; text-underline-offset: 0.15em; }
+.post-back:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+/* Continue the Conversation: a HubSpot form in the design system's fields (hubspot-form.ts sends it). */
+.post-form { width: 100%; margin-bottom: 0; padding: 1.5em 1.25em; border: 1px solid var(--_colors-semantic---border--subtle); border-radius: var(--_radius---16); background-color: var(--_colors-semantic---background--page); }
+.post-form .form-row { grid-column-gap: 0.625em; }
+.post-form .button { width: 100%; }
+.post-form .button-content { justify-content: center; }
+.post-form .form { grid-row-gap: 0.875em; }
+.post-form-done { display: none; outline: none; }
+.post-form-fail { margin-top: 0.75em; }
+.post-toc-link { display: block; padding: 0.375em 0 0.375em 0.75em; border-left: 2px solid var(--_colors-semantic---border--subtle); color: var(--_colors-semantic---text--secondary); font-size: 0.875em; line-height: 1.4; text-decoration: none; }
+.post-toc-link:hover { color: var(--_colors-semantic---text--primary); }
+.post-toc-link.is-current { border-left-color: var(--_colors-semantic---text--accent); color: var(--_colors-semantic---text--accent); }
+.post-toc-link:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: -2px; }
+.post-toc.is-empty { display: none; }
+.post-share-links { display: flex; grid-column-gap: 0.5em; }
+.post-share-link { display: flex; align-items: center; justify-content: center; width: 2.5em; height: 2.5em; padding: 0; border: 1px solid var(--_colors-semantic---border--subtle); border-radius: var(--_radius---pill); background-color: var(--_colors-semantic---background--page); color: var(--_colors-semantic---text--primary); font: inherit; cursor: pointer; text-decoration: none; transition: border-color 200ms ease; }
+.post-share-link:hover { border-color: var(--_colors-semantic---form--hover); }
+.post-share-link:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+.post-share-note { min-height: 1.5em; margin-top: 0.5em; color: var(--_colors-semantic---text--secondary); }
+
+/* Rich Text (the post's body). In Webflow: the Rich Text element's class
+   and its "inside Rich Text" tag styles. */
+.rich-text { color: var(--_colors-semantic---text--primary); font-size: 1.0625em; line-height: 1.7; }
+.rich-text > :first-child { margin-top: 0; }
+.rich-text p { margin-top: 0; margin-bottom: 1.25em; }
+.rich-text h2 { margin-top: 2em; margin-bottom: 0.75em; font-size: 1.75em; line-height: 1.25; scroll-margin-top: calc(var(--nav-bottom, 6em) + 1.5em); }
+.rich-text h3 { margin-top: 1.75em; margin-bottom: 0.625em; font-size: 1.375em; line-height: 1.3; scroll-margin-top: calc(var(--nav-bottom, 6em) + 1.5em); }
+.rich-text h4, .rich-text h5 { margin-top: 1.5em; margin-bottom: 0.5em; font-size: 1.125em; line-height: 1.4; }
+.rich-text ul, .rich-text ol { margin-top: 0; margin-bottom: 1.25em; padding-left: 1.5em; }
+.rich-text li { margin-bottom: 0.5em; }
+.rich-text li::marker { color: var(--_colors-semantic---text--accent); }
+.rich-text a { color: var(--_colors-semantic---text--accent); text-decoration: underline; text-underline-offset: 0.15em; }
+.rich-text a:hover { color: var(--_colors-semantic---link--hover); }
+.rich-text strong, .rich-text b { font-weight: 600; }
+.rich-text blockquote { margin: 1.75em 0; padding: 1.25em 1.5em; border-radius: var(--_radius---12); background-color: var(--_colors-semantic---background--surface-alt); font-size: 1.125em; font-style: italic; }
+.rich-text figure { margin: 2em 0; }
+.rich-text figure img { display: block; width: 100%; height: auto; border-radius: var(--_radius---12); }
+.rich-text figcaption { margin-top: 0.5em; color: var(--_colors-semantic---text--secondary); font-size: 0.875em; text-align: center; }
+.rich-text .rt-table-wrap { overflow-x: auto; margin: 2em 0; border: 1px solid var(--_colors-semantic---border--subtle); border-radius: var(--_radius---12); }
+.rich-text .rt-table { width: 100%; border-collapse: collapse; font-size: 0.875em; line-height: 1.5; }
+.rich-text .rt-table td, .rich-text .rt-table th { padding: 0.75em 1em; border-bottom: 1px solid var(--_colors-semantic---border--subtle); text-align: left; vertical-align: top; }
+.rich-text .rt-table tr:first-child td { background-color: var(--_colors-semantic---background--surface-alt); }
+.rich-text .rt-table tr:last-child td { border-bottom: 0; }
+
+/* Related Posts: Section Head and button above three Blog Cards. */
+.related-posts-w { display: flex; flex-direction: column; grid-row-gap: 2.5em; width: 100%; }
+
+@media screen and (max-width: 991px) {
+  .blog-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .blog-filter-group { grid-column: 1; }
+  .blog-filter-group > .blog-filter { width: auto; flex: 1; min-width: 0; }
+  .blog-filter.is-search { grid-column: 2; }
+  .post-layout { grid-template-columns: minmax(0, 1fr); }
+  .post-layout > .rich-text, .post-aside { grid-column: 1 / -1; }
+  .post-aside { position: static; order: 1; max-height: none; }
+  .post-toc { display: none; }
+  .section.post-head { padding-top: 8.5em; }
+}
+@media screen and (max-width: 767px) {
+  .blog-filters { grid-template-columns: minmax(0, 1fr); }
+  .blog-filter.is-search { grid-column: 1; }
+  .rich-text { font-size: 1em; }
+  .rich-text h2 { font-size: 1.5em; }
+  .rich-text h3 { font-size: 1.25em; }
+}
+@media screen and (max-width: 479px) {
+  .blog-reset { margin-left: 0; }
+  .blog-page-step .body-xs { display: none; }
+}

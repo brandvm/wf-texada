@@ -1,5 +1,5 @@
 {
- "version": "2026-12-09",
+ "version": "2026-12-10",
  "pages": [
   {
    "id": "/",
@@ -937,6 +937,34 @@
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
+   "question": ""
+  },
+  {
+   "id": "/thank-you-rental/",
+   "url": "/thank-you-rental/",
+   "title": "Thank You Rental",
+   "type": "Page",
+   "decision": "Keep as is",
+   "outcome": "Moves to the new site as it is, same URL. Built with the CMS pages, since it is where eBook forms go after a send.",
+   "to": "/thank-you-rental/",
+   "hidden": true,
+   "source": "Live site (not in the Sitemap sheet)",
+   "live": "Live",
+   "note": "Not in the Sitemap sheet. The thank-you page HubSpot opens after the form on 3 eBooks: the 2025 Rental Report, the 2024 Rental Report and Digitization Strategies. Hidden from Google on the live site. Build as is with the Webflow build of the CMS pages (project owner, 2026-12-10).",
+   "question": ""
+  },
+  {
+   "id": "/thank-you-dealer/",
+   "url": "/thank-you-dealer/",
+   "title": "Thank You Dealer",
+   "type": "Page",
+   "decision": "Keep as is",
+   "outcome": "Moves to the new site as it is, same URL. Built with the CMS pages, since it is where eBook forms go after a send.",
+   "to": "/thank-you-dealer/",
+   "hidden": true,
+   "source": "Live site (not in the Sitemap sheet)",
+   "live": "Live",
+   "note": "Not in the Sitemap sheet. The thank-you page HubSpot opens after the form on 2 eBooks: the 2025 and 2024 Dealer Digests. Hidden from Google on the live site. Build as is with the Webflow build of the CMS pages (project owner, 2026-12-10).",
    "question": ""
   },
   {
@@ -3849,7 +3877,7 @@
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "Does not match blog structure/ Close to Webinar Pages (sitemap sheet).",
-   "question": ""
+   "question": "Open decision (client): a webinar registration page, not a blog post. Left out of the CMS import (Webinars) until the client decides what happens to it. Its only description on the live site is \"[Placeholder]\"."
   },
   {
    "id": "/uncategorized/five-stops-to-eight-field-sales-playbook/",
@@ -3863,7 +3891,7 @@
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "Does not match blog structure/ Close to Webinar Pages (sitemap sheet).",
-   "question": ""
+   "question": "Open decision (client): a webinar registration page, not a blog post. Left out of the CMS import (Webinars) until the client decides what happens to it."
   },
   {
    "id": "/news/bmts-announce-partnership-equipment-dealer-service-management-platform/",
