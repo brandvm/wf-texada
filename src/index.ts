@@ -9,7 +9,7 @@ import { initChallenges } from './modules/challenges';
 import { initEmbedFrame } from './modules/embed-frame';
 import { initEmptyLinks } from './modules/empty-links';
 import { initFaq } from './modules/faq';
-import { initFinsweet } from './modules/finsweet';
+import { initFinsweetLoader } from './modules/finsweet-loader';
 import { initFeatureTabs } from './modules/feature-tabs';
 import { initFocusMode } from './modules/focus-mode';
 import { initFooterVariant } from './modules/footer-variant';
@@ -99,7 +99,7 @@ function boot() {
   run('post-toc', initPostToc);
   run('list-query', initListQuery);
   // Last: Finsweet Attributes start a microtask later (recipes/finsweet).
-  run('finsweet', initFinsweet);
+  run('finsweet', initFinsweetLoader);
 }
 
 if (document.readyState === 'loading') {

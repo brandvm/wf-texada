@@ -15,6 +15,12 @@ export function initRelatedPosts() {
     const current = list.closest('section')?.querySelector('[data-related-current]');
     const mine = current ? slugs(current) : new Set<string>();
     const count = Number(list.dataset.relatedCount) || 3;
+    // The list holds every newest post, the one being read too: drop it.
+    const here = location.pathname.replace(/\/$/, '');
+    [...list.children].forEach((item) => {
+      const href = item.querySelector('a[href]')?.getAttribute('href') ?? '';
+      if (href && !href.startsWith('#') && new URL(href, location.href).pathname.replace(/\/$/, '') === here) item.remove();
+    });
     const items = [...list.children].map((item, order) => {
       const theirs = slugs(item);
       let shared = 0;

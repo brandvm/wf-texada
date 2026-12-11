@@ -25,6 +25,25 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-11 · Forms and select options through the importer
+- Area: mcp
+- Scope: template-candidate
+- Symptom: a WHTML import of `<div class="post-form w-form"><form class="form">` gave a Block "Post Form" holding a new Form Block with class Form on the wrapper, the `<form>` with no class, and Webflow's own success and error messages added; every `<label for>` was dropped. On /blog the Sort select's options had lost `data-query-value`, so the address said `sort=date-desc` for the default.
+- Cause: the importer makes its own Form Block around any `<form>` and moves the `w-form` div's class list one level off. Webflow keeps no attributes on select options, and the MCP can't set any.
+- Fix: move the Form Block out, give it the wrapper's class and the `<form>` its own, move the done and fail boxes into it, remove the old Block, and set each label's `for` with `set_attributes`. The submit button is a DOM `button` built with the builder, as on the Support form. `list-query.ts` treats a select's first option as its default when it carries no `data-query-value`.
+- Status: fixed on the Blog post template and /blog (code not pushed)
+- Found by: claude
+
+### 2026-12-11 · Finsweet in its own file
+- Area: perf
+- Scope: template-candidate
+- Symptom: index.js was 204 KB on every page, 111 KB of it Finsweet List, used only on the hubs.
+- Cause: the registry's dynamic `import()` is inlined, since the bundle is one classic script without splitting.
+- Fix: `src/finsweet.ts` is its own entry (`dist/finsweet.js`); `finsweet-loader.ts` in index.js adds it only when an element carries an `fs-…` attribute, from `WFC.source` with the same cache key. Modules that need the List instances use Finsweet's own queue (`window.FinsweetAttributes.push(['list', cb])`), which now waits for an attribute not started yet. index.js is 89 KB. No loader.html change.
+- Status: fixed, not pushed
+- Found by: claude
+
+
 ### 2026-12-11 · CMS lists on the canvas, inside components and inside links
 - Area: mcp
 - Scope: template-candidate

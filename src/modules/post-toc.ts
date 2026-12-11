@@ -63,6 +63,20 @@ export function initPostToc() {
     mark();
   });
 
+  // Share links carry the network's bare share address in Webflow; the
+  // page's own address (its canonical when there is one) is added here.
+  const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href;
+  const page = encodeURIComponent(canonical || location.href.split('#')[0]);
+  const shareUrl: Record<string, string> = {
+    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${page}`,
+    x: `https://x.com/intent/post?url=${page}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${page}`,
+  };
+  document.querySelectorAll<HTMLAnchorElement>('a[data-share]').forEach((a) => {
+    const href = shareUrl[a.dataset.share!];
+    if (href) a.href = href;
+  });
+
   document.querySelectorAll<HTMLButtonElement>('[data-share="copy"]').forEach((button) => {
     const note = button.closest('.post-share')?.querySelector<HTMLElement>('[data-share-note]');
     button.addEventListener('click', async () => {

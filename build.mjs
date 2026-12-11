@@ -20,7 +20,8 @@ const version = JSON.parse(await readFile(new URL('./package.json', import.meta.
 
 const config = {
   // style-guide.* load only on /design pages (src/modules/style-guide-loader.ts).
-  entryPoints: ['src/index.ts', 'src/styles.css', 'src/style-guide.ts', 'src/style-guide.css'],
+  // finsweet.js loads only where an fs-… attribute is (src/modules/finsweet-loader.ts).
+  entryPoints: ['src/index.ts', 'src/styles.css', 'src/style-guide.ts', 'src/style-guide.css', 'src/finsweet.ts'],
   bundle: true,
   outdir: 'dist',
   // Icon fonts (src/phosphor/) are copied next to the stylesheet, with a
