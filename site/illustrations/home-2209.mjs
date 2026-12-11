@@ -20,7 +20,7 @@ export default function home2209(make, { scan }) {
   const STAR = 'M2.55 12.17L3.9 8.16L.64 5.98H4.63L6.05 1.68L7.5 5.98H11.46L8.21 8.16L9.58 12.17L6.05 9.61Z';
   const HALF = 'M2.55 12.17L3.9 8.16L.64 5.98H4.63L6.05 1.68V9.61Z';
   const capterra = (d, x, y, s) => d.at(x, y, d.p('M2 82L150 28V82Z', { f: '#ff9d28' }) + d.p('M150 28L218 0L150 220Z', { f: '#68c5ed' }) + d.p('M98 82H150V220Z', { f: '#044d80' }) + d.p('M2 82H98L106 116Z', { f: '#e54747' }), s);
-  make('h21-capterra', 'Home', 'Capterra rating', '2209:11982', 331, 153, { T: 7, alt: 'Rated 4.4 out of 5 on Capterra, with a customer quote' }, (d) => {
+  make('h21-capterra', 'Home', 'Capterra rating', '2209:11982', 331, 153, { crop: true, T: 7, alt: 'Rated 4.4 out of 5 on Capterra, with a customer quote' }, (d) => {
     d.add(d.a('up', 0.3, 0.7, d.card(25.3, 57, 281, 77.5, 10, { sh: [3, 12, 0.08] }) + d.c(57.6, 89.3, 18.7, '#e3f0f8') + d.c(57.6, 85.4, 4.6, 'none', { s: '#8fc0e0', sw: 1.2 }) + d.p('M50 98.5a7.6 6.2 0 0 1 15.2 0', { s: '#8fc0e0', sw: 1.2 })
       + d.lines(90, 70.6, ['“Customer support and the rapport', 'built with staff over the years”'], 10.2, 500, INK, 16) + d.t(90, 108.9, '— Will, Ops Mgr in Canada', 7.8, 500, GREY)));
     d.add(d.a('pop', 1, 0.6, d.loop('float', 4, d.card(187.3, 14, 143.5, 49, 9, { sh: [4, 14, 0.1] }) + d.r(196.6, 22.3, 32.3, 32.3, '#fff', { rx: 7, s: LINE }) + capterra(d, 200.4, 26.1, 0.103)
@@ -117,7 +117,7 @@ export default function home2209(make, { scan }) {
   });
 
   // Bento: eCommerce, the storefront on a laptop and a phone.
-  make('h27-devices', 'Home', 'Storefront on laptop and phone', '2209:12182', 373, 272, { T: 7, alt: 'The online storefront on a laptop and a phone, open 24/7' }, (d) => d.add(
+  make('h27-devices', 'Home', 'Storefront on laptop and phone', '2209:12182', 373, 272, { crop: true, T: 7, alt: 'The online storefront on a laptop and a phone, open 24/7' }, (d) => d.add(
     d.a('up', 0.2, 0.9, d.img('storefront-devices.webp', 27.2, 32.3, 389.4, 210.5, 0, { fit: 'xMidYMid meet' }), { by: 30 }),
     d.a('pop', 1.6, 0.5, d.loop('float', 4, d.card(16, 8, 119, 27, 8, { sh: [6, 18, 0.16] }) + d.t(26, 14, '24/7', 12, 700, BLUE) + d.t(60, 15, 'Rent online', 11, 500), { by: 4 }))));
 
@@ -134,7 +134,7 @@ export default function home2209(make, { scan }) {
   });
 
   // Bento: Sales Management, Field Sales Tracker on a phone.
-  make('h29-phone', 'Home', 'Field Sales Tracker map', '2209:12311', 414, 250, { T: 8, alt: 'Field Sales Tracker on a phone: customers on a map of Texas and a daily route' }, (d) => {
+  make('h29-phone', 'Home', 'Field Sales Tracker map', '2209:12311', 414, 250, { crop: true, T: 8, alt: 'Field Sales Tracker on a phone: customers on a map of Texas and a daily route' }, (d) => {
     const k = 139.3 / 798, X = (x) => 137.4 + x * k, Y = (y) => 17.9 + y * k;
     const route = `M${X(395)} ${Y(348)}C${X(380)} ${Y(520)} ${X(330)} ${Y(600)} ${X(342)} ${Y(700)}C${X(330)} ${Y(800)} ${X(270)} ${Y(830)} ${X(243)} ${Y(889)}`;
     d.add(d.a('up', 0.2, 0.8, d.r(130.3, 13, 153.5, 294, '#12171c', { rx: 24, filter: d.shadow(16, 40, 0.2) }) + d.img('map-phone.webp', 137.4, 20.1, 139.3, 279.8, 18)
@@ -145,7 +145,7 @@ export default function home2209(make, { scan }) {
   });
 
   // Bento: AI in Texada Ascend, the assistant beside a product page.
-  make('h30-ascend', 'Home', 'AI in Texada Ascend', '2209:12418', 588, 300, { T: 8.5, dark: true, alt: 'Texada Ascend with AI: the assistant answers why the Multiple Tags box is greyed out on a rental product' }, (d) => {
+  make('h30-ascend', 'Home', 'AI in Texada Ascend', '2209:12418', 588, 300, { crop: true, T: 8.5, dark: true, alt: 'Texada Ascend with AI: the assistant answers why the Multiple Tags box is greyed out on a rental product' }, (d) => {
     const Q = [['Quantity On Hand', '1'], ['On P.O', '0'], ['On Contract', '0'], ['On Reservation', '0'], ['Date Last Move', '2026-08-31'], ['Avg Cost Each', '$9,000.00'], ['LCF', '1'], ['Landed PO Cost', '$0.00']];
     d.add(d.a('fade', 0.2, 0.6, d.r(149, 28, 290, 50, '#fff', { rx: 25, 'fill-opacity': 0.05, s: '#fff', 'stroke-opacity': 0.2 }) + d.logo(168, 45, 16) + d.r(292, 43, 1, 20, '#fff', { 'fill-opacity': 0.3 })
         + d.t(305, 40.5, 'Ascend', 19.5, 600, '#fff') + d.a('pop', 0.9, 0.45, d.r(393, 43.5, 27, 19, YEL, { rx: 5 }) + d.t(406.5, 47.5, 'AI', 9.5, 700, INK, { a: 'm' }))),
@@ -162,13 +162,13 @@ export default function home2209(make, { scan }) {
 
   // Hero, Counter scene: the rental period, set in months and weeks.
   // Job site scene (Figma 2209:14695): the rep's map, the next stop marked, from the Field Sales Tracker screenshot
-  make('c6-route', 'Hero cards', 'Route map', '2209:14695', 178, 169, { pad: [6, 10, 16, 10], T: 6, alt: 'A map with the next stop marked: Cowtown Dirt Works' }, (d) => {
+  make('c6-route', 'Hero cards', 'Route map', '2209:14695', 178, 169, { pad: [6, 10, 16, 10], crop: true, T: 6, alt: 'A map with the next stop marked: Cowtown Dirt Works' }, (d) => {
     const cw = textWidth('Cowtown Dirt Works', 7.4, 600) + 26;
     d.add(d.card(0, 0, 178, 169, 12, { s: '#e6e9ed', sh: [6, 18, 0.16] }) + d.img('map-route.webp', 0, 0, 178, 169, 12)
       + d.loop('ripple', 2.4, d.c(86, 88.5, 4, '#f39314', { 'fill-opacity': 0.35 }), { by: 3.2, delay: 0.8 })
       + d.a('up', 1.2, 0.6, d.card(8, 141, cw, 19, 9.5, { sh: [3, 10, 0.14] }) + d.c(17.5, 150.5, 5, '#f39314') + d.t(17.5, 147.3, '1', 6.2, 700, '#fff', { a: 'm' }) + d.t(26.5, 146.3, 'Cowtown Dirt Works', 7.4, 600)));
   });
-  make('c5-rental-period', 'Hero cards', 'Rental period', '2209:11855', 334, 82, { pad: [6, 10, 16, 10], T: 7, alt: 'A rental period from 11/13/2026 to 06/18/2027: 7 months and 1 week' }, (d) => {
+  make('c5-rental-period', 'Hero cards', 'Rental period', '2209:11855', 334, 82, { pad: [6, 10, 16, 10], crop: true, T: 7, alt: 'A rental period from 11/13/2026 to 06/18/2027: 7 months and 1 week' }, (d) => {
     // Laid out on one grid: 12 at both sides, each row's text centred in its row, labels on the values' baseline.
     const k = 0.348, fit = (str, w, wt = 500, ls = 0) => (12 * w * k) / textWidth(str, 12, wt, ls);
     const fs = fit('11/13/2026 07:00 AM', 250), ls = fit('Month', 70), hs = fit('RENTAL PERIOD', 128, 600, 0.08), P = 12, R = 334 - P;

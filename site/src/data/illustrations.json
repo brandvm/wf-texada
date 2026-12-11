@@ -353,11 +353,11 @@
   "w": 331,
   "h": 153,
   "seconds": 7,
-  "v": "773d3c98",
+  "v": "2e6d94e9",
   "dark": false,
   "alt": "Rated 4.4 out of 5 on Capterra, with a customer quote",
-  "kb": 31.3,
-  "gz": 7.8
+  "kb": 31.5,
+  "gz": 7.9
  },
  {
   "id": "h22-damage",
@@ -443,10 +443,10 @@
   "w": 373,
   "h": 272,
   "seconds": 7,
-  "v": "b4ee7a13",
+  "v": "24a8d04b",
   "dark": false,
   "alt": "The online storefront on a laptop and a phone, open 24/7",
-  "kb": 40.2,
+  "kb": 40.3,
   "gz": 29.3
  },
  {
@@ -473,10 +473,10 @@
   "w": 414,
   "h": 250,
   "seconds": 8,
-  "v": "d698e0e2",
+  "v": "5be4460d",
   "dark": false,
   "alt": "Field Sales Tracker on a phone: customers on a map of Texas and a daily route",
-  "kb": 45.3,
+  "kb": 45.4,
   "gz": 33
  },
  {
@@ -488,10 +488,10 @@
   "w": 588,
   "h": 300,
   "seconds": 8.5,
-  "v": "9c6a8897",
+  "v": "21fb5f87",
   "dark": true,
   "alt": "Texada Ascend with AI: the assistant answers why the Multiple Tags box is greyed out on a rental product",
-  "kb": 93.9,
+  "kb": 94,
   "gz": 39.1
  },
  {
@@ -503,10 +503,10 @@
   "w": 198,
   "h": 191,
   "seconds": 6,
-  "v": "1b1e9479",
+  "v": "3d468621",
   "dark": false,
   "alt": "A map with the next stop marked: Cowtown Dirt Works",
-  "kb": 71.5,
+  "kb": 71.6,
   "gz": 52.7
  },
  {
@@ -518,11 +518,11 @@
   "w": 354,
   "h": 104,
   "seconds": 7,
-  "v": "bf4e0a82",
+  "v": "acfb4346",
   "dark": false,
   "alt": "A rental period from 11/13/2026 to 06/18/2027: 7 months and 1 week",
-  "kb": 44.8,
-  "gz": 6.8
+  "kb": 44.9,
+  "gz": 6.9
  },
  {
   "id": "s1-contract-tour",

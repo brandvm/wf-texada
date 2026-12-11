@@ -41,6 +41,7 @@ try {
   // Motion: something changes, and with reduced motion it equals the still copy.
   const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
   const bad = [];
+  // Card stacks (h16, h31 to h33) deal from layers hidden at rest, so their still copy is drawn apart.
   for (const r of rows) {
     const f = fs.readFileSync(path.join(dir, `${r.id}.svg`), 'utf8');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -51,7 +52,7 @@ try {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const calm = (await page.locator('svg').screenshot()).toString('base64');
     await page.setContent(`<body style="margin:0;background:${r.dark ? '#12171c' : '#f4f5f7'}">${fs.readFileSync(path.join(dir, 'still', `${r.id}.svg`), 'utf8')}`);
-    if (r.id !== 'h16-stack' && calm !== (await page.locator('svg').screenshot()).toString('base64')) bad.push(`${r.id}: reduced motion is not the finished design`);
+    if (!r.id.endsWith('-stack') && calm !== (await page.locator('svg').screenshot()).toString('base64')) bad.push(`${r.id}: reduced motion is not the finished design`);
   }
   assert.deepEqual(bad, []);
   ok('every drawing moves, and stands still when motion is off');

@@ -181,6 +181,10 @@ export class Drawing {
     const [T, R, B, L] = this.pad ?? [0, 0, 0, 0];
     const css = still ? '' : `<style>${[...this.css.values()].map((v) => v.css).join('')}@media (prefers-reduced-motion:reduce){#${this.id} *{animation:none!important}}</style>`;
     if (still) b = b.replace(/ class="[^"]*"/g, '');
-    return `<svg xmlns="http://www.w3.org/2000/svg" id="${this.id}" viewBox="${n(-L)} ${n(-T)} ${n(this.w + L + R)} ${n(this.h + T + B)}" width="${n(this.w + L + R)}" height="${n(this.h + T + B)}" fill="none" role="img" aria-label="${this.alt}">${css}<defs>${this.defs}</defs>${b}</svg>\n`;
+    // crop: the design bleeds past the frame (Figma clips it), so the file clips there too.
+    // An <img> cuts at the frame anyway; this keeps the file within it when shown inline.
+    if (this.crop) b = `<g clip-path="url(#${this.id}-crop)">${b}</g>`;
+    const defs = this.crop ? `${this.defs}<clipPath id="${this.id}-crop"><rect x="${n(-L)}" y="${n(-T)}" width="${n(this.w + L + R)}" height="${n(this.h + T + B)}"/></clipPath>` : this.defs;
+    return `<svg xmlns="http://www.w3.org/2000/svg" id="${this.id}" viewBox="${n(-L)} ${n(-T)} ${n(this.w + L + R)} ${n(this.h + T + B)}" width="${n(this.w + L + R)}" height="${n(this.h + T + B)}" fill="none" role="img" aria-label="${this.alt}">${css}<defs>${defs}</defs>${b}</svg>\n`;
   }
 }
