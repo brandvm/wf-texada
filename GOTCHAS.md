@@ -750,6 +750,15 @@ collected from client repos into those files.
 - Status: fixed, published to staging 2026-12-08; the Wide Light rule in `src/styles.css` went in with it
 - Found by: human
 
+### 2026-12-08 · Reordering the Pages panel: no API, and a script drag has rules
+- Area: designer
+- Scope: template-candidate
+- Symptom: 80 top-level pages and separator folders had to go into sitemap order. The API has no order, and moving a page to a folder and back doesn't reorder it. Chrome's own drag and synthetic HTML5 drag events did nothing. Mixed mouse plus drag events moved pages, but long moves up landed rows off, and empty folders would not move up past another folder.
+- Cause: each row's drag handlers come from `captureDragEvents` and read the hovered row from plain `mousemove` events. Drag events on top of those doubled the distance. After a few dozen drags the handles (`.bem-List_DragHandle`) could disappear until a reload.
+- Fix: with the folders collapsed, use only `mouseover`/`mousemove` events in steps from the handle to the target row, then `mouseup`. Send each item in turn to the bottom of the list ("after" the last row). Moves down always land, so the list ends in the wanted order. Check the tail after every move, reload if the handles go, and compare `list_pages` parent and path before and after. A move may open a confirm box that pauses the tab: stop and ask the person.
+- Status: done, order checked after a reload. No page changed folder or URL.
+- Found by: claude
+
 ### 2026-12-10 · Copies of one animated SVG image share one animation
 - Area: js
 - Scope: template-candidate
