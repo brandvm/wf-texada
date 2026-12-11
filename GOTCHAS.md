@@ -25,6 +25,26 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-11 · Variant styles on a combo name land on another chain
+- Area: mcp
+- Scope: template-candidate
+- Symptom: the Page Hero's Hub variant (half-screen height) read back fine on "Is Dark", but News and Webinars stayed full height. The published CSS had the values on `.section.calc-panel.is-dark` and `.section.webinar-list-section.is-dark` with the variant class, and nothing on the hero.
+- Cause: `set_variant_styles` takes only a style name, with no parent chain, and resolves a common combo name like Is Dark to whichever chain it finds first. `get_variant_styles` then reads that same chain back, so the read-back looks right.
+- Fix: give the component root a combo with a unique name (an empty Page Hero on `.section.hero.is-dark`) and set the variant styles on that name. A repeated `remove_properties` on the old name cleared one stray chain per call. Check the published stylesheet for `w-variant-<id>` rules after every variant style change.
+- Status: fixed, checked on staging at 1440, 820, 667 and 390
+- Found by: claude
+
+
+### 2026-12-11 · CMS templates: what the API can and can't bind
+- Area: mcp
+- Scope: template-candidate
+- Symptom: on the News, Webinar, eBook, White Paper and Infographic templates, several bindings failed or looked lost. A nested Categories list came out with no source. A sort set on its own call was dropped. A CMS File field was refused as an iframe `src` ("Incompatible binding"). Bindings passed in the builder's `settings` answered "Element is not inside a CMS context".
+- Cause: a nested list's source is `{"collectionId": "<referenced>", "fieldSlug": "<multi-reference slug>"}`, not the field id. Source, sort and limit must go in one `set_settings` call. Attributes take only text-like fields, never File. Bindings work only after the element exists.
+- Fix: create the element first, then bind it with `set_settings`. The infographic PDF frame takes its address from the Download button, which can bind a File through the C | Button Link prop: `src/modules/pdf-frame.ts` (`iframe[data-pdf-frame]`, `[data-pdf-link] a`). A HubSpot form on a template takes the item's GUID from `data-hubspot-guid`, bound to the item's form-id field, and the portal from `data-hubspot-form` (`hubspot-form.ts`). Card links set to `collectionPage` still need "Current <Item>" picked in the Designer.
+- Status: worked around (code not pushed)
+- Found by: claude
+
+
 ### 2026-12-11 · Copy and paste in the Designer keeps CMS bindings inside a component
 - Area: designer
 - Scope: template-candidate

@@ -26,6 +26,7 @@ import { initLogoFit } from './modules/logo-fit';
 import { initLogoStrip } from './modules/logo-strip';
 import { initNav } from './modules/nav';
 import { initNavVariant } from './modules/nav-variant';
+import { initPdfFrame } from './modules/pdf-frame';
 import { initPlaceholders } from './modules/placeholders';
 import { initPlayInView } from './modules/play-in-view';
 import { initPostToc } from './modules/post-toc';
@@ -74,6 +75,7 @@ function boot() {
   run('form-send', initFormSend);
   run('hubspot-form', initHubspotForm);
   run('related-posts', initRelatedPosts);
+  run('pdf-frame', initPdfFrame);
   run('grid-overlay', initGridOverlay);
   run('footer-variant', initFooterVariant);
   run('hero', initHero);

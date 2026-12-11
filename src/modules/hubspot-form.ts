@@ -6,6 +6,8 @@
 //
 // Markup:
 //   form[data-hubspot-form="<portal id>/<form guid>"]
+//   form[data-hubspot-form="<portal id>"][data-hubspot-guid="<form guid>"]
+//     the same, for a CMS template whose item stores only the form guid
 //   input[data-hs-field="<object type>/<property>"]   0-1 contact, 0-2 company
 //     (a hidden input sends a fixed value, e.g. form_submit_type)
 //   form[data-form-redirect="<url>"]   optional: the thank-you page to open
@@ -79,7 +81,8 @@ const pageUri = () => { const u = new URL(location.href); u.searchParams.delete(
 
 export function initHubspotForm() {
   document.querySelectorAll<HTMLFormElement>('form[data-hubspot-form]').forEach((form) => {
-    const [portal, guid] = (form.dataset.hubspotForm ?? '').split('/');
+    const [portal, inlineGuid] = (form.dataset.hubspotForm ?? '').split('/');
+    const guid = inlineGuid || form.dataset.hubspotGuid?.trim();
     if (!portal || !guid) return;
     const box = form.parentElement!;
     const done = box.querySelector<HTMLElement>('[data-form-done]');

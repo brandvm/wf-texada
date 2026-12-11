@@ -15,6 +15,9 @@ const pages = {
   requestDemo: 'request-demo/index.html', // Request a Demo (Figma 2103:8489)
   about: 'about/index.html', // About (Figma 2106:8644)
   'erp-integrations': 'erp-integrations/index.html', // Integrations & APIs (Figma 2106:6156), at its URL in the list of pages
+  thankYouGeneral: 'thank-you-general/index.html', // thank-you pages, as live (scripts/gen-thank-you.mjs)
+  thankYouRental: 'thank-you-rental/index.html',
+  thankYouDealer: 'thank-you-dealer/index.html',
 };
 
 // The CMS hubs and their items (written by scripts/gen-blog.mjs and
