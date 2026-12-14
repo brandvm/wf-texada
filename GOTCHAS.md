@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-14 · One item in a turning list left the section empty
+- Area: js
+- Scope: template-candidate
+- Symptom: the comparison page's Testimonials showed only a dark box and one face after Testimonial Filter left one quote.
+- Cause: `quotes.ts` stopped with fewer than two quotes, before it opened the first. Webflow's markup has no Is Active; the prototype's had it typed in, so it never showed there.
+- Fix: one quote is shown and nothing turns. Test every slider, tab or rotating list with one item, with the markup as Webflow publishes it.
+- Status: fixed
+- Found by: claude
+
 ### 2026-12-14 · A contents link stopped too low and marked the section before
 - Area: js
 - Scope: template-candidate

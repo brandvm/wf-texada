@@ -14,7 +14,7 @@ export function initQuotes() {
     const picks = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-quote-pick]'));
     const quotes = Array.from(root.querySelectorAll<HTMLElement>('[data-quote]'));
     const bgs = Array.from(root.querySelectorAll<HTMLElement>('[data-quote-bg]'));
-    if (quotes.length < 2 || picks.length !== quotes.length) return;
+    if (!quotes.length || picks.length !== quotes.length) return;
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     const holds = new Set<string>();
     let now = Math.max(0, quotes.findIndex((q) => q.classList.contains('is-active')));
@@ -38,6 +38,8 @@ export function initQuotes() {
       picks[now].style.setProperty('--quote-progress', Math.min(1, done / TIME).toFixed(4));
       if (done >= TIME) show((now + 1) % quotes.length);
     };
+    // One quote (a page that filters the list): show it, nothing to turn or pick.
+    if (quotes.length === 1) { show(0); picks[0].inert = true; return; }
     picks.forEach((p, i) => p.addEventListener('click', () => show(i)));
     const hold = (why: string, on: boolean) => { if (on) holds.add(why); else holds.delete(why); };
     document.addEventListener('visibilitychange', () => hold('hidden', document.hidden));

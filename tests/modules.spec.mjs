@@ -122,3 +122,10 @@ test('video recipe: refused autoplay starts on the first tap, not before', async
   expect(await page.evaluate(() => window.__played)).toBe(1);
   expect(errors).toEqual([]);
 });
+
+test('quotes: a page with one customer shows that quote', async ({ page }) => {
+  test.skip(!on('quotes'), 'quotes is off in src/index.ts');
+  const errors = await setup(page, '<div data-quotes><div data-quote-bg></div><button data-quote-pick>A</button><div data-quote>One</div></div>', { script: js });
+  for (const part of ['data-quote-bg', 'data-quote-pick', 'data-quote']) await expect(page.locator(`[${part}]`)).toHaveClass(/is-active/);
+  expect(errors).toEqual([]);
+});
