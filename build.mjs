@@ -1,7 +1,7 @@
 import * as esbuild from 'esbuild';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { readFile, rm, writeFile } from 'node:fs/promises';
 
 // `pnpm dev` and dev mode were removed in 1.0.0: nothing loads a local
 // bundle any more. Client repos keep the old script until it's deleted.
@@ -19,9 +19,7 @@ const stamp = process.argv.includes('--stamp');
 const version = JSON.parse(await readFile(new URL('./package.json', import.meta.url), 'utf8')).version ?? '0.0.0';
 
 const config = {
-  // style-guide.* load only on /design pages (src/modules/style-guide-loader.ts).
-  // finsweet.js loads only where an fs-… attribute is (src/modules/finsweet-loader.ts).
-  entryPoints: ['src/index.ts', 'src/styles.css', 'src/style-guide.ts', 'src/style-guide.css', 'src/finsweet.ts'],
+  entryPoints: ['src/index.ts', 'src/styles.css'],
   bundle: true,
   outdir: 'dist',
   // Icon fonts (src/phosphor/) are copied next to the stylesheet, with a
@@ -38,9 +36,6 @@ const config = {
 // the committed dist/.
 await rm('dist', { recursive: true, force: true });
 const { metafile } = await esbuild.build({ ...config, metafile: true });
-// The country flags of the phone field (src/modules/form-phone.ts).
-await mkdir('dist/flags');
-for (const file of (await readdir('src/flags')).filter((f) => !f.startsWith('._'))) await writeFile(`dist/flags/${file}`, await readFile(`src/flags/${file}`));
 // Which build is live: fetch <bundle base>/version.json and compare its
 // hash (of every file in dist/) with a local `pnpm build`. Without
 // --stamp it holds nothing else, so a rebuild of the same src/ is
