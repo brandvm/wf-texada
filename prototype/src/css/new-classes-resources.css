@@ -24,11 +24,11 @@
 /* The logo and the bar keep their size beside a long name. */
 .hero-banner-logo, .hero-banner-bar { flex: none; }
 
-/* The short heroes show only a band of the photo: keep it near the top,
-   where the people's heads are (a centred crop cut them off). The banner's
-   photo (job-site) leans right, to its worker, so phones keep him too. */
-.section.hero.is-banner .hero-photo { object-position: 70% 12%; }
-.section.hero.is-hub .hero-photo { object-position: 50% 12%; }
+/* The short heroes show only a band of the photo: the top one, where the
+   people's heads are (a centred crop cut them off). The banner's photo
+   (job-site) leans right, to its worker, so phones keep him too. */
+.section.hero.is-banner .hero-photo { object-position: 78% 0%; }
+.section.hero.is-hub .hero-photo { object-position: 50% 5%; }
 
 /* repo-css: js-state — hubspot-form.ts. Phone waits for the HubSpot
    form's definition (shown if the form has it, or if it can't be read). */

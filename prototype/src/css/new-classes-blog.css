@@ -73,7 +73,7 @@
 .post-head-w { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1.25em; width: 100%; }
 .post-title { max-width: 18em; }
 .post-meta { display: flex; flex-wrap: wrap; grid-column-gap: 0.5em; color: var(--_colors-semantic---text--secondary); }
-.post-cover { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; margin-top: 1em; border: 1px solid var(--_colors-semantic---border--subtle); border-radius: var(--_radius---20); object-fit: cover; }
+.post-cover { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; margin-top: 1em; border: 1px solid var(--_colors-semantic---border--subtle); border-radius: var(--_radius---20); object-fit: cover; object-position: 50% 0%; }
 
 /* Post Body: outline and share beside the Rich Text. */
 .section.post-body-section { padding-top: 1.5em; }
