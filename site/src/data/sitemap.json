@@ -1,5 +1,5 @@
 {
-  "source": "Website Sitemap sheet, Full Sitemap tab and Texada's answers on Open Decisions (2026-12-09): its clusters, groups and statuses. Redesign is Designed by us; Existing is Keep as is.",
+  "source": "Website Sitemap sheet, Full Sitemap tab and Texada's answers on Open Decisions (2026-12-14): its clusters, groups and statuses. Redesign is Designed by us; Existing is Keep as is.",
   "home": { "url": "/", "status": "Designed by us", "plan": "Redesign" },
   "sections": [
     {
@@ -17,13 +17,13 @@
       "name": "Solutions",
       "items": [
         { "name": "Rental Management", "url": "/solutions/rental/", "status": "Designed by us", "plan": "Redesign" },
-        { "name": "Service & Parts Management", "url": "/service-management/", "status": "Designed by us", "plan": "Redesign" },
-        { "name": "Financial Management", "url": "/payments/", "status": "Designed by us", "plan": "Redesign" },
+        { "name": "Service & Parts Management", "url": "/solutions/service-management/", "status": "Designed by us", "plan": "Redesign, new URL" },
+        { "name": "Financial Management", "url": "/solutions/financial-management/", "status": "Designed by us", "plan": "Redesign, new URL" },
         { "name": "Sales Management", "url": "/equipment-rental-sales-app/", "status": "Designed by us", "plan": "Redesign" },
         { "name": "Equipment dealer CRM", "url": "/equipment-dealer-crm/", "status": "Keep as is", "plan": "Existing" },
-        { "name": "eCommerce and Customer Portal", "url": "/ecommerce/", "status": "Designed by us", "plan": "Redesign" },
+        { "name": "eCommerce and Customer Portal", "url": "/solutions/ecommerce/", "status": "Designed by us", "plan": "Redesign, new URL" },
         { "name": "Integrations & APIs", "url": "/erp-integrations/", "status": "Designed by us", "plan": "Redesign" },
-        { "name": "Analytics (Insight & Action)", "url": "/analytics/", "status": "Keep as is", "plan": "Existing" }
+        { "name": "Analytics (Insight & Action)", "url": "/solutions/insight-action/", "status": "Keep as is", "plan": "Existing, new URL on the Solutions template. Potential redesign" }
       ]
     },
     {
@@ -36,9 +36,9 @@
     {
       "name": "Industries",
       "items": [
-        { "name": "Equipment rental software", "url": "/equipment-rental-software-rental-management/", "status": "Keep as is", "plan": "Existing" },
-        { "name": "Equipment dealership software", "url": "/equipment-dealership-software/", "status": "Keep as is", "plan": "Existing" },
-        { "name": "Construction fleet management", "url": "/construction-equipment-fleet-management-software/", "status": "Keep as is", "plan": "Existing" },
+        { "name": "Equipment rental software", "url": "/equipment-rental-software-rental-management/", "status": "Keep as is", "plan": "Existing. Potential redesign" },
+        { "name": "Equipment dealership software", "url": "/equipment-dealership-software/", "status": "Keep as is", "plan": "Existing. Potential redesign" },
+        { "name": "Construction fleet management", "url": "/construction-equipment-fleet-management-software/", "status": "Keep as is", "plan": "Existing. Potential redesign" },
         { "name": "CAT dealers (for now)", "url": "/cat-texada/", "status": "Keep as is", "plan": "Existing. The CAT Dealers page for now; the other CAT pages redirect here (Texada, Decision 2)" }
       ]
     },

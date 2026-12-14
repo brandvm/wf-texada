@@ -11,7 +11,7 @@ Sources:
 - Prototype: `prototype/solutions/rental/index.html` (approved), its CSS in
   `prototype/src/css/new-classes-solutions.css` and the shared sheets.
 - The component spec is in `HANDOFF.md` › Components.
-- Pages and URLs: `site/src/data/pages.json`, which follows the Search Plan
+- Pages and URLs: `site/src/data/pages.json`, which follows the Website Sitemap sheet
   (PROJECT-RULES §6). Figma decides no URL.
 
 ## 1. Pages on this template
@@ -25,13 +25,16 @@ Integrations & APIs page in the same layout (`2037:2921`).
 | Page | URL (pages.json) | Title in pages.json | Status in pages.json | Figma frame | Notes |
 | --- | --- | --- | --- | --- | --- |
 | Rental Management | `/solutions/rental/` | Solutions: Rental | Keep, same URL. "Becomes Solutions > Rental Management." Source: Excel | `2106:366` (template), `2005:2799` | Built in this pass. Two landing pages redirect to it. |
-| Service & Parts Management | **Not decided.** Two candidates: `/service-management/` and `/solutions/service/` | Service management; Solutions: Service | Both Keep, both "Becomes Service & Parts". Source: Search Plan | `2035:2848` | Open question in pages.json: which one is kept, and which redirects? Eight more rows redirect to Service & Parts with "URL not set". |
-| Financial Management | `/payments/` | Texada Pay | Keep, same URL. "Becomes Financial Management." Source: Search Plan | `2035:4014` | |
+| Service & Parts Management | `/solutions/service-management/` | Service & Parts Management | New URL (Texada, 2026-12-14). `/service-management/` and `/solutions/service/` redirect here. | `2035:2848` | Content provided. |
+| Financial Management | `/solutions/financial-management/` | Financial Management | New URL (Texada, 2026-12-14). `/payments/` redirects here. | `2035:4014` | Content provided. |
 | Sales Management (Field Sales Tracker & CRM) | `/equipment-rental-sales-app/` | Field Sales Tracker | Keep, same URL. "Becomes Solutions > Sales Management." Source: Excel | `2036:2881` | `/solutions/sales/` merges into it. `/equipment-dealer-crm/` stays, and the Sales page links to it. |
-| eCommerce and Customer Portal | `/ecommerce/` | eCommerce | Keep, same URL, "as eCommerce and Customer Portal". Source: Excel | `2036:4146` | |
-| Analytics / Insight & Action | `/analytics/` | Analytics | Keep, same URL. "Becomes Insight & Action." Source: Search Plan | none | Figma says Insight & Action is not shown until it ships. The menu shows it as "coming soon" with no link. Owner to say whether it uses this template. |
+| eCommerce and Customer Portal | `/solutions/ecommerce/` | eCommerce and Customer Portal | New URL (sitemap sheet, 2026-12-14). `/ecommerce/` redirects here. | `2036:4146` | Content not provided yet. |
+| Analytics / Insight & Action | `/solutions/insight-action/` | Insight & Action (Analytics) | New URL (Texada, 2026-12-14). `/analytics/` redirects here. | none | Today's Analytics content in this template, coming soon. Marked as a potential redesign. |
 | AI | `/ai/` | AI in Texada | New page at this URL. Source: Excel | none on this template | Figma lists AI among the products, but `/ai/` is its own overview page. Not counted here until the owner says so. |
-| Integrations & APIs | **No URL in pages.json** | — | — | `2037:2921` | In the Solutions menu and footer with `#`. The plan gives no URL. Not invented here. |
+| Integrations & APIs | `/erp-integrations/` | — | Same URL. Not part of the Solutions CMS (sitemap sheet). | `2037:2921` | Content not provided yet. |
+
+The sheet speaks of a "Solutions CMS". Not decided yet: whether these pages,
+Rental included, become CMS items. Rental is a static page today.
 
 Main keywords, from Figma's note (Ahrefs, Nov 11, 2026), for reference only:
 Rental Management none (the homepage owns the general rental terms);

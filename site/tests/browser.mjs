@@ -81,15 +81,15 @@ try {
   assert.match(await count(page), /^51 to 100/);
   ok('type filter, sorting and paging work');
 
-  await page.getByLabel('Search').fill('/analytics/');
+  await page.getByLabel('Search').fill('/careers/');
   await page.getByLabel('Edit mode').click();
-  const row = page.locator('[data-id="/analytics/"]');
+  const row = page.locator('[data-id="/careers/"]');
   await row.getByRole('combobox').click();
   await page.getByRole('option', { name: 'Redirect' }).click();
   await row.getByLabel(/Final outcome/).fill('Redirects to Home (/)');
   await row.getByLabel(/Notes and answers/).fill('Agreed on the call');
   await row.getByText('Hidden from Google').click();
-  const before = list.find((p) => p.id === '/analytics/').decision;
+  const before = list.find((p) => p.id === '/careers/').decision;
   assert.match(await row.textContent(), new RegExp(`Was: ${before}`));
   await shot(page, 'editing');
   await a11y(page, 'editing');
@@ -100,7 +100,7 @@ try {
   await page.getByRole('button', { name: /My changes/ }).click();
   await page.getByLabel('Search').fill('');
   assert.match(await count(page), /^1 page$/);
-  assert.match(await page.locator('[data-id="/analytics/"]').textContent(), /Redirects to Home/);
+  assert.match(await page.locator('[data-id="/careers/"]').textContent(), /Redirects to Home/);
   ok('edits survive a reload');
 
   await page.getByLabel('Edit mode').click();
@@ -124,15 +124,15 @@ try {
   const text = await page.evaluate(() => navigator.clipboard.readText());
   assert.match(text, /2 pages changed by Sam/);
   const sent = fromText(text);
-  assert.deepEqual(Object.keys(sent.edits), ['/analytics/']);
-  assert.deepEqual(Object.keys(sent.edits['/analytics/']).sort(), ['decision', 'hidden', 'note', 'outcome']);
+  assert.deepEqual(Object.keys(sent.edits), ['/careers/']);
+  assert.deepEqual(Object.keys(sent.edits['/careers/']).sort(), ['decision', 'hidden', 'note', 'outcome']);
   assert.equal(sent.added[0].url, '/extra-page/');
   await page.keyboard.press('Escape');
   ok('copy gives readable text that reads back as the same changes');
 
   const second = await open(context);
   await second.getByText('2 pages changed.').waitFor();
-  await page.locator('[data-id="/analytics/"]').getByRole('button', { name: /Undo/ }).click();
+  await page.locator('[data-id="/careers/"]').getByRole('button', { name: /Undo/ }).click();
   await second.getByText('1 page changed.').waitFor();
   await second.close();
   ok('undo works for one page, and other tabs follow');
@@ -152,9 +152,9 @@ try {
 
   const noStore = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await noStore.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }); });
-  page = await open(noStore, '?q=/analytics/');
+  page = await open(noStore, '?q=/careers/');
   await page.getByLabel('Edit mode').click();
-  await page.locator('[data-id="/analytics/"]').getByLabel(/Final outcome/).fill('x');
+  await page.locator('[data-id="/careers/"]').getByLabel(/Final outcome/).fill('x');
   await page.getByRole('alert').waitFor();
   ok('a browser that blocks saving gets a warning, not a crash');
   await noStore.close();
