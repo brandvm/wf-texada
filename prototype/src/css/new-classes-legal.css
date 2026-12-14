@@ -1,0 +1,29 @@
+/* New classes: Legal pages (privacy policies, /legalentity, /tpl;
+   scripts/gen-legal.mjs). Made of the Blog Post template's parts: Post Head,
+   Post Layout, Post Toc and Rich Text. Only what those lack is here. */
+
+/* Legal Title — Post Head without its back link, so the title gets more room
+   under the nav (project owner, 2026-12-14). */
+.section.post-head.is-legal { padding-top: 12em; }
+
+/* Legal Title Center — the look for a page that is only a choice of buttons
+   (/privacy-policy): title and buttons centred in the first screen, in the
+   room under the nav (project owner, 2026-12-14). */
+.section.post-head.is-center { justify-content: center; min-height: 100svh; padding-top: 8em; padding-bottom: 2.5em; }
+.post-head-w.is-center { align-items: center; grid-row-gap: 2em; text-align: center; text-wrap: balance; }
+.hero-actions.is-center { justify-content: center; }
+
+/* Legal Text — the contents list stays on tablets and phones, above the text
+   (on a blog post it is hidden there); without a list the text starts at the
+   page's left edge, under the title. */
+.post-aside.is-legal { order: 0; }
+.post-toc.is-legal { display: flex; }
+.rich-text.is-no-contents { grid-column: 1 / span 8; }
+
+@media screen and (max-width: 991px) {
+  .section.post-head.is-legal { padding-top: 12em; }
+  .section.post-head.is-center { padding-top: 8em; }
+  .post-aside.is-legal { order: 0; }
+  .post-toc.is-legal { display: flex; min-height: 0; }
+  .rich-text.is-no-contents { grid-column: 1 / -1; }
+}

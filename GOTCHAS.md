@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-14 · A contents link stopped too low and marked the section before
+- Area: js
+- Scope: template-candidate
+- Symptom: a click in the Table of Contents left the heading 45 to 110px under the nav, so the entry above it was marked. Back went through every entry clicked before it left the page.
+- Cause: the browser aims once, with the nav's height at the click (`scroll-margin-top` on `--nav-bottom`), and the nav shrinks on the way. Each `#` link adds a history step.
+- Fix: `post-toc.ts` takes the click: `glideTo(heading)`, `history.replaceState`, and focus on the heading so Tab goes on from there. `glide.ts` without Lenis (touch, reduced motion) follows the nav for 0.8s instead of jumping once.
+- Status: fixed in the prototype (blog and legal pages); the repo's `src/modules/post-toc.ts` and `glide.ts` still have the old behaviour: port them with the legal pages' Webflow build
+- Found by: claude, human
+
 ### 2026-12-14 · Deleting a collection: by hand, empty first, and its images may be shared
 - Area: mcp
 - Scope: template-candidate

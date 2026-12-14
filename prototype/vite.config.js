@@ -18,6 +18,7 @@ const pages = {
   thankYouGeneral: 'thank-you-general/index.html', // thank-you pages, as live (scripts/gen-thank-you.mjs)
   thankYouRental: 'thank-you-rental/index.html',
   thankYouDealer: 'thank-you-dealer/index.html',
+  ...Object.fromEntries(['privacy-policy-na', 'privacy-policy', 'tpl'].map((s) => [s, `${s}/index.html`])), // legal pages (scripts/gen-legal.mjs)
 };
 
 // The CMS hubs and their items (written by scripts/gen-blog.mjs and
