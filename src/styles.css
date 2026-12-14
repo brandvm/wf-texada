@@ -562,6 +562,23 @@ html.is-pointer :focus-within {
 .tour-popup.is-open .tour-popup-card { transform: none; }
 [data-tour-frame]:not(.is-active) { display: none; }
 
+/* ---- Texada Academy lessons (src/modules/onboarding.ts) ---- */
+/* repo-css: js-state — lesson-setup.ts marks the panels, tabs.ts adds Is
+   Active. Until then only the first one shows. On the canvas, where no script
+   runs, all panels stand under each other so each can be edited. */
+html:not(.wf-design-mode) .lesson-panel[data-tab-panel]:not(.is-active),
+html:not(.wf-design-mode) .lesson-panels .lesson-panel:not(:first-child):not(.is-active) { display: none; }
+/* repo-css: js-state — picture-zoom.ts writes each large picture's shape and
+   size: it fits the window above the thumbnails and is never shown above its
+   own size. A single picture has no thumbnails. */
+.picture-popup-image { width: min(100%, calc((100svh - 11.5em) * var(--picture-ratio, 1.6)), var(--picture-width, 100%)); }
+.picture-popup-stage.is-single .picture-popup-image { width: min(100%, calc((100svh - 5.75em) * var(--picture-ratio, 1.6)), var(--picture-width, 100%)); }
+.picture-popup-controls.is-single { display: none; }
+/* repo-css: designer-cant — the last line of a Rich Text, and Safari's
+   scrollbar under the pictures. */
+.rich-text.is-lesson > :last-child { margin-bottom: 0; }
+.picture-slider-track::-webkit-scrollbar { display: none; }
+
 /* ---- Home: the section modules (src/modules/*.ts) ----
    Rules from the prototype (prototype/src/css/new-classes-home.css, the
    repo-css blocks at its end), checked against the published Webflow CSS:

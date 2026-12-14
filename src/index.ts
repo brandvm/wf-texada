@@ -28,6 +28,7 @@ import { initLogoFit } from './modules/logo-fit';
 import { initLogoStrip } from './modules/logo-strip';
 import { initNav } from './modules/nav';
 import { initNavVariant } from './modules/nav-variant';
+import { initOnboarding } from './modules/onboarding';
 import { initPdfFrame } from './modules/pdf-frame';
 import { initPlaceholders } from './modules/placeholders';
 import { initPlayInView } from './modules/play-in-view';
@@ -93,6 +94,8 @@ function boot() {
   run('industries', initIndustries);
   run('quotes', initQuotes);
   run('feature-tabs', initFeatureTabs);
+  // Before tabs: it marks the lessons' panels, which tabs.ts opens.
+  run('onboarding', initOnboarding);
   run('tabs', initTabs);
   run('faq', initFaq);
   run('compare-table', initCompareTable);

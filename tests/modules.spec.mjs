@@ -145,3 +145,26 @@ test('quotes: a page with one customer shows that quote', async ({ page }) => {
   for (const part of ['data-quote-bg', 'data-quote-pick', 'data-quote']) await expect(page.locator(`[${part}]`)).toHaveClass(/is-active/);
   expect(errors).toEqual([]);
 });
+
+test('Academy lesson: tabs, panels, slider and video are joined as Webflow publishes them', async ({ page }) => {
+  test.skip(!on('onboarding'), 'onboarding is switched off in src/index.ts');
+  await page.route('https://www.youtube.com/**', (route) => route.fulfill({ contentType: 'text/html', body: '' }));
+  const picture = (n) => `<div class="picture-slide"><button type="button" data-zoom-open="true" aria-label="Enlarge picture"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Screen ${n}"></button></div>`;
+  const errors = await setup(page, `<div class="lesson-w"><div data-tabs="true" data-lesson-tabs="true">
+    <div role="tablist"><div><button type="button" role="tab" data-tab="true">One</button><button type="button" role="tab" data-tab="true">Two</button></div></div>
+    <div class="lesson-panels"><div>
+      <div class="lesson-panel"><iframe src="https://www.youtube.com/watch?v=ADoPR0ASoqY&amp;t=3s"></iframe></div>
+      <div class="lesson-panel"><div data-picture-slider="true"><div data-picture-track="true"><div>${picture(1)}${picture(2)}</div></div><div data-picture-dots="true"></div></div></div>
+    </div></div></div></div>`);
+  const tabs = page.locator('[data-tab]'), panels = page.locator('.lesson-panel');
+  await expect(panels.first()).toHaveClass(/is-active/);
+  await expect(tabs.first()).toHaveAttribute('aria-controls', await panels.first().getAttribute('id'));
+  await expect(page.locator('iframe')).toHaveAttribute('src', 'https://www.youtube.com/embed/ADoPR0ASoqY?rel=0&enablejsapi=1');
+  await tabs.last().click();
+  await expect(panels.last()).toHaveClass(/is-active/);
+  await expect(panels.first()).not.toHaveClass(/is-active/);
+  // The pictures sit one level deeper, in the slot's own div.
+  await expect(page.locator('.picture-slider-dot')).toHaveCount(2);
+  await expect(page.locator('[data-zoom-open]').first()).toHaveAttribute('aria-label', 'Enlarge picture: Screen 1');
+  expect(errors).toEqual([]);
+});

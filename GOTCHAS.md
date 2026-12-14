@@ -41,6 +41,23 @@ collected from client repos into those files.
 - Symptom: staging had the new blur classes but not the fourth photo copy.
 - Cause: publishing sends the whole site. Another session published between two steps of this change.
 - Fix: when sessions work in Webflow side by side, add new elements with their classes before changing a class in use, and read the published HTML for your own parts after every publish, also one you did not start.
+
+### 2026-12-14 · A whole lesson through the API: what each builder takes
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `:focus-visible` in a WHTML import's CSS was refused; an element with a class chain that didn't exist yet was refused; an element could not be inserted beside a component instance on a page; text imported into a Rich Text property lost its spaces next to bold words and inline pictures.
+- Cause: limits of the importer and the element builder. `append` into a Rich Text property fails too, and the importer takes one root element per action (five actions per call).
+- Fix: `update_style` with `pseudo: "focus-visible"`; create the chain first; append on the Body, then `move_element`. Nested `component_schema.slots[].children` places a full page of components in one call. Formatted text: set the property to "x", import each paragraph "before" that paragraph in reading order, then remove it. Put the space outside the bold tag first (`</strong> and`), use `&nbsp;` beside an inline picture, then `set_image_asset` on it.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-14 · Another session's publish sends half-built pages
+- Area: release
+- Scope: template-candidate
+- Symptom: staging showed an onboarding lesson as loose building blocks ("Lesson title", "Heading 1").
+- Cause: a publish sends the whole site, so it also sent the page another session was in the middle of building.
+- Fix: before a publish, ask the sessions in the turn list whether a page is half built. Build loose blocks and take them away in one go.
+
 - Status: open until the next publish
 - Found by: claude
 
@@ -369,7 +386,6 @@ collected from client repos into those files.
 - Status: fixed (generator options wait in Planning/wf-template-next.patch)
 - Found by: human
 
-
 ### 2026-12-03 · The style guide shows the snapshot's values, not the proposed ones
 - Area: designer
 - Scope: template-candidate
@@ -621,7 +637,6 @@ collected from client repos into those files.
 - Fix: rebuild only by restarting the "pages" server (it runs the four steps); to test the drawings, restart it rather than running pages-site alone.
 - Status: fixed (server restarted)
 - Found by: human
-
 
 ### 2026-12-04 · A gradient under a border repeats into it
 - Area: css
