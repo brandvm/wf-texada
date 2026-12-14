@@ -90,7 +90,7 @@ The content collections (Blog, News, Case Studies, Webinars, eBooks, White Paper
 | AI Card | in the AI Panel | Icon, Title, Stat (on/off: Label), Text, Button Label and Link, Photo, Drawing (on/off) | — |
 | Who We Serve | Home | Section Head props; two lists of Teams (CMS) | turns every 8 s from 992px up: `teams.ts` |
 | Damage Calculator | Home | Section Head props, Label, Button Label and Link, Note | works: `calc.ts`; the slider and fields are the site's |
-| Resources | Home | Section Head props, Button Label and Link; a list of Resources (CMS) | — |
+| Resources | Home | Section Head props, Button Label and Link; a list of Home Resource Cards (CMS; each item has its own Card Link) | — |
 | Industries | Home | Section Head props (Wide); a slot of Industry Cards | one open at a time; a click anywhere on a closed card opens it: `industries.ts` |
 | Industry Card | in Industries | Photo, Quote (on/off: Photo, Quote, Name), Title, Brands (a slot of Chips, on/off), Text, Button Label and Link | — |
 | Chip | in Industry Cards | Label | — |

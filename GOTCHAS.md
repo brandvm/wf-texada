@@ -25,6 +25,33 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-13 · "Example text" placeholders came back after a reload
+- Area: designer
+- Scope: template-candidate
+- Symptom: form fields from the importer showed "Example text". Cleared in the Designer, they looked empty, but the text was back after reopening it.
+- Cause: the field was focused by script and confirmed with Return, which the Designer did not save.
+- Fix: select the form field, triple-click the Placeholder box, check that it has focus (otherwise Backspace deletes the element), Backspace, then Tab. Reload the Designer and read it again; check the published HTML for "Example text".
+- Status: fixed, checked on staging
+- Found by: claude
+
+### 2026-12-13 · A list wrapped in an empty list loses its bullets
+- Area: css
+- Scope: template-candidate
+- Symptom: the white papers' highlights and the steps of one blog post had no bullets or numbers on staging.
+- Cause: the WordPress HTML held the list inside another list's only item. Our `.rich-text li:has(> ul:only-child) > ul` rule sets its padding to 0, so the markers fall outside the box, and Webflow's `.w-richtext ul` has `overflow: hidden`.
+- Fix: the outer list was taken out of the CMS field (4 items), wording unchanged. On an import, unwrap a list item that holds only a list. The `:has()` rules in `src/styles.css` don't show the markers: don't rely on them.
+- Status: fixed, checked on staging 2026-12-13
+- Found by: claude
+
+### 2026-12-13 · Lazy-loaded images in old content import as blank pictures
+- Area: mcp
+- Scope: template-candidate
+- Symptom: a broken image in the Trowelex case study.
+- Cause: the live WordPress page lazy-loads: `src` is an empty SVG and the real address is in `data-lazy-src`. The import took `src`.
+- Fix: read `data-lazy-src` (or the `<noscript>` copy) when importing. Here the original logo was uploaded and the embed in the CMS corrected. Search imported HTML for `data:image/svg+xml,%3Csvg`.
+- Status: fixed, checked on staging 2026-12-13
+- Found by: claude
+
 ### 2026-12-11 · Page links on nav and footer props: the API reaches menus, not footer slots
 - Area: mcp
 - Scope: template-candidate
