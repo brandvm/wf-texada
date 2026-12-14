@@ -1,5 +1,6 @@
 // Writes the Blog hub (blog/index.html) and one Blog Post page per post
-// (blog/<slug>/index.html) from the CMS import CSVs, for the prototype only.
+// (blog/<slug>/index.html) from the CMS import CSVs, for the prototype only,
+// and the three newest posts in Home's Resources section (index.html).
 //   node scripts/gen-blog.mjs [path/to/CMS Import]
 // In Webflow the hub is a static page with a Collection List of Blog Posts
 // and the post page is the Blog Posts collection template: the markup here is
@@ -199,3 +200,20 @@ for (const p of posts) {
   fs.writeFileSync(path.join(out, p.slug, 'index.html'), postPage(p));
 }
 console.log(`blog: hub + ${posts.length} posts, ${filterCats.length} topics in the filter`);
+
+// Home › Resources: the three newest of all posts, between the two comments in
+// index.html. In Webflow a Collection List of Blog Posts, Date Published
+// newest first, limit 3 (the Latest Posts component). The tag is the post's Main
+// Category, a single Reference field filled with its first category.
+const newest = [...all].sort((a, b) => b['Date Published'].localeCompare(a['Date Published'])).slice(0, 3).map((p) => {
+  const post = posts.find((x) => x.slug === p.Slug);
+  if (!post) throw new Error(`Home needs ${p.Slug}, one of the three newest posts: add it to PICK and its cover to public/images/blog/`);
+  return post;
+});
+const homeCard = (p) => `                <div class="w-dyn-item" role="listitem"><a class="resource-card" href="/blog/${p.slug}"><img class="resource-card-img is-right" src="/images/blog/${p.slug}.webp" alt="" width="1000" height="500" loading="lazy" data-field="Cover Image"><div class="resource-card-shade"></div><div class="resource-card-foot"><div class="tag is-light"><div class="label-text" data-field="Main Category › Name">${esc(cats[p.categories[0]] ?? p.categories[0])}</div></div><h3 class="d4" data-field="Name">${esc(p.name)}</h3></div></a></div>`;
+const homeFile = path.join(root, 'index.html');
+const home = fs.readFileSync(homeFile, 'utf8');
+const slot = /(<!-- newest-posts:[^>]*-->\n)[\s\S]*?( *<!-- \/newest-posts -->)/;
+if (!slot.test(home)) throw new Error('index.html: the newest-posts comments are missing');
+fs.writeFileSync(homeFile, home.replace(slot, (_, a, b) => `${a}${newest.map(homeCard).join('\n')}\n${b}`));
+console.log(`home: ${newest.map((p) => p.slug).join(', ')}`);

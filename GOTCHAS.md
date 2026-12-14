@@ -25,6 +25,44 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-14 · Publishing turns flex 1 1 0 into flex:0
+- Area: designer
+- Scope: template-candidate
+- Symptom: the style guide's table cells stayed at their minimum width on staging (84px), though the class reads grow 1, shrink 1, basis 0.
+- Cause: Webflow's published CSS shortens `flex: 1 1 0` with a unitless basis to `flex:0`, which means grow 0. A grow other than 1 (1.4 1 0) is kept.
+- Fix: set the basis to `0%`. Check the published stylesheet for `flex:0;`. Sg Content and Sg Row Demo have it too, but sit in a grid, where it does nothing.
+- Status: fixed in Webflow (Sg Table Cell)
+- Found by: claude
+
+### 2026-12-14 · A card that picks its CMS item: "Select items" as a component property
+- Area: designer
+- Scope: template-candidate
+- Symptom: an editor should pick what a card shows (one case study, one webinar) without opening the component. A new picker property connected to an existing list answered "[Conflict] The operation could not be applied to the component map".
+- Cause: the list's source had been changed through the API first; the Designer then refuses the connection. The same happens with a Sort property.
+- Fix: one component per collection, with a Collection List of one item. Set Items to Selected and make the property from the dot beside Select items. If it conflicts, duplicate the component: in the copy, creating and connecting work in one step. The API can't make or edit the property (not even its tooltip), but it sets an instance's pick (`selected_item_ids`) and a list's `queryMode` and `limit`. A list that shows the newest items is the same card, duplicated, with `queryMode` "dynamic", limit 3 and a Sort property.
+- Also: a photo that falls back to another field needs one image only: on its binding, "If Card Photo is set → Card Photo, Else → Cover Image". Changing a duplicated list's collection works only with an emptied item. The component's canvas can stay blank although the card renders: read the canvas iframe's DOM.
+- Status: done 2026-12-14 (group Resource Cards, in the Resources section's Cards slot)
+- Found by: claude
+
+### 2026-12-14 · Separators and order in the CMS panel
+- Area: designer
+- Scope: template-candidate
+- Symptom: the owner wanted content collections and collections that only feed sections apart in the CMS panel; Webflow has no folders there and the API has no order.
+- Cause: a Webflow limit.
+- Fix: empty collections named "—— Primary CMS ——" and "—— Section Content ——" as dividers. Order by keyboard: focus a row's handle, Space, ArrowUp or ArrowDown once per row (about 250 ms apart), Space. A divider has a template page of its own: leave it empty and without items, and check that it isn't in sitemap.xml. This replaces the "Section Content:" prefix of the 2026-12-07 entry.
+- Status: done 2026-12-14
+- Found by: human
+
+### 2026-12-13 · No list inside a list within a component
+- Area: mcp
+- Scope: template-candidate
+- Symptom: a blog card with its category tag could not be built in a section component: "Nested Collection Lists can't be inside Components".
+- Cause: a Webflow limit. A multi-reference field (Categories) can only be shown by a nested Collection List, and a component definition can't hold one.
+- Fix: either a single Reference field on the collection (it binds without a nested list), or a slot in the component with the Collection List built on the page, as on /blog (then the list does not come along when the component is dropped on a new page).
+- Update 2026-12-14: Blog Posts has a single Reference, Main Category, for the card's tag; the cards live in components and bind it.
+- Status: worked around
+- Found by: claude
+
 ### 2026-12-13 · "Example text" placeholders came back after a reload
 - Area: designer
 - Scope: template-candidate
@@ -677,7 +715,7 @@ collected from client repos into those files.
 - Symptom: "Testimonials (Section Content)" gave the plural "Testimonials (Section Content)s" and the singular the whole name ("New Testimonials (Section Content)"); the chips can't be edited.
 - Cause: Webflow derives plural and singular from the name's last word.
 - Fix: a prefix, "Section Content: Testimonials" (plural "…Testimonials", singular "…Testimonial"); it also groups them in the CMS list. The collection URL does not change with the name.
-- Status: done for Testimonials, Challenges, Teams, Customer Logos
+- Status: done for Testimonials, Challenges, Teams, Customer Logos; the prefix was dropped on 2026-12-14 for divider collections
 - Found by: human
 
 ### 2026-12-07 · Form fields through the importer and the API

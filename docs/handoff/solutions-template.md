@@ -61,7 +61,7 @@ F Financial, M Sales, E eCommerce, I Integrations & APIs).
 | 9 | Feature List, Media Left | `2106:1231` | yes, `Feature List` with `is-reverse` | see build status below | R, M | A variant of 8, not its own component. |
 | 10 | Testimonials (Proof) | `2106:1277` | yes, `Testimonials` | component (Home) | R S F M E | Reused. Its lists are MANUAL-TODO H/W. |
 | 11 | FAQ (Section Head + FAQ Item ×9) | `2106:1369` | yes, `FAQ`, `FAQ Item` | see build status below | R M, I ("Technical FAQ") | FAQPage schema goes in the page's head code (MANUAL-TODO M). |
-| 12 | Resources | `2106:1420` | yes, `Resources` | component (Home) | R M | Reused. Its list is MANUAL-TODO G/W. |
+| 12 | Resources | `2106:1420` | yes, `Resources` | component (Home) | R M | Reused. Its Cards slot holds three Resource Cards, picked by hand. |
 | 13 | CTA (Demo prompt) | `2106:1460` | yes, `CTA` | component (Home) | R S F M E I | Reused. |
 | 14 | Footer | `2106:1494` | yes (G \| Page W) | component | all | Top Space variant: G \| Page W › Footer Top Space. |
 | — | Tour Popup | Figma `2026:21168` ("POPUP", on "New pages") | yes, `partials/tour.html` | see build status below | R (pages with tours) | One frame per tour; the tours are still to come (HANDOFF). |

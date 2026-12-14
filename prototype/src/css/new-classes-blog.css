@@ -33,7 +33,6 @@
 /* repo-css: designer-cant — the words underline when the link (icon included) is hovered. */
 .blog-reset:hover .blog-reset-text { text-decoration: underline; text-underline-offset: 0.15em; }
 .blog-reset:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
-.blog-count { color: var(--_colors-semantic---text--secondary); }
 .blog-list-wrap { display: flex; flex-direction: column; grid-row-gap: 2.5em; width: 100%; }
 .blog-list { grid-template-rows: auto; }
 
