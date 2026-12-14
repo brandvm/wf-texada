@@ -25,6 +25,25 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-14 · A progressive blur was sharp along the card's edges
+- Area: css
+- Scope: template-candidate
+- Symptom: the quote photos stayed sharp along the left and bottom edge, though the middle was blurred. It hardly showed on the truck photo, clearly on the digger and the crane.
+- Cause: `filter: blur()` makes a copy see-through at its own edge, and each copy ended at the card's edge, so the sharp photo under it showed there.
+- Fix: the photo and its copies run past the card (larger than the widest blur spreads) and the card cuts them off. Three or four copies, each softer, each with a mask that starts where the one before ends. On a card that opens, the copies sit in one wrapper that fades in. Check every photo and its edges, not one card.
+- Also: a CMS image inside a component is copied in the Designer (copy and paste keeps its binding); one bound to a component property can be added through the API (`assetId` bound to the property).
+- Status: fixed in Webflow (Testimonials, Industry Card) and the prototype (About's leader card too)
+- Found by: human
+
+### 2026-12-14 · Another session's publish took half a change live
+- Area: release
+- Scope: template-candidate
+- Symptom: staging had the new blur classes but not the fourth photo copy.
+- Cause: publishing sends the whole site. Another session published between two steps of this change.
+- Fix: when sessions work in Webflow side by side, add new elements with their classes before changing a class in use, and read the published HTML for your own parts after every publish, also one you did not start.
+- Status: open until the next publish
+- Found by: claude
+
 ### 2026-12-14 · One item in a turning list left the section empty
 - Area: js
 - Scope: template-candidate

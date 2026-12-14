@@ -470,7 +470,14 @@ body { text-decoration-skip-ink: none; }
 .industries { display: flex; grid-column-gap: 0.75em; width: 72.5em; max-width: 100%; height: 36.75em; }
 .industry-card { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 0.75em; background-color: var(--_colors---brand--ink); color: var(--_colors---brand--white); transition: flex-basis 650ms cubic-bezier(0.65, 0, 0.35, 1), flex-grow 650ms cubic-bezier(0.65, 0, 0.35, 1); }
 .industry-card.is-open { flex: 0 1 42.9375em; }
-.industry-card-img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Progressive blur (Figma 867:4443), built as on Testimonials (.quotes-bg):
+   the photo runs past the card, and three softer copies of it lie on top. Only
+   the open card has them: Industry Card Blur fades in with the card's words. */
+.industry-card-img { position: absolute; top: -0.25em; left: -0.625em; display: block; width: calc(100% + 0.875em); max-width: none; height: calc(100% + 0.875em); object-fit: cover; }
+.industry-card-blur { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+.industry-card-img.is-blur-1 { filter: blur(0.075em); -webkit-mask-image: linear-gradient(219deg, #0000 36.3%, #000 50.3%); mask-image: linear-gradient(219deg, #0000 36.3%, #000 50.3%); }
+.industry-card-img.is-blur-2 { filter: blur(0.1625em); -webkit-mask-image: linear-gradient(219deg, #0000 50.3%, #000 66.6%); mask-image: linear-gradient(219deg, #0000 50.3%, #000 66.6%); }
+.industry-card-img.is-blur-3 { filter: blur(0.296875em); -webkit-mask-image: linear-gradient(219deg, #0000 66.6%, #000 91.7%); mask-image: linear-gradient(219deg, #0000 66.6%, #000 91.7%); }
 .industry-card-shade { position: absolute; inset: 0; background-image: linear-gradient(180deg, #12171c33, #12171c00 30%, #12171c26 55%, #12171cd9); }
 .industry-card-body { position: absolute; left: 1.5em; right: 1.5em; bottom: 1.5em; display: flex; justify-content: space-between; align-items: flex-end; grid-column-gap: 1.5em; grid-row-gap: 1.5em; }
 .industry-card-text { display: flex; flex: none; flex-direction: column; grid-row-gap: 1em; width: 22.625em; }
@@ -561,18 +568,20 @@ body { text-decoration-skip-ink: none; }
 .quotes-bgs-list { position: relative; width: 100%; height: 100%; }
 .quotes-bg-item { position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity 600ms ease, visibility 0s linear 600ms; }
 .quotes-bg-item.is-active { visibility: visible; opacity: 1; transition: opacity 600ms ease, visibility 0s; }
-.quotes-bg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Progressive blur (Figma's "2nd" slides): the same photo three more times,
-   each softer and ending further to the left, so the focus goes step by step.
-   One blurred copy faded over the sharp photo showed both at once, as a haze.
-   Same file, so no more downloads; still layers, painted once, not a
-   backdrop-filter that is worked out again on every frame. Hidden slides are
-   visibility: hidden. In Webflow: three more images bound to the same
-   Background field; mask-image is a custom property. */
-.quotes-bg.is-blur-1 { filter: blur(0.25em); -webkit-mask-image: linear-gradient(90deg, #000 54%, #0000 70%); mask-image: linear-gradient(90deg, #000 54%, #0000 70%); }
-.quotes-bg.is-blur-2 { filter: blur(0.625em); -webkit-mask-image: linear-gradient(90deg, #000 38%, #0000 56%); mask-image: linear-gradient(90deg, #000 38%, #0000 56%); }
-.quotes-bg.is-blur-3 { filter: blur(1.5em); -webkit-mask-image: linear-gradient(90deg, #000 18%, #0000 42%); mask-image: linear-gradient(90deg, #000 18%, #0000 42%); }
-.quotes-shade { position: absolute; inset: 0; border-radius: inherit; background-image: radial-gradient(ellipse 75% 125% at 23% 81%, #272f36e6, #272f3600); pointer-events: none; }
+/* The photo runs past the card on every side and the card clips it: a blurred
+   copy turns see-through at its own edge, which would show the sharp photo
+   along the card's edge. The sharp photo has the same box, so all line up. */
+.quotes-bg { position: absolute; top: -0.875em; left: -1.125em; display: block; width: calc(100% + 1.5em); max-width: none; height: calc(100% + 1.75em); object-fit: cover; }
+/* Progressive blur (Figma 867:2682): the same photo four more times, each a
+   little softer. Each mask starts where the one below has finished, so only
+   two neighbours ever mix; a strong blur faded over the sharp photo showed
+   both. Same file, so no more downloads; painted once, not a backdrop-filter.
+   In Webflow: four more images bound to the same Background field. */
+.quotes-bg.is-blur-1 { filter: blur(0.09375em); -webkit-mask-image: linear-gradient(229.4deg, #0000 20.8%, #000 27.8%); mask-image: linear-gradient(229.4deg, #0000 20.8%, #000 27.8%); }
+.quotes-bg.is-blur-2 { filter: blur(0.1875em); -webkit-mask-image: linear-gradient(229.4deg, #0000 27.8%, #000 34.8%); mask-image: linear-gradient(229.4deg, #0000 27.8%, #000 34.8%); }
+.quotes-bg.is-blur-3 { filter: blur(0.34375em); -webkit-mask-image: linear-gradient(229.4deg, #0000 34.8%, #000 46.5%); mask-image: linear-gradient(229.4deg, #0000 34.8%, #000 46.5%); }
+.quotes-bg.is-blur-4 { filter: blur(0.5625em); -webkit-mask-image: linear-gradient(229.4deg, #0000 46.5%, #000 62.9%); mask-image: linear-gradient(229.4deg, #0000 46.5%, #000 62.9%); }
+.quotes-shade { position: absolute; inset: 0; border-radius: inherit; background-image: radial-gradient(ellipse 75% 125% at 23% 81%, #272f36bf, #272f3600); pointer-events: none; }
 .quotes-picks { position: relative; display: inline-flex; vertical-align: top; grid-column-gap: 0.25em; padding: 0.4375em; border: 1px solid var(--_colors---alpha--white-20); border-radius: var(--_radius---pill); background-color: var(--_colors---alpha--white-10); -webkit-backdrop-filter: blur(27px); backdrop-filter: blur(27px); }
 .quote-pick { position: relative; display: flex; justify-content: center; align-items: center; width: 3em; height: 3em; padding: 0; border-style: none; border-radius: var(--_radius---pill); background-color: transparent; cursor: pointer; }
 .quote-pick-photo { display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; overflow: hidden; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--blue); color: var(--_colors---brand--white); transition: transform 200ms ease; }
@@ -592,9 +601,10 @@ body { text-decoration-skip-ink: none; }
 @media screen and (max-width: 767px) {
   .section.quotes { min-height: 40em; padding: 1.25em; }
   .quotes-shade { background-image: linear-gradient(180deg, #272f3626 20%, #272f36d9 75%); }
-  .quotes-bg.is-blur-1 { -webkit-mask-image: linear-gradient(0deg, #000 54%, #0000 68%); mask-image: linear-gradient(0deg, #000 54%, #0000 68%); }
-  .quotes-bg.is-blur-2 { -webkit-mask-image: linear-gradient(0deg, #000 40%, #0000 56%); mask-image: linear-gradient(0deg, #000 40%, #0000 56%); }
-  .quotes-bg.is-blur-3 { -webkit-mask-image: linear-gradient(0deg, #000 22%, #0000 44%); mask-image: linear-gradient(0deg, #000 22%, #0000 44%); }
+  .quotes-bg.is-blur-1 { -webkit-mask-image: linear-gradient(180deg, #0000 25%, #000 32.5%); mask-image: linear-gradient(180deg, #0000 25%, #000 32.5%); }
+  .quotes-bg.is-blur-2 { -webkit-mask-image: linear-gradient(180deg, #0000 32.5%, #000 40%); mask-image: linear-gradient(180deg, #0000 32.5%, #000 40%); }
+  .quotes-bg.is-blur-3 { -webkit-mask-image: linear-gradient(180deg, #0000 40%, #000 52.5%); mask-image: linear-gradient(180deg, #0000 40%, #000 52.5%); }
+  .quotes-bg.is-blur-4 { -webkit-mask-image: linear-gradient(180deg, #0000 52.5%, #000 70%); mask-image: linear-gradient(180deg, #0000 52.5%, #000 70%); }
   .quote { flex-direction: column; align-items: flex-start; }
   .quote-mark { width: 4em; }
 }
@@ -694,12 +704,12 @@ body { text-decoration-skip-ink: none; }
 [data-team-panel] { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 450ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 450ms; }
 .is-active > [data-team-panel] { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
 
-/* repo-css: js-state — industries.ts opens an Industry Card: its words show
-   once it has opened, the + of the open card goes; below 768px every card
+/* repo-css: js-state — industries.ts opens an Industry Card: its blur and
+   words show once it has opened, the + of the open card goes; below 768px every card
    shows its words */
 @media screen and (min-width: 768px) {
-  [data-industry] .industry-card-body, [data-industry] .industry-quote { opacity: 0; visibility: hidden; transition: opacity 200ms ease, visibility 0s 200ms; }
-  [data-industry].is-open .industry-card-body, [data-industry].is-open .industry-quote { opacity: 1; visibility: visible; transition: opacity 400ms ease 400ms, visibility 0s 0s; }
+  [data-industry] .industry-card-blur, [data-industry] .industry-card-body, [data-industry] .industry-quote { opacity: 0; visibility: hidden; transition: opacity 200ms ease, visibility 0s 200ms; }
+  [data-industry].is-open .industry-card-blur, [data-industry].is-open .industry-card-body, [data-industry].is-open .industry-quote { opacity: 1; visibility: visible; transition: opacity 400ms ease 400ms, visibility 0s 0s; }
   [data-industry].is-open [data-industry-open] { opacity: 0; visibility: hidden; }
 }
 

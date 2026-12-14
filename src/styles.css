@@ -619,15 +619,17 @@ html.is-pointer :focus-within {
    (with feature-tabs, faq and tour). */
 
 /* repo-css: js-state — industries.ts opens an Industry Card (Is Open): its
-   words show once it has opened, the + of the open card goes; below 768px
+   blur and words show once it has opened, the + of the open card goes; below 768px
    every card shows its words. */
 @media screen and (min-width: 768px) {
+  [data-industry] .industry-card-blur,
   [data-industry] .industry-card-body,
   [data-industry] .industry-quote {
     opacity: 0;
     visibility: hidden;
     transition: opacity 200ms ease, visibility 0s 200ms;
   }
+  [data-industry].is-open .industry-card-blur,
   [data-industry].is-open .industry-card-body,
   [data-industry].is-open .industry-quote {
     opacity: 1;

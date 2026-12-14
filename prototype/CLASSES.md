@@ -55,6 +55,9 @@ Designer styles it (otherwise it lives in repo CSS).
 - **Leader Linkedin** (`.leader-linkedin`)
 - **Leader Panel** (`.leader-panel`)
 - **Leader Photo** (`.leader-photo`)
+- **Leader Photo Is Blur 1** (`.leader-photo.is-blur-1`) · combo
+- **Leader Photo Is Blur 2** (`.leader-photo.is-blur-2`) · combo
+- **Leader Photo Is Blur 3** (`.leader-photo.is-blur-3`) · combo
 - **Leader Shade** (`.leader-shade`)
 - **Leader Bio** (`.leader-bio`)
 - **Leader Bio Name** (`.leader-bio-name`)
@@ -628,6 +631,10 @@ Software for equipment rental companies and dealers (Figma 726:14957, copy 867:4
 - **Industry Card** (`.industry-card`)
 - **Industry Card Is Open** (`.industry-card.is-open`) · combo
 - **Industry Card Img** (`.industry-card-img`)
+- **Industry Card Blur** (`.industry-card-blur`)
+- **Industry Card Img Is Blur 1** (`.industry-card-img.is-blur-1`) · combo
+- **Industry Card Img Is Blur 2** (`.industry-card-img.is-blur-2`) · combo
+- **Industry Card Img Is Blur 3** (`.industry-card-img.is-blur-3`) · combo
 - **Industry Card Shade** (`.industry-card-shade`)
 - **Industry Card Body** (`.industry-card-body`)
 - **Industry Card Text** (`.industry-card-text`)
@@ -674,6 +681,7 @@ Connect Texada to the tools you already use (Figma
 - **Quotes Bg Is Blur 1** (`.quotes-bg.is-blur-1`) · combo
 - **Quotes Bg Is Blur 2** (`.quotes-bg.is-blur-2`) · combo
 - **Quotes Bg Is Blur 3** (`.quotes-bg.is-blur-3`) · combo
+- **Quotes Bg Is Blur 4** (`.quotes-bg.is-blur-4`) · combo
 - **Quotes Shade** (`.quotes-shade`)
 - **Quotes Picks** (`.quotes-picks`)
 - **Quote Pick** (`.quote-pick`)
