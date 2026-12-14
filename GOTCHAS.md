@@ -969,3 +969,12 @@ collected from client repos into those files.
 - Fix: walk up past `display: contents` ancestors to the list's own box, and measure again on the open panel's `transitionend`. Any module that reads or sizes an item's parent needs the same walk.
 - Status: fixed
 - Found by: claude
+
+### 2026-12-14 · Lenis stops short: it can't see a Webflow page grow
+- Area: js
+- Scope: template-candidate
+- Symptom: on staging, 12 of 200 pages (Home, Rental, 10 blog posts) stopped 113 to 6469px above the end with a mouse or trackpad. Resizing the window freed them. The prototype was fine.
+- Cause: Lenis re-measures when its content, `<html>`, changes size. webflow.css sets `html { height: 100% }`, so `<html>` stays as tall as the window while lazy images without a set height make the page longer. The prototype has no such rule.
+- Fix: `smooth-scroll.ts` also watches `body` and calls `lenis.dimensions.resize()`. Not `lenis.resize()`: that sets the target to where the page is now and ends a scroll under way. Test in `tests/modules.spec.mjs`. To check a site, scroll each page with real wheel events and compare `scrollY` with the end: `scrollTo` goes around Lenis and passes.
+- Status: fixed
+- Found by: human

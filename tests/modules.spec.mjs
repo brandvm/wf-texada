@@ -47,6 +47,23 @@ test('data-aria-role replaces the role Webflow publishes', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('smooth scroll reaches the end of a page that grew after load', async ({ page }) => {
+  test.skip(!on('smooth-scroll'), 'smooth-scroll is switched off in src/index.ts');
+  // webflow.css: html keeps the window's height, so only body shows the growth.
+  const errors = await setup(page, `<style>html { height: 100%; } body { min-height: 100%; margin: 0; }</style>
+    <div style="height: 2000px"></div><div id="late"></div>`);
+  const gap = () => page.evaluate(() => Math.round(document.documentElement.scrollHeight - innerHeight - scrollY));
+  // Lenis measures once more 250ms after it starts: grow the page after that.
+  await page.waitForTimeout(600);
+  await page.evaluate(() => { document.querySelector('#late').style.height = '3000px'; });
+  await page.mouse.move(200, 200);
+  await expect(async () => {
+    await page.mouse.wheel(0, 1000);
+    expect(await gap()).toBeLessThanOrEqual(1);
+  }).toPass({ intervals: [100], timeout: 10000 });
+  expect(errors).toEqual([]);
+});
+
 test('data-placeholder becomes the field placeholder', async ({ page }) => {
   test.skip(!on('placeholders'), 'placeholders is switched off in src/index.ts');
   const errors = await setup(page, `<input id="name" placeholder="Designer" data-placeholder="Your name">
