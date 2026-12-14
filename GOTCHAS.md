@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-14 · The style guide generator repeats a section once per page
+- Area: ci
+- Scope: template-candidate
+- Symptom: `node scripts/proposed.mjs guide` grew `design/sections` from 25 rows to about 200: Post Head, Related Posts and Webinar Head once for every blog post, news item and webinar.
+- Cause: every generated page carries the same `sg:start` markers, and the generator takes each one it finds. `pnpm check:style-guide` fails on this repo too, because the Webflow-bound pages are not on the style guide yet.
+- Fix: none yet. The two legal rows were put in `prototype/design/sections/index.html` by hand and the other generated pages were left as they were: don't run the generator over them until it takes each specimen name once, from one page.
+- Status: open
+- Found by: claude
+
 ### 2026-12-14 · A progressive blur was sharp along the card's edges
 - Area: css
 - Scope: template-candidate
