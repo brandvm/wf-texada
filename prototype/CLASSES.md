@@ -776,6 +776,25 @@ the dark card at the end of every page (Figma: 24px from the
 - **Badge Card** (`.badge-card`)
 - **Badge Icon** (`.badge-icon`)
 
+## new-classes-legal.css
+
+### Legal Title
+Post Head without its back link, so the title gets more room
+
+- **Section Post Head Is Legal** (`.section.post-head.is-legal`) · combo
+### Legal Title Center
+the look for a page that is only a choice of buttons
+
+- **Section Post Head Is Center** (`.section.post-head.is-center`) · combo
+- **Post Head W Is Center** (`.post-head-w.is-center`) · combo
+- **Hero Actions Is Center** (`.hero-actions.is-center`) · combo
+### Legal Text
+the contents list stays on tablets and phones, above the text
+
+- **Post Aside Is Legal** (`.post-aside.is-legal`) · combo
+- **Post Toc Is Legal** (`.post-toc.is-legal`) · combo
+- **Rich Text Is No Contents** (`.rich-text.is-no-contents`) · combo
+
 ## new-classes-nav.css
 
 ### Nav Overlay
@@ -895,6 +914,120 @@ the frame around a menu on the design system's Menus page
 
 - **Menu Preview** (`.menu-preview`)
 - **Menu Preview Screen** (`.menu-preview-screen`)
+
+## new-classes-onboarding.css
+
+### Academy Nav
+the site's navbar (new-classes-nav.css) with the Academy logo,
+
+- **Section Nav Head Is Academy** (`.section.nav-head.is-academy`) · combo
+- **Nav Logo Is Academy** (`.nav-logo.is-academy`) · combo
+- **Academy Menu Name** (`.academy-menu-name`)
+- **Academy Menu Columns** (`.academy-menu-columns`)
+- **Academy Menu List** (`.academy-menu-list`)
+- **Academy Menu List Is Split** (`.academy-menu-list.is-split`) · combo
+- **Academy Menu Group** (`.academy-menu-group`)
+- **Academy Menu Link** (`.academy-menu-link`)
+- **Academy Menu Link Is Sub** (`.academy-menu-link.is-sub`) · combo
+- **Academy Logo** (`.academy-logo`)
+- **Academy Logo Is Large** (`.academy-logo.is-large`) · combo
+### Lesson
+the frame of every lesson page: title, tabs, panel, Back and Next.
+
+- **Section Lesson** (`.section.lesson`) · combo
+- **Lesson W** (`.lesson-w`)
+- **Lesson Intro** (`.lesson-intro`)
+- **Lesson Tabs** (`.lesson-tabs`)
+- **Pill Tabs Is Lesson** (`.pill-tabs.is-lesson`) · combo
+- **Pill Tab Is Lesson** (`.pill-tab.is-lesson`) · combo
+- **Lesson Panels** (`.lesson-panels`)
+### Lesson Panel
+two columns: text, and its video, pictures or list.
+
+- **Lesson Panel** (`.lesson-panel`)
+- **Lesson Panel Is One** (`.lesson-panel.is-one`) · combo
+- **Lesson Column** (`.lesson-column`)
+- **Rich Text Is Lesson** (`.rich-text.is-lesson`) · combo
+- **Lesson Links** (`.lesson-links`)
+- **Lesson Icon List** (`.lesson-icon-list`)
+- **Lesson Icon Item** (`.lesson-icon-item`)
+- **Lesson Icon** (`.lesson-icon`)
+- **Lesson Picture** (`.lesson-picture`)
+- **Lesson Picture Is Zoom** (`.lesson-picture.is-zoom`) · combo
+- **Lesson Picture Image** (`.lesson-picture-image`)
+- **Lesson Picture Icon** (`.lesson-picture-icon`)
+### Picture Slider
+pictures side by side; arrows, dots or a swipe.
+
+- **Picture Slider** (`.picture-slider`)
+- **Picture Slider Track** (`.picture-slider-track`)
+- **Picture Slide** (`.picture-slide`)
+- **Picture Slider Controls** (`.picture-slider-controls`)
+- **Picture Slider Arrow** (`.picture-slider-arrow`)
+- **Picture Slider Arrow Is Video Toggle** (`.picture-slider-arrow.is-video-toggle`) · combo
+- **Picture Slider Dots** (`.picture-slider-dots`)
+- **Picture Slider Dot** (`.picture-slider-dot`)
+- **Picture Slider Dot Is Active** (`.picture-slider-dot.is-active`) · combo
+### Picture Popup
+the Tour Popup without its box: the picture has the whole
+
+- **Tour Popup Is Picture** (`.tour-popup.is-picture`) · combo
+- **Tour Popup Backdrop Is Picture** (`.tour-popup-backdrop.is-picture`) · combo
+- **Tour Popup Card Is Picture** (`.tour-popup-card.is-picture`) · combo
+- **Picture Popup Stage** (`.picture-popup-stage`)
+- **Picture Popup Image** (`.picture-popup-image`)
+- **Picture Popup Image Is Active** (`.picture-popup-image.is-active`) · combo
+- **Picture Popup Controls** (`.picture-popup-controls`)
+- **Picture Popup Thumbs** (`.picture-popup-thumbs`)
+- **Picture Popup Thumb** (`.picture-popup-thumb`)
+- **Picture Popup Thumb Is Active** (`.picture-popup-thumb.is-active`) · combo
+- **Picture Popup Thumb Image** (`.picture-popup-thumb-image`)
+### Back and Next
+under the panel. Alone, Next stays on the right.
+
+- **Lesson Nav** (`.lesson-nav`)
+- **Lesson Nav Next** (`.lesson-nav-next`)
+### Team Card
+photo, name, role.
+
+- **Team Groups** (`.team-groups`)
+- **Team Group** (`.team-group`)
+- **Team Grid** (`.team-grid`)
+- **Team Card** (`.team-card`)
+- **Team Card Photo** (`.team-card-photo`)
+- **Team Card Text** (`.team-card-text`)
+- **FAQ Item Is Small Is Dark** (`.faq-item.is-small.is-dark`) · combo
+- **FAQ Toggle Is Small Is Dark** (`.faq-toggle.is-small.is-dark`) · combo
+- **FAQ Icon Is Dark** (`.faq-icon.is-dark`) · combo
+- **FAQ Panel Inner Is Small Is Dark** (`.faq-panel-inner.is-small.is-dark`) · combo
+### Academy Footer
+the footer card with the course's lesson list.
+
+- **Lesson Directory** (`.lesson-directory`)
+- **Footer Columns Is Lessons** (`.footer-columns.is-lessons`) · combo
+- **Footer Column Is Split** (`.footer-column.is-split`) · combo
+- **Lesson Group** (`.lesson-group`)
+- **Footer Link Is Sub** (`.footer-link.is-sub`) · combo
+- **Footer Credit** (`.footer-credit`)
+- **Footer Badges** (`.footer-badges`)
+- **Footer Badge** (`.footer-badge`)
+### Start page
+the hero's copy and the welcome.
+
+- **Hero Photo Is Video** (`.hero-photo.is-video`) · combo
+- **Section Hero Thank Hero Academy Hero** (`.section.hero.thank-hero.academy-hero`) · combo
+- **Start Ready** (`.start-ready`)
+- **Start Ready Mark** (`.start-ready-mark`)
+- **Start Welcome** (`.start-welcome`)
+- **Start Copy** (`.start-copy`)
+- **Start Title** (`.start-title`)
+- **Start Title Name** (`.start-title-name`)
+- **Start Title Accent** (`.start-title-accent`)
+- **Start Card** (`.start-card`)
+- **Academy Menu Label** (`.academy-menu-label`)
+- **Academy Menu Column** (`.academy-menu-column`)
+- **Footer Column Is Middle** (`.footer-column.is-middle`) · combo
+- **Picture Popup Controls Is Single** (`.picture-popup-controls.is-single`) · combo
 
 ## new-classes-resources.css
 

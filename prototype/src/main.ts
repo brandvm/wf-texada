@@ -30,6 +30,7 @@ import { initLogoFit } from './modules/logo-fit';
 import { initLogoStrip } from './modules/logo-strip';
 import { initNav } from './modules/nav';
 import { initNavVariant } from './modules/nav-variant';
+import { initOnboarding } from './modules/onboarding';
 import { initParallax } from './modules/parallax';
 import { initPlayInView } from './modules/play-in-view';
 import { initPostToc } from './modules/post-toc';
@@ -89,6 +90,7 @@ function boot() {
   run('steps', initSteps);
   run('leaders', initLeaders);
   run('tour', initTour);
+  run('onboarding', initOnboarding);
   run('play-in-view', initPlayInView);
   run('parallax', initParallax);
   run('nav', initNav);

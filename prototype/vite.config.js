@@ -32,6 +32,14 @@ for (const hub of ['blog', 'news', 'case-studies', 'webinars', 'webinar', 'resou
   }
 }
 
+// Customer onboarding, Texada Academy (scripts/gen-onboarding.mjs): every
+// index.html under the three programs.
+for (const program of ['equipment-crm-onboarding', 'service-management-onboarding', 'service-rental-financials-onboarding']) {
+  for (const f of existsSync(resolve(root, program)) ? readdirSync(resolve(root, program), { recursive: true }) : []) {
+    if (/(^|\/)index\.html$/.test(f)) pages[`${program}_${f}`.replace(/\W/g, '_')] = `${program}/${f}`;
+  }
+}
+
 // The design system's pages (pnpm style-guide writes one per group:
 // design/overview, design/foundations …), and any other design/ page.
 for (const d of existsSync(resolve(root, 'design')) ? readdirSync(resolve(root, 'design')) : []) {
