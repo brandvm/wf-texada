@@ -114,6 +114,14 @@ Set by the project owner on 2026-12-03.
 - **Focus rings and outlines show for the keyboard only**, never after a
   mouse, trackpad or touch. This includes text fields. A ring is never cut
   off (`pnpm check:rings` in `prototype/`).
+- **A hero is always tall enough for the navbar to change over it.** The
+  navbar turns from its pill into the white bar after half a screen, so no
+  hero is lower than `calc(50svh + 4.875em)`, at every width (asked for on
+  2026-12-14).
+- **The heading of an FAQ section is sticky** beside its questions:
+  `position: sticky`, `top` from `--nav-bottom` plus 2.5em, on desktop. Where
+  the columns stack, it is not. FAQ sections only, no other left and right
+  section (asked for on 2026-12-14).
 
 ## 8. Always
 

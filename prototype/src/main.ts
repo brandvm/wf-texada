@@ -15,6 +15,7 @@ import { initFocusMode } from './modules/focus-mode';
 import { initFooterVariant } from './modules/footer-variant';
 import { initFormControls } from './modules/form-controls';
 import { initFormDate } from './modules/form-date';
+import { initFormPhone } from './modules/form-phone';
 import { initFormSelect } from './modules/form-select';
 import { initFormSend } from './modules/form-send';
 import { initHubspotForm } from './modules/hubspot-form';
@@ -59,6 +60,7 @@ function boot() {
   run('smooth-scroll', () => { initSmoothScroll(); });
   run('focus-mode', initFocusMode);
   run('empty-links', initEmptyLinks);
+  run('form-phone', initFormPhone); // before form-select, which draws its list
   run('form-select', initFormSelect);
   run('form-date', initFormDate);
   run('form-controls', initFormControls);

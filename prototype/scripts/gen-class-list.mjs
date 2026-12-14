@@ -49,6 +49,7 @@ for (const file of FILES) {
       if (!/^(?:[a-z]+)?(\.[a-z][\w-]*)+$/.test(sel)) continue; // plain class chains only
       const full = '.' + sel.replace(/^[a-z]+(?=\.)/, '').replace(/^\./, '');
       if (existing.has(full) || seen.has(full)) continue;
+      if (/\.w--/.test(full)) continue; // Webflow's own states (w--current)
       seen.add(full);
       const parts = full.slice(1).split('.');
       const label = parts.map(webflowName).join(' ');

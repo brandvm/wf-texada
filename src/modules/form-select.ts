@@ -1,5 +1,9 @@
 // A custom dropdown over a normal select: [data-select] around the select.
 //   data-select="search"  a search box on top, for long lists
+//   data-select-label="…"  its own name, when it shares a label with another
+//     field (the country code of a phone field); its list is then as wide as
+//     both. data-short on an option is what the closed field shows, data-image
+//     a small picture in front of it.
 // The options are the select's own (in Webflow: the field's settings), so an
 // editor never touches this. The select keeps the value and sends it. On
 // phones and tablets the phone's own picker opens: it is easier to use there.
@@ -8,7 +12,7 @@
 //   open, and the first, empty option clears them all. It keeps this
 //   dropdown on touch screens too: a phone's own multiple picker shows a
 //   count, not the field's look.
-import { icon, id, make, panel } from './form-panel';
+import { icon, id, make, optionImage, panel } from './form-panel';
 
 // What the closed field says when several options are ticked.
 const several = (picked: HTMLOptionElement[]) => `${picked[0].textContent?.trim()} +${picked.length - 1}`;
@@ -28,7 +32,8 @@ export function initFormSelect() {
     if (touch && !multi) return;
     box.dataset.ready = 'true';
     const search = box.dataset.select === 'search';
-    const label = box.closest('label');
+    const own = box.dataset.selectLabel;
+    const label = own ? null : box.closest('label');
     const caption = label?.querySelector<HTMLElement>('[data-label]') ?? label?.firstElementChild as HTMLElement | null;
     const key = id('select');
     if (caption && caption !== box) caption.id ||= `${key}-label`;
@@ -42,17 +47,18 @@ export function initFormSelect() {
     button.setAttribute('aria-haspopup', 'listbox');
     button.setAttribute('aria-expanded', 'false');
     button.setAttribute('aria-controls', `${key}-list`);
-    button.setAttribute('aria-labelledby', `${caption && caption !== box ? `${caption.id} ` : ''}${value.id}`);
+    if (!own) button.setAttribute('aria-labelledby', `${caption && caption !== box ? `${caption.id} ` : ''}${value.id}`);
     select.before(button);
     select.className = 'form-native is-behind';
     select.tabIndex = -1;
     select.setAttribute('aria-hidden', 'true');
     const caret = box.querySelector('.form-icon.is-end');
 
-    const p = panel(box, button, '', {
+    const p = panel(box, (own && box.parentElement) || button, '', {
       match: true,
       onClose: () => { button.setAttribute('aria-expanded', 'false'); button.removeAttribute('aria-activedescendant'); button.classList.remove('is-open'); caret?.classList.remove('is-open'); },
     });
+    if (own) p.el.classList.add('is-wide');
     let find: HTMLInputElement | null = null;
     if (search) {
       const w = make('div', 'form-search');
@@ -73,7 +79,7 @@ export function initFormSelect() {
     list.id = `${key}-list`;
     list.setAttribute('role', 'listbox');
     if (multi) list.setAttribute('aria-multiselectable', 'true');
-    list.setAttribute('aria-label', caption?.textContent?.trim() || 'Options');
+    list.setAttribute('aria-label', own || caption?.textContent?.trim() || 'Options');
     list.tabIndex = -1;
     const none = make('div', 'form-empty body-s', 'Nothing found');
     none.hidden = true;
@@ -88,7 +94,10 @@ export function initFormSelect() {
     const sync = () => {
       const picked = [...select.selectedOptions].filter((x) => x.value !== '');
       const o = multi ? (picked.length ? picked[0] : select.options[0]) : select.selectedOptions[0];
-      value.textContent = (multi && picked.length > 1 ? several(picked) : o?.textContent?.trim()) || ' ';
+      value.textContent = (multi && picked.length > 1 ? several(picked) : o?.dataset.short || o?.textContent?.trim()) || ' ';
+      const pic = !multi && o ? optionImage(o) : null;
+      if (pic) value.prepend(pic);
+      if (own) button.setAttribute('aria-label', `${own}: ${o?.textContent?.trim() ?? ''}`);
       value.classList.toggle('is-filled', !!o && o.value !== '');
       rows.forEach((r) => {
         // The empty option clears the field, so it only shows once there is
@@ -111,6 +120,8 @@ export function initFormSelect() {
         const el = make('div', 'form-option');
         el.id = `${key}-${rows.length}`;
         el.setAttribute('role', 'option');
+        const pic = optionImage(option);
+        if (pic) el.append(pic);
         el.append(make('div', 'form-option-text', option.textContent?.trim() ?? ''));
         const mark = make('div', 'form-option-mark');
         mark.append(icon('check'));

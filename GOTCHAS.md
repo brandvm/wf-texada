@@ -43,6 +43,43 @@ collected from client repos into those files.
 - Status: done 2026-12-14 (Featured Resources, OK from the owner)
 - Found by: claude
 
+### 2026-12-14 · A matching layout can still hide missing parts
+- Area: designer
+- Scope: template-candidate
+- Symptom: the comparison page was reported as matching the prototype, but the phone code picker was missing, the quotes section showed all six customers (two placeholders), and phone table labels read "Column name".
+- Cause: only positions and sizes were compared. Script-made parts had not been ported to `src/`, and a shared CMS section shows every item until its filter is set on the page.
+- Fix: compare text, images and fields per section as well as boxes, on the published page. To test code before a push, serve local `dist/` for `brandvm.github.io/<repo>/` with Playwright's `page.route`. Set Testimonial Filter on each page that quotes one customer.
+- Status: fixed in Webflow and `src/`
+- Found by: human
+
+### 2026-12-14 · Repo list padding beat the Designer's
+- Area: css
+- Scope: template-candidate
+- Symptom: Card Text lists sat 15px too far right, though the nested `ul` style in Webflow has no padding.
+- Cause: `.w-richtext ul` in `src/styles.css` has the same specificity as `.card-text ul` and loads later.
+- Fix: `:where(.w-richtext) ul`, so any list indent set in Webflow wins. Rich Text lists now use Webflow's 1.5em too.
+- Status: fixed
+- Found by: claude
+
+### 2026-12-14 · Formatted text in a Rich Text property through the API
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `rich_text_inner_text` takes plain text only: no bold, lists or links.
+- Cause: the props tool does not parse formatting.
+- Fix: set the property to "x", query the instance with `element_id {component, element, prop}` for its paragraph, then import WHTML "after" that paragraph, one root element per action and in reverse order, and remove the first paragraph. Links: remove the `href` attribute, then `set_link` to the page.
+- Also: a failed `insert_in_slot` (wrong slot name) leaves an empty instance behind. Select options come in only with an imported `<select>`, and changing a field's name resets its id.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-14 · A full-width button needs its colour layer to grow
+- Area: designer
+- Scope: template-candidate
+- Symptom: the submit button was full width, but its yellow was not.
+- Cause: the prototype's Button Color grows (flex-grow 1); the Webflow class does not.
+- Fix: combo Button Color › Is Full, width 100%. The blog post form has the same fault and is not fixed yet.
+- Status: fixed on the Form Section
+- Found by: claude
+
 ### 2026-12-14 · Publishing turns flex 1 1 0 into flex:0
 - Area: designer
 - Scope: template-candidate

@@ -16,6 +16,15 @@ export const make = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string,
   if (text) e.textContent = text;
   return e;
 };
+// An option's small picture (a country's flag), from its data-image.
+export const optionImage = (o: HTMLOptionElement) => {
+  if (!o.dataset.image) return null;
+  const i = make('img', 'form-option-image');
+  i.alt = '';
+  i.loading = 'lazy';
+  i.src = o.dataset.image;
+  return i;
+};
 let n = 0;
 export const id = (prefix: string) => `${prefix}-${++n}`;
 

@@ -1,5 +1,11 @@
 /* NEW CLASSES, to create in the Designer: the Home hero and the footer. */
 
+/* All links: the underline is one solid line, not broken around g and p
+   (asked for on 2026-12-14). On the site this is in the element resets of
+   src/styles.css, so nothing to set in Webflow for it; the 1px line 0.25em
+   down is set on each link class. */
+body { text-decoration-skip-ink: none; }
+
 /* Hero — the Home hero: one screen high, copy at the bottom left, the scenes'
    tabs at the bottom right. */
 .section.hero { min-height: max(100svh, 40em); justify-content: flex-end; padding-top: 13em; padding-bottom: 2.5em; overflow: hidden; }
@@ -513,7 +519,7 @@
 .support-form { display: flex; flex-direction: column; grid-row-gap: 1.125em; width: 100%; max-width: 31.25em; padding: 2.25em; border-radius: 1.25em; background-color: var(--_colors---brand--white); box-shadow: 0 1em 2.5em #272f3614; color: var(--_colors---brand--ink); }
 .support-form-head { display: flex; flex-direction: column; grid-row-gap: 0.375em; }
 .support-form-line, .support-form-call { color: var(--_colors---neutral--gray); }
-.support-call-link { color: var(--_colors---brand--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+.support-call-link { color: var(--_colors---brand--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .support-call-link:hover { color: var(--_colors---brand--blue); }
 .support-done { display: none; flex-direction: column; align-items: flex-start; grid-row-gap: 0.75em; outline: none; }
 @media screen and (max-width: 991px) {
@@ -556,14 +562,16 @@
 .quotes-bg-item { position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity 600ms ease, visibility 0s linear 600ms; }
 .quotes-bg-item.is-active { visibility: visible; opacity: 1; transition: opacity 600ms ease, visibility 0s; }
 .quotes-bg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Progressive blur (Figma's "2nd" slides): the same photo again, blurred,
-   and faded out towards the right with a mask. Same file, so no second
-   download; a still layer, painted once, not a backdrop-filter that is
-   worked out again on every frame. Hidden slides are visibility: hidden,
-   so at most two blurred layers exist (during the cross-fade). In Webflow:
-   a second image bound to the same Background field; mask-image is a
-   custom property. */
-.quotes-bg.is-blur { filter: blur(1.5em); -webkit-mask-image: linear-gradient(90deg, #000 28%, #0000 68%); mask-image: linear-gradient(90deg, #000 28%, #0000 68%); }
+/* Progressive blur (Figma's "2nd" slides): the same photo three more times,
+   each softer and ending further to the left, so the focus goes step by step.
+   One blurred copy faded over the sharp photo showed both at once, as a haze.
+   Same file, so no more downloads; still layers, painted once, not a
+   backdrop-filter that is worked out again on every frame. Hidden slides are
+   visibility: hidden. In Webflow: three more images bound to the same
+   Background field; mask-image is a custom property. */
+.quotes-bg.is-blur-1 { filter: blur(0.25em); -webkit-mask-image: linear-gradient(90deg, #000 54%, #0000 70%); mask-image: linear-gradient(90deg, #000 54%, #0000 70%); }
+.quotes-bg.is-blur-2 { filter: blur(0.625em); -webkit-mask-image: linear-gradient(90deg, #000 38%, #0000 56%); mask-image: linear-gradient(90deg, #000 38%, #0000 56%); }
+.quotes-bg.is-blur-3 { filter: blur(1.5em); -webkit-mask-image: linear-gradient(90deg, #000 18%, #0000 42%); mask-image: linear-gradient(90deg, #000 18%, #0000 42%); }
 .quotes-shade { position: absolute; inset: 0; border-radius: inherit; background-image: radial-gradient(ellipse 75% 125% at 23% 81%, #272f36e6, #272f3600); pointer-events: none; }
 .quotes-picks { position: relative; display: inline-flex; vertical-align: top; grid-column-gap: 0.25em; padding: 0.4375em; border: 1px solid var(--_colors---alpha--white-20); border-radius: var(--_radius---pill); background-color: var(--_colors---alpha--white-10); -webkit-backdrop-filter: blur(27px); backdrop-filter: blur(27px); }
 .quote-pick { position: relative; display: flex; justify-content: center; align-items: center; width: 3em; height: 3em; padding: 0; border-style: none; border-radius: var(--_radius---pill); background-color: transparent; cursor: pointer; }
@@ -584,7 +592,9 @@
 @media screen and (max-width: 767px) {
   .section.quotes { min-height: 40em; padding: 1.25em; }
   .quotes-shade { background-image: linear-gradient(180deg, #272f3626 20%, #272f36d9 75%); }
-  .quotes-bg.is-blur { -webkit-mask-image: linear-gradient(0deg, #000 30%, #0000 62%); mask-image: linear-gradient(0deg, #000 30%, #0000 62%); }
+  .quotes-bg.is-blur-1 { -webkit-mask-image: linear-gradient(0deg, #000 54%, #0000 68%); mask-image: linear-gradient(0deg, #000 54%, #0000 68%); }
+  .quotes-bg.is-blur-2 { -webkit-mask-image: linear-gradient(0deg, #000 40%, #0000 56%); mask-image: linear-gradient(0deg, #000 40%, #0000 56%); }
+  .quotes-bg.is-blur-3 { -webkit-mask-image: linear-gradient(0deg, #000 22%, #0000 44%); mask-image: linear-gradient(0deg, #000 22%, #0000 44%); }
   .quote { flex-direction: column; align-items: flex-start; }
   .quote-mark { width: 4em; }
 }

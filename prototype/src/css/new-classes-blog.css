@@ -31,7 +31,7 @@
 .list-applied-chip:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
 .blog-reset { display: flex; align-items: center; grid-column-gap: 0.375em; margin-left: auto; border-radius: var(--_radius---4); color: var(--_colors-semantic---text--accent); text-decoration: none; white-space: nowrap; }
 /* repo-css: designer-cant — the words underline when the link (icon included) is hovered. */
-.blog-reset:hover .blog-reset-text { text-decoration: underline; text-underline-offset: 0.15em; }
+.blog-reset:hover .blog-reset-text { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .blog-reset:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
 .blog-list-wrap { display: flex; flex-direction: column; grid-row-gap: 2.5em; width: 100%; }
 .blog-list { grid-template-rows: auto; }
@@ -89,7 +89,7 @@
 .post-toc-list.is-more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3em), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 3em), transparent); }
 /* Back to the hub. */
 .post-back { display: inline-flex; align-items: center; grid-column-gap: 0.375em; border-radius: var(--_radius---4); color: var(--_colors-semantic---text--accent); text-decoration: none; }
-.post-back:hover .post-back-text { text-decoration: underline; text-underline-offset: 0.15em; }
+.post-back:hover .post-back-text { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .post-back:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
 /* Continue the Conversation: a HubSpot form in the design system's fields (hubspot-form.ts sends it). */
 .post-form { width: 100%; margin-bottom: 0; padding: 1.5em 1.25em; border: 1px solid var(--_colors-semantic---border--subtle); border-radius: var(--_radius---16); background-color: var(--_colors-semantic---background--page); }
@@ -121,7 +121,7 @@
 .rich-text ul, .rich-text ol { margin-top: 0; margin-bottom: 1.25em; padding-left: 1.5em; }
 .rich-text li { margin-bottom: 0.5em; }
 .rich-text li::marker { color: var(--_colors-semantic---text--accent); }
-.rich-text a { color: var(--_colors-semantic---text--accent); text-decoration: underline; text-underline-offset: 0.15em; }
+.rich-text a { color: var(--_colors-semantic---text--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .rich-text a:hover { color: var(--_colors-semantic---link--hover); }
 .rich-text strong, .rich-text b { font-weight: 600; }
 .rich-text blockquote { margin: 1.75em 0; padding: 1.25em 1.5em; border-radius: var(--_radius---12); background-color: var(--_colors-semantic---background--surface-alt); font-size: 1.125em; font-style: italic; }

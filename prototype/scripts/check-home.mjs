@@ -87,8 +87,8 @@ try {
 
   // footer
   p = await open({ reducedMotion: 'reduce' }); const f = await p.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); const c = r('.footer-card'); return { w: Math.round(c.width), h: Math.round(c.height), cols: document.querySelectorAll('.footer-column').length, links: document.querySelectorAll('.footer-link').length, gap: Math.round(innerWidth - c.right), names: [...document.querySelectorAll('.footer-social-link')].map((a) => a.getAttribute('aria-label')) }; });
-  assert.deepEqual([f.w, f.gap, f.cols, f.links, f.names.length], [1392, 24, 6, 28, 3]); assert.ok(Math.abs(f.h - 626) <= 8, `card ${f.h}`); // Figma 867:4758: 651, less the draft-copy note left out
-  ok(`footer at 1440: card 1392 × ${f.h}, 24px from the edges, 6 columns, 28 links (Privacy Policy in the base line)`);
+  assert.deepEqual([f.w, f.gap, f.cols, f.links, f.names.length], [1392, 24, 6, 29, 3]); assert.ok(Math.abs(f.h - 626) <= 8, `card ${f.h}`); // Figma 867:4758: 651, less the draft-copy note left out
+  ok(`footer at 1440: card 1392 × ${f.h}, 24px from the edges, 6 columns, 29 links (Privacy Policy and the Brand Vision credit in the base line)`);
   // its two variants: Home has room above the card, the others have not
   for (const [w, gap] of [[1440, 24], [390, 12]]) {
     await p.setViewportSize({ width: w, height: 841 }); await p.waitForTimeout(150);

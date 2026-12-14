@@ -6,6 +6,7 @@ import { initAriaRoles } from './modules/aria-roles';
 import { initCalc } from './modules/calc';
 import { initCardStack } from './modules/card-stack';
 import { initChallenges } from './modules/challenges';
+import { initCompareTable } from './modules/compare-table';
 import { initEmbedFrame } from './modules/embed-frame';
 import { initEmptyLinks } from './modules/empty-links';
 import { initFaq } from './modules/faq';
@@ -15,6 +16,7 @@ import { initFocusMode } from './modules/focus-mode';
 import { initFooterVariant } from './modules/footer-variant';
 import { initFormControls } from './modules/form-controls';
 import { initFormDate } from './modules/form-date';
+import { initFormPhone } from './modules/form-phone';
 import { initFormSelect } from './modules/form-select';
 import { initFormSend } from './modules/form-send';
 import { initGridOverlay } from './modules/grid-overlay';
@@ -69,6 +71,8 @@ function boot() {
   run('smooth-scroll', () => { initSmoothScroll(); });
   run('focus-mode', initFocusMode);
   run('empty-links', initEmptyLinks);
+  // Before form-select, which draws the country code list it adds.
+  run('form-phone', initFormPhone);
   run('form-select', initFormSelect);
   run('form-date', initFormDate);
   run('form-controls', initFormControls);
@@ -91,6 +95,7 @@ function boot() {
   run('feature-tabs', initFeatureTabs);
   run('tabs', initTabs);
   run('faq', initFaq);
+  run('compare-table', initCompareTable);
   run('tour', initTour);
   run('play-in-view', initPlayInView);
   // Last: it measures where the nav ends once everything above has run.

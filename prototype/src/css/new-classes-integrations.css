@@ -5,7 +5,9 @@
 
 /* Page Hero, variant Drawing: no photo of its own (the Photo prop holds the
    dark glow), the copy beside a drawing, both centred in the hero. */
-.section.hero.is-drawing { justify-content: center; min-height: auto; padding-top: 10.8125em; padding-bottom: 6.1875em; }
+/* Never lower than the place where the navbar turns into its bar (nav.ts:
+   half a screen), as the hubs: PROJECT-RULES 7. */
+.section.hero.is-drawing { justify-content: center; min-height: calc(50svh + 4.875em); padding-top: 10.8125em; padding-bottom: 6.1875em; }
 .hero-split { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; grid-column-gap: 3em; grid-row-gap: 2.5em; width: 100%; }
 .hero-drawing-w { flex: none; width: 32.9375em; max-width: 100%; margin-right: -0.125em; }
 .hero-drawing { display: block; width: 100%; height: auto; }

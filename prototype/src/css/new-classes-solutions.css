@@ -191,11 +191,13 @@
    of FAQ Items. One opens at a time (faq.ts). The page's FAQ schema (head
    code) lists the same questions. */
 .faq { display: flex; justify-content: space-between; grid-column-gap: 5em; grid-row-gap: 2.5em; width: 100%; }
-.faq-head { flex: none; width: 23.75em; max-width: 100%; }
+/* The heading stays in view beside the questions while they scroll by. */
+.faq-head { position: sticky; top: calc(var(--nav-bottom, 6em) + 2.5em); align-self: flex-start; flex: none; width: 23.75em; max-width: 100%; }
 .faq-list { display: flex; flex-direction: column; grid-row-gap: 0.75em; width: 46.25em; max-width: 100%; overflow-anchor: none; }
 @media screen and (max-width: 991px) {
   .faq { flex-direction: column; }
   .faq-head, .faq-list { width: 100%; }
+  .faq-head { position: static; }
 }
 
 /* FAQ Item — a question that opens its answer; its + turns into a –. In
@@ -265,7 +267,7 @@ html.is-tour-open { overflow: hidden; }
 
 /* Text Link — a link inside running text (FAQ answers, AI card text).
    In Webflow a class on the Link, set in the Designer. */
-.text-link { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.text-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .text-link:hover { text-decoration-thickness: 2px; }
 
 /* Hero Card — a product card on the hero photo (Figma 2279:5444: 316 × 228

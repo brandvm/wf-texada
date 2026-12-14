@@ -19,6 +19,8 @@
 //     hides the ones the form doesn't have (phone shows only when it does),
 //     and adds the form's hidden fields (e.g. form_submit_type). If the
 //     definition can't be read, the markup's defaults are sent.
+//   [data-phone] around a phone field adds a country code list
+//     (form-phone.ts); the number is then sent with its code.
 // The browser's own checks run first (form-controls.ts shows the messages),
 // so a submit event means every required field is filled.
 //
@@ -71,6 +73,9 @@ async function adapt(form: HTMLFormElement, portal: string, guid: string) {
 const ENDPOINT = 'https://api.hsforms.com/submissions/v3/integration/submit';
 const LOCAL = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[::1\]$)/;
 
+// What a field sends: a phone field's value carries its country code.
+const sent = (i: HTMLInputElement) => i.dataset.hsValue ?? i.value.trim();
+
 // The page's address without the prototype's switch or a jump.
 const pageUri = () => { const u = new URL(location.href); u.searchParams.delete('hubspot'); u.hash = ''; return u.href; };
 
@@ -95,8 +100,8 @@ export function initHubspotForm() {
       await ready;
 
       const fields: HsField[] = [...form.querySelectorAll<HTMLInputElement>('[data-hs-field]')]
-        .filter((i) => !i.disabled && i.value.trim())
-        .map((i) => { const [objectTypeId, name] = i.dataset.hsField!.split('/'); return { objectTypeId, name, value: i.value.trim() }; });
+        .filter((i) => !i.disabled && sent(i))
+        .map((i) => { const [objectTypeId, name] = i.dataset.hsField!.split('/'); return { objectTypeId, name, value: sent(i) }; });
       const hutk = document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/)?.[1];
       const payload = { fields, context: { pageUri: pageUri(), pageName: document.title, ...(hutk ? { hutk } : {}) } };
 

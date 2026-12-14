@@ -134,7 +134,7 @@ body {
 *::before,
 *::after {
   box-sizing: border-box;
-  text-decoration-skip-ink: auto;
+  text-decoration-skip-ink: none; /* solid underlines, asked for on 2026-12-14 */
   text-decoration-thickness: 8%;
   text-underline-offset: -8%;
   text-underline-position: from-font;
@@ -266,8 +266,9 @@ svg {
   margin-bottom: 0;
 }
 
-.w-richtext ul,
-.w-richtext ol {
+/* :where(), so a list indent set in the Designer (Rich Text, Card Text) wins. */
+:where(.w-richtext) ul,
+:where(.w-richtext) ol {
   padding-left: 1.25em; /* restore the indent §02 stripped */
 }
 
@@ -540,6 +541,21 @@ html.is-pointer :focus-within {
 .faq-item.is-open .faq-icon-bar.is-v { transform: rotate(180deg) scaleX(0); opacity: 0; }
 .faq-item.is-open .faq-toggle { padding-bottom: 0.625em; }
 
+/* repo-css: js-state — form-phone.ts adds the country code list (button,
+   flag, panel) in front of a phone field and sets Is Phone; none of it is in
+   Webflow's markup. Colours, border and text come from Webflow's Form Input
+   and Form Panel classes. */
+.form-control.is-phone { display: flex; column-gap: 0.5em; row-gap: 0.5em; }
+.form-control.is-phone > .form-input { flex: 1; min-width: 0; padding-right: 0.5em; padding-left: 0.875em; }
+.form-code { flex: none; width: auto; }
+.form-code .form-value { width: auto; text-overflow: clip; }
+.form-code > .form-icon.is-end { right: 0.5em; }
+.form-input.is-code { width: 100%; padding-right: 2.1429em; padding-left: 0.7143em; }
+.form-panel.is-wide { min-width: 19em; }
+.form-option-image { display: block; flex: none; width: 1.2857em; height: 1.2857em; }
+.form-value > .form-option-image { display: inline-block; margin-right: 0.4286em; vertical-align: -0.2857em; }
+.form-option-image + .form-option-text { flex: 1; }
+
 /* repo-css: js-state — tour.ts opens the Tour Popup: the card rises in and
    only the chosen tour's frame shows (the page lock is in §04) */
 .tour-popup-card { transform: translateY(1.5em) scale(0.98); transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -705,7 +721,8 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
 .post-more-link:hover .body-s,
 .webinar-more-item:hover .webinar-more-link .body-s {
   text-decoration: underline;
-  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 }
 .legacy-resource-card:hover .legacy-resource-card-img { transform: scale(1.04); }
 
@@ -985,4 +1002,12 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
   visibility: visible !important;
   opacity: 1 !important;
   transform: none !important;
+}
+
+/* Testimonials on the canvas: quotes.ts opens the first quote, and the canvas
+   runs no scripts, so without this the section is an empty dark box there. */
+.wf-design-mode .quotes-bg-item:first-child,
+.wf-design-mode .quote-item:first-child {
+  visibility: visible;
+  opacity: 1;
 }
