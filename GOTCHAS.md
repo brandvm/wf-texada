@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-14 · Deleting a collection: by hand, empty first, and its images may be shared
+- Area: mcp
+- Scope: template-candidate
+- Symptom: the API has no way to delete a collection; in the Designer, Delete Collection stayed greyed out. Two items in other collections used image files first uploaded for the old collection, and setting the same picture again gave back the old file.
+- Cause: a collection must be empty before it can go. The CMS recognises an image by its bytes, so the same picture from another address is not a new file.
+- Fix: delete the items (API), reload the Designer, then CMS › the collection › Settings › View Connections (it must say "No connections") › Delete Collection. For an image with a file of its own, change its bytes without touching the picture (a title in the WebP's XMP data), upload it as an asset, set the field from its URL, then delete the asset: the CMS keeps its copy. Whether Webflow would have removed the shared files is not known; a minute after the deletion they still loaded.
+- Status: done 2026-12-14 (Featured Resources, OK from the owner)
+- Found by: claude
+
 ### 2026-12-14 · Publishing turns flex 1 1 0 into flex:0
 - Area: designer
 - Scope: template-candidate
