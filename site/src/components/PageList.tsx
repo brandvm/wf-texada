@@ -12,21 +12,24 @@ import { Textarea } from '@/components/ui/textarea';
 import { AddPage, ChangesBar } from './Changes';
 import FigmaNotes from './FigmaNotes';
 import SiteTree from './SiteTree';
+import WebflowBadge from './WebflowBadge';
 import { cn } from '@/lib/utils';
 import { listChanges, merge, setField, show, undoPage, type Field, type Row, type Value } from '@/lib/changes';
 import { figmaFor, figmaText } from '@/lib/figma';
 import { DECISIONS, LIVE_SITE, liveGroup, PAGES, VERSION } from '@/lib/pages';
 import { useStore } from '@/lib/useStore';
+import { inWebflow } from '@/lib/webflow';
 
 type SortKey = 'page' | 'decision' | 'source' | 'live';
-type Facet = 'type' | 'source' | 'live' | 'hidden';
+type Facet = 'type' | 'source' | 'live' | 'hidden' | 'webflow';
 const FACETS: { key: Facet; label: string }[] = [
   { key: 'type', label: 'Type' },
   { key: 'source', label: 'Decided in' },
   { key: 'live', label: 'Live today' },
   { key: 'hidden', label: 'Hidden from Google' },
+  { key: 'webflow', label: 'In Webflow' },
 ];
-const facetOf = (r: Row, f: Facet) => (f === 'hidden' ? show(r.hidden) : f === 'live' ? liveGroup(r.live) : r[f]);
+const facetOf = (r: Row, f: Facet) => (f === 'hidden' ? show(r.hidden) : f === 'webflow' ? show(!!inWebflow(r.url)) : f === 'live' ? liveGroup(r.live) : r[f]);
 const SIZE = 50;
 const dot = (d: string) => DECISIONS.find((x) => x.name === d)?.dot ?? 'bg-slate-300';
 const toggle = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
@@ -37,7 +40,7 @@ export default function PageList() {
   const [editing, setEditing] = useState(false);
   const [q, setQ] = useState('');
   const [decisions, setDecisions] = useState<string[]>([]);
-  const [facets, setFacets] = useState<Record<Facet, string[]>>({ type: [], source: [], live: [], hidden: [] });
+  const [facets, setFacets] = useState<Record<Facet, string[]>>({ type: [], source: [], live: [], hidden: [], webflow: [] });
   const [questions, setQuestions] = useState(false);
   const [figma, setFigma] = useState(false);
   const [mine, setMine] = useState(false);
@@ -52,7 +55,7 @@ export default function PageList() {
     const u = new URLSearchParams(location.search);
     setQ(u.get('q') ?? '');
     setDecisions(u.getAll('decision'));
-    setFacets({ type: u.getAll('type'), source: u.getAll('source'), live: u.getAll('live'), hidden: u.getAll('hidden') });
+    setFacets({ type: u.getAll('type'), source: u.getAll('source'), live: u.getAll('live'), hidden: u.getAll('hidden'), webflow: u.getAll('webflow') });
     setQuestions(u.has('questions'));
     setFigma(u.has('figma'));
     const v = u.get('view');
@@ -108,7 +111,7 @@ export default function PageList() {
   const set = (r: Row, f: Field, v: Value) => update((s) => setField(s, r.base ?? r, f, v));
   const undo = (id: string) => update((s) => undoPage(s, id));
   const filtered = !!(q || decisions.length || questions || figma || mine || FACETS.some(({ key }) => facets[key].length));
-  const clear = () => { setQ(''); setDecisions([]); setFacets({ type: [], source: [], live: [], hidden: [] }); setQuestions(false); setFigma(false); setMine(false); };
+  const clear = () => { setQ(''); setDecisions([]); setFacets({ type: [], source: [], live: [], hidden: [], webflow: [] }); setQuestions(false); setFigma(false); setMine(false); };
   const toSort = (key: SortKey) => setSort((s) => (s?.key !== key ? { key, up: true } : s.up ? { key, up: false } : null));
   const openQuestions = rows.filter((r) => r.question).length;
   const withFigma = rows.filter((r) => figmaFor(r.id).length).length;
@@ -308,7 +311,7 @@ function PageCell({ r, undo }: { r: Row; undo: (id: string) => void }) {
           {r.url} <ExternalLink className="mt-0.5 size-3 shrink-0" aria-hidden /><span className="sr-only">(opens the live page in a new tab)</span>
         </a>
       )}
-      <div className="mt-1 text-xs text-muted-foreground">{r.type}</div>
+      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">{r.type}<WebflowBadge url={r.url} title={r.title} /></div>
       {changed && (
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <Badge className="bg-brand text-foreground">{r.isNew ? 'Added by you' : 'Changed by you'}</Badge>

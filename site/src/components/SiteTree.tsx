@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronRight, CornerDownRight, ExternalLink, MessageSquareText, Search, Star } from 'lucide-react';
+import WebflowBadge from './WebflowBadge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { inWebflow } from '@/lib/webflow';
 import { cn } from '@/lib/utils';
 import FigmaNotes from './FigmaNotes';
 import { figmaFor } from '@/lib/figma';
@@ -155,7 +157,8 @@ function Title({ n, big }: { n: TreeNode; big?: boolean }) {
   const s = statusOf(n.status);
   const comments = commentsOf(n).length;
   const path = n.page ? n.page.url || 'URL not set yet' : n.kind === 'stub' ? 'No page yet' : '';
-  const tags = !!(s || n.cms || comments || n.redirectsFrom.length);
+  const url = n.page?.url ?? '';
+  const tags = !!(s || inWebflow(url) || n.cms || comments || n.redirectsFrom.length);
   return (
     <div className={cn('group relative rounded-lg border bg-background text-left shadow-xs transition-[border-color,box-shadow] hover:border-foreground/40 hover:shadow-md has-[button[data-card]:focus-visible]:ring-3 has-[button[data-card]:focus-visible]:ring-ring/50',
       big ? 'min-w-64 border-2 border-foreground px-5 py-3 text-center' : 'px-2.5 py-2', n.kind === 'stub' && 'border-dashed bg-muted/40 shadow-none')}>
@@ -181,6 +184,7 @@ function Title({ n, big }: { n: TreeNode; big?: boolean }) {
               {s.tag ? <Star className="size-3 fill-current" aria-hidden /> : <span className={cn('size-1.5 rounded-full', s.dot)} aria-hidden />}{s.name}
             </span>
           )}
+          <WebflowBadge url={url} title={n.label} className="relative z-10" />
           {n.cms && (
             <span className="inline-flex items-center rounded-full border border-violet-300 bg-violet-100 px-2 py-px text-xs font-medium whitespace-nowrap text-violet-800"
               title={n.cms === 'collection' ? 'A CMS collection in Webflow' : 'An item in a CMS collection in Webflow'}>
