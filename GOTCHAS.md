@@ -25,6 +25,16 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-11 · Page links on nav and footer props: the API reaches menus, not footer slots
+- Area: mcp
+- Scope: template-candidate
+- Symptom: nav, menu and footer links were typed URLs (some `#`), so a slug change would not carry over. `set_component_instance_prop_values` with `link_mode: "page"` worked on the Menu | Item, Menu | Contact and C | Button instances inside the menu and nav definitions, but every Footer | Link (an instance in a Footer | Column slot inside G | Footer W) answered "not found inside component", with the footer scope, the column scope or none.
+- Cause: the props tool can't reach an instance placed in a slot of a nested instance inside a definition (same limit as the 2026-12-07 entry). A link prop's default can't be a page either (`default_link.mode` takes url, email, phone, popover, modal only).
+- Fix: menus and nav through the API, one call per instance. Footer links in the Designer: open the component with `designer_tool open_canvas`, `select_element` each Footer | Link, then in Properties set Link › Type › Page, open the page picker (the search field takes focus) and type the page title; the picker lists static pages only. The Designer tool needs the MCP Bridge app open in the Designer tab (open the `?app=` link in that tab). The Menu | Item, Footer | Link, nav strip, logo, phone and Privacy links still carried an imported custom `href` attribute; the published page used the prop value, but the attributes were removed (`remove_attribute ["href"]`).
+- Also: the footer credit's Link setting had `openInNewTab` and `rel: noopener`, but the published `<a>` had `target="_blank"` and no `rel`. Set `rel` as a custom attribute too (`set_attributes`), then check the published HTML.
+- Status: done 2026-12-11; /partners, /erp-integrations and /cat-texada were linked once their pages existed; links with no Webflow page (partner types, events, login, Academy, Knowledge Base, Customer Center, socials) stay `#`
+- Found by: claude
+
 ### 2026-12-11 · Variant styles on a combo name land on another chain
 - Area: mcp
 - Scope: template-candidate
@@ -34,7 +44,6 @@ collected from client repos into those files.
 - Status: fixed, checked on staging at 1440, 820, 667 and 390
 - Found by: claude
 
-
 ### 2026-12-11 · CMS templates: what the API can and can't bind
 - Area: mcp
 - Scope: template-candidate
@@ -43,7 +52,6 @@ collected from client repos into those files.
 - Fix: create the element first, then bind it with `set_settings`. The infographic PDF frame takes its address from the Download button, which can bind a File through the C | Button Link prop: `src/modules/pdf-frame.ts` (`iframe[data-pdf-frame]`, `[data-pdf-link] a`). A HubSpot form on a template takes the item's GUID from `data-hubspot-guid`, bound to the item's form-id field, and the portal from `data-hubspot-form` (`hubspot-form.ts`). Card links set to `collectionPage` still need "Current <Item>" picked in the Designer.
 - Status: worked around (code not pushed)
 - Found by: claude
-
 
 ### 2026-12-11 · Copy and paste in the Designer keeps CMS bindings inside a component
 - Area: designer
@@ -135,7 +143,6 @@ collected from client repos into those files.
 - Fix: `src/finsweet.ts` is its own entry (`dist/finsweet.js`); `finsweet-loader.ts` in index.js adds it only when an element carries an `fs-…` attribute, from `WFC.source` with the same cache key. Modules that need the List instances use Finsweet's own queue (`window.FinsweetAttributes.push(['list', cb])`), which now waits for an attribute not started yet. index.js is 89 KB. No loader.html change.
 - Status: fixed, not pushed
 - Found by: claude
-
 
 ### 2026-12-11 · CMS lists on the canvas, inside components and inside links
 - Area: mcp

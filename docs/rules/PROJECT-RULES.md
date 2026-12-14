@@ -105,6 +105,12 @@ Set by the project owner on 2026-12-03.
 - **Never a colored edge on one side of a card or box** (a thick top or left
   border). It is a tell of AI-made sites. Say good or bad with an icon and
   words instead.
+- **Never Phosphor's social or brand icons** (`ph-linkedin-logo`,
+  `ph-x-logo`, `ph-facebook-logo`, `ph-instagram-logo`, `ph-youtube-logo`
+  and the like), set by the owner on 2026-12-10. Use the project's own
+  marks in the icon font (`ph-linkedin-mark`, `ph-x-mark`,
+  `ph-facebook-mark`, made with `pnpm icons`), as the footer does. A
+  network with no mark yet gets one drawn from its official logo first.
 - **Focus rings and outlines show for the keyboard only**, never after a
   mouse, trackpad or touch. This includes text fields. A ring is never cut
   off (`pnpm check:rings` in `prototype/`).

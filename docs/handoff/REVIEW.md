@@ -67,6 +67,10 @@ skill's Pre-launch QA. Each item has an owner.
       on the style guide's pages.
 - [ ] Noindex off the pages that only had it while their copy was missing.
 - [ ] Site plan bought (sitemap and search settings need it).
+- [ ] Site search re-indexed (Site settings › Search), so the 97 pages
+      hidden from Google also drop out of site search results. Their
+      "Exclude this page from site search results" box is on (2026-12-11),
+      but it only takes effect after a re-index · project owner.
 - [ ] SEO plan done (`SEO-PLAN.md`): titles, descriptions, share images,
       JSON-LD; `pnpm wf:seo` clean.
 - [ ] `pnpm wf:overflow` clean on every page template.
