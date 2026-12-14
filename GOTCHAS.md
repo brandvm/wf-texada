@@ -53,13 +53,24 @@ collected from client repos into those files.
 - Status: fixed
 - Found by: claude
 
+### 2026-12-14 · Filling a component's Rich Text property with headings, lists and links
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `rich_text_inner_text` takes plain text only. The WHTML builder refused the property's `prop` id with the paragraph's id ("does not support text props") and with the instance's id ("Failed to create element from WHTML").
+- Cause: the content of the property is reachable by its own element ids, without `prop`.
+- Fix: set the property to one placeholder paragraph, find it with `query_elements` (type Paragraph), then `data_whtml_builder` with that id, "before" or "after", one root element per action, 5 actions per call. Links, bold, `<br>` and lists come through. Remove the placeholder last and compare the property's innerText with the source. A heading can't hold spans: a two-line title is one text property with a line break and `white-space: pre-line` on the class.
+- Also: variant styles went on "Is Post", a name three classes share (see 2026-12-11, "Variant styles on a combo name"). They were cleared and put on a uniquely named combo, Legal Body.
+- Also: the importer drops `target="_blank"` from links (it keeps `rel`). Set it back with `set_attributes`.
+- Status: done on the 7 legal pages, checked on staging 2026-12-14
+- Found by: claude
+
 ### 2026-12-14 · A contents link stopped too low and marked the section before
 - Area: js
 - Scope: template-candidate
 - Symptom: a click in the Table of Contents left the heading 45 to 110px under the nav, so the entry above it was marked. Back went through every entry clicked before it left the page.
 - Cause: the browser aims once, with the nav's height at the click (`scroll-margin-top` on `--nav-bottom`), and the nav shrinks on the way. Each `#` link adds a history step.
-- Fix: `post-toc.ts` takes the click: `glideTo(heading)`, `history.replaceState`, and focus on the heading so Tab goes on from there. `glide.ts` without Lenis (touch, reduced motion) follows the nav for 0.8s instead of jumping once.
-- Status: fixed in the prototype (blog and legal pages); the repo's `src/modules/post-toc.ts` and `glide.ts` still have the old behaviour: port them with the legal pages' Webflow build
+- Fix: `post-toc.ts` takes the click: `glideTo(heading)`, `history.replaceState`, and focus on the heading so Tab goes on from there. `glide.ts` without Lenis (touch, reduced motion) follows the nav for 0.8s instead of jumping once, and only onwards: a correction backwards turns the nav's strip round, and the page flicked up and down for 0.8s. `nav.ts` also tracks `--nav-bottom` with reduced motion now; its single reading came too early and stayed wrong.
+- Status: fixed in the prototype and the repo's modules; test in `tests/modules.spec.mjs`
 - Found by: claude, human
 
 ### 2026-12-14 · Deleting a collection: by hand, empty first, and its images may be shared

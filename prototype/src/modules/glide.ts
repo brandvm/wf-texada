@@ -18,12 +18,16 @@ export function glideTo(target: HTMLElement, { gap = 1.5, under = null as HTMLEl
   const off = () => target.getBoundingClientRect().top - cover() - gap * parseFloat(getComputedStyle(document.body).fontSize);
   release();
   // No Lenis (touch, reduced motion): jump, then follow the nav while it
-  // changes (0.4s), or the target ends too low.
+  // changes (0.4s), or the target ends too low. Only onwards, never back:
+  // a step back turns the nav's strip round, and the two chase each other.
   if (!lenis) {
     const start = performance.now();
+    const first = off();
+    const way = Math.sign(first);
+    window.scrollBy({ top: first, behavior: 'instant' });
     const follow = () => {
       const d = off();
-      if (Math.abs(d) >= 0.5) window.scrollBy({ top: d, behavior: 'instant' });
+      if (d * way >= 0.5) window.scrollBy({ top: d, behavior: 'instant' });
       chase = performance.now() - start < 800 ? requestAnimationFrame(follow) : 0;
     };
     follow();

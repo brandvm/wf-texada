@@ -64,6 +64,22 @@ test('smooth scroll reaches the end of a page that grew after load', async ({ pa
   expect(errors).toEqual([]);
 });
 
+test('a contents link shows its section and adds no step to Back', async ({ page }) => {
+  test.skip(!on('post-toc'), 'post-toc is switched off in src/index.ts');
+  const errors = await setup(page, `<nav data-toc="#text"><ol data-toc-list></ol></nav><div id="text">
+    <h2>One</h2><div style="height:2000px"></div><h2>Two</h2><div style="height:2000px"></div><h2>Three</h2><div style="height:2000px"></div></div>`);
+  const steps = await page.evaluate(() => history.length);
+  for (const name of ['Three', 'Two']) {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.getByRole('link', { name }).click();
+    await expect.poll(() => page.getByRole('heading', { name }).evaluate((h) => Math.abs(h.getBoundingClientRect().top - 24) < 12)).toBe(true);
+  }
+  await expect(page.getByRole('heading', { name: 'Two' })).toBeFocused();
+  expect(await page.evaluate(() => location.hash)).toBe('#two');
+  expect(await page.evaluate(() => history.length)).toBe(steps);
+  expect(errors).toEqual([]);
+});
+
 test('data-placeholder becomes the field placeholder', async ({ page }) => {
   test.skip(!on('placeholders'), 'placeholders is switched off in src/index.ts');
   const errors = await setup(page, `<input id="name" placeholder="Designer" data-placeholder="Your name">

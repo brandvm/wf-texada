@@ -48,9 +48,10 @@ export function initNav() {
   const bar = root.querySelector<HTMLElement>('[data-nav-bar]');
   let follow = 0;
   const publish = () => { if (bar) document.documentElement.style.setProperty('--nav-bottom', `${Math.max(0, Math.round(bar.getBoundingClientRect().bottom))}px`); };
-  // While the nav moves (the strip's 350ms, the bar's 400ms), every frame.
+  // While the nav moves (the strip's 350ms, the bar's 400ms), every frame;
+  // with reduced motion too, where one reading came too early and stayed wrong.
   const track = () => {
-    const until = performance.now() + (calm.matches ? 0 : 650);
+    const until = performance.now() + 650;
     cancelAnimationFrame(follow);
     const step = () => { publish(); if (performance.now() < until) follow = requestAnimationFrame(step); };
     step();
