@@ -139,6 +139,25 @@ test('video recipe: refused autoplay starts on the first tap, not before', async
   expect(errors).toEqual([]);
 });
 
+test('form thank-you: shown after a send, inside Webflow\'s success box or beside the form', async ({ page }) => {
+  test.skip(!on('form-send'), 'form-send is switched off in src/index.ts');
+  const done = '<div class="thanks" tabindex="-1" role="status" data-form-done style="display:none">Thank you</div>';
+  for (const inside of [true, false]) {
+    const errors = await setup(page, `<div><div class="w-form"><form data-form-send><input></form>
+      <div class="w-form-done" style="display:none">${inside ? done : 'Plain message'}</div></div>${inside ? '' : done}</div>`);
+    // What webflow.js does to the page after a send. Nothing is sent.
+    await page.evaluate(() => {
+      document.querySelector('form').style.display = 'none';
+      document.querySelector('.w-form-done').style.display = 'block';
+    });
+    await expect(page.locator('.thanks')).toBeVisible();
+    await expect(page.locator('.thanks')).toBeFocused();
+    await expect(page.getByText('Plain message')).toBeHidden();
+    expect(errors).toEqual([]);
+    await page.unrouteAll();
+  }
+});
+
 test('quotes: a page with one customer shows that quote', async ({ page }) => {
   test.skip(!on('quotes'), 'quotes is off in src/index.ts');
   const errors = await setup(page, '<div data-quotes><div data-quote-bg></div><button data-quote-pick>A</button><div data-quote>One</div></div>', { script: js });

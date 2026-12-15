@@ -175,9 +175,9 @@ body { text-decoration-skip-ink: none; }
 .challenge-card-media { position: relative; display: flex; justify-content: center; align-items: center; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 0.625em; background-color: var(--_colors---neutral--surface); }
 .challenge-card-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
 .challenge-card-drawing { position: relative; z-index: 1; width: 61%; height: auto; max-width: none; }
-.challenge-quote { position: absolute; top: 1em; right: 1em; z-index: 2; display: flex; grid-column-gap: 1em; width: 17.5625em; padding: 1em; border: 1px solid var(--_colors---neutral--field-border); border-radius: 0.625em; background-color: #ffffffcc; color: var(--_colors---brand--ink); backdrop-filter: blur(17px); }
+.challenge-quote { position: absolute; top: 1em; right: 1em; z-index: 2; display: flex; grid-column-gap: 1em; width: 21.1875em; padding: 1em; border: 1px solid var(--_colors---neutral--field-border); border-radius: 0.625em; background-color: #ffffffcc; color: var(--_colors---brand--ink); backdrop-filter: blur(17px); }
 /* Is Left (Figma 2209:11966 card 1): the quote at the top left, wider. */
-.challenge-quote.is-left { right: auto; left: 1em; width: 21.5625em; }
+.challenge-quote.is-left { right: auto; left: 1em; width: 24.25em; }
 .challenge-quote-photo { flex: none; width: 2.75em; height: 2.75em; border-radius: var(--_radius---pill); object-fit: cover; }
 .challenge-quote-text { display: flex; flex-direction: column; justify-content: center; grid-row-gap: 0.3125em; }
 .challenge-quote-by { font-size: 0.625em; line-height: 1.4; opacity: 0.72; }
@@ -188,13 +188,18 @@ body { text-decoration-skip-ink: none; }
   .challenge-list-w { display: none; }
   .challenge-cards { grid-row-gap: 3em; }
   .challenge-card.is-active { box-shadow: none; }
-  .challenge-card-media { aspect-ratio: 5 / 4; }
+  .challenge-card-media { aspect-ratio: 10 / 9; }
   .challenge-card-caption { display: flex; flex-direction: column; grid-row-gap: 0.75em; padding-top: 1.25em; }
 }
-@media screen and (max-width: 479px) {
-  /* Taller, with the quote along the bottom: on a phone it would cover the drawing at the top. */
-  .challenge-card-media { aspect-ratio: 4 / 5; }
+@media screen and (max-width: 767px) {
+  /* Taller, with the quote along the bottom and the drawing a little higher:
+     at the top the quote would cover the drawing. */
+  .challenge-card-media { aspect-ratio: 1 / 1; padding-bottom: 2em; }
   .challenge-quote, .challenge-quote.is-left { top: auto; right: 0.75em; bottom: 0.75em; left: 0.75em; width: auto; padding: 0.75em; }
+}
+@media screen and (max-width: 479px) {
+  .challenge-card-media { width: 100%; aspect-ratio: 4 / 5; min-height: 27em; padding-bottom: 5em; }
+  .challenge-quote { grid-column-gap: 0.75em; }
 }
 
 /* Yard — Reservation to return, connected (Figma 737:7570, the owner's
@@ -453,7 +458,9 @@ body { text-decoration-skip-ink: none; }
 }
 
 /* Industries — Software for equipment rental companies and dealers (Figma 726:14957, copy 867:4408): a dark
-   panel with the AI Panel's glow (the same picture, from the top), and
+   panel with the AI Panel's glow (the same picture, from the top; cover, so
+   it always reaches the bottom; below 768px the panel is several screens
+   tall, so the glow keeps its own height there, at the bottom), and
    Industry Cards side by side (four on Home): one open, 687px wide at 1440,
    with its quote, title, brand chips, text and button; the others share the
    rest, a photo and a + (Industry Open: the whole card is the button, the +
@@ -465,7 +472,7 @@ body { text-decoration-skip-ink: none; }
    starter's class, changed: Body XS text (Figma: 13px Medium) set on the
    class itself, so its label needs no text class of its own, and the
    theme's secondary-button colours, so it reads on light and dark sections. */
-.section.industries-panel { margin-right: 1.25em; margin-left: 1.25em; border-radius: 1.25em; overflow: clip; background-color: var(--_colors---neutral--dark-bg); background-image: url("/images/home/ai-panel-bg.webp"); background-position: 50% 0%; background-size: 100% auto; background-repeat: no-repeat; }
+.section.industries-panel { margin-right: 1.25em; margin-left: 1.25em; border-radius: 1.25em; overflow: clip; background-color: var(--_colors---neutral--dark-bg); background-image: url("/images/home/ai-panel-bg.webp"); background-position: 50% 0%; background-size: cover; background-repeat: no-repeat; }
 .industries-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 4em; width: 100%; }
 .industries { display: flex; grid-column-gap: 0.75em; width: 72.5em; max-width: 100%; height: 36.75em; }
 .industry-card { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 0.75em; background-color: var(--_colors---brand--ink); color: var(--_colors---brand--white); transition: flex-basis 650ms cubic-bezier(0.65, 0, 0.35, 1), flex-grow 650ms cubic-bezier(0.65, 0, 0.35, 1); }
@@ -484,7 +491,7 @@ body { text-decoration-skip-ink: none; }
 .industry-card-blurb { color: #ffffffe0; }
 .industry-chips { display: flex; flex-wrap: wrap; grid-column-gap: 0.5em; grid-row-gap: 0.5em; margin-top: 0.25em; margin-bottom: 0.25em; }
 .chip { --_typography-styles---family: var(--_typography-role---family--body-extra-small); --_typography-styles---size: var(--_typography-role---size--body-extra-small); --_typography-styles---weight: var(--_typography-role---weight--body-extra-small); --_typography-styles---line-height: var(--_typography-role---line-height--body-extra-small); --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--body-extra-small); display: flex; align-items: center; padding: 0.275em 0.923em; border: 1px solid var(--_colors-semantic---button--secondary-border); border-radius: 0.3125em; background-color: var(--_colors-semantic---button--secondary-background); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--_colors-semantic---text--primary); white-space: nowrap; }
-.industry-quote { position: absolute; top: 1.5em; left: 1.5em; display: flex; align-items: center; grid-column-gap: 1em; width: 17.5625em; padding: 1.0625em; border-radius: 0.5em; background-color: #ffffffe6; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--_colors---brand--ink); }
+.industry-quote { position: absolute; top: 1.5em; left: 1.5em; display: flex; align-items: flex-start; grid-column-gap: 1em; width: 20.875em; max-width: calc(100% - 3em); padding: 1.0625em; border-radius: 0.5em; background-color: #ffffffe6; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--_colors---brand--ink); }
 .industry-quote-photo { flex: none; width: 2.75em; height: 2.75em; overflow: hidden; border-radius: var(--_radius---pill); background-color: var(--_colors---neutral--surface); }
 .industry-quote-photo-img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .industry-quote-text { display: flex; flex-direction: column; grid-row-gap: 0.3em; }
@@ -501,11 +508,19 @@ body { text-decoration-skip-ink: none; }
   .industry-card-body { flex-direction: column; align-items: flex-start; }
 }
 @media screen and (max-width: 767px) {
-  .section.industries-panel { margin-right: 0.75em; margin-left: 0.75em; }
+  .section.industries-panel { margin-right: 0.75em; margin-left: 0.75em; background-position: 50% 100%; background-size: auto 50em; }
   .industries { flex-direction: column; grid-row-gap: 0.75em; height: auto; }
-  .industry-card, .industry-card.is-open { flex: none; min-height: 32em; }
+  /* The quote and the words stand one above the other, so a long quote makes the
+     card taller instead of covering the title. */
+  .industry-card, .industry-card.is-open { flex: none; display: flex; flex-direction: column; justify-content: flex-end; grid-row-gap: 1.5em; min-height: 32em; padding: 1.5em; }
+  .industry-quote { position: relative; top: auto; left: auto; width: auto; max-width: 100%; margin-bottom: auto; }
+  .industry-card-body { position: relative; right: auto; bottom: auto; left: auto; }
   .industry-card-text { width: auto; }
   .industry-open { display: none; }
+}
+@media screen and (max-width: 479px) {
+  /* On a phone the photo stands above the words, so they use the full width. */
+  .industry-quote { flex-direction: column; grid-row-gap: 0.75em; }
 }
 
 /* Support — How we support you (Figma 726:15024): on the left a Section Head
@@ -583,7 +598,8 @@ body { text-decoration-skip-ink: none; }
 .quotes-bg.is-blur-4 { filter: blur(0.5625em); -webkit-mask-image: linear-gradient(229.4deg, #0000 46.5%, #000 62.9%); mask-image: linear-gradient(229.4deg, #0000 46.5%, #000 62.9%); }
 .quotes-shade { position: absolute; inset: 0; border-radius: inherit; background-image: radial-gradient(ellipse 75% 125% at 23% 81%, #272f36bf, #272f3600); pointer-events: none; }
 .quotes-picks { position: relative; display: inline-flex; vertical-align: top; grid-column-gap: 0.25em; padding: 0.4375em; border: 1px solid var(--_colors---alpha--white-20); border-radius: var(--_radius---pill); background-color: var(--_colors---alpha--white-10); -webkit-backdrop-filter: blur(27px); backdrop-filter: blur(27px); }
-.quote-pick { position: relative; display: flex; justify-content: center; align-items: center; width: 3em; height: 3em; padding: 0; border-style: none; border-radius: var(--_radius---pill); background-color: transparent; cursor: pointer; }
+.quote-pick { position: relative; display: flex; justify-content: center; align-items: center; width: 3em; height: 3em; padding: 0; border-style: none; border-radius: var(--_radius---pill); background-color: transparent; opacity: 0.6; cursor: pointer; transition: opacity 200ms ease; }
+.quote-pick.is-active { opacity: 1; }
 .quote-pick-photo { display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; overflow: hidden; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--blue); color: var(--_colors---brand--white); transition: transform 200ms ease; }
 .quote-pick:hover .quote-pick-photo { transform: scale(0.94); }
 .quote-pick:active { transform: scale(0.9); }

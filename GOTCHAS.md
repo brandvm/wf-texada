@@ -61,6 +61,15 @@ collected from client repos into those files.
 - Status: fixed, on staging since the 22:45 GMT publish
 - Found by: claude
 
+### 2026-12-14 · A thank-you inside Webflow's success box was hidden by our own script
+- Area: js
+- Scope: template-candidate
+- Symptom: after a send the Support form's card would have been empty: no form, no thank-you. Found by changing the DOM the way webflow.js does after a send; nothing was sent.
+- Cause: `form-send.ts` hides the whole Form Block and shows `[data-form-done]`, made for a message beside the block. In Webflow the message sits inside `.w-form-done`, so an editor sees it in the form's Success state, and it was hidden with the block.
+- Fix: `form-send.ts` leaves the block alone when the message is inside `.w-form-done`, and only gives it the focus. Test in `tests/modules.spec.mjs` for both places.
+- Status: fixed, not pushed
+- Found by: claude
+
 ### 2026-12-14 · A progressive blur was sharp along the card's edges
 - Area: css
 - Scope: template-candidate
