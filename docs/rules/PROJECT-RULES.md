@@ -45,6 +45,23 @@ pages on their own, from components. A section is not done until:
 Each page ends with a test: make a new page from components only, with no
 new class and no Designer styling.
 
+### If Webflow can do it, no code
+
+Anything the client's team can see or change belongs in Webflow, not in a
+script: text, numbers, labels, links, images, order, and what is on or off.
+Make it a component property, a variant, a CMS field or a slot, so it shows
+in the Designer as it shows on the page. A script never writes or rewrites
+it. Example: the numbers 01 to 04 on the Home hero's tabs are a text
+property on each tab, not filled in by `hero.ts` from the tab's position.
+
+Code is only for what Webflow cannot do: behaviour (opening, playing,
+scrolling, sending forms), states the visitor causes (`is-active`), and
+accessibility text that follows a state (`aria-pressed`). Before writing
+code that sets content, check whether a property, variant, CMS field or
+Webflow interaction can hold it, and say why not in the code's comment.
+When code is found doing Webflow's job, move it into Webflow and delete
+the code.
+
 ## 3. The prototype is in the repo
 
 It lives in `prototype/` in this repo, never beside it. Webflow work starts
