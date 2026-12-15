@@ -281,3 +281,19 @@ test('tour: a Tour Picture opens its tour, which loads on open and unloads on cl
   await expect(page.getByRole('button', { name: 'Watch the B Demo' })).toBeFocused();
   expect(errors).toEqual([]);
 });
+
+test('rotating word: words take turns, skip an empty one, and stop on the first', async ({ page }) => {
+  test.skip(!on('rotate-word'), 'rotate-word is off in src/index.ts');
+  await page.clock.install();
+  const errors = await setup(page, '<h1 data-rotate-title>Drive Real <span class="rotate-word" data-rotate-word><span class="rotate-word-item" data-rotate-item>Sales</span><span class="rotate-word-item" data-rotate-item>Service</span><span class="rotate-word-item" data-rotate-item></span></span> Results</h1>');
+  const items = page.locator('[data-rotate-item]');
+  await expect(items.nth(0)).toHaveClass(/is-active/);
+  await expect(items.nth(2)).toBeHidden();
+  await page.clock.runFor(2500);
+  await expect(items.nth(1)).toHaveClass(/is-active/);
+  await expect(items.nth(0)).toHaveClass(/is-out/);
+  await page.clock.runFor(2500 * 10);
+  await expect(items.nth(0)).toHaveClass(/is-active/);
+  await expect(page.locator('.is-active')).toHaveCount(1);
+  expect(errors).toEqual([]);
+});

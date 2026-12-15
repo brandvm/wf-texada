@@ -748,6 +748,31 @@ video:not([controls])::-webkit-media-controls-overlay-play-button { display: non
   display: none;
 }
 
+/* repo-css: designer-cant — sibling combinator: Page Hero holds a title
+   with a Rotating Word (shown by its Show Rotating Title prop) before the
+   plain title. Webflow can't bind visibility to a switch's opposite, so
+   the plain one hides itself while the rotating one is there. */
+[data-rotate-title] + h1 {
+  display: none;
+}
+
+/* repo-css: canvas-preview — the Designer canvas runs no script, so no
+   word of a Rotating Word is Is Active there: show the first one, on the
+   canvas and on the page until rotate-word.ts marks the box ready. */
+.rotate-word:not([data-ready]) .rotate-word-item:first-child {
+  opacity: 1;
+  transform: none;
+}
+
+/* repo-css: designer-cant — @media (prefers-reduced-motion): the words of
+   a Rotating Word (rotate-word.ts) only fade, they don't slide. */
+@media (prefers-reduced-motion: reduce) {
+  .rotate-word-item,
+  .rotate-word-item.is-out {
+    transform: none;
+  }
+}
+
 /* ---- CMS hubs and templates (Blog, Resources, News, Case Studies,
    Webinars, eBooks, White Papers, Infographics). Classes, states, tag
    styles in Rich Text, the TOC fade and the sticky offsets are Webflow

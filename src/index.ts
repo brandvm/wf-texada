@@ -5,6 +5,7 @@
 import { initAriaRoles } from './modules/aria-roles';
 import { initCalc } from './modules/calc';
 import { initRoiCalc } from './modules/roi-calc';
+import { initRotateWord } from './modules/rotate-word';
 import { initCardStack } from './modules/card-stack';
 import { initChallenges } from './modules/challenges';
 import { initEmbedFrame } from './modules/embed-frame';
@@ -84,6 +85,7 @@ function boot() {
   run('grid-overlay', initGridOverlay);
   run('footer-variant', initFooterVariant);
   run('hero', initHero);
+  run('rotate-word', initRotateWord);
   run('logo-strip', initLogoStrip);
   run('logo-fit', initLogoFit);
   run('challenges', initChallenges);
