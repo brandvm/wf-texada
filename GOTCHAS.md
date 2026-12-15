@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-15 · Lesson pictures came out 199px wide and soft
+- Area: designer
+- Scope: template-candidate
+- Symptom: pictures in the Academy lessons showed at 199px in a 539px slide; after the class was set to width 100% they filled the slide but looked soft on sharp screens.
+- Cause: an Image bound to a component prop publishes `sizes="(max-width: 479px) 66vw, 199px"`, so the browser picks the 500px copy. With `width: auto` it also draws the picture at that size. The style change through the API did not make Webflow work out `sizes` again, and `sizes` is a reserved attribute the API refuses.
+- Fix: Lesson Picture Image width 100% (class), and in the Designer the image's Settings › Image settings › Width typed as 1080. Webflow then publishes `sizes="… 42vw"` and the browser loads the 1600px file at 2x. After an import, check every Image's published `sizes` for a small fixed px value.
+- Status: fixed, checked on staging 2026-12-15
+- Found by: human
+
 ### 2026-12-15 · YouTube videos in blog posts came out as a thin strip
 - Area: mcp
 - Scope: template-candidate
