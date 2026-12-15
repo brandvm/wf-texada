@@ -788,6 +788,30 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
 .rich-text li:has(> ul:only-child) { padding-left: 0; list-style: none; }
 .rich-text li:has(> ul:only-child) > ul { margin: 0; padding-left: 0; }
 
+/* repo-css: designer-cant — a list inside a list item and two lists in a
+   row, in Card Text (Tab Panel, Text Feature Row; Template 2's live
+   lists): the Designer nests one tag in a class, not a tag in a tag or a
+   sibling. Card Text › li (the check icon) stays in Webflow; inner items
+   swap it for a small dot in the text's colour. */
+.card-text ul + ul { margin-top: 0.6em; }
+.card-text li > ul { margin-top: 0.6em; }
+.card-text li li {
+  position: relative;
+  margin-bottom: 0.4em;
+  padding-left: 1.25em;
+  background-image: none;
+}
+.card-text li li::before {
+  content: "";
+  position: absolute;
+  top: 0.6em;
+  left: 0.35em;
+  width: 0.35em;
+  height: 0.35em;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
 /* ============================================================
    06. UTILITIES
    ============================================================ */

@@ -29,3 +29,9 @@ Questions", 2026-12-15) and are not repeated here.
 - /texada-vs-xapt/ — FAQ answer: "Delivering similar functionality in Dynamics 365 often requires additional configuration and customization." (talks about Dynamics 365, not XAPT).
 - /texada-vs-salesforce/ — mobile section: "…while on-site with a customers or travelling between locations."
 - /texada-vs-salesforce/ — bold starts inside a word: "Texada i**ncludes equipment dealership functionality natively**".
+
+## Short product pages (Template 2), 2026-12-15
+
+- /equipment-monitoring/ — quote under the customer story: "Time Brakefield, Southside Lifts & Rentals" (the case study and our Testimonials item say Tim Brakefield; we show the Testimonials item).
+- /equipment-monitoring/ — feature rows: the texts of "COST SAVINGS / Bolster the Bottom Line" ("Integrate Texada's Equipment Monitoring solutions seamlessly…") and "SEAMLESS INTEGRATION / A Unified Platform" ("Boost profitability with work order reviews…") look swapped.
+- /equipment-monitoring/ — Benefits at a Glance, Monitor Metrics, third point: "…from creation to quote and completionGet alerts for machines that are due to for service…" (two points joined, and "due to for").

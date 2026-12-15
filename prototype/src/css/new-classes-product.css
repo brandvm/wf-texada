@@ -38,7 +38,6 @@
 
 /* E. Resources Four: four picked cards in a row, no button. */
 .resources-list.is-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.resources-list.is-four .resource-card { height: 24em; }
 @media screen and (max-width: 991px) {
   .resources-list.is-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

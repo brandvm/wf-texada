@@ -52,6 +52,15 @@ collected from client repos into those files.
 - Status: done
 - Found by: claude
 
+### 2026-12-15 · A variant on the base class loses to a combo on the same element
+- Area: designer
+- Scope: template-candidate
+- Symptom: the Photo Left and Photo Right looks of Text Feature Row set `align-items: center`, but on staging the text stayed at the top beside the photo.
+- Cause: the row's element is Feature Row › Is Top (`align-items: flex-start`). The variant was set on Feature Row and publishes as `.feature-row:where(.w-variant-…)`, which is less specific than `.feature-row.is-top`. Is Top is also the name of `.section.is-top`, so setting the variant on "Is Top" could have landed there (see 2026-12-11, "Variant styles on a combo name").
+- Fix: an empty combo with a unique name at the end of the chain (Text Feature Row Root on `.feature-row.is-top`) carries the variant's align-items. Before setting a variant style, check every class on the element for the same property, and put the variant on the last, uniquely named class of the chain.
+- Status: fixed in Webflow, waits for publish
+- Found by: human
+
 ### 2026-12-15 · YouTube videos in blog posts came out as a thin strip
 - Area: mcp
 - Scope: template-candidate
