@@ -70,3 +70,19 @@ Questions", 2026-12-15) and are not repeated here.
 ## Academy: Equipment CRM onboarding, 2026-12-15
 
 - /equipment-crm-onboarding/equipment-crm-introduction/equipment-crm-summary/ — the second video, under "Sales Executives" (youtu.be/6scHtHBxzOg), says "Video unavailable" on the live page: YouTube no longer has it. Kept as it is; a working link or a replacement video should come from Texada.
+
+## Form and contact pages (Template 7), 2026-12-15
+
+- /speak-with-an-expert/ — office headings: "Texada HeadQuaters;" and "Texada Offices Outside of Canada;" (spelling, semicolons).
+- /speak-with-an-expert/ — hero text: "One of our products experts will be in touch within 24 hours."
+- /speak-with-an-expert/ — head office: "Robert Speck Parkway, Suite #800" (no street number). /contact/ says "1 Robert Speck Parkway, Suite #950", L4Z 2G5; the footer says Suite #950, L4Z 3M3.
+- /speak-with-an-expert/ — quote: "if we hadn’t recently switch to Texada", "during this 3 to 4 week".
+- /speak-with-an-expert/ — the logo picture's alt text: "This image represents texada webinars - Advanced Damage Detection".
+- /speak-with-an-expert/ — the HubSpot form has three questions (role, when buying, employees) that show only to visitors HubSpot already knows; not built.
+- /contact/ — the three addresses link to tel:1 (800) 361-1233; "German: +49 800 0004756" and "English: +44 800 048 8456" both link to tel:+49 40 349947233. Fax and International are not links.
+- /contact/ — two spaces in "globally.  With Texada’s" and "Discuss  how our platform".
+- /contact/ — the calendar is HubSpot's "thank-you-page-sdr-calendar-round-robin".
+- /partner-portal/ — live is open to Google (robots index); the sheet hides it. SEO title "Partner Referral – Landing Page | Texada".
+- /rental-roi-calculator/ — SEO description is the page text cut off: "Texada ROI Calculator Rental ROI Calculator See how much more…".
+- All four — the share picture (OG image) is the old Chevron.png.
+- /speak-with-an-expert/ and /contact/ — the world map is a 687px picture (redrawn as a sharp SVG on our side, same pins).

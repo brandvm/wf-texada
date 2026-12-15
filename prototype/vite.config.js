@@ -18,6 +18,7 @@ const pages = {
   texadaVsPointOfRental: 'texada-vs-point-of-rental/index.html', // Comparison template, master page (docs/content/comparison-pages.md)
   ...Object.fromEntries(['equipment-monitoring', 'spe'].map((s) => [s, `${s}/index.html`])), // short product pages (scripts/gen-product-short.mjs)
   ...Object.fromEntries(['referral-program-template-rental', 'branded-texada'].map((s) => [s, `${s}/index.html`])), // campaign pages (Template 4)
+  ...Object.fromEntries(["speak-with-an-expert", "contact", "partner-portal", "rental-roi-calculator"].map((s) => [s, `${s}/index.html`])), // form and contact pages (Template 7, scripts/gen-forms.mjs)
   thankYouGeneral: 'thank-you-general/index.html', // thank-you pages, as live (scripts/gen-thank-you.mjs)
   thankYouRental: 'thank-you-rental/index.html',
   thankYouDealer: 'thank-you-dealer/index.html',
