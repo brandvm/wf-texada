@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-15 · YouTube videos in blog posts came out as a thin strip
+- Area: mcp
+- Scope: template-candidate
+- Symptom: 11 YouTube videos on 8 blog posts were 793×268px on desktop and 350×118 on a phone (about 3:1), the top and bottom of the picture cut off. Webinars and lessons were fine.
+- Cause: in the CMS, each video's box had `padding-bottom:33.75%` and `data-rt-max-height="33.75%"`, though `data-rt-dimensions="800:450"` says 16:9. Not the importer: `CMS Import/_scripts/build.py` writes 56.25% and no `data-rt-max-height`, and the one post not re-saved since the import still has that. The 8 were re-saved through the API on 2026-12-14 around 04:43 UTC, and came back reshaped by Webflow with 33.75%. Most likely Webflow fills a missing `data-rt-max-height` with 33.75% when a body is saved again.
+- Fix: set both values to 56.25% in each Post Body through the API (kept on save, checked field by field: only those numbers changed). When writing a video figure through the API, always give `data-rt-max-height` the same value as `padding-bottom`. To find them: search the published pages for `figure-type-video` without `padding-bottom:56.25%`.
+- Status: fixed in the CMS, waits for publish
+- Found by: human
+
 ### 2026-12-14 · The style guide generator repeats a section once per page
 - Area: ci
 - Scope: template-candidate
