@@ -3,7 +3,7 @@ into a glow WebP without dots and an SVG of the dots, so the dots stay sharp
 at every size and pixel density.
 
   python3 panel-dots.py in.webp out-glow.webp out-dots.svg [panel width] [width|cover] [Min|Mid|Max]
-  python3 panel-dots.py --reframe in-dots.svg out-dots.svg width|cover Min|Mid|Max
+  python3 panel-dots.py --reframe in-dots.svg out-dots.svg width|cover Min|Mid|Max [panel px  width|cover  Min|Mid|Max]
 
 The dots are Figma's pattern fill (Ellipse 1, 76:5713: a 6px circle #7993B7,
 scale 0.378, spacing 5.4): a 2.27px dot every 14.52px on the 1400px panel.
@@ -19,26 +19,33 @@ from PIL import Image
 from scipy.ndimage import median_filter, uniform_filter, gaussian_filter
 
 
-def dots_svg(b64, ratio, peak, fit, align):
+def dots_svg(b64, ratio, peak, fit, align, small=None):
     """The dots fill the whole panel (CSS: background-size 100% 100%) at a fixed
     14.517px pitch, the same on every screen. Only the fade (the mask picture)
     follows the panel, framed like the glow layer under it:
     fit "width" = background-size 100% auto, fit "cover" = cover;
     align Min, Mid or Max = background-position 50% 0%, 50% or 100%.
     100% auto is "meet" while the panel is taller than the picture and "slice"
-    when it is wider; a media query in the SVG (on its own size) picks one."""
-    img = lambda par, cls: (f'<image class="{cls}" width="100%" height="100%" preserveAspectRatio="xMid{par}" '
-                            f'href="data:image/png;base64,{b64}"/>')
-    style = ''
-    if fit == 'width':
-        style = (f'<style>.meet{{display:none}}@media (max-aspect-ratio: {round(ratio * 10000)}/10000)'
-                 '{.meet{display:inline}.slice{display:none}}</style>')
-        imgs = img(f'Y{align} meet', 'meet') + img(f'Y{align} slice', 'slice')
-    else:
-        imgs = img(f'Y{align} slice', 'slice')
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">{style}
-<defs><pattern id="d" width="14.517" height="14.517" patternUnits="userSpaceOnUse" x="50%" y="0"><circle cx="7.2585" cy="7.2585" r="1.134" fill="#7993B7"/></pattern>
-<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">{imgs}</mask></defs>
+    when it is wider. small = (panel px, fit, align): the framing from that
+    panel width down, where the glow's CSS changes at a breakpoint.
+    Media queries in the SVG read its own size, which is the panel's."""
+    r = f'{round(ratio * 10000)}/10000'
+    def framings(fit, align):
+        if fit == 'width':
+            return [(f'(max-aspect-ratio: {r})', f'Y{align} meet'), (f'(min-aspect-ratio: {r})', f'Y{align} slice')]
+        return [('all', f'Y{align} slice')]
+    cond = lambda *parts: ' and '.join(x for x in parts if x != 'all') or 'all'
+    rows = [(cond(f'(min-width: {small[0] + 0.02}px)' if small else 'all', q), par) for q, par in framings(fit, align)]
+    if small:
+        rows += [(cond(f'(max-width: {small[0]}px)', q), par) for q, par in framings(small[1], small[2])]
+    W, H = round(ratio * 1000), 1000
+    css = '.f{display:none}' + ''.join(f'@media {q}{{.f{i}{{display:inline}}}}' for i, (q, _) in enumerate(rows))
+    syms = ''.join(f'<symbol id="s{i}" viewBox="0 0 {W} {H}" preserveAspectRatio="xMid{par}"><use href="#p"/></symbol>' for i, (_, par) in enumerate(rows))
+    uses = ''.join(f'<use class="f f{i}" href="#s{i}" width="100%" height="100%"/>' for i in range(len(rows)))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><style>{css}</style>
+<defs><image id="p" width="{W}" height="{H}" preserveAspectRatio="none" href="data:image/png;base64,{b64}"/>{syms}
+<pattern id="d" width="14.517" height="14.517" patternUnits="userSpaceOnUse" x="50%" y="0"><circle cx="7.2585" cy="7.2585" r="1.134" fill="#7993B7"/></pattern>
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">{uses}</mask></defs>
 <rect width="100%" height="100%" fill="url(#d)" fill-opacity="{peak:.3f}" mask="url(#m)"/>
 </svg>
 '''
@@ -46,10 +53,11 @@ def dots_svg(b64, ratio, peak, fit, align):
 if sys.argv[1] == '--reframe':   # new framing for an SVG this script made: --reframe in.svg out.svg width|cover Min|Mid|Max
     import re
     _, _, src_svg, out_svg, fit, align = sys.argv[:6]
+    small = (float(sys.argv[6]), sys.argv[7], sys.argv[8]) if len(sys.argv) > 8 else None
     s = open(src_svg).read()
     b64 = re.search(r'base64,([^"]+)"', s).group(1); peak = float(re.search(r'fill-opacity="([0-9.]+)"', s).group(1))
     m = Image.open(io.BytesIO(base64.b64decode(b64)))
-    svg = dots_svg(b64, m.width / m.height, peak, fit, align); open(out_svg, 'w').write(svg); print(out_svg, fit, align); sys.exit()
+    svg = dots_svg(b64, m.width / m.height, peak, fit, align, small); open(out_svg, 'w').write(svg); print(out_svg, fit, align); sys.exit()
 src, out_glow, out_svg = sys.argv[1:4]
 FIT, ALIGN = (sys.argv[5], sys.argv[6]) if len(sys.argv) > 6 else ('width', 'Max')
 PW = float(sys.argv[4]) if len(sys.argv) > 4 else 1400   # the panel's width in Figma (CTA card: 1392)
