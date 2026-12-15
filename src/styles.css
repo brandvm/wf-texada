@@ -580,6 +580,11 @@ html:not(.wf-design-mode) .lesson-panels .lesson-panel:not(:first-child):not(.is
    scrollbar under the pictures. */
 .rich-text.is-lesson > :last-child { margin-bottom: 0; }
 .picture-slider-track::-webkit-scrollbar { display: none; }
+/* repo-css: designer-cant — ::-webkit-media-controls: Safari's own play sign
+   over a video it refused to start (autoplay-video.ts starts it on a tap). */
+video:not([controls])::-webkit-media-controls, video:not([controls])::-webkit-media-controls-panel,
+video:not([controls])::-webkit-media-controls-start-playback-button,
+video:not([controls])::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none !important; opacity: 0 !important; }
 
 /* ---- Home: the section modules (src/modules/*.ts) ----
    Rules from the prototype (prototype/src/css/new-classes-home.css, the
