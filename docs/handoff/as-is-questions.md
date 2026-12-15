@@ -35,3 +35,7 @@ Questions", 2026-12-15) and are not repeated here.
 - /equipment-monitoring/ — quote under the customer story: "Time Brakefield, Southside Lifts & Rentals" (the case study and our Testimonials item say Tim Brakefield; we show the Testimonials item).
 - /equipment-monitoring/ — feature rows: the texts of "COST SAVINGS / Bolster the Bottom Line" ("Integrate Texada's Equipment Monitoring solutions seamlessly…") and "SEAMLESS INTEGRATION / A Unified Platform" ("Boost profitability with work order reviews…") look swapped.
 - /equipment-monitoring/ — Benefits at a Glance, Monitor Metrics, third point: "…from creation to quote and completionGet alerts for machines that are due to for service…" (two points joined, and "due to for").
+- /spe/ — the picture's alt text on the live page is "#image_title" (a WordPress placeholder). Ours is empty until the client gives a description.
+- /texada-parts-service-quoter/ — the hero text links "service quoting solution" to /solutions/service-management/. Our hero text has no links, so the words are kept without the link. Keep it as plain text, or move the link elsewhere?
+- /service-agreement-quoting/ and /equipment-quoting/ — the Resources row links a case study (Bobcat Central) and a video ("Texada's Impact at Ohio CAT") that are not in our CMS, so those cards are left out (three cards instead of four).
+- /equipment-quoting/ — "Connected Quoting": the first point sits in a list of its own, the next two in a second list (shown as one list with a small gap).
