@@ -40,7 +40,7 @@ current during the build. Agents read it after `AGENTS.md` and `GOTCHAS.md`.
 | Design system | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=775-7263 | Style guide | 12 colours, 15 text styles, 16 buttons |
 | `/privacy-policy-na/`, `-apac`, `-eu`, `/field-sales-tracker-privacy-policy/`, `/privacy-policy/`, `/legalentity/`, `/tpl/` | the live pages, word for word: `docs/content/legal.json` | Privacy Policy: North America (the master), then the other six; all 7 built in Webflow and on staging since 2026-12-14 | Legal Title and Legal Text. The prototype holds the master, `/privacy-policy` and `/tpl` (`prototype/scripts/gen-legal.mjs`; `--all` writes all seven, to test). `/tpl/` gets a noindex (the list of pages), the Field Sales Tracker policy keeps its live noindex |
 | `/equipment-monitoring/` (the master), `/equipment-quoting/`, `/service-agreement-quoting/`, `/texada-customer-order-to-invoice/`, `/texada-parts-service-quoter/`, `/spe/` | the live pages, word for word: `docs/content/product-short.json` | Short product pages (Template 2); all 6 built in Webflow and on staging since 2026-12-15 | Page Hero with Picture, Intro Text, Text Feature Rows, Tabs with White Tab Panels, Text Cards, Testimonials, Form Section, Resources; each page uses only the sections its live page has. The prototype holds `/equipment-monitoring` and `/spe`. `/spe/` keeps its noindex. Open questions on the live text: `docs/handoff/as-is-questions.md` |
-| `/design/overview`, `/design/foundations`, `/design/typography`, `/design/components`, `/design/sections`, `/design/how-to-edit`, `/design/other-classes` | | Design system, 7 pages (folder `design`) | built first; one Sg Sidebar component on all 7; excluded from search |
+| `/design/overview`, `/design/foundations`, `/design/typography`, `/design/components`, `/design/sections`, `/design/how-to-edit`, `/design/other-classes` | | Design system, 7 pages (folder `design`) | built first; one Sg Sidebar component on all 7; excluded from search. Every section component has a row on /design/sections; /design/how-to-edit says how to use them (both have the short product page parts since 2026-12-15) |
 | `/design/menus` | | Menus (folder `design`) | a design system page (under Components): the five menus, open, at their real layout, shown at 70%; excluded from search |
 | `/design/media` | | Media (folder `design`) | only when a page plays a video; excluded from search |
 
@@ -91,7 +91,7 @@ The content collections (Blog, News, Case Studies, Webinars, eBooks, White Paper
 | AI Card | in the AI Panel | Icon, Title, Stat (on/off: Label), Text, Button Label and Link, Photo, Drawing (on/off) | — |
 | Who We Serve | Home | Section Head props; two lists of Teams (CMS) | turns every 8 s from 992px up: `teams.ts` |
 | Damage Calculator | Home | Section Head props, Label, Button Label and Link, Note | works: `calc.ts`; the slider and fields are the site's |
-| Resources | Home, Rental | Section Head props, Button Label and Link; a Cards slot. Home's holds Latest Posts (the three newest Blog Posts, sorted by its Post order property). Rental's holds three cards from the Resource Cards group (Case Study, Webinar, eBook, Blog Post, News, White Paper, Infographic Card), each with a picker for its CMS item. Webinars, eBooks, White Papers and Infographics have an optional Card Photo; without one the card shows the Cover Image | — |
+| Resources | Home, Rental, the short product pages | Section Head props, Button Label and Link; a Cards slot; variant Four Cards (four in a row, two on tablets, one on phones; the short product pages, with Show Text and Show Button off). Home's holds Latest Posts (the three newest Blog Posts, sorted by its Post order property). Rental's holds three cards from the Resource Cards group (Case Study, Webinar, eBook, Blog Post, News, White Paper, Infographic Card), each with a picker for its CMS item. Webinars, eBooks, White Papers and Infographics have an optional Card Photo; without one the card shows the Cover Image | — |
 | Industries | Home | Section Head props (Wide); a slot of Industry Cards | one open at a time; a click anywhere on a closed card opens it: `industries.ts` |
 | Industry Card | in Industries | Photo, Quote (on/off: Photo, Quote, Name), Title, Brands (a slot of Chips, on/off), Text, Button Label and Link | — |
 | Chip | in Industry Cards | Label | — |
@@ -102,12 +102,12 @@ The content collections (Blog, News, Case Studies, Webinars, eBooks, White Paper
 | CTA | Home, Solutions | Section Head props; Faces (on/off: two photos, in place of the tag); Button 1 and 2 Labels and Links (Button 2 on/off); Phone | — |
 | Page Hero | Solutions | Photo, Pill (Tag, Text), Title, Text, two buttons; Home's hero classes, one photo instead of scenes | the photo moves at 30% of the scroll (Interaction, as MANUAL-TODO C) |
 | Feature Rows | Solutions | a slot of Feature Rows; the tabs link to the rows' ids | the tabs stick under the nav, the row in the middle lights its tab and fills its bar, a click glides there: `feature-tabs.ts` |
-| Feature Row | in Feature Rows | Tag, Title, Text, Button Label and Link, Tour (id), Photo, Drawing, Quote (on/off); variant Media Left | Take the tour opens the Tour Popup: `tour.ts` |
+| Feature Row | in Feature Rows | Tag, Title, Text, Button Label and Link, Tour (id), Tour Title (the tour's name for screen readers, such as Quote tour), Photo, Drawing, Quote (on/off); variant Media Left | Take the tour opens the Tour Popup: `tour.ts` |
 | Feature Cards | Solutions | Section Head props; a slot of Feature Cards | — |
 | Feature Card | in Feature Cards | Title, Text, Drawing; variant Bleed | — |
-| Tabs | Solutions | Section Head props; a slot of Pill Tabs and a slot of Tab Panels, in the same order | turn every 8 s from 992px up, the open pill fills with the time; a pick restarts it; arrow keys move: `tabs.ts` |
+| Tabs | Solutions, the short product pages | Section Head props; a slot of Pill Tabs and a slot of Tab Panels, in the same order; variant Dark Panel (the tabs on a dark panel, used with White Tab Panels) | turn every 8 s from 992px up, the open pill fills with the time; a pick restarts it; arrow keys move: `tabs.ts` |
 | Pill Tab | in Tabs | Icon, Label | — |
-| Tab Panel | in Tabs | Title, Text, Photo, Drawing; the drawing's place a variant (Help, Card) | — |
+| Tab Panel | in Tabs | Title, Text, Photo, Drawing (on/off); the drawing's place a variant (Help, Card); variant White (a light card, for Tabs on the Dark Panel) | — |
 | AI Features | Solutions | Section Head props; a slot of AI Feature Cards; Button Label and Link; the AI Panel's classes | — |
 | AI Feature Card | in AI Features | Photo, Drawing, Icon, Title, Stat (on/off: Label), Text | — |
 | Feature List | Solutions | Section Head props; a slot of Feature Items; Photo, Drawing; variant Media Left | the items open in turn every 8 s, as Who we serve: `teams.ts` |
@@ -153,7 +153,7 @@ The content collections (Blog, News, Case Studies, Webinars, eBooks, White Paper
 | feature-tabs | `data-feature-rows`, `data-feature-tabs`, `data-feature-tab`, `data-feature-fill`, `data-feature-row` | Solutions: the sticky tabs of the Feature Rows, lit and filled by the scroll; a click glides to the row |
 | tabs | `data-tabs`, `data-tab`, `data-tab-panel`, `data-tab-fill` | Pill tabs: autoplay from 992px up with the time in the pill, arrow keys, inert closed panels |
 | faq | `data-faq`, `data-faq-item`, `data-faq-toggle`, `data-faq-panel` | FAQ: one open at a time |
-| tour | `data-tour`, `data-tour-open`, `data-tour-frame`, `data-tour-card`, `data-tour-close`, `data-tour-title` | The Tour Popup |
+| tour | `data-tour`, `data-tour-open`, `data-tour-frame`, `data-tour-card`, `data-tour-close`, `data-tour-title`, `data-tour-name` | The Tour Popup; the popup's name comes from the Feature Row's Tour Title (`data-tour-name`) |
 | teams | `data-teams`, `data-team`, `data-team-tab`, `data-team-panel`, `data-team-fill`, `data-team-photo`, `data-team-track` | Also runs the Solutions Feature Lists (no photos there). Who we serve: opens the teams in turn, slides the photos |
 | calc | `data-calc`, `data-calc-returns`, `data-calc-rate`, `data-calc-cost`, `data-calc-total`, `data-calc-say` | The damage calculator |
 | industries | `data-industries`, `data-industry`, `data-industry-open`, `data-industry-link` | Opens one Industry Card at a time |
