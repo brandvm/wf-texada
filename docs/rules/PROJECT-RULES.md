@@ -156,3 +156,9 @@ Set by the project owner on 2026-12-03.
   pages (`site/`) is public at the owner's request (2026-12-03): decisions
   and outcomes only.
 - No URL changes without checking `site/src/data/pages.json`.
+- **As-is pages keep the live text word for word,** mistakes included (set
+  by the owner on 2026-12-15). Anything that looks wrong on a live page (a
+  typo, a link to the wrong place, text copied from another page, facts
+  that don't agree) is written down in `docs/handoff/as-is-questions.md`,
+  never fixed on our side. The owner moves the list into the sitemap sheet
+  in one go; until then the file is the list.

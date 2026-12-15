@@ -982,6 +982,20 @@
    "question": ""
   },
   {
+   "id": "/thank-you/",
+   "url": "/thank-you/",
+   "title": "Thank You!",
+   "type": "Page",
+   "decision": "Keep as is",
+   "outcome": "Moves to the new site as it is, same URL.",
+   "to": "/thank-you/",
+   "hidden": true,
+   "source": "Live site (not in the Sitemap sheet)",
+   "live": "Live",
+   "note": "Not in the Sitemap sheet. The thank-you page HubSpot opens after the demo form on the six comparison pages (Texada vs …). Hidden from Google on the live site. Build as is (project owner, 2026-12-15).",
+   "question": ""
+  },
+  {
    "id": "/thank-you-general/",
    "url": "/thank-you-general/",
    "title": "Thank You General",

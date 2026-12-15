@@ -91,7 +91,7 @@
       "name": "Files, system and legal",
       "items": [
         { "name": "PDF files", "id": "group:pdfs", "status": "Keep as is", "plan": "Existing", "types": ["PDF"] },
-        { "name": "Form confirmation pages", "status": "Keep as is", "plan": "Existing", "urls": ["/equipped24-payment-confirmation/", "/thank-you-general/"] },
+        { "name": "Form confirmation pages", "status": "Keep as is", "plan": "Existing", "urls": ["/equipped24-payment-confirmation/", "/thank-you/", "/thank-you-general/"] },
         { "name": "Legal pages (footer)", "status": "Keep as is", "plan": "Existing", "urls": ["/field-sales-tracker-privacy-policy/", "/legalentity/", "/privacy-policy-apac/", "/privacy-policy-eu/", "/privacy-policy-na/", "/privacy-policy/"] }
       ]
     }

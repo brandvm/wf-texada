@@ -1,0 +1,31 @@
+# As-is pages: things that look wrong on the live site
+
+"Keep as is" pages move to Webflow with the live text word for word. When
+something on the live page looks wrong (a typo, a link to the wrong place,
+text copied from another page, facts that don't agree), it is **kept as
+it is** and written down here. Nothing is fixed on our side until the
+client answers.
+
+The owner moves these into the Website Sitemap sheet in one go, later.
+Until then this file is the list. Rule: `docs/rules/PROJECT-RULES.md` §8.
+
+How to add one: a section per page (or per template, when it is the same
+on several pages), one line per item, with where it is on the page and the
+exact live words in quotes. Mark an item "(in the sheet)" once it is there,
+and "(answered: …)" when the client replies. Never delete an item.
+
+The legal pages' questions are already in the sheet (tab "Legal
+Questions", 2026-12-15) and are not repeated here.
+
+## Comparison pages (Texada vs …), 2026-12-15
+
+- /texada-vs-quipli/ — comparison row: "Quipli emphasizes is built around online storefronts and simple rental transactions."
+- /texada-vs-quipli/ — comparison row heading: "Implentation & Support".
+- /texada-vs-rentalman/ — feature checklist, third column heading: "Point-of-Rental" (should probably be RentalMan).
+- /texada-vs-dynamics365/ — intro, Dynamics 365 card: "This solution often require customization…"
+- /texada-vs-xapt/ — intro, XAPT card: "This solution often require customization…" (same as Dynamics 365).
+- /texada-vs-xapt/ — SEO title has no space before the bar: "Texada vs XAPT| Dealer Software Comparison (2026)".
+- /texada-vs-xapt/ — icon alt texts are copied from the Dynamics 365 page: "Texada vs Dynamics 365: Analytics", "…: Mobile", "…: Implementation", "…: Quoting", "…: Predictable Costs", "…: Sales Management".
+- /texada-vs-xapt/ — FAQ answer: "Delivering similar functionality in Dynamics 365 often requires additional configuration and customization." (talks about Dynamics 365, not XAPT).
+- /texada-vs-salesforce/ — mobile section: "…while on-site with a customers or travelling between locations."
+- /texada-vs-salesforce/ — bold starts inside a word: "Texada i**ncludes equipment dealership functionality natively**".
