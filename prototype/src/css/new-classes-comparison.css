@@ -37,7 +37,7 @@
 /* Comparison Table, on the dark panel: a head and a slot of rows. Texada's
    column is tinted. Variant Text: Function, Why It Matters, Texada (points),
    the other product. Variant Marks: feature, tick, tick or cross. */
-.section.compare-panel { margin-right: 1.25em; margin-bottom: 1.25em; margin-left: 1.25em; border-radius: 1.25em; overflow: clip; background-color: var(--_colors---neutral--dark-bg); background-image: url("/images/home/ai-panel-bg.webp"); background-position: 50% 100%; background-size: 100% auto; background-repeat: no-repeat; scroll-margin-top: var(--nav-bottom, 6em); }
+.section.compare-panel { margin-right: 1.25em; margin-bottom: 1.25em; margin-left: 1.25em; border-radius: 1.25em; overflow: clip; background-color: var(--_colors---neutral--dark-bg); background-image: url("/images/home/ai-panel-dots.svg"), url("/images/home/ai-panel-glow.svg"); background-position: 50% 100%; background-size: 100% 100%, 100% auto; background-repeat: no-repeat; scroll-margin-top: var(--nav-bottom, 6em); }
 .compare-table { width: 100%; border-radius: 1.25em; overflow: hidden; background-color: var(--_colors---brand--white); color: var(--_colors---brand--ink); }
 .compare-table.is-marks { max-width: 60em; }
 .compare-row { display: grid; grid-template-columns: 1.05fr 1.1fr 1.25fr 1.1fr; grid-template-rows: auto; grid-column-gap: 0; grid-row-gap: 0; border-top: 1px solid var(--_colors---neutral--border); }
