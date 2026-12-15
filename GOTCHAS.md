@@ -25,6 +25,33 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-15 · A duplicated frame component kept the old course's menu links
+- Area: mcp
+- Scope: template-candidate
+- Symptom: the Academy frame for each new course was made by duplicating the first one. The copies still showed the first course's links in the navbar menu and the footer, and the API could not change them: the links sit in slots of the Menu and Directory instances nested inside the frame's definition.
+- Cause: the props and slot tools can't reach slot contents of an instance nested in a definition (see 2026-12-07, "Props of an instance in a slot, inside a component definition, can't be set"). Duplicating copies those contents with no way to edit them through the API.
+- Fix: in the duplicated frame, remove the nested Nav and Footer instances and insert new ones with `data_component_builder`, passing the whole tree in `component_schema.slots` (each course's own Menu and Directory component). Give each course its own Menu and Directory component, so a link is changed once for all its pages.
+- Status: worked around (three Academy frames)
+- Found by: claude
+
+### 2026-12-15 · A text Span can't take a component property
+- Area: mcp
+- Scope: template-candidate
+- Symptom: a word styled differently inside a heading or label, built as a text Span (what the importer makes from `<span>`), could not be bound to a text property, so an editor could not change it.
+- Cause: a Span element is part of its parent's text, not an element with text settings of its own.
+- Fix: build it as a DOM element with `dom_tag` "span" (`data_element_builder` type DOM) and bind its text to the property. It renders the same `<span>`.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-15 · A hero video over the upload limit: drop the sound track
+- Area: mcp
+- Scope: template-candidate
+- Symptom: the Academy start video from the live site was 32.6 MB. The S3 upload after `create_asset` answered `EntityTooLarge`, `MaxSizeAllowed` 31457280: the limit is 30 MiB (31,457,280 bytes), not 30,000,000 (the skill's lessons/mcp.md has the limit).
+- Cause: Webflow's limit. The video plays muted, so its AAC track was dead weight.
+- Fix: `ffmpeg -i in.mp4 -c:v copy -an -movflags +faststart out.mp4` keeps the picture byte for byte (no re-encode): 30.1 MB (28.7 MiB), accepted. Check the frames match before uploading; re-encode only when removing sound is not enough.
+- Status: done (Equipment CRM start page)
+- Found by: claude
+
 ### 2026-12-15 · Lesson pictures came out 199px wide and soft
 - Area: designer
 - Scope: template-candidate
