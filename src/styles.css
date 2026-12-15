@@ -545,12 +545,14 @@ html.is-pointer :focus-within {
    flag, panel) in front of a phone field and sets Is Phone; none of it is in
    Webflow's markup. Colours, border and text come from Webflow's Form Input
    and Form Panel classes. */
-.form-control.is-phone { display: flex; column-gap: 0.5em; row-gap: 0.5em; }
-.form-control.is-phone > .form-input { flex: 1; min-width: 0; padding-right: 0.5em; padding-left: 0.875em; }
+.form-control.is-phone { display: flex; column-gap: 0.375em; row-gap: 0.375em; }
+.form-control.is-phone > .form-input { flex: 1; min-width: 0; padding-right: 0.5em; padding-left: 0.75em; }
 .form-code { flex: none; width: auto; }
 .form-code .form-value { width: auto; text-overflow: clip; }
-.form-code > .form-icon.is-end { right: 0.5em; }
-.form-input.is-code { width: 100%; padding-right: 2.1429em; padding-left: 0.7143em; }
+.form-code > .form-icon.is-end { right: 0.375em; }
+/* Kept narrow so "Phone number" fits beside it at 1280 to 1440 */
+.form-input.is-code { width: 100%; padding-right: 1.9286em; padding-left: 0.5714em; }
+.form-code .form-value > .form-option-image { margin-right: 0.2857em; }
 .form-panel.is-wide { min-width: 19em; }
 .form-option-image { display: block; flex: none; width: 1.2857em; height: 1.2857em; }
 .form-value > .form-option-image { display: inline-block; margin-right: 0.4286em; vertical-align: -0.2857em; }

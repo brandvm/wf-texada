@@ -38,14 +38,16 @@
 
 /* Form Control Is Phone — a country code list in front of a phone number
    (form-phone.ts makes the list and sets Is Phone). */
-.form-control.is-phone { display: flex; grid-column-gap: 0.5em; grid-row-gap: 0.5em; }
+.form-control.is-phone { display: flex; grid-column-gap: 0.375em; grid-row-gap: 0.375em; }
 .form-control.is-phone > .form-input { flex: 1; min-width: 0; }
 /* As wide as its flag and code; form-phone.ts eases it to a new width. */
 .form-code { flex: none; width: auto; }
 .form-code .form-value { width: auto; text-overflow: clip; }
-.form-code > .form-icon.is-end { right: 0.5em; }
-.form-input.is-code { width: 100%; padding-right: 2.1429em; padding-left: 0.7143em; }
-.form-control.is-phone > .form-input { padding-right: 0.5em; padding-left: 0.875em; }
+.form-code > .form-icon.is-end { right: 0.375em; }
+/* Kept narrow so "Phone number" fits beside it at 1280 to 1440 */
+.form-input.is-code { width: 100%; padding-right: 1.9286em; padding-left: 0.5714em; }
+.form-code .form-value > .form-option-image { margin-right: 0.2857em; }
+.form-control.is-phone > .form-input { padding-right: 0.5em; padding-left: 0.75em; }
 
 /* Form Native — the browser's own control, kept under ours: it holds the
    value, sends it and takes the keyboard. */
