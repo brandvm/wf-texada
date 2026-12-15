@@ -34,6 +34,24 @@ collected from client repos into those files.
 - Status: fixed, checked on staging 2026-12-15
 - Found by: human
 
+### 2026-12-15 · git rebase stops at "edit" on the exFAT drive
+- Area: ci
+- Scope: template-candidate
+- Symptom: `git rebase origin/master` in a worktree on the external drive stopped at an "edit" step with nothing applied, twice; `--continue` did nothing useful.
+- Cause: macOS writes `._*` files inside the worktree's git folder (`.git/worktrees/<name>/`) on exFAT, and the rebase reads one of them as part of its plan.
+- Fix: `git rebase --abort`, then `git checkout -B <branch> origin/master` and `git cherry-pick <sha>` for each commit. Delete `._*` files before `pnpm check`, which parses them too.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-15 · A customer without a photo: an initials picture in the CMS
+- Area: designer
+- Scope: project
+- Symptom: Marciano Vasquez (Bobcat Central) has no photo, but the quote's round face needs one.
+- Cause: the Testimonials collection has one image field for the face; there is no text fallback.
+- Fix: a small initials picture (`avatar-mv.webp`, "MV" on brand blue) in the photo field. Its alt is empty, because the name is written beside it. Replace it if the client sends a real photo.
+- Status: done
+- Found by: claude
+
 ### 2026-12-15 · YouTube videos in blog posts came out as a thin strip
 - Area: mcp
 - Scope: template-candidate

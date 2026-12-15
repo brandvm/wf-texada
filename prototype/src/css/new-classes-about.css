@@ -56,7 +56,7 @@
 .affiliation { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: var(--_spacing---12); height: 100%; padding: 2em; border: 1px solid #dfe2e699; border-radius: var(--_radius---12); background-color: var(--_colors---neutral--surface); }
 .affiliation-logo-box { display: flex; align-items: center; height: 4em; }
 .affiliation-logo { display: block; width: auto; max-width: 11em; height: auto; max-height: 3.5em; }
-.affiliation-text { flex: 1 1 auto; color: var(--_colors-semantic---text--secondary); }
+.affiliation-text { flex: 1 1 auto; color: var(--_colors-semantic---text--primary); }
 .affiliation-action { margin-top: var(--_spacing---4); }
 
 /* Leadership: the open person's photo on the left, the names on the right */
