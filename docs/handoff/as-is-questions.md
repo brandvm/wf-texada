@@ -65,6 +65,8 @@ Questions", 2026-12-15) and are not repeated here.
 - /marketing-integrator/ — quotes with square brackets: "[Equipment CRM]", "[the mobile app]".
 - /marketing-integrator/ — heading: "Turn every opportunity into a win--start now".
 - /marketing-integrator/ — the live page lets search engines index it; the page list hides it.
+- /branded-texada/ — "Fast, Convenient, and Smart CRM Updates", Step 2: "…a half hour call with Bobby from Apple con where we talked about their financing situation" ("Apple con" may be a made-up company or a typo).
+- /branded-texada/, /dealer/, /rental-campaign/ — the G2 badges picture's alt text: "This image shows the trust and reviews from G2 Crowd for Rental equpment software".
 - All six — the SEO description is the start of the page's text, cut off.
 
 ## Academy: Equipment CRM onboarding, 2026-12-15
