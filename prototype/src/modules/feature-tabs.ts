@@ -7,7 +7,8 @@
 //                        the row, so it fills as the row goes by
 // On a phone the strip scrolls sideways when its tabs don't fit; the lit tab
 // is kept in view.
-// A click glides to the row, landing under the strip (glide.ts). In a style
+// A click glides to the row, landing under the strip (glide.ts), and
+// Webflow's own anchor scroll is kept out. In a style
 // guide demo a click only lights the tab. Nothing waits on a timer, so
 // reduced motion changes nothing but the glide, which jumps.
 import { glideTo } from './glide';
@@ -55,6 +56,9 @@ export function initFeatureTabs() {
 
     tabs.forEach((t, k) => t.addEventListener('click', (e) => {
       e.preventDefault();
+      // Webflow's own anchor scroll (on document) would land the row behind
+      // the nav and the strip, and win over the glide.
+      e.stopPropagation();
       if (demo) { light(k); return; }
       glideTo(rows[k]!, { under: bar, gap: 2, glide: !calm.matches });
     }));
