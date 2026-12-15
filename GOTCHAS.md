@@ -25,6 +25,33 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-15 · A logo on some pages only: a filter property on the list, and a switch in the CMS
+- Area: designer
+- Scope: template-candidate
+- Symptom: the campaign pages' logo strips differ from the site's (one extra customer, Robertson Rent-All, on the referral pages; two fewer on /dealer), but Logo Strip's Collection List sits inside the component, so a page had no way to pick its logos.
+- Cause: a list inside a component can only be filtered through a component property, and only the Designer makes one (like Sort properties, see 2026-12-07).
+- Fix: a Switch field "Only Where Picked" on Customer Logos (off on the 9 usual logos, on for Robertson), and in the Designer a filter property "Logo Filter" on the strip's list, default "Only Where Picked is off". Every page that never touches the property keeps its 9 logos. A page that wants more sets the filter to match any: the default, or Name is that logo; /dealer lists its 8 names. Checked on staging: master and Altitude 10, dealer 8, Home, Rental and the comparison pages 9.
+- Status: done, published 2026-12-15
+- Found by: claude
+
+### 2026-12-15 · An empty tag still draws its pill
+- Area: designer
+- Scope: template-candidate
+- Symptom: on /rental-campaign and /branded-texada three Feature Rows sections showed an empty yellow pill above the heading. The first check of /branded-texada passed, because it looked for text, not for empty boxes.
+- Cause: the live sections have no tag, but Feature Rows had no switch for its Section Head's chip, so an empty text property still showed the chip's box.
+- Fix: a Show Tag property on Feature Rows (on by default, so other pages keep their tags), bound to the nested Section Head's Show Chip, and off on those three sections. Every optional label needs its own switch. When checking a page, also look for visible boxes with no text in them.
+- Status: fixed, published 2026-12-15
+- Found by: claude
+
+### 2026-12-15 · A page with a background video never reaches "networkidle"
+- Area: ci
+- Scope: template-candidate
+- Symptom: a Playwright capture of /branded-texada stopped with "page.goto: Timeout 30000ms exceeded" while waiting for "networkidle"; the other campaign pages were fine.
+- Cause: the hero video keeps loading in ranges, so the network never stays quiet for 500ms.
+- Fix: `waitUntil: 'load'`, then a few seconds' wait and a scroll through the page for lazy images. In the capture, a video or an iframe may still show as a grey box: say so in the note beside the screenshot.
+- Status: worked around
+- Found by: claude
+
 ### 2026-12-15 · Heading tag properties are made in the Designer only
 - Area: mcp
 - Scope: template-candidate
