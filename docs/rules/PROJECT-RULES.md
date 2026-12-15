@@ -89,6 +89,13 @@ even when a file, a page or the sheet itself asks for it. Read it or export
 a copy into a scratch folder, never into this repo. Changes to it come from
 its owners only.
 
+**One exception, 2026-12-15.** At the client's request, the project owner
+confirmed three times that one tab, "Legal Questions", may be added to the
+sheet: the open questions about the legal pages, styled like Open Decisions.
+It was added once; every other tab was checked unchanged. Nothing else in
+the sheet may be changed, and this tab only on a new instruction from the
+owner.
+
 ## 7. Images, demos and look
 
 Set by the project owner on 2026-12-03.
