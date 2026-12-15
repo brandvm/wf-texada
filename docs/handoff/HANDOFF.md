@@ -40,7 +40,7 @@ current during the build. Agents read it after `AGENTS.md` and `GOTCHAS.md`.
 | Design system | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=775-7263 | Style guide | 12 colours, 15 text styles, 16 buttons |
 | `/privacy-policy-na/`, `-apac`, `-eu`, `/field-sales-tracker-privacy-policy/`, `/privacy-policy/`, `/legalentity/`, `/tpl/` | the live pages, word for word: `docs/content/legal.json` | Privacy Policy: North America (the master), then the other six; all 7 built in Webflow and on staging since 2026-12-14 | Legal Title and Legal Text. The prototype holds the master, `/privacy-policy` and `/tpl` (`prototype/scripts/gen-legal.mjs`; `--all` writes all seven, to test). `/tpl/` gets a noindex (the list of pages), the Field Sales Tracker policy keeps its live noindex |
 | `/equipment-monitoring/` (the master), `/equipment-quoting/`, `/service-agreement-quoting/`, `/texada-customer-order-to-invoice/`, `/texada-parts-service-quoter/`, `/spe/` | the live pages, word for word: `docs/content/product-short.json` | Short product pages (Template 2); all 6 built in Webflow and on staging since 2026-12-15 | Page Hero with Picture, Intro Text, Text Feature Rows, Tabs with White Tab Panels, Text Cards, Testimonials, Form Section, Resources; each page uses only the sections its live page has. The prototype holds `/equipment-monitoring` and `/spe`. `/spe/` keeps its noindex. Open questions on the live text: `docs/handoff/as-is-questions.md` |
-| `/design/overview`, `/design/foundations`, `/design/typography`, `/design/components`, `/design/sections`, `/design/how-to-edit`, `/design/other-classes` | | Design system, 7 pages (folder `design`) | built first; one Sg Sidebar component on all 7; excluded from search. Every section component has a row on /design/sections; /design/how-to-edit says how to use them (both have the short product page parts since 2026-12-15) |
+| `/design/overview`, `/design/foundations`, `/design/typography`, `/design/components`, `/design/sections`, `/design/how-to-edit`, `/design/other-classes` | | Design system, 7 pages (folder `design`) | built first; one Sg Sidebar component on all 7; excluded from search. Every section component has a row on /design/sections; /design/how-to-edit says how to use them (both have the short product page parts since 2026-12-15; /design/sections has the campaign page looks too) |
 | `/design/menus` | | Menus (folder `design`) | a design system page (under Components): the five menus, open, at their real layout, shown at 70%; excluded from search |
 | `/design/media` | | Media (folder `design`) | only when a page plays a video; excluded from search |
 
@@ -76,7 +76,7 @@ The content collections (Blog, News, Case Studies, Webinars, eBooks, White Paper
 | G \| Footer W | every page | Text; variants Base and Top Space | |
 | Footer \| Column, Footer \| Link, Footer \| Social | in the footer | Title; Label, Link, arrow on or off; Icon, Link | columns hold links in a slot |
 | Menu \| Contact | in every menu and the phone menu | Label, Link, Phone | |
-| Logo Strip | Home, below the hero | Label; the logos come from Customer Logos | drifts, follows scroll and drag: `logo-strip.ts` |
+| Logo Strip | Home, below the hero, the campaign pages | Label; the logos come from Customer Logos; Logo Filter: left as it is, every logo with Only Where Picked off. A logo for some pages only: turn its Only Where Picked on and add its name to those pages' Logo Filter (match any) | drifts, follows scroll and drag: `logo-strip.ts` |
 | Stat Cards | Home, below the logo strip | a slot for Stat Cards \| Card | |
 | Stat Cards \| Card | in Stat Cards | Drawing (image, with its alt text), Value, Title, Text | the drawing is an animated SVG from the set (h1 to h3) |
 | Nav | every page | Width variant: Base (1200), Wide (1360: Home, on test) | `nav.ts` |
@@ -98,10 +98,10 @@ The content collections (Blog, News, Case Studies, Webinars, eBooks, White Paper
 | Support | Home | Section Head props; a slot of Support Items; the panel's photo; Form Title, Form Line, Button Label, Phone | a Webflow Form Block (MANUAL-TODO I) |
 | Support Item | in Support | Icon, Title, Line | — |
 | Integrations | Home | Section Head props; Button 1 and 2 Labels and Links; Drawing | — |
-| Testimonials | Home | three lists of Testimonials (CMS): the card's photos, the pill, the quotes | turns every 9 s; the ring is the time; the card's photo fades with its quote: `quotes.ts` |
+| Testimonials | Home | three lists of Testimonials (CMS): the card's photos, the pill, the quotes; Testimonial Filter and Order; Show Button; Show Title (Title above the card); Show Topic (the Topic field above each quote) | turns every 9 s; the ring is the time; the card's photo fades with its quote: `quotes.ts` |
 | CTA | Home, Solutions | Section Head props; Faces (on/off: two photos, in place of the tag); Button 1 and 2 Labels and Links (Button 2 on/off); Phone | — |
-| Page Hero | Solutions | Photo, Pill (Tag, Text), Title, Text, two buttons; Home's hero classes, one photo instead of scenes | the photo moves at 30% of the scroll (Interaction, as MANUAL-TODO C) |
-| Feature Rows | Solutions | a slot of Feature Rows; the tabs link to the rows' ids | the tabs stick under the nav, the row in the middle lights its tab and fills its bar, a click glides there: `feature-tabs.ts` |
+| Page Hero | Solutions, /branded-texada | Photo, Pill (Tag, Text), Title, Text, two buttons; Show Rotating Title (Title Start, Words 1 to 3 taking turns, Title End; Title keeps the whole line for search engines); Show Video (Video and Poster Address); Home's hero classes, one photo instead of scenes | the photo moves at 30% of the scroll (Interaction, as MANUAL-TODO C) |
+| Feature Rows | Solutions | Show Tabs, Show Tag (off hides every row's tag); a slot of Feature Rows; the tabs link to the rows' ids | the tabs stick under the nav, the row in the middle lights its tab and fills its bar, a click glides there: `feature-tabs.ts` |
 | Feature Row | in Feature Rows | Tag, Title, Text, Button Label and Link, Tour (id), Tour Title (the tour's name for screen readers, such as Quote tour), Photo, Drawing, Quote (on/off); variant Media Left | Take the tour opens the Tour Popup: `tour.ts` |
 | Feature Cards | Solutions | Section Head props; a slot of Feature Cards | — |
 | Feature Card | in Feature Cards | Title, Text, Drawing; variant Bleed | — |
@@ -119,9 +119,12 @@ The content collections (Blog, News, Case Studies, Webinars, eBooks, White Paper
 | Page Hero with Picture | the short product pages | Photo, Tag, Title, Text (on/off), Button Label and Link (on/off), Picture (on/off: the product shot on the right) | — |
 | Intro Text | the short product pages | Text (rich text: bold words and links), Tag and Heading (each on/off); centred under the hero | — |
 | Text Feature Row | in Feature Rows, the short product pages | Tag (on/off), Title, Text (rich text: lists, numbered lists, links), Picture and its description, Video Address and Title (Show Video), Button (on/off: Label, Link), Points (on/off: Small Accordion Items); variants Photo Left, Photo Right, Video Left, Top (text at the top beside a tall picture) | the points open one at a time: `faq.ts` |
-| Text Cards | the short product pages | Heading, Anchor ID, Quick Links (on/off: Label, a slot of buttons); a slot of Text Cards; variant White Two Columns and others | — |
+| Text Cards | the short product pages, the campaign pages | Heading (on/off), Text (on/off: a line under the heading), Anchor ID, Quick Links (on/off: Label, a slot of buttons); a slot of Text Cards; variant White Two Columns and others | — |
 | Text Card | in Text Cards | Icon (on/off), Title, Text | — |
 | Form Section | the short product pages | Title, Text, Anchor ID, Button Label, HubSpot Form ID, Thank-you Page, Thank-you and Error Messages; the demo form | sends to HubSpot: `hubspot-form.ts` |
+| Page Hero with Form | the campaign pages | Photo, Tag (on/off), Title, Text, Anchor ID, Referral (on/off: Label, Logo and its description), the Book a Demo form: Form Title, Button Label, HubSpot Form ID, Thank-you Page, Thank-you and Error Messages | sends to HubSpot: `hubspot-form.ts` |
+| ROI Calculator | the campaign pages | every word of the calculator: title, text, field labels, button, results | the sums: `roi-calc.ts` |
+| Tour Popup Full Screen | G \| Components, on the campaign pages | a slot of Tour Embeds (Tour ID, the tour's address) | a Text Feature Row with the Tour Picture look opens the one with its Tour ID; closing stops the tour and its sound: `tour.ts` |
 | Tour Popup | G \| Components, on pages with tours | one frame per tour (an Embed with the tour tool's iframe) | opens from Take the tour; Escape, backdrop or close shut it; focus kept inside and given back: `tour.ts` |
 
 ### A new short product page
