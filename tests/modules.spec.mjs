@@ -257,7 +257,8 @@ test('tour popup: its name comes from the row\'s Tour Title, or stays Product to
 
 test('tour: a Tour Picture opens its tour, which loads on open and unloads on close', async ({ page }) => {
   test.skip(!on('tour'), 'tour is switched off in src/index.ts');
-  await page.route('https://tours.test/**', (r) => r.fulfill({ contentType: 'text/html', body: '<p>tour</p>' }));
+  // Like Storylane, the tour takes the keyboard focus by itself once it loads.
+  await page.route('https://tours.test/**', (r) => r.fulfill({ contentType: 'text/html', body: '<button>tour</button><script>setTimeout(() => { window.focus(); document.querySelector("button").focus(); }, 300)</script>' }));
   const frame = (id) => `<div class="f" data-tour-frame="${id}"><div><iframe data-src="https://tours.test/${id}" title="${id} demo" loading="lazy"></iframe></div></div>`;
   const errors = await setup(page, `<section><div class="feature-visual"><button type="button" data-tour-open="b" data-tour-name="B demo" aria-label="Watch the B Demo"><img alt=""></button></div></section>
     <style>[data-tour]{display:none}[data-tour].is-open{display:block}</style>
@@ -271,6 +272,8 @@ test('tour: a Tour Picture opens its tour, which loads on open and unloads on cl
   expect(await src('b')).toBe('https://tours.test/b');
   expect(await src('a')).toBeNull();
   await expect(page.locator('[data-tour-title]')).toHaveText('B demo');
+  await expect(page.getByRole('button', { name: 'Close the tour' })).toBeFocused();
+  await page.waitForTimeout(900);
   await expect(page.getByRole('button', { name: 'Close the tour' })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(page.locator('[data-tour]')).not.toHaveClass(/is-open/);

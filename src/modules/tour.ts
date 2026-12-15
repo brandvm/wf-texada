@@ -8,6 +8,13 @@
 //                      data-tour-name (the Feature Row's Tour Title property)
 //   iframe[data-src]   a tour tool's frame (Tour Embed), loaded on open and
 //                      unloaded on close, so a tour's sound stops with the popup
+// A tour tool takes the keyboard focus by itself as it loads, and Escape
+// pressed inside its frame never reaches the page. So for 10 seconds after a
+// tour opens (Storylane grabs it even before its frame's load event), focus
+// that moves into it without a Tab just before goes back to the close button.
+// A click in the tour still works then; after that, or by Tab, a visitor who
+// moves into the tour keeps the focus. (The pointer can't tell: the popup
+// fills the screen, so the mouse that opened it already lies over the frame.)
 // Opening locks the page (Lenis stops, html Is Tour Open) and moves the focus
 // to the close button; Tab stays inside the card; Escape, the backdrop or the
 // close button shut it, and the focus goes back to the button that opened it.
@@ -25,6 +32,15 @@ export function initTour() {
   const fallback = title?.textContent?.trim() || 'Product tour';
   const focusable = () => Array.from(card.querySelectorAll<HTMLElement>('a[href], button, iframe, input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter((e) => !e.closest('[data-tour-frame]:not(.is-active)'));
   let opener: HTMLElement | null = null;
+  let tabbed = -Infinity;
+  let opened = -Infinity;
+  window.addEventListener('blur', () => setTimeout(() => {
+    const a = document.activeElement;
+    if (!pop.classList.contains('is-open') || !(a instanceof HTMLIFrameElement) || !pop.contains(a)) return;
+    const now = performance.now();
+    if (now - opened > 10000 || now - tabbed < 600) return;
+    pop.querySelector<HTMLElement>('button[data-tour-close]')?.focus({ preventScroll: true });
+  }));
 
   const lock = (on: boolean) => {
     const gap = on ? innerWidth - document.documentElement.clientWidth : 0;
@@ -43,6 +59,7 @@ export function initTour() {
     // it is copied in on open. Without one, the heading's own text is used.
     const name = from.closest<HTMLElement>('[data-tour-name]')?.dataset.tourName?.trim();
     if (title) title.textContent = name || fallback;
+    opened = performance.now();
     pop.classList.add('is-open');
     lock(true);
     requestAnimationFrame(() => pop.querySelector<HTMLElement>('button[data-tour-close]')?.focus({ preventScroll: true }));
@@ -66,6 +83,7 @@ export function initTour() {
   pop.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { e.stopPropagation(); close(); return; }
     if (e.key !== 'Tab') return;
+    tabbed = performance.now();
     const f = focusable();
     if (!f.length) return;
     const first = f[0], last = f[f.length - 1];
