@@ -1,0 +1,501 @@
+{
+ "note": "Template 2, short product pages: the live text word for word (Brand Vision side-session notes, product-short-build.py). Read by prototype/scripts/gen-product-short.mjs.",
+ "pages": [
+  {
+   "slug": "equipment-monitoring",
+   "path": "/equipment-monitoring/",
+   "seoTitle": "Equipment Monitoring - Discover Service Opportunities",
+   "description": "Stay up to date on the health of customer equipment, allowing your team to identify and maximize revenue opportunities with smart Equipment Monitoring.",
+   "noindex": false,
+   "sections": [
+    {
+     "type": "intro",
+     "html": "<p>Empower your team with Texada’s comprehensive equipment monitoring solutions designed to help you stay up to date on the health of customer equipment, allowing your team to identify and maximize sales and <a href=\"/solutions/service-management/\">service</a> opportunities. Using asset serial numbers, your team gains a 360-degree view of each piece of equipment, from asset information to real-time health monitoring. Monitor the health of your customers’ fleet, identify potential problems, and make data-driven decisions to unlock new revenue opportunities.</p>"
+    },
+    {
+     "type": "rows",
+     "rows": [
+      {
+       "type": "row",
+       "tag": "PROACTIVE MAINTENANCE",
+       "title": "Differentiate Your Dealership",
+       "html": "<p>Stay ahead of maintenance schedules with automated alerts and notifications. Maximize your customers’ equipment usage with proactive maintenance that extends asset life cycles and improves equipment reliability. Differentiate your dealership, strengthen customer relationships, and build loyalty by taking your service operations to the next level with modern equipment monitoring and maintenance strategies.</p>",
+       "media": "left",
+       "picture": "/images/product/equipment-monitoring/row-differentiate-your-dealership.webp"
+      },
+      {
+       "type": "row",
+       "tag": "COST SAVINGS",
+       "title": "Bolster the Bottom Line",
+       "html": "<p>Integrate Texada’s Equipment Monitoring solutions seamlessly with your existing systems and processes. Connect with other Texada applications within the platform, to create a unified experience for your team. Eliminate silos, streamline data exchange, and enhance collaboration across departments for optimal results.</p>",
+       "media": "right",
+       "picture": "/images/product/equipment-monitoring/row-bolster-the-bottom-line.webp"
+      },
+      {
+       "type": "row",
+       "tag": "SEAMLESS INTEGRATION",
+       "title": "A Unified Platform",
+       "html": "<p>Boost profitability with work order reviews that prevent overages. Track contracts and support agreements from budget to actual spend, and easily review your data.</p>",
+       "media": "left",
+       "picture": "/images/product/equipment-monitoring/row-a-unified-platform.webp"
+      }
+     ]
+    },
+    {
+     "type": "tabs",
+     "title": "Benefits at a Glance",
+     "tabs": [
+      {
+       "label": "Sell Smarter",
+       "title": "Build Your Service Pipeline",
+       "html": "<ul><li>Identify potential upsells, service opportunities, and new leads based on equipment health and usage data.</li><li>Funnel leads to your sales team by leveraging an integration with <strong>Equipment CRM </strong>and measuring the impact on financial performance.</li><li>Extend asset lifecycle and increase long-term ROI with proactive asset reviews</li></ul>",
+       "picture": "/images/product/equipment-monitoring/tab-sell-smarter.webp",
+       "alt": "Texada Condition Monitoring for Keeping Up With Your Customers' Fleet"
+      },
+      {
+       "label": "Integrated Workflows",
+       "title": "Create a Single Source of Truth",
+       "html": "<ul><li>Integrate equipment monitoring seamlessly into your workflows, enabling your team to leverage a unified source of truth for all asset data, linked to your database via serial numbers</li></ul><ul><li>Keep your teams on the same page by providing a unified view of machine health and performance to both sales and service divisions</li><li>Save time by consolidating work history, configurations, CRM data, OEM service letters, and more into one accessible information hub</li></ul>",
+       "picture": "/images/product/equipment-monitoring/tab-integrated-workflows.webp",
+       "alt": "Toolkit Suite"
+      },
+      {
+       "label": "Monitor Metrics",
+       "title": "Streamlined Problem Resolution",
+       "html": "<ul><li>Consolidate, assess, and analyze alerts on critical components with ease and address problems proactively before they escalate.</li><li>Track asset details, maintenance history, and real-time health status effortlessly. </li><li>Dispatch repair suggestions and track jobs from creation to quote and completionGet alerts for machines that are due to for service, based on service meter unit (SMU) readings and other critical health metrics</li></ul>",
+       "picture": "/images/product/equipment-monitoring/tab-monitor-metrics.webp",
+       "alt": "Texada Helps You Monitor Health of Heavy Equipment"
+      },
+      {
+       "label": "Serial Number Search",
+       "title": "Find the Information You Need",
+       "html": "<ul><li>Drill down on individual assets by serial number and access critical information such as:<ul><li>Work order history</li><li>Configuration</li><li>CRM data such as opportunities and current quoting activity</li><li>Oil sampling results</li><li>OEM service letters</li></ul></li></ul>",
+       "picture": "/images/product/equipment-monitoring/tab-serial-number-search.webp",
+       "alt": "Equipment Monitoring Work Orders"
+      }
+     ]
+    },
+    {
+     "type": "quote",
+     "name": "Tim Brakefield",
+     "live": "Time Brakefield, Southside Lifts & Rentals"
+    },
+    {
+     "type": "form",
+     "title": "Ready to transform your business?",
+     "text": "Book time with one of our software experts"
+    },
+    {
+     "type": "resources",
+     "title": "Resources",
+     "cards": [
+      {
+       "kind": "CUSTOMER STORY",
+       "title": "How the Right Solution Leveled-Up Southside Lifts & Rentals",
+       "href": "/case-studies/customer-stories-southside-case-study/"
+      },
+      {
+       "kind": "WEBINAR",
+       "title": "Mastering the Art of Your Rental Fleet Mix",
+       "href": "/webinar/mastering-rental-fleet-mix-webinar/"
+      },
+      {
+       "kind": "WEBINAR",
+       "title": "How AI is Impacting the Rental Industry Today, Tomorrow, and Beyond",
+       "href": "/webinar/how-ai-is-impacting-the-rental-industry-today-tomorrow-and-beyond/"
+      },
+      {
+       "kind": "EBOOK",
+       "title": "Dealer Digest 2024 - Digitization",
+       "href": "/ebooks/dealer-digest-2024/"
+      }
+     ]
+    }
+   ],
+   "hero": {
+    "tag": "EQUIPMENT MONITORING",
+    "title": "Discover service opportunities by monitoring post-sale equipment",
+    "text": null,
+    "button": {
+     "label": "Speak with an Expert",
+     "href": "/request-demo/"
+    },
+    "photo": "/images/product/equipment-monitoring/hero.webp",
+    "liveHero": "https://texadasoftware.com/wp-content/uploads/2024/10/EQUIPMENT-MONITORING-HERO-1.png"
+   }
+  },
+  {
+   "slug": "equipment-quoting",
+   "path": "/equipment-quoting/",
+   "seoTitle": "Texada Quoting Software for Equipment | Texada",
+   "description": "Quoting software for equipment that streamlines your workflow—generate fast, accurate quotes to win more business.",
+   "noindex": false,
+   "sections": [
+    {
+     "type": "intro",
+     "html": "<p>Generating quotes quickly and accurately is a critical component of successful equipment businesses. The complex nature of configurations and pricing accuracy demands a solution that can seamlessly integrate quoting processes. Our <strong>quoting software for equipment</strong> steps in as the ultimate tool to address these challenges and streamline your sales quoting process, helping you close deals fast and boost revenue.</p><p>Seamlessly manage your quoting process to increase your <a href=\"/equipment-rental-sales-app/\">sales</a>, increase velocity, improve profitability, and deliver exceptional customer experiences.</p>"
+    },
+    {
+     "type": "tabs",
+     "title": "Benefits of Integrated Equipment Quoting Software",
+     "tabs": [
+      {
+       "label": "Quote Quickly",
+       "title": "Increased Efficiency: Quote in Minutes",
+       "html": "<p>Streamline quote generation with a solution that shortens the quoting process from days or weeks to minutes or hours.</p><ul><li>Utilize standard packages for quick quote generation and consistent branding across all quotes.</li><li>Store quote revisions throughout each stage to drive accountability and transparency while expediting the quoting process.</li><li>Automatically generate professional, standardized, and high-quality quotes within minutes—helping your sales person close deals faster and convert prospects into clients.</li></ul>",
+       "picture": "/images/product/equipment-quoting/tab-quote-quickly.webp",
+       "alt": "quoting equipment speed"
+      },
+      {
+       "label": "Quote Accurately",
+       "title": "Accurate Process: Always On-Point",
+       "html": "<p>Capture the configuration of quotes and ensure accuracy and reliability by pulling data from your various pricing and inventory sources, enhancing your estimating capability.</p><ul><li>Guarantee accurate quotes every time by pulling up-to-date pricing information and inventory details from across various data sources, such as your ERP and OEM price lists.</li><li>Bypass manual calculations with an integrated solution that helps manage currency conversions as well as regional, state and federal tax requirements.</li><li>Refine your quotes by easily adding local options, standard jobs, warranty terms, custom fees, and more, to enhance quoting accuracy.</li></ul>",
+       "picture": "/images/product/equipment-quoting/tab-quote-accurately.webp",
+       "alt": ""
+      },
+      {
+       "label": "Connected Quoting",
+       "title": "Connected Solution: Integrate Your Systems",
+       "html": "<p>Leverage a connected quoting solution that streamlines your sales process and gives confidence to your sales team and clients.</p><ul><li>Connect to your pre-existing CRM system or benefit from a native integration with Texada’s<a href=\"/equipment-dealer-crm/\"> <strong>Equipment CRM</strong></a> that equips you with a robust set of tools to streamline your entire sales process </li></ul><ul><li>Integrate Equipment Quoting with your ERP of choice to centralize critical data and documents</li><li>Attach and send generated quotes quickly by leveraging intelligent email personalization functionality integrated within the quoting solution</li></ul>",
+       "picture": "/images/product/equipment-quoting/tab-connected-quoting.webp",
+       "alt": "equipment quoting - connected"
+      },
+      {
+       "label": "Confident Quoting",
+       "title": "Convenient Automation: Digitize Your Dealership",
+       "html": "<p>Digitize your sales process with Equipment Quoting to give your sales team and customers confidence in every transaction, while leveraging the capability of our software.</p><ul><li>Deliver a customized experience with personalized quote documents that include contact information, locations, and more.</li><li>Collect secure e-Signatures that allow quotes to be quickly and conveniently received, reviewed, and signed off, all within a single screen for your customer; ideal for formalizing a sales contract.</li><li>Easily reference and review historical versions of each quote to ensure accountability and a consistent experience across transactions, without the risk of error from manual Excel workflows, thanks to our quoting and proposal software solution.</li></ul>",
+       "picture": "/images/product/equipment-quoting/tab-confident-quoting.webp",
+       "alt": ""
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Connect Your Quoting Across Your Dealership",
+     "cards": [
+      {
+       "title": "Integration with Sales Systems",
+       "html": "<p>Capture, access, and manage equipment quoting documents accurately within your sales systems, providing your team with up-to-date information for precise quoting.</p>"
+      },
+      {
+       "title": "Integration with Your ERP of Choice",
+       "html": "<p>Ensure full visibility across your entire business by centralizing all your data and documents, stored within and accessed through your ERP of choice.</p>"
+      }
+     ]
+    },
+    {
+     "type": "rows",
+     "rows": [
+      {
+       "type": "row",
+       "tag": "QUOTE SMARTER",
+       "title": "Redefined Modern Quoting & Proposal",
+       "html": "<p>Enable your team to rapidly build and send accurate quotes to speed up the <a href=\"/blog/sales-operations-team-communication/\">sales process</a>.</p><ol><li>Capture details</li><li>Generate quote</li><li>Draft outreach with AI</li><li><a href=\"/blog/artificial-intelligence-enhances-customer-experience/\">AI pulls the data</a> from your quote to provide a summary and tailored outreach to your customer</li><li>Connect with your customer</li></ol><p>If you’re looking to sell a variety of equipment, Texada’s quoting solution enables you to convert interest into action—smarter, faster, and with greater value.</p>",
+       "media": "left",
+       "video": {
+        "youtube": "Byl5JQ9rt5I",
+        "title": "Redefined Modern Quoting & Proposal"
+       }
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "title": "Ready to transform your business with quoting software for equipment?",
+     "text": "Book time with one of our software experts"
+    },
+    {
+     "type": "resources",
+     "title": "Resources",
+     "cards": [
+      {
+       "kind": "CUSTOMER STORY",
+       "title": "Texada's Impact at Ohio CAT",
+       "href": "https://www.youtube.com/watch?v=sEuAqr55YYk"
+      },
+      {
+       "kind": "INFOGRAPHIC",
+       "title": "Unmask the Minute Thieves at Your Dealership",
+       "href": "/infographics/unmask-the-minute-thieves-at-your-dealership/"
+      },
+      {
+       "kind": "WEBINAR",
+       "title": "Realistic Expectations & Where the Real Return Lies in CRM",
+       "href": "/webinar/realistic-expectations-where-the-real-return-lies-in-crm/"
+      },
+      {
+       "kind": "EBOOK",
+       "title": "Dealer Digest 2024 - Digitization",
+       "href": "/ebooks/dealer-digest-2024/"
+      }
+     ]
+    }
+   ],
+   "hero": {
+    "tag": "EQUIPMENT QUOTING",
+    "title": "Equipment Quoting Software: Create Sales Quotes Quicker Than Ever",
+    "text": null,
+    "button": {
+     "label": "BOOK A DEMO",
+     "href": "/request-demo/"
+    },
+    "photo": "/images/product/equipment-quoting/hero.webp",
+    "liveHero": "https://texadasoftware.com/wp-content/uploads/2024/09/QUOTING-HERO-.png"
+   }
+  },
+  {
+   "slug": "service-agreement-quoting",
+   "path": "/service-agreement-quoting/",
+   "seoTitle": "Service Agreement Quoting - Texada Software | Equipment Growth Platform",
+   "description": "SERVICE AGREEMENT QUOTING Faster Quotes, More Deals: Build Trust with SAQ Speak with an Expert Empower your team to nail every opportunity by quickly generating quotes that are accurate every time. Quote more projects, be more attentive to your customers, and boost your bottom line– just by being faster than competitors. WIN MORE DEALS WITH:",
+   "noindex": false,
+   "sections": [
+    {
+     "type": "intro",
+     "html": "<p>Empower your team to nail every opportunity by <a href=\"/equipment-quoting/\">quickly generating quotes</a> that are accurate every time. Quote more projects, be more attentive to your customers, and boost your bottom line– just by being faster than competitors.</p>"
+    },
+    {
+     "type": "rows",
+     "rows": [
+      {
+       "type": "row",
+       "tag": null,
+       "title": "WIN MORE DEALS WITH:",
+       "html": "",
+       "media": "right",
+       "points": [
+        {
+         "title": "MULTI-ASSET QUOTING",
+         "text": "Accelerate service opportunities by quoting an entire fleet of machines in minutes."
+        },
+        {
+         "title": "PRE-BUILT SERVICE PACKAGES",
+         "text": "Create consistent quotes quickly using standardizing, dealer-approved service packages."
+        },
+        {
+         "title": "BUILT-IN CPI ADJUSTMENTS",
+         "text": "Guarantee price accuracy by automatically applying Consumer Price Index updates."
+        },
+        {
+         "title": "EASY REVISIONS",
+         "text": "Quickly make requested updates and maintain transparency with auto-saved versions."
+        }
+       ],
+       "picture": "/images/product/service-agreement-quoting/row-win-more-deals-with.webp"
+      },
+      {
+       "type": "row",
+       "tag": "INTUITIVE WORKFLOW",
+       "title": "Accelerate Opportunities",
+       "html": "<p>Get quotes done quickly and close deals sooner. SAQ streamlines quoting so you can create dealer-approved service contracts in just minutes.</p><p>Streamline your pipeline and:</p><ul><li>Free up time to focus on customers.</li><li>Quickly progress deals from quote to service.</li><li>Close more deals with less effort.</li></ul>",
+       "media": "left",
+       "picture": "/images/product/service-agreement-quoting/row-accelerate-opportunities.webp"
+      },
+      {
+       "type": "row",
+       "tag": "SCALABLE SOFTWARE",
+       "title": "Keep Quotes Consistent",
+       "html": "<p>Ensure every quote meets the same high standards. With SAQ, your team uses pre-built service packages to deliver clear, accurate information every time.</p><p>Consistent quotes equip <a href=\"/solutions/service-management/\">service teams</a> to:</p><ul><li>Deliver reliable quotes that build customer trust.</li><li>Make confident, informed decisions.</li><li>Reduce errors and avoid reworking entire quotes.</li></ul>",
+       "media": "right",
+       "picture": "/images/product/service-agreement-quoting/row-keep-quotes-consistent.webp"
+      },
+      {
+       "type": "row",
+       "tag": "INTUITIVE WORKFLOW",
+       "title": "Build Stronger Customer Connections",
+       "html": "<p>Give your customers a smooth, reliable quoting experience. With SAQ, you can quickly update quotes and keep track of previous versions, ensuring full transparency and better service.</p><p>Empower your team to:</p><ul><li>Respond quickly to customer changes.</li><li>Show customers you care with flexible service.</li><li>Improve communication and build lasting trust.</li></ul>",
+       "media": "left",
+       "picture": "/images/product/service-agreement-quoting/row-build-stronger-customer-connections.webp"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "title": "Connect With Us to See Faster Quotes in Action",
+     "text": "Book time with one of our software experts"
+    },
+    {
+     "type": "resources",
+     "title": "Resources",
+     "cards": [
+      {
+       "kind": "CUSTOMER STORY",
+       "title": "How Bobcat Central Boosted Their Bottom Line with CRM",
+       "href": "/?p=20713"
+      },
+      {
+       "kind": "INFOGRAPHIC",
+       "title": "Unmask the Minute Thieves at Your Dealership",
+       "href": "/infographics/unmask-the-minute-thieves-at-your-dealership/"
+      },
+      {
+       "kind": "WEBINAR",
+       "title": "Realistic Expectations & Where the Real Return Lies in CRM",
+       "href": "/webinar/realistic-expectations-where-the-real-return-lies-in-crm/"
+      },
+      {
+       "kind": "EBOOK",
+       "title": "Dealer Digest 2024 - Digitization",
+       "href": "/ebooks/dealer-digest-2024/"
+      }
+     ]
+    }
+   ],
+   "hero": {
+    "tag": "SERVICE AGREEMENT QUOTING",
+    "title": "Faster Quotes, More Deals: Build Trust with SAQ",
+    "text": null,
+    "button": {
+     "label": "Speak with an Expert",
+     "href": "/speak-with-an-expert/"
+    },
+    "photo": "/images/product/service-agreement-quoting/hero.webp",
+    "liveHero": "https://texadasoftware.com/wp-content/uploads/2024/11/WEBPAGE-HERO-IMAGES-1920x750--png.avif"
+   }
+  },
+  {
+   "slug": "spe",
+   "path": "/spe/",
+   "seoTitle": "Specialized Product Enhancements - Texada Software | Equipment Growth Platform",
+   "description": "Product Enhancements Specialized Product Enhancements Learn about long-term considerations for specialized product enhancements, also known as custom development. SUPPORT FOR THE LONG TERM Key Considerations for Specialized Product Enhancements In general terms, every time a new specialized product enhancement (SPE) is introduced, it becomes part of the live source code. As a result, it needs",
+   "noindex": true,
+   "sections": [
+    {
+     "type": "intro",
+     "tag": "SUPPORT FOR THE LONG TERM",
+     "title": "Key Considerations for Specialized Product Enhancements",
+     "html": "<p>In general terms, every time a new specialized product enhancement (SPE) is introduced, it becomes part of the live source code. As a result, it needs to be maintained with the same level of rigor as any other feature.</p>",
+     "dark": true
+    },
+    {
+     "type": "rows",
+     "rows": [
+      {
+       "type": "row",
+       "tag": "BEST PRACTICE",
+       "title": "Key Considerations for the SPE",
+       "html": "<p>Our practices and pricing account for the following illustrative, but not exhaustive, list of key considerations once an SPE is introduced:</p><ul><li>Detailed technical discovery to understand the limitations of and solutioning approach.</li><li>Design of the feature and integration with other UI/UX elements.</li><li>Configurability design - how is this enabled/not enabled for other customers, how does the UX/UI change when enabled.</li><li>Project management to coordinate information flow, work scheduling, dependency mapping and management, release coordination, etc.</li><li>If the SPE deals with external systems integrations or dependencies, future updates will likely be required as the external system evolves (e.g.: API updates on a 3rd party system).</li><li>If new data is to be captured or processed by the system, new operational accommodations for data ingestion, compliance and retention policies need to be observed (ie: monitoring, backups, data deletion).</li><li>Moving forward any new features that get built need to take into account the behavior of the SPE and accommodate for that.</li><li>In the future, if the module or area hosting the new SPE were to be deprecated or reengineered accommodations to handle the custom workflow need to be made, up to and including rebuilding the SPE to comply with new standards.</li><li>Care must be taken to ensure SPEs do not interfere with the standard design (flow and data) of the system in its current or future states.</li><li>Consideration needs to be given to the fact that not all customers may use the SPE, or even have it on, and workflows and data interactions need to be designed, built and maintained taking into account ON and OFF states.</li><li>Manual and automated regression test cases need to be written, and maintained, accommodating the SPE (on and off status for SPEs that are optional).</li><li>Smoke test cases may also need to be accounted for.</li><li>Integration test cases may also need to be accounted for.</li><li>Product documentation needs to be created and maintained.</li><li>Developer notes (code tags, pull requests etc) need to be created and maintained.</li><li>Deployment scripts need to be modified and maintained accordingly.</li><li>Backend infrastructure needs to be reviewed and scaled as needed to support additional loads</li><li>Additional requirements can stem from more users, more integrations, more data being processed etc.</li><li>Knowledge of the SPE functionality needs to be retained within the working teams until it is retired.</li></ul><p>By accounting for these key considerations, teams can ensure that specialized product enhancements deliver value for our customers now and into the future.</p>",
+       "media": "right",
+       "alt": "#image_title",
+       "picture": "/images/product/spe/row-key-considerations-for-the-spe.webp"
+      }
+     ]
+    }
+   ],
+   "hero": {
+    "tag": "Product Enhancements",
+    "title": "Specialized Product Enhancements",
+    "text": "<p>Learn about long-term considerations for specialized product enhancements, also known as custom development.</p>",
+    "button": null,
+    "photo": "/images/product/spe/hero.webp",
+    "liveHero": "https://texadasoftware.com/wp-content/uploads/2023/09/texada-spe-drone-top-herofull.jpg"
+   }
+  },
+  {
+   "slug": "texada-customer-order-to-invoice",
+   "path": "/texada-customer-order-to-invoice/",
+   "seoTitle": "Automated Invoice Software from Texada's Software",
+   "description": "Texada offers estimate and invoice software for equipment businesses.Simplify operations with our equipment rental, service, and business invoicing solutions",
+   "noindex": false,
+   "sections": [
+    {
+     "type": "rows",
+     "rows": [
+      {
+       "type": "row",
+       "tag": "PIPELINE VISIBILITY",
+       "title": "Know What's Next",
+       "html": "<p>Use smart equipment dealer solutions, such as delivery reporting with insights into projected gross profit, to monitor the pipeline and make informed business decisions.</p>",
+       "media": "left",
+       "picture": "/images/product/texada-customer-order-to-invoice/row-know-what-s-next.webp"
+      },
+      {
+       "type": "row",
+       "tag": "COLLABORATIVE WORKFLOW",
+       "title": "The Right Stuff",
+       "html": "<p>Guarantee accurate equipment sales invoices every time with user-friendly, online collaboration tools that streamline process visibility, sales details, order configuration, documents, and more.</p>",
+       "media": "right",
+       "picture": "/images/product/texada-customer-order-to-invoice/row-the-right-stuff.webp"
+      },
+      {
+       "type": "row",
+       "tag": "DOCUMENT MANAGEMENT",
+       "title": "Paving a Paperless Trail",
+       "html": "<p>Equipment dealers and <a href=\"/equipment-rental-sales-app/\">sales teams</a> can easily scan, send, store, and access deal documentation for all sales transactions for easier auditing and a smoother ride to success.</p>",
+       "media": "left",
+       "picture": "/images/product/texada-customer-order-to-invoice/row-paving-a-paperless-trail.webp"
+      },
+      {
+       "type": "row",
+       "tag": "INVENTORY MANAGEMENT",
+       "title": "Proactive Inventory Planning",
+       "html": "<p>Get visibility to all on-order and inventoried units to fulfill upcoming reservations.</p><p>Filter &amp; search by asset configurations and view pre-existing work order history, aged details, and book value to make informed inventory and fulfillment decisions.</p>",
+       "media": "right",
+       "picture": "/images/product/texada-customer-order-to-invoice/row-proactive-inventory-planning.webp"
+      }
+     ]
+    }
+   ],
+   "hero": {
+    "tag": "ORDER FULFILLMENT",
+    "title": "Accelerate and streamline the equipment sales process across procurement, fulfillment, inventory, finance, warranty, shop, and more with Texada's Order Fulfillment solution",
+    "text": null,
+    "button": {
+     "label": "Speak with an Expert",
+     "href": "/request-demo/"
+    },
+    "photo": "/images/product/texada-customer-order-to-invoice/hero.webp",
+    "liveHero": "https://texadasoftware.com/wp-content/uploads/2024/08/ORDER-FULFILLMENT-HERO-1.png"
+   }
+  },
+  {
+   "slug": "texada-parts-service-quoter",
+   "path": "/texada-parts-service-quoter/",
+   "seoTitle": "Efficient Service Quoting Software:Texada Software",
+   "description": "Discover Texada's Service Quoting Software, the integrated parts and service quoting tool designed for equipment dealerships.get in touch today!",
+   "noindex": false,
+   "sections": [
+    {
+     "type": "rows",
+     "rows": [
+      {
+       "type": "row",
+       "tag": "USER-FRIENDLY TEMPLATES",
+       "title": "Fast and Accurate Quoting",
+       "html": "<p>Accelerate the quoting process through integrated workflows using templates, previous quotes, standard jobs, and parts lists to ensure accuracy and efficiency.</p>",
+       "media": "left",
+       "picture": "/images/product/texada-parts-service-quoter/row-fast-and-accurate-quoting.webp"
+      },
+      {
+       "type": "row",
+       "tag": "SALES OPTIMIZATION",
+       "title": "Maximize Revenue Potential",
+       "html": "<p>Gain full visibility to quote activity combined with all sales opportunities for new sales and rentals. Track progress through all stages, empowering sales reps to reduce time to revenue and improve performance.</p>",
+       "media": "right",
+       "picture": "/images/product/texada-parts-service-quoter/row-maximize-revenue-potential.webp"
+      },
+      {
+       "type": "row",
+       "tag": "SMOOTH INTEGRATION",
+       "title": "COMPREHENSIVE & QUICK QUOTING",
+       "html": "<p>Keep your entire team informed with access to all quotes and their status. Each quote offers easy links to complete customer information in <a href=\"/equipment-dealer-crm/\">SalesLink</a> and full equipment data in <a href=\"/equipment-monitoring/\">EquipmentLink</a> for a well-rounded view.</p>",
+       "media": "left",
+       "picture": "/images/product/texada-parts-service-quoter/row-comprehensive-quick-quoting.webp"
+      }
+     ]
+    }
+   ],
+   "hero": {
+    "tag": "PARTS & SERVICE QUOTING",
+    "title": "Streamline Quoting for Growth",
+    "text": "<p>Boost consistency and speed with the Texada automated parts and <a href=\"/solutions/service-management/\">service quoting solution</a>. Drive growth by quickly and accurately generating quotes.</p>",
+    "button": {
+     "label": "Speak with an Expert",
+     "href": "/request-demo/"
+    },
+    "photo": "/images/product/texada-parts-service-quoter/hero.webp",
+    "liveHero": "https://texadasoftware.com/wp-content/uploads/2023/05/texada-software-parts-quote.png"
+   }
+  }
+ ]
+}
