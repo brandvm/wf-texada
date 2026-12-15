@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-15 · Tab Panels were invisible in the Designer
+- Area: designer
+- Scope: template-candidate
+- Symptom: on the canvas no Tab Panel showed, so no panel could be seen or edited.
+- Cause: the Tab Panel class had opacity 0 and visibility hidden, and all panels shared one grid cell. Only Is Active, added by tabs.ts, shows one, and the Designer runs no script.
+- Fix: the hiding moved to `src/styles.css` under `html:not(.wf-design-mode)`, as the lesson panels do: opacity, visibility and grid-row-start for `.tab-panel`, and the Is Active look again (that selector outranks Webflow's `.tab-panel.is-active`, so it has to be repeated). The fade timing stays on the classes in Webflow. On the canvas the panels stand under each other with a gap. Push the repo rule before taking the values off the class in Webflow, so the published page never shows all panels. To test before a publish, simulate the class change on staging: Webflow's stylesheet link has an `integrity` hash, so an edited copy is refused unless the hash is taken off the page too.
+- Status: repo rule written, waits for push; Webflow class unchanged
+- Found by: human
+
 ### 2026-12-15 · A duplicated frame component kept the old course's menu links
 - Area: mcp
 - Scope: template-candidate
