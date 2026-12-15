@@ -66,3 +66,7 @@ Questions", 2026-12-15) and are not repeated here.
 - /marketing-integrator/ — heading: "Turn every opportunity into a win--start now".
 - /marketing-integrator/ — the live page lets search engines index it; the page list hides it.
 - All six — the SEO description is the start of the page's text, cut off.
+
+## Academy: Equipment CRM onboarding, 2026-12-15
+
+- /equipment-crm-onboarding/equipment-crm-introduction/equipment-crm-summary/ — the second video, under "Sales Executives" (youtu.be/6scHtHBxzOg), says "Video unavailable" on the live page: YouTube no longer has it. Kept as it is; a working link or a replacement video should come from Texada.
