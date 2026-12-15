@@ -6,7 +6,6 @@ import { initAriaRoles } from './modules/aria-roles';
 import { initCalc } from './modules/calc';
 import { initCardStack } from './modules/card-stack';
 import { initChallenges } from './modules/challenges';
-import { initCompareTable } from './modules/compare-table';
 import { initEmbedFrame } from './modules/embed-frame';
 import { initEmptyLinks } from './modules/empty-links';
 import { initFaq } from './modules/faq';
@@ -98,7 +97,6 @@ function boot() {
   run('onboarding', initOnboarding);
   run('tabs', initTabs);
   run('faq', initFaq);
-  run('compare-table', initCompareTable);
   run('tour', initTour);
   run('play-in-view', initPlayInView);
   // Last: it measures where the nav ends once everything above has run.
