@@ -25,6 +25,33 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-15 · Heading tag properties are made in the Designer only
+- Area: mcp
+- Scope: template-candidate
+- Symptom: the ROI Calculator needed an H1 on its own page and an H2 everywhere else. The API has no way to make a tag property, and `update_prop` refused to rename one ("not an updatable prop type").
+- Cause: a Webflow limit: tag properties are Designer-only, like variant and sort properties.
+- Fix: in the Designer, Settings › purple dot beside Tag › New Tag property, set the default, Create. On a nested instance: Properties panel › dot beside the nested property › New Tag property. Pick the name there, since it can't be changed through the API later. The API then sets an instance's value with type "string" ("h1").
+- Status: done (Section Head "Heading tag", ROI Calculator "Title Tag")
+- Found by: claude
+
+### 2026-12-15 · A placeholder on a custom input can be a component property
+- Area: mcp
+- Scope: template-candidate
+- Symptom: the ROI Calculator's three number fields needed hints the editor can change; a Form Block field's placeholder can't be set through the API at all.
+- Cause: on a DOM element (`dom_tag` "input") the placeholder is a plain attribute, not a form setting.
+- Fix: `set_settings` key "attributes" with the placeholder's `value_binding` (source_type prop) to a text property. The call replaces the whole list, so send every other attribute (name, type, autocomplete, data hooks) with it. An empty property leaves an empty attribute, which shows nothing.
+- Status: done (Fleet, Revenue and Cost Hint)
+- Found by: claude
+
+### 2026-12-15 · An on/off switch on a Form Block hides only the form inside
+- Area: mcp
+- Scope: template-candidate
+- Symptom: Page Hero with Form's demo form card was bound to "Show Book a Demo Form". With the switch off, staging still showed the card with its "Book a Demo" title, and only the `<form>` was gone.
+- Cause: a Form Block's wrapper and its form share one set of settings through the API (same domId, same visibility), so `set_visibility` on the wrapper lands on the inner form.
+- Fix: put the Form Block in a plain div with Slot Contents (`display: contents`) and bind that div's visibility; set the form's own visibility back to visible. Form field placeholders still can't be set through the API ("Setting placeholder is not applicable"): type them in the Designer (Settings › Placeholder, check the focus first), then reload and read the canvas iframe's inputs.
+- Status: fixed in Webflow, waits for publish
+- Found by: claude
+
 ### 2026-12-15 · A tag style inside a component's Rich Text property: nest it on a stand-in
 - Area: designer
 - Scope: template-candidate
