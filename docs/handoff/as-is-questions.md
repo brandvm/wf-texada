@@ -49,3 +49,20 @@ Questions", 2026-12-15) and are not repeated here.
 - /service-rental-financials-onboarding/service-management-links/key-features/ — picture descriptions: one reads "Technicians - Class" where the others say "Technicians - Classic"; the two pictures in the "Service History" tab are also labelled "Technicians - …".
 - /service-rental-financials-onboarding/financials-links/ and /service-rental-financials-onboarding/service-management-links/ — the "Key Features" and "Reports" buttons go nowhere (`#`), though both pages exist (the Rental Management page links its own).
 - /service-rental-financials-onboarding/financials-links/, /rental-management/ and /service-management-links/ — "Next" goes to the Equipment CRM course (/equipment-crm-onboarding/equipment-crm-introduction/additional-dashboards/).
+
+## Campaign pages (Template 4), 2026-12-15
+
+- /referral-program-template-rental/, /altitude-equipment-referral/ — the logo above the quote is Energy Rental Solutions CAT, but the quote is from "Tim Brakefield, Southside Lifts & Rentals".
+- /rental-campaign/, /dealer/ — the quote's name reads "Time Brakefield".
+- All pages with the payment row — "…makes every transaction smoother by securely store cards on file and automating recurring payment…".
+- Rental ROI Calculator — "Utilisation" on the two referral pages, "Utilization" on /rental-campaign/ and /branded-texada/.
+- /referral-program-template-rental/, /altitude-equipment-referral/ — the "Service Smarter, Turn Jobs Faster" picture links to its own image file (/wp-content/uploads/2026/01/Calendar-1700x800-1.webp).
+- /dealer/ — the "SO DO WE" button has no link.
+- /dealer/ — the H1 is the sentence under the title; the visible title is an H2.
+- /branded-texada/ — check card: "…giving you exactly what you need without the forcing a generic CRM into your workflow."
+- /branded-texada/ — check card: "…so your sales team can sell smarter, responder faster, and close quicker."
+- /branded-texada/ — quote: "Truli Kelly, Northstar Equipment Rentals - Alberta Canada".
+- /marketing-integrator/ — quotes with square brackets: "[Equipment CRM]", "[the mobile app]".
+- /marketing-integrator/ — heading: "Turn every opportunity into a win--start now".
+- /marketing-integrator/ — the live page lets search engines index it; the page list hides it.
+- All six — the SEO description is the start of the page's text, cut off.

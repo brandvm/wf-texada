@@ -43,6 +43,9 @@ import { initTeams } from './modules/teams';
 import { initTimeline } from './modules/timeline';
 import { initSteps } from './modules/steps';
 import { initTour } from './modules/tour';
+import { initRoiCalc } from './modules/roi-calc';
+import { initHiddenFields } from './modules/hidden-fields';
+import { initRotateWord } from './modules/rotate-word';
 import { initYard } from './modules/yard';
 
 function run(name: string, init: () => void) {
@@ -81,6 +84,9 @@ function boot() {
   run('card-stack', initCardStack);
   run('teams', initTeams);
   run('calc', initCalc);
+  run('roi-calc', initRoiCalc);
+  run('hidden-fields', initHiddenFields);
+  run('rotate-word', initRotateWord);
   run('industries', initIndustries);
   run('quotes', initQuotes);
   run('feature-tabs', initFeatureTabs);

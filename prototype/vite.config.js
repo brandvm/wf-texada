@@ -17,6 +17,7 @@ const pages = {
   'erp-integrations': 'erp-integrations/index.html', // Integrations & APIs (Figma 2106:6156), at its URL in the list of pages
   texadaVsPointOfRental: 'texada-vs-point-of-rental/index.html', // Comparison template, master page (docs/content/comparison-pages.md)
   ...Object.fromEntries(['equipment-monitoring', 'spe'].map((s) => [s, `${s}/index.html`])), // short product pages (scripts/gen-product-short.mjs)
+  ...Object.fromEntries(['referral-program-template-rental', 'branded-texada'].map((s) => [s, `${s}/index.html`])), // campaign pages (Template 4)
   thankYouGeneral: 'thank-you-general/index.html', // thank-you pages, as live (scripts/gen-thank-you.mjs)
   thankYouRental: 'thank-you-rental/index.html',
   thankYouDealer: 'thank-you-dealer/index.html',
