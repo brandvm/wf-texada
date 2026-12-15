@@ -4,7 +4,8 @@
 // three tours until the client's tours exist).
 //   [data-tour-card]   the card that rises in
 //   [data-tour-close]  the backdrop and the close button
-//   [data-tour-title]  the dialog's name: the Feature Row's tag + "tour"
+//   [data-tour-title]  the dialog's name, copied from the opener's
+//                      data-tour-name (the Feature Row's Tour Title property)
 // Opening locks the page (Lenis stops, html Is Tour Open) and moves the focus
 // to the close button; Tab stays inside the card; Escape, the backdrop or the
 // close button shut it, and the focus goes back to the button that opened it.
@@ -19,6 +20,7 @@ export function initTour() {
   const card = pop.querySelector<HTMLElement>('[data-tour-card]') ?? pop;
   const frames = Array.from(pop.querySelectorAll<HTMLElement>('[data-tour-frame]'));
   const title = pop.querySelector<HTMLElement>('[data-tour-title]');
+  const fallback = title?.textContent?.trim() || 'Product tour';
   const focusable = () => Array.from(card.querySelectorAll<HTMLElement>('a[href], button, iframe, input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter((e) => !e.closest('[data-tour-frame]:not(.is-active)'));
   let opener: HTMLElement | null = null;
 
@@ -33,8 +35,10 @@ export function initTour() {
     opener = from.matches('a[href], button') ? from : from.querySelector<HTMLElement>('a[href], button') ?? from;
     const pick = frames.find((f) => f.dataset.tourFrame === id) ?? frames[0];
     frames.forEach((f) => f.classList.toggle('is-active', f === pick));
-    const name = from.closest('[data-feature-row]')?.querySelector('[data-prop="Tag"], .tag')?.textContent?.trim();
-    if (title) title.textContent = name ? `${name} tour` : 'Product tour';
+    // The name lives in Webflow (Tour Title); one popup serves every row, so
+    // it is copied in on open. Without one, the heading's own text is used.
+    const name = from.closest<HTMLElement>('[data-tour-name]')?.dataset.tourName?.trim();
+    if (title) title.textContent = name || fallback;
     pop.classList.add('is-open');
     lock(true);
     requestAnimationFrame(() => pop.querySelector<HTMLElement>('button[data-tour-close]')?.focus({ preventScroll: true }));

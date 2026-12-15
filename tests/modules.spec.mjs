@@ -238,3 +238,19 @@ test('ROI calculator: counts on Calculate ROI and asks for empty fields', async 
   expect(page.url()).toBe('https://site.test/');
   expect(errors).toEqual([]);
 });
+
+test('tour popup: its name comes from the row\'s Tour Title, or stays Product tour', async ({ page }) => {
+  test.skip(!on('tour'), 'tour is switched off in src/index.ts');
+  const row = (id, name) => `<div data-feature-row><div class="tag">${id}</div><div data-tour-open="${id}"${name ? ` data-tour-name="${name}"` : ''} class="slot-contents"><a href="#">Take the tour</a></div></div>`;
+  const errors = await setup(page, `${row('quote', 'Quote tour')}${row('reserve', '')}
+    <div data-tour role="dialog" aria-labelledby="t"><div data-tour-close></div><div data-tour-card>
+      <h2 id="t" data-tour-title>Product tour</h2><button type="button" aria-label="Close the tour" data-tour-close>x</button>
+      <div data-tour-frame="quote"></div></div></div>`);
+  const name = () => page.locator('[data-tour-title]').textContent();
+  await page.locator('[data-tour-open="quote"] a').click();
+  expect(await name()).toBe('Quote tour');
+  await page.keyboard.press('Escape');
+  await page.locator('[data-tour-open="reserve"] a').click();
+  expect(await name()).toBe('Product tour');
+  expect(errors).toEqual([]);
+});
