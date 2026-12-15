@@ -96,6 +96,7 @@ export function initPictureZoom() {
   pop.querySelector('[data-zoom-next]')?.addEventListener('click', () => show(now + 1));
   pop.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { e.stopPropagation(); close(); }
+    if (/^(Page(Up|Down)|Home|End|Arrow(Up|Down))$/.test(e.key)) e.preventDefault();
     if (list.length > 1 && e.key === 'ArrowLeft') show(now - 1);
     if (list.length > 1 && e.key === 'ArrowRight') show(now + 1);
     if (e.key === 'Tab') {
@@ -105,6 +106,13 @@ export function initPictureZoom() {
       stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
     }
   });
+  // Nothing moves while it is open: not the page behind it, not the popup.
+  // iPhones drag the page along even when it is locked, so the drag itself is
+  // stopped. Two fingers still zoom, and one moves a zoomed picture.
+  pop.addEventListener('wheel', (e) => { if (!e.ctrlKey) e.preventDefault(); }, { passive: false });
+  pop.addEventListener('touchmove', (e) => {
+    if (e.cancelable && e.touches.length === 1 && (visualViewport?.scale ?? 1) <= 1.01) e.preventDefault();
+  }, { passive: false });
   let x0 = 0, y0 = 0, one = false;
   stage.addEventListener('touchstart', (e) => { one = e.touches.length === 1; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   stage.addEventListener('touchend', (e) => {

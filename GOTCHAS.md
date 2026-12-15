@@ -34,6 +34,33 @@ collected from client repos into those files.
 - Status: open
 - Found by: claude
 
+### 2026-12-14 · The navbar without a strip stayed 13px on screen
+- Area: designer
+- Scope: project
+- Symptom: on the Academy pages a white edge of the bar, with a piece of the button, stayed at the top when scrolling down.
+- Cause: Is Strip Hidden moves the navbar up by the strip's height (47px), and the bar is 60px. The combo that switched this off was on the chain with Is Dark, which nav.ts takes away once the bar turns white.
+- Fix: Section › Nav Head › Is Academy › Is Strip Hidden moves it by its whole height, and nav.ts brings a nav without a strip back when anything in it gets focus. A style that has to hold in every state can't sit on a chain with a class a script removes.
+- Status: fixed, waits for push and publish
+- Found by: human
+
+### 2026-12-14 · Escape doesn't close a menu in Safari
+- Area: js
+- Scope: template-candidate
+- Symptom: in Safari's engine a navbar menu opened with the mouse stays open on Escape, and the page stays locked.
+- Cause: Safari gives a clicked button no focus, and nav.ts listens for Escape on the navbar only.
+- Fix: none yet. Listen on the document while a menu is open.
+- Status: open
+- Found by: claude
+
+### 2026-12-14 · A video filled only a corner of its box, and the comparison missed it
+- Area: designer
+- Scope: template-candidate
+- Symptom: on staging the YouTube frame was 304 by 154px in a box of 539 by 303px. The position check had passed.
+- Cause: the prototype styles the frame through its parent (`.webinar-video iframe`), which Webflow can't hold, so the frame came in without a class. The check compared divs, links, text and images, not iframes.
+- Fix: the frame has a class of its own (Lesson Video Frame: absolute, 0 on all sides, 100%, no border). Compare iframes, videos and SVGs too, and look at a screenshot before saying a page matches. Before an import, search the prototype's CSS for selectors that end in a tag name.
+- Status: fixed, on staging since the 22:45 GMT publish
+- Found by: claude
+
 ### 2026-12-14 · A progressive blur was sharp along the card's edges
 - Area: css
 - Scope: template-candidate
@@ -67,7 +94,7 @@ collected from client repos into those files.
 - Cause: a publish sends the whole site, so it also sent the page another session was in the middle of building.
 - Fix: before a publish, ask the sessions in the turn list whether a page is half built. Build loose blocks and take them away in one go.
 
-- Status: open until the next publish
+- Status: fixed, the 22:28 GMT publish has the finished lesson
 - Found by: claude
 
 ### 2026-12-14 · One item in a turning list left the section empty

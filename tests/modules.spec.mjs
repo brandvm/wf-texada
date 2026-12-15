@@ -168,3 +168,29 @@ test('Academy lesson: tabs, panels, slider and video are joined as Webflow publi
   await expect(page.locator('[data-zoom-open]').first()).toHaveAttribute('aria-label', 'Enlarge picture: Screen 1');
   expect(errors).toEqual([]);
 });
+
+test('Academy lesson: nothing scrolls behind an open picture, and a nav without a strip comes back on focus', async ({ page }) => {
+  test.skip(!on('onboarding') || !on('nav'), 'onboarding or nav is switched off in src/index.ts');
+  const errors = await setup(page, `<div data-nav="true" style="position:fixed;top:0;left:0"><div class="nav-head" data-nav-head="true"><div data-nav-bar="true"><a href="#x">Course home</a></div><div data-nav-panel="true"></div></div><div data-nav-overlay="true"></div></div>
+    <div class="lesson-w" style="height:4000px;padding-top:900px"><div class="lesson-panel is-active"><button type="button" data-zoom-open="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Screen"></button></div></div>
+    <div data-zoom="true" style="position:fixed;inset:0;display:none"><div data-zoom-stage="true" style="height:300px"><img class="picture-popup-image" alt=""></div><div data-zoom-controls="true"><div data-zoom-thumbs="true"><button type="button"><img alt=""></button></div></div><button type="button" data-zoom-close="true">Close</button></div>`);
+  await page.addStyleTag({ content: '[data-zoom].is-open{display:block!important}' });
+  const head = page.locator('[data-nav-head]'), y = () => page.evaluate(() => Math.round(scrollY));
+  await page.mouse.move(400, 400);
+  await page.mouse.wheel(0, 500);
+  await expect.poll(y).toBe(500);
+  await expect(head).toHaveClass(/is-strip-hidden/);
+  await page.locator('[data-nav] a').evaluate((a) => a.focus({ preventScroll: true }));
+  await expect(head).not.toHaveClass(/is-strip-hidden/);
+  await page.locator('[data-zoom-open]').evaluate((b) => b.click());
+  await expect(page.locator('[data-zoom-close]')).toBeFocused();
+  const before = await y();
+  await page.mouse.wheel(0, 400);
+  for (const key of ['PageDown', 'End', 'ArrowDown']) await page.keyboard.press(key);
+  await page.waitForTimeout(600);
+  expect(await y()).toBe(before);
+  await page.keyboard.press('Escape');
+  await page.mouse.wheel(0, 400);
+  await expect.poll(y).toBeGreaterThan(before);
+  expect(errors).toEqual([]);
+});

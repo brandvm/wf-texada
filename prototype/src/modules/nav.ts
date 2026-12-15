@@ -2,6 +2,7 @@
 //   - Top of the page: a pill, 20px below the strip. After half a screen it
 //     becomes a full-width white bar with its content in the container.
 //   - The strip hides when scrolling down and comes back when scrolling up.
+//     A nav without a strip (the Academy's) hides whole instead.
 //   - Where the nav ends on screen is --nav-bottom on <html> (px), kept in
 //     step frame by frame while the strip slides or the bar widens: what
 //     sticks under the nav, or lands under it after a jump, reads it.
@@ -199,7 +200,8 @@ export function initNav() {
     const to = e.relatedTarget as Node | null;
     if (open && to && !root.contains(to)) closeMenu();
   });
-  root.querySelector('[data-nav-strip]')?.addEventListener('focusin', () => setStrip(false));
+  // A nav without a strip (Academy) hides whole, so focus anywhere in it brings it back.
+  (root.querySelector('[data-nav-strip]') ?? root).addEventListener('focusin', () => setStrip(false));
   root.addEventListener('click', (e) => { if ((e.target as Element).closest('[data-nav-panel] a[href^="#"]')) closeMenu(); });
 
   const onScroll = () => {

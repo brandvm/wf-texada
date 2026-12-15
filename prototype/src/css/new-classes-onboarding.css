@@ -3,8 +3,9 @@
    these pages is an existing class. */
 
 /* Academy Nav — the site's navbar (new-classes-nav.css) with the Academy logo,
-   the course name and its lesson list; no strip above it, so it stays put. */
-.section.nav-head.is-academy { transform: none; }
+   the course name and its lesson list; no strip above it, so the whole bar
+   hides when scrolling down and comes back when scrolling up. */
+.section.nav-head.is-academy.is-strip-hidden { transform: translate(0, -102%); }
 .nav-logo.is-academy { width: 8.125em; }
 .academy-menu-name { display: none; }
 .academy-menu-columns { display: grid; grid-template-columns: 1fr 2.1fr 1fr; grid-template-rows: auto; grid-column-gap: 2.5em; grid-row-gap: 0; width: 100%; max-width: var(--_layout---container--max-width); margin-right: auto; margin-left: auto; }
@@ -67,8 +68,8 @@
    window, with thumbnails and arrows at the bottom when the tab has more. */
 .tour-popup.is-picture { padding: 0; }
 .tour-popup-backdrop.is-picture { background-color: #0b0f12f2; }
-.tour-popup-card.is-picture { display: flex; flex-direction: column; max-width: none; height: 100%; padding: 4.25em 1.5em 1.5em; border-style: none; border-radius: 0; background-color: #ffffff00; background-image: none; }
-.picture-popup-stage { flex: 1; display: grid; grid-template-columns: 1fr; grid-template-rows: 1fr; grid-column-gap: 0; grid-row-gap: 0; justify-items: center; align-items: center; touch-action: pan-y pinch-zoom; }
+.tour-popup-card.is-picture { display: flex; flex-direction: column; max-width: none; height: 100%; padding: 4.25em 1.5em 1.5em; overflow: hidden; border-style: none; border-radius: 0; background-color: #ffffff00; background-image: none; }
+.picture-popup-stage { flex: 1; display: grid; grid-template-columns: 1fr; grid-template-rows: 1fr; grid-column-gap: 0; grid-row-gap: 0; justify-items: center; align-items: center; touch-action: pinch-zoom; }
 .picture-popup-image { display: block; grid-area: 1 / 1 / 2 / 2; height: auto; border-radius: var(--_radius---8); opacity: 0; transition: opacity 250ms ease; }
 .picture-popup-image.is-active { opacity: 1; }
 .picture-popup-controls { display: flex; justify-content: center; align-items: center; grid-column-gap: 1em; margin-top: 1.25em; }
