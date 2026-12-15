@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-15 · A tag style inside a component's Rich Text property: nest it on a stand-in
+- Area: designer
+- Scope: template-candidate
+- Symptom: the Office Card's lines (a Rich Text property) had no space between them, and `update_style` "p" inside "Office Text" answered "Style \"Office Text > p\" not found". In the Designer the paragraphs of the property can't be selected, on the page or in the component, so "Nest selector inside of" never shows.
+- Cause: a nested tag selector is made in the Designer only, and only from a tag it can select.
+- Fix: add a plain Rich Text with the same class anywhere on a page (`data_element_builder` type RichText, it comes with sample paragraphs), select one of its paragraphs (`designer_tool select_element`), pick All Paragraphs in the style selector, click "Nest selector inside of <class>", then set the values through the API (`update_style` style "p", parent "Office Text", also `last-child`) and remove the stand-in. Minimise the MCP Bridge App panel, don't close it: closing it ends the connection.
+- Status: done (Office Text › p)
+- Found by: claude
+
 ### 2026-12-15 · Webflow drops the `hidden` attribute
 - Area: designer
 - Scope: template-candidate

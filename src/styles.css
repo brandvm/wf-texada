@@ -834,11 +834,12 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
 /* repo-css: designer-cant — a list inside a list item and two lists in a
    row, in Card Text (Tab Panel, Text Feature Row; Template 2's live
    lists): the Designer nests one tag in a class, not a tag in a tag or a
-   sibling. Card Text › li (the check icon) stays in Webflow; inner items
+   sibling (a paragraph after a list: Contact's calendar text).
+   Card Text › li (the check icon) stays in Webflow; inner items
    swap it for a small dot in the text's colour. Card Text › ol is in
    Webflow; its items are numbered, so they drop the check icon. */
 .card-text ol li { padding-left: 0.35em; background-image: none; }
-.card-text ol + p { margin-top: 1em; }
+.card-text ul + p, .card-text ol + p { margin-top: 1em; }
 .card-text ul + ul { margin-top: 0.6em; }
 .card-text li > ul { margin-top: 0.6em; }
 .card-text li li {
