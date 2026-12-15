@@ -4,6 +4,7 @@
 // The order follows the prototype's main.ts (prototype/src/main.ts).
 import { initAriaRoles } from './modules/aria-roles';
 import { initCalc } from './modules/calc';
+import { initRoiCalc } from './modules/roi-calc';
 import { initCardStack } from './modules/card-stack';
 import { initChallenges } from './modules/challenges';
 import { initEmbedFrame } from './modules/embed-frame';
@@ -90,6 +91,7 @@ function boot() {
   run('card-stack', initCardStack);
   run('teams', initTeams);
   run('calc', initCalc);
+  run('roi-calc', initRoiCalc);
   run('industries', initIndustries);
   run('quotes', initQuotes);
   run('feature-tabs', initFeatureTabs);

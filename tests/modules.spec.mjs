@@ -213,3 +213,28 @@ test('Academy lesson: nothing scrolls behind an open picture, and a nav without 
   await expect.poll(y).toBeGreaterThan(before);
   expect(errors).toEqual([]);
 });
+
+test('ROI calculator: counts on Calculate ROI and asks for empty fields', async ({ page }) => {
+  test.skip(!on('roi-calc'), 'roi-calc is switched off in src/index.ts');
+  const field = (k) => `<label><div>${k}</div><input type="text" data-roi-in="${k}"></label>`;
+  const errors = await setup(page, `<section><div data-roi-calc>
+    <div data-roi-gain-label>Estimated Annual Gain:</div><div data-roi-out="gain">–</div>
+    <div data-roi-out="current">–</div><div data-roi-out="new">–</div><div data-roi-out="revenue">–</div>
+    <form action="#">${field('fleet')}${field('revenue')}${field('cost')}
+      <div><button type="submit">Calculate ROI</button><style>.is-wait{display:none}.is-wait.is-shown{display:block}</style><div class="is-wait" data-roi-wait><p>Please fill in all required fields.</p></div></div>
+    </form><div data-roi-say aria-live="polite"></div></div></section>`);
+  await page.getByRole('button', { name: 'Calculate ROI' }).click();
+  await expect(page.locator('[data-roi-wait]')).toBeVisible();
+  await page.locator('[data-roi-in="fleet"]').fill('1,000,000');
+  await page.locator('[data-roi-in="revenue"]').fill('500000');
+  await page.locator('[data-roi-in="cost"]').fill('$100,000');
+  await page.getByRole('button', { name: 'Calculate ROI' }).click();
+  await expect(page.locator('[data-roi-wait]')).toBeHidden();
+  await expect(page.locator('[data-roi-out="gain"]')).toHaveText('$110,000.00');
+  await expect(page.locator('[data-roi-out="current"]')).toHaveText('45.45%');
+  await expect(page.locator('[data-roi-out="new"]')).toHaveText('55.45%');
+  await expect(page.locator('[data-roi-out="revenue"]')).toHaveText('$610,000.00');
+  await expect(page.locator('[data-roi-say]')).toHaveText('Estimated Annual Gain: $110,000.00');
+  expect(page.url()).toBe('https://site.test/');
+  expect(errors).toEqual([]);
+});

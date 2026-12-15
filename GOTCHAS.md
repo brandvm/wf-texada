@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-15 · Webflow drops the `hidden` attribute
+- Area: designer
+- Scope: template-candidate
+- Symptom: the ROI Calculator's "Please fill in all required fields." showed on staging before anything was pressed, though `hidden` had been set on it through the API (accepted, no error).
+- Cause: the published HTML had no `hidden` attribute. Webflow leaves it out.
+- Fix: hide it by class in Webflow (Calc Note › Is Wait, display none) and show it with a combo the script adds (Is Shown, display block); `roi-calc.ts` toggles `is-shown`. Same rule as 2026-12-04 "A class's display wins over the hidden attribute": a part that starts hidden is hidden by its class.
+- Status: fixed in Webflow (waits for publish) and in `src/`
+- Found by: claude
+
 ### 2026-12-15 · Tab Panels were invisible in the Designer
 - Area: designer
 - Scope: template-candidate
