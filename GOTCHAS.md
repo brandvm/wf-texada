@@ -1123,3 +1123,12 @@ collected from client repos into those files.
 - Fix: `smooth-scroll.ts` also watches `body` and calls `lenis.dimensions.resize()`. Not `lenis.resize()`: that sets the target to where the page is now and ends a scroll under way. Test in `tests/modules.spec.mjs`. To check a site, scroll each page with real wheel events and compare `scrollY` with the end: `scrollTo` goes around Lenis and passes.
 - Status: fixed
 - Found by: human
+
+### 2026-12-14 · Safari restarts an animated SVG image from the middle
+- Area: js
+- Scope: template-candidate
+- Symptom: the animated drawings jumped, flashed or showed half a frame in Safari (iPhone and Mac) when they came into view or a scene changed; Chrome was fine.
+- Cause: WebKit keeps one animation clock per image address. `play-in-view.ts` restarted a drawing by putting a clone of its `<img>` in its place; in Safari the clone joins the running clock, mostly near its end, instead of starting over. `?copy=n` did not help either.
+- Fix: in Safari each play fetches the file once and shows a copy at a `blob:` address of its own, swapped in only after it has loaded (no blank frame). On touch screens (`hover: none` and `pointer: coarse`) nothing plays: the same copy, with every animation set to its last frame (`animation-delay: -1000s`), shows the finished picture a screen before it is seen.
+- Status: open
+- Found by: claude
