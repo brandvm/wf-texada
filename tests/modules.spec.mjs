@@ -254,3 +254,27 @@ test('tour popup: its name comes from the row\'s Tour Title, or stays Product to
   expect(await name()).toBe('Product tour');
   expect(errors).toEqual([]);
 });
+
+test('tour: a Tour Picture opens its tour, which loads on open and unloads on close', async ({ page }) => {
+  test.skip(!on('tour'), 'tour is switched off in src/index.ts');
+  await page.route('https://tours.test/**', (r) => r.fulfill({ contentType: 'text/html', body: '<p>tour</p>' }));
+  const frame = (id) => `<div class="f" data-tour-frame="${id}"><div><iframe data-src="https://tours.test/${id}" title="${id} demo" loading="lazy"></iframe></div></div>`;
+  const errors = await setup(page, `<section><div class="feature-visual"><button type="button" data-tour-open="b" data-tour-name="B demo" aria-label="Watch the B Demo"><img alt=""></button></div></section>
+    <style>[data-tour]{display:none}[data-tour].is-open{display:block}</style>
+    <div data-tour role="dialog" aria-modal="true" aria-labelledby="t"><div data-tour-close></div><div data-tour-card>
+      <h2 id="t" data-tour-title>Product tour</h2><button type="button" aria-label="Close the tour" data-tour-close>x</button>
+      <div style="display:contents">${frame('a')}${frame('b')}</div></div></div>`);
+  const src = (id) => page.locator(`[data-tour-frame="${id}"] iframe`).getAttribute('src');
+  expect(await src('a')).toBeNull();
+  await page.getByRole('button', { name: 'Watch the B Demo' }).click();
+  await expect(page.locator('[data-tour-frame="b"]')).toHaveClass(/is-active/);
+  expect(await src('b')).toBe('https://tours.test/b');
+  expect(await src('a')).toBeNull();
+  await expect(page.locator('[data-tour-title]')).toHaveText('B demo');
+  await expect(page.getByRole('button', { name: 'Close the tour' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-tour]')).not.toHaveClass(/is-open/);
+  expect(await src('b')).toBe('about:blank');
+  await expect(page.getByRole('button', { name: 'Watch the B Demo' })).toBeFocused();
+  expect(errors).toEqual([]);
+});

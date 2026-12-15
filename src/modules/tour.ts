@@ -6,6 +6,8 @@
 //   [data-tour-close]  the backdrop and the close button
 //   [data-tour-title]  the dialog's name, copied from the opener's
 //                      data-tour-name (the Feature Row's Tour Title property)
+//   iframe[data-src]   a tour tool's frame (Tour Embed), loaded on open and
+//                      unloaded on close, so a tour's sound stops with the popup
 // Opening locks the page (Lenis stops, html Is Tour Open) and moves the focus
 // to the close button; Tab stays inside the card; Escape, the backdrop or the
 // close button shut it, and the focus goes back to the button that opened it.
@@ -35,6 +37,8 @@ export function initTour() {
     opener = from.matches('a[href], button') ? from : from.querySelector<HTMLElement>('a[href], button') ?? from;
     const pick = frames.find((f) => f.dataset.tourFrame === id) ?? frames[0];
     frames.forEach((f) => f.classList.toggle('is-active', f === pick));
+    // A tour tool's iframe waits in data-src until its tour is opened.
+    pick?.querySelectorAll<HTMLIFrameElement>('iframe[data-src]').forEach((i) => { if (i.getAttribute('src') !== i.dataset.src) i.src = i.dataset.src ?? ''; });
     // The name lives in Webflow (Tour Title); one popup serves every row, so
     // it is copied in on open. Without one, the heading's own text is used.
     const name = from.closest<HTMLElement>('[data-tour-name]')?.dataset.tourName?.trim();
@@ -47,6 +51,8 @@ export function initTour() {
     if (!pop.classList.contains('is-open')) return;
     pop.classList.remove('is-open');
     lock(false);
+    // Unload the tour tool's frame: hiding it keeps it playing, sound and all.
+    pop.querySelectorAll<HTMLIFrameElement>('iframe[data-src]').forEach((i) => { if (i.getAttribute('src')) i.src = 'about:blank'; });
     opener?.focus({ preventScroll: true });
   };
 

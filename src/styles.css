@@ -332,6 +332,15 @@ html.is-nav-locked {
   max-width: 85em;
 }
 
+/* repo-css: js-state — nav.ts adds Is Strip Hidden when scrolling down. In
+   G | Nav W's Logo Only Dark variant (w-variant-a1fa8948…, campaign pages)
+   there is no strip, so, as the Academy nav, the whole bar hides; Webflow's
+   Is Strip Hidden moves it only by the strip's height. The Designer can't
+   style a variant together with a class a script adds. */
+.section.nav-head.is-strip-hidden.w-variant-a1fa8948-21ec-250d-9c16-b6f36af72500 {
+  transform: translate(0, -102%);
+}
+
 /* repo-css: js-state — tour.ts: the page behind the open Tour Popup does
    not scroll (Lenis is stopped too). */
 html.is-tour-open {
