@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-16 · Making the hero cards bigger moved them on tablets too
+- Area: designer
+- Scope: template-candidate
+- Symptom: after the Home hero cards grew 25% (with a new `translate` so each grows from its middle, or leftward on the right), on tablets they slid 80 to 100px left, and on a landscape tablet (900 × 700) the bigger cards and taller tabs reached the heading.
+- Cause: the variant's `translate` was set at the main breakpoint only, so it also applied at 991, where the card is pinned with `right: 2.5em`. And the hero's copy sits on top of the tab row there: taller tabs push the heading up into the cards.
+- Fix: at medium the combo and each Hero Scene variant keep their old `translate`; the card width is `max(15.2308em, min(19.0385em, 100vw - 39.5em))` (bigger only where it clears the heading), Counter stays 21.5em, and the tablet tabs keep 4.25em. When a size change goes with a new offset, check every breakpoint that inherits the offset, and check short screens (900 × 700) as well as tall ones.
+- Status: fixed in Webflow and the prototype, not published
+- Found by: claude
+
 ### 2026-12-16 · A link in a Rich Text property looked like plain text
 - Area: designer
 - Scope: template-candidate
