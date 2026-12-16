@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-16 · A sibling rule hid the hero's heading on the canvas only
+- Area: designer
+- Scope: template-candidate
+- Symptom: in the Designer, Solutions heroes showed no tag pill and no heading; the published pages were fine.
+- Cause: `.hero-pill + .hero-pill.is-static` and `[data-rotate-title] + h1` hide the plain part when a switched-on alternative sits before it. On the canvas a part switched off by a visibility binding stays in the DOM (`.w-condition-invisible`, display none); the published page leaves it out, so only the canvas matched.
+- Fix: `:not(.w-condition-invisible)` on the first part of each rule. Any `+` or `~` rule that stands in for "show when the switch is off" needs it.
+- Status: fixed, waits for push
+- Found by: human
+
 ### 2026-12-16 · A slot in a definition takes no default items through the API
 - Area: mcp
 - Scope: template-candidate

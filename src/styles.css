@@ -850,16 +850,19 @@ video:not([controls])::-webkit-media-controls-overlay-play-button { display: non
 /* repo-css: designer-cant — sibling combinator: Hero | Pill holds a link
    version (shown by its Is Link prop) and a plain version (Hero Pill Is
    Static). Webflow can bind visibility to a switch but not to its
-   opposite, so the plain one hides itself while the link one is there. */
-.hero-pill + .hero-pill.is-static {
+   opposite, so the plain one hides itself while the link one is there.
+   On the canvas a switched-off part stays in the page (.w-condition-invisible);
+   the published page leaves it out. Skip it, or the canvas hides both. */
+.hero-pill:not(.w-condition-invisible) + .hero-pill.is-static {
   display: none;
 }
 
 /* repo-css: designer-cant — sibling combinator: Page Hero holds a title
    with a Rotating Word (shown by its Show Rotating Title prop) before the
    plain title. Webflow can't bind visibility to a switch's opposite, so
-   the plain one hides itself while the rotating one is there. */
-[data-rotate-title] + h1 {
+   the plain one hides itself while the rotating one is there (skipping a
+   switched-off one, which stays on the canvas). */
+[data-rotate-title]:not(.w-condition-invisible) + h1 {
   display: none;
 }
 
