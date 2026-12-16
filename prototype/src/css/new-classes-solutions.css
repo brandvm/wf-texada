@@ -39,6 +39,8 @@
 .feature-visual-drawing { position: absolute; display: block; max-width: none; height: auto; }
 .feature-visual-drawing.is-tour { top: 29.3%; left: 9.8%; width: 80.7%; }
 .feature-visual-drawing.is-store { top: 11.25%; left: 10.7%; width: 78.6%; }
+/* Variant Full Drawing (Service & Parts): the drawing covers the whole picture. */
+.feature-visual-drawing.is-full { top: 0; left: 0; width: 100%; }
 @media screen and (max-width: 991px) {
   .feature-rows { grid-row-gap: 4em; }
   .feature-row { grid-column-gap: 2.5em; }
@@ -123,6 +125,8 @@
    card, with two AI Feature Cards and a button. In Webflow a component:
    Section Head props, a slot of AI Feature Cards, Button Label and Link. */
 .ai-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-column-gap: 1.25em; grid-row-gap: 1.25em; width: 100%; }
+/* Variant Two Cards (Service & Parts, Figma 2259:6719): two wider cards. */
+.ai-features.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 /* AI Feature Card — a photo with a drawing, then the icon, title, chip
    (Stat, on or off), text. In Webflow a component: Photo, Drawing, Icon,
@@ -132,6 +136,8 @@
 .ai-feature-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
 .ai-feature-drawing { position: absolute; display: block; max-width: none; height: auto; }
 .ai-feature-drawing.is-full { top: 0; left: 0; width: 100%; }
+/* Variant Drawing Centred (Service & Parts): a full-width drawing, centred top to bottom. */
+.ai-feature-drawing.is-middle { top: 50%; left: 0; width: 100%; transform: translateY(-50%); }
 .ai-feature-drawing.is-damage { top: 9%; left: 5%; width: 60%; }
 .ai-feature-drawing.is-voice { top: 9.3%; left: 5%; width: 73.6%; }
 .ai-feature-body { display: flex; flex-direction: column; flex-grow: 1; align-items: flex-start; grid-row-gap: 1em; }
@@ -141,6 +147,7 @@
   .ai-features { grid-template-columns: minmax(0, 1fr); max-width: 36em; }
   .ai-feature { padding: 1.5em; }
   .ai-feature-media { aspect-ratio: 524 / 321; }
+  .ai-features.is-two { grid-template-columns: minmax(0, 1fr); }
 }
 @media screen and (max-width: 767px) {
   .ai-feature { padding: 1em; }

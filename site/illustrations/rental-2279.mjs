@@ -312,4 +312,8 @@ export default function rental2279(make, { scan, inventory }) {
     return d.a('up', 0.1, 0.8, win(d, 108, 238, 334, 221, d.at(0, 22, qty, 0.8), { bar: 22, rx: 12, sh: [18, 44, 0.22] }), { by: 24 })
       + d.a('up', 1.9, 0.7, win(d, 290, 170, 256, 136, d.at(0, 22, costs, 0.8), { bar: 22, rx: 12, sh: [18, 44, 0.22] }), { by: 20 });
   });
+
+  // The parts, for the other Solutions pages (service-2259.mjs).
+  return { win, band, warn, dmgRow, mid, pill, menu, summary, countTo, user };
 }
+export { MUTED, BAR, SKY, RED, LINK, money, ease };

@@ -25,7 +25,7 @@ Integrations & APIs page in the same layout (`2037:2921`).
 | Page | URL (pages.json) | Title in pages.json | Status in pages.json | Figma frame | Notes |
 | --- | --- | --- | --- | --- | --- |
 | Rental Management | `/solutions/rental/` | Solutions: Rental | Keep, same URL. "Becomes Solutions > Rental Management." Source: Excel | `2106:366` (template), `2005:2799` | Built in this pass. Two landing pages redirect to it. |
-| Service & Parts Management | `/solutions/service-management/` | Service & Parts Management | New URL (Texada, 2026-12-14). `/service-management/` and `/solutions/service/` redirect here. | `2035:2848` | Content provided. |
+| Service & Parts Management | `/solutions/service-management/` | Service & Parts Management | New URL (Texada, 2026-12-14). `/service-management/` and `/solutions/service/` redirect here. | `2035:2848` (design `2259:6719`) | Built in Webflow and on staging 2026-12-16 (see §3, 2026-12-16). |
 | Financial Management | `/solutions/financial-management/` | Financial Management | New URL (Texada, 2026-12-14). `/payments/` redirects here. | `2035:4014` | Content provided. |
 | Sales Management (Field Sales Tracker & CRM) | `/equipment-rental-sales-app/` | Field Sales Tracker | Keep, same URL. "Becomes Solutions > Sales Management." Source: Excel | `2036:2881` | `/solutions/sales/` merges into it. `/equipment-dealer-crm/` stays, and the Sales page links to it. |
 | eCommerce and Customer Portal | `/solutions/ecommerce/` | eCommerce and Customer Portal | New URL (sitemap sheet, 2026-12-14). `/ecommerce/` redirects here. | `2036:4146` | Content not provided yet. |
@@ -193,3 +193,38 @@ Not published yet. Changes since commit `a43ae69`:
 - Inline links (AM): FAQ Item › Answer and AI Feature Card › Text are Rich Text props since 2026-12-11 (classes Body M + Is Rich). The three linked sentences are in the text; their links wait for targets (AJ, AN) and are added in the Designer.
 - Hero pill: fixed 2026-12-11 with the owner's OK. Hero | Pill was rebuilt (component d2fd6aef-cc12-16f2-5e68-b9731750bfc2) with an Is Link switch: on, a link with an arrow; off, plain text with no arrow. Page Hero and Hero pass it on as Pill Is Link (default on, so Home and the other pages are unchanged). Rental has it off. The plain look hides itself next to the link through `.hero-pill + .hero-pill.is-static` in `src/styles.css`, so push before publishing.
 - Open: MANUAL-TODO AL (Testimonials), AM (links inside text), AN (`#` links).
+
+### 2026-12-16 · Service & Parts Management built (`/solutions/service-management/`)
+
+Static page like Rental, from Figma `2259:6719` and the prototype
+`prototype/solutions/service-management/` (approved 2026-12-16). Published
+to staging 2026-12-16 with the owner's OK. Shared components got additions
+only; every default keeps the other pages as they were.
+
+- **Tab Panel**: new prop Show Play Icon (group Button, default off). It
+  turns on the nested C | Button's Icon Before, set to `ph-fill ph-play`.
+  Service: all five "Take the tour" buttons.
+- **Feature Row**: new variant "Full Drawing, Media Right" (the drawing
+  fills the photo box: left 0, top 0, width 100%). Service: rows 1 and 3.
+- **AI Feature Card**: new variant "Full Drawing, Centred" (the drawing
+  fills the width and sits in the middle: top 50%, translateY(-50%)).
+  Service: Service Tech Assistant.
+- **AI Features**: new variant "Two Cards" (two columns, one from 991);
+  the base variant is now named "Three Cards".
+- **Shop Hours Calculator** (new, Sections, 2978da20-fb39-4552-e80c-585c2aa85bd9):
+  a copy of Utilization Calculator with the shop scenario: technicians
+  (slider, scale 250 days ÷ 60 min) × labor rate × minutes saved per day.
+  Defaults 10 × $125 × 30 min = $156,250. Its note still has a
+  placeholder for the source of the minutes saved (to confirm with Product).
+- Page: Feature Rows with three steps, Feature Cards "In the shop", Tabs
+  "Field service app" (five panels), AI Features with two cards, two
+  Feature Lists (Parts management, Fleet maintenance) with four scenes
+  each, Testimonials, FAQ (8, with FAQPage schema), Resources, CTA.
+- Testimonials picks its quotes with the Show On field (`show-on` equals
+  `#home`, Home's four). Two items are named Achille Ettore, so a filter
+  by name shows him twice, and the component filter can't use the slug.
+- Open: the three Resources cards still show Rental's picks; links inside
+  FAQ answers 6 and 7, the AI damage card and the first fleet item are
+  plain text for now; the live site redirects `/solutions/service-management`
+  to `/service-management`, which has to go at launch.
+

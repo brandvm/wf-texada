@@ -25,6 +25,12 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-16 · Two CMS items with the same name break a filter by name
+- Area: designer
+- Scope: template-candidate
+- Symptom: the Service page's quotes showed Achille Ettore twice, though its Testimonial Filter named him once.
+- Cause: Testimonials has two items called Achille Ettore (Home's copy and an older one), and a filter "Name equals" matches both. A component filter property can't filter by slug ("Unknown field 'slug'").
+- Fix: filter on a field that tells them apart (here Show On equals #home). When an item is copied for one page, give the copy a name of its own, or check every page that filters by that name.
 ### 2026-12-16 · Turning a used text property into Rich Text: paragraphs lose their gap
 - Area: designer
 - Scope: template-candidate

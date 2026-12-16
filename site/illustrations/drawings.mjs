@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import home2209 from './home-2209.mjs';
 import rental2279 from './rental-2279.mjs';
+import service2259 from './service-2259.mjs';
 import { Drawing, INK, GREY, BLUE, YEL, GREEN, AMBER, LINE, TINT, CREAM, textWidth } from './lib.mjs';
 
 const list = [];
@@ -67,12 +68,14 @@ const inventory = (d, x, y, k, at) => d.at(x, y, d.card(0, 0, 328, 231, 8, { s: 
   + d.r(95, 192, 138, 28, '#cdd5e1', { rx: 5 }) + d.t(164, 199.7, 'View In/Out Calendar', 10, 600, '#fff', { a: 'm' }), k);
 make('h4-inventory', 'Home', 'Inventory in and out', '726:14164', 380, 280, { T: 6, alt: 'Inventory: 14 products coming in, 8 going out' }, (d) => d.add(inventory(d, 26, 18, 1, 0.3)));
 
-make('h5-compare', 'Home', 'Check-out against check-in', '726:14168', 424, 376, { T: 7.5, alt: 'Check-out and check-in photos side by side, new damage boxed' }, (d) => d.add(d.at(24, 18, d.card(0, 0, 376, 321, 10, { s: LINE, sw: 1.6, sh: [12.5, 37, 0.1] })
+// The return inspection card (check-out against check-in), at x, y and scale k.
+const compare = (d, x, y, k) => d.at(x, y, d.card(0, 0, 376, 321, 10, { s: LINE, sw: 1.6, sh: [12.5, 37, 0.1] })
   + d.a('up', 0.3, 0.6, d.img('excavator.webp', 23.5, 80, 158.2, 122.2, 9.4) + d.t(23.5, 211.6, 'Check-out', 17.2, 500, GREY)) + d.a('up', 0.6, 0.6, d.img('excavator.webp', 194.3, 80, 158.2, 122.2, 9.4) + d.t(194.3, 211.6, 'Check-in', 17.2, 500, GREY))
   + scan(d, 272.6, 127, 53.3, 40.7, 2.2, { sw: 3, rx: 4.7, photo: [194.3, 80, 158.2, 122.2] })
   + d.a('right', 2.6, 0.6, d.r(23.5, 23.5, 278.7, 37.7, CREAM, { rx: 19 }) + d.t(69.2, 30.4, 'New damage flagged', 19.4, 600)) + d.draw(3, 0.4, 'M44.1 42.5l3 3l6.1-6.2', { st: { s: BLUE, sw: 2.7 } })
   + d.r(23.5, 251.4, 133.2, 42.9, INK, { rx: 9.4 }) + d.t(37.6, 262.4, 'Bill damage', 17, 600, '#fff') + d.r(166.1, 251.4, 190.3, 42.9, '#fff', { rx: 9.4, s: LINE, sw: 1.6 }) + d.t(181.8, 262.4, 'Create work order', 17, 600)
-  + d.only(3.9, 4.35, d.r(23.5, 251.4, 133.2, 42.9, '#fff', { rx: 9.4, 'fill-opacity': 0.25 })))));
+  + d.only(3.9, 4.35, d.r(23.5, 251.4, 133.2, 42.9, '#fff', { rx: 9.4, 'fill-opacity': 0.25 })), k);
+make('h5-compare', 'Home', 'Check-out against check-in', '726:14168', 424, 376, { T: 7.5, alt: 'Check-out and check-in photos side by side, new damage boxed' }, (d) => d.add(compare(d, 24, 18)));
 
 make('h6-menu', 'Home', 'Reservations menu', '726:14189', 412, 352, { T: 7, alt: 'Reservations and contracts menu' }, (d) => {
   const rows = [['Reservations', 'RSRH01'], ['Create Reservation', 'RSRH01'], ['Log Reservation Deposit Reminder Calls', 'RSRH36'], ['Contracts', 'RSCH01B'], ['Create Contract', 'RSCH01B'], ['Rental Returns', 'RSCD04'], ['Add Deposits', 'RSCH15'], ['Consolidate Contracts', 'RSCH42']];
@@ -327,7 +330,10 @@ make('s11-contracts', 'Solutions', 'Contracts window', '699:13082', 600, 350, { 
 
 
 // Rental Management, Figma 2279 (2026-12-10): the cards on the field, AI, fleet and billing photos.
-rental2279(make, { scan, inventory });
+export const rentalParts = rental2279(make, { scan, inventory });
+
+// Service & Parts Management, Figma 2259:6719 (2026-12-16).
+service2259(make, { scan, inventory, compare, ...rentalParts });
 
 /* ------------------------------------------------ Hero cards */
 const hero = (d, s) => d.add(d.at(36, 26, d.card(0, 0, 320, 260, 18, { sh: [20, 50, 0.1] }) + s));
