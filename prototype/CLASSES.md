@@ -476,6 +476,7 @@ the challenges beside their cards (Figma 726:14124). The
 - **Challenge Card Drawing** (`.challenge-card-drawing`) · JS state
 - **Challenge Quote** (`.challenge-quote`) · JS state
 - **Challenge Quote Is Left** (`.challenge-quote.is-left`) · JS state
+- **Challenge Quote Is Bottom Left** (`.challenge-quote.is-bottom-left`) · JS state
 - **Challenge Quote Photo** (`.challenge-quote-photo`) · JS state
 - **Challenge Quote Text** (`.challenge-quote-text`) · JS state
 - **Challenge Quote By** (`.challenge-quote-by`) · JS state
@@ -1145,6 +1146,7 @@ one module: tag, title, text and two buttons beside a photo
 - **Feature Visual Drawing** (`.feature-visual-drawing`)
 - **Feature Visual Drawing Is Tour** (`.feature-visual-drawing.is-tour`) · combo
 - **Feature Visual Drawing Is Store** (`.feature-visual-drawing.is-store`) · combo
+- **Feature Visual Drawing Is Feature Row** (`.feature-visual-drawing.is-feature-row`) · combo (smaller at 991 and below)
 ### Feature Cards
 counter operations (Figma 867:2163): a centred Section
 

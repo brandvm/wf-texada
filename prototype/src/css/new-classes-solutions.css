@@ -44,6 +44,8 @@
   .feature-row { grid-column-gap: 2.5em; }
   .feature-row-copy, .feature-visual { flex: 1 1 0; width: auto; }
   .feature-row-copy { padding-left: 0; padding-right: 0; }
+  /* Is Feature Row (Webflow: Feature Visual Drawing › Is Feature Row): a smaller drawing, so the bottom-left quote clears its button. */
+  .feature-visual-drawing.is-tour.is-feature-row { left: 17.7%; width: 64.6%; }
 }
 @media screen and (max-width: 767px) {
   .feature-rows { grid-row-gap: 3.5em; }

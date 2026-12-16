@@ -25,6 +25,24 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-16 · A link in a Rich Text property looked like plain text
+- Area: designer
+- Scope: template-candidate
+- Symptom: the new links in Rental's AI cards went live in the text's own colour, with no underline. Nobody could tell they were links.
+- Cause: the prototype's `.text-link` underline was never made in Webflow, and nothing styles a link inside Body M › Is Rich. A nested `a` style can't be made through the API ("Style \"Body M > Is Rich > a\" not found").
+- Fix: a class Text Link (underline 1px, offset 0.25em, 2px on hover) on each link (`set_style`). Better: nest an "All Links" style inside Body M › Is Rich in the Designer, so a link an editor adds gets it too. After adding a link, read its computed `text-decoration-line` on staging.
+- Status: worked around, published 2026-12-16
+- Found by: claude
+
+### 2026-12-16 · A name came out with two dashes
+- Area: designer
+- Scope: template-candidate
+- Symptom: on staging the Feature Row quotes read "— — Darren Carter".
+- Cause: Challenge Quote By adds the dash with `::before`, and the prototype's text had it typed as well.
+- Fix: the name only in the prop (and the default), with the tooltip "The name only: the dash in front is added for you." Before copying text from the prototype into a prop, check the class for `::before`/`::after` content.
+- Status: fixed, published 2026-12-16
+- Found by: claude
+
 ### 2026-12-15 · A logo on some pages only: a filter property on the list, and a switch in the CMS
 - Area: designer
 - Scope: template-candidate
