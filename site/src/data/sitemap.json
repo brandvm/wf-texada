@@ -23,7 +23,7 @@
         { "name": "Equipment dealer CRM", "url": "/equipment-dealer-crm/", "status": "Keep as is", "plan": "Existing" },
         { "name": "eCommerce and Customer Portal", "url": "/solutions/ecommerce/", "status": "Designed by us", "plan": "Redesign, new URL" },
         { "name": "Integrations & APIs", "url": "/erp-integrations/", "status": "Designed by us", "plan": "Redesign" },
-        { "name": "Analytics (Insight & Action)", "url": "/solutions/insight-action/", "status": "Designed by us", "plan": "Redesign (NEW REDESIGN)" }
+        { "name": "Analytics (Insight & Action)", "url": "/solutions/insight-action/", "status": "New Designed by us", "plan": "Redesign (NEW REDESIGN)" }
       ]
     },
     {
@@ -36,9 +36,9 @@
     {
       "name": "Industries",
       "items": [
-        { "name": "Equipment rental software", "url": "/equipment-rental-software-rental-management/", "status": "Designed by us", "plan": "Redesign (NEW REDESIGN)" },
-        { "name": "Equipment dealership software", "url": "/equipment-dealership-software/", "status": "Designed by us", "plan": "Redesign (NEW REDESIGN)" },
-        { "name": "Construction fleet management", "url": "/construction-equipment-fleet-management-software/", "status": "Designed by us", "plan": "Redesign (NEW REDESIGN)" },
+        { "name": "Equipment rental software", "url": "/equipment-rental-software-rental-management/", "status": "New Designed by us", "plan": "Redesign (NEW REDESIGN)" },
+        { "name": "Equipment dealership software", "url": "/equipment-dealership-software/", "status": "New Designed by us", "plan": "Redesign (NEW REDESIGN)" },
+        { "name": "Construction fleet management", "url": "/construction-equipment-fleet-management-software/", "status": "New Designed by us", "plan": "Redesign (NEW REDESIGN)" },
         { "name": "CAT dealers (for now)", "url": "/cat-texada/", "status": "Keep as is", "plan": "Existing. The CAT Dealers page for now; the other CAT pages redirect here (Texada, Decision 2)" }
       ]
     },
