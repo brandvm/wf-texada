@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-16 · An SVG in an Embed that keeps its wrapper's class is sized twice
+- Area: designer
+- Scope: template-candidate
+- Symptom: the Yard's hub mark and AI spark came out about 40% and 53% of their prototype size on staging (14 px wide instead of 35).
+- Cause: in the prototype the `<svg>` itself carried `yard-hub-logo`; in Webflow the Embed wrapper got that class (width 39%) and the pasted SVG kept it too, so the percentage applied to the wrapper and again to the SVG inside it.
+- Fix: the class goes on the Embed only; the SVG inside has none (or one that is no Webflow class) and fills the wrapper (`width="100%"`, `height: auto`). After moving an inline SVG into an Embed, search its code for class names that are Webflow classes.
+- Status: fixed in Webflow (Yard: hub logo, spark, cycle), not published
+- Found by: claude
+
 ### 2026-12-16 · Two CMS items with the same name break a filter by name
 - Area: designer
 - Scope: template-candidate
