@@ -131,20 +131,23 @@ export default function (make, { scan, inventory, win, warn, dmgRow, mid }) {
   // Each canvas is the card from y 215 to its foot (460), so the page puts it
   // at the card's bottom: a chip, a screen under it, and the white fade of
   // Figma's Rectangle 18059 over the screen's foot.
-  const card = (id, name, figma, alt, fade, body) => make(id, 'Service', name, figma, 285, 245, { T: 7.5, alt }, (d) => {
+  const cardFor = (page) => (id, name, figma, alt, fade, body) => make(id, page, name, figma, 285, 245, { T: 7.5, alt }, (d) => {
     const [a, b] = fade;
     const m = d.r(-40, 0, 365, a, '#fff') + d.r(-40, a, 365, b - a, d.grad([[0, '#fff', 1], [1, '#fff', 0]]));
     d.add(d.mask(m, body(d)));
   });
+  const card = cardFor('Service');
   // A chip: an icon tile, a title, a caption (one or two lines) and a status pill.
   const GR = '#1d7a4a';
-  const chip = (d, x, y, h, icon, title, sub, pill, pw, at) => {
-    const ty = pill ? 12.5 : 16;
+  // o.tone: the pill's colours (green by default); o.tile: the icon tile's colour.
+  const TONE = { green: ['#ddf2e6', '#2eb36b', GR], yellow: ['#fdf3d4', YEL, INK], blue: ['#e3edf8', '#0c3b66', '#0c3b66'] };
+  const chip = (d, x, y, h, icon, title, sub, pill, pw, at, o = {}) => {
+    const ty = pill ? 12.5 : 16, [pbg, pdot, pfg] = TONE[o.tone ?? 'green'];
     return d.a('up', at, 0.6, d.card(x, y, 237, h, 12, { s: '#e4e7eb', sw: 1, sh: [10, 28, 0.1] })
-      + d.r(x + 12.5, y + ty, 32, 32, TINT, { rx: 8 }) + d.at(x + 28.5, y + ty + 16, icon)
+      + d.r(x + 12.5, y + ty, 32, 32, o.tile ?? TINT, { rx: 8 }) + d.at(x + 28.5, y + ty + 16, icon)
       + T(d, x + 54, y + (pill ? 21.75 : 20), title, 11.95, 600)
       + sub.map((s, i) => T(d, x + 54, y + (pill ? 37.5 : 35.5) + i * 10.25, s, 8.49, 500, GREY, { ls: 0.06 })).join('')
-      + (pill ? d.a('right', at + 1, 0.5, d.r(x + 12.5, y + 52.5, pw, 20, '#ddf2e6', { rx: 10 }) + d.loop('blink', 1.8, d.c(x + 23, y + 62.5, 3, '#2eb36b')) + T(d, x + 31.25, y + 62.5, pill, 9.95, 600, GR), { by: 12 }) : ''), { by: 14 });
+      + (pill ? d.a('right', at + 1, 0.5, d.r(x + 12.5, y + 52.5, pw, 20, pbg, { rx: 10 }) + d.loop('blink', 1.8, d.c(x + 23, y + 62.5, 3, pdot)) + T(d, x + 31.25, y + 62.5, pill, 9.95, 600, pfg), { by: 12 }) : ''), { by: 14 });
   };
   const S = { s: BLUE, sw: 2.2 };
   const ICON = {
@@ -195,4 +198,6 @@ export default function (make, { scan, inventory, win, warn, dmgRow, mid }) {
     return d.a('up', 0.5, 0.7, win(d, 25, 116, 237, 233, body, { bar: 0, rx: 8, sh: [12, 28, 0.16] }), { by: 16 })
       + chip(d, 25, 6, 86, ICON.receipt(d), 'WO 10482', ['LABOR 3.5 HRS · PARTS $640.00'], 'Invoice sent', 89.25, 0.1);
   });
+
+  return { cardFor, chip, ICON, T, W, wnd };
 }

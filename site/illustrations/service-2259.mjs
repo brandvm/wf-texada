@@ -12,5 +12,5 @@ import partsC from './service-c.mjs';
 export default function service2259(make, shared) {
   partsA(make, shared);
   partsB(make, shared);
-  partsC(make, shared);
+  return partsC(make, shared);
 }
