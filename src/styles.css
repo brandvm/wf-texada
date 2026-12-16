@@ -610,6 +610,15 @@ video:not([controls])::-webkit-media-controls-overlay-play-button { display: non
    only what Webflow does not have and the Designer cannot express. The
    modules find their parts by data-* attributes, so these do too. */
 
+/* repo-css: js-state — integration-roll.ts: once it runs, the Integration
+   Types stand on top of each other in the card's middle; it moves each one
+   (transform, opacity) and marks the middle one Is Active */
+[data-roll][data-rolling] [data-roll-item] { position: absolute; top: 50%; left: 50%; transition: transform 700ms cubic-bezier(0.65, 0, 0.35, 1), opacity 700ms cubic-bezier(0.65, 0, 0.35, 1), background-color 400ms ease, box-shadow 400ms ease; will-change: transform, opacity; }
+[data-roll][data-rolling] [data-roll-item][data-jumping] { transition: none; }
+[data-roll-item] .partner-type-tile, [data-roll-item] .partner-type-label { transition: background-color 400ms ease, color 400ms ease, font-weight 400ms ease; }
+[data-roll-item].is-active .partner-type-tile { background-color: #12537f; color: #ffffff; }
+[data-roll-item].is-active .partner-type-label { font-weight: 600; }
+
 /* repo-css: js-state — logo-strip.ts and logo-fit.ts set --logo-k on each
    logo from its shape and its Size field; the height follows it. */
 [data-logo] img {

@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-16 · A slot in a definition takes no default items through the API
+- Area: mcp
+- Scope: template-candidate
+- Symptom: Integrations' new Types and Logos slots had to start with sample items, so a fresh drop isn't empty. `insert_component_instance` with the slot element (in the definition) as parent answered "Missing element". Binding a text block's text with key `textContent` answered "not applicable".
+- Cause: the API treats a definition's slot as no parent at all (as with `move_element`, 2026-12-08). A text block's text setting is called `text`.
+- Fix: fill the slot on each page instance (`insert_in_slot` with `component_schema`, then set props by id, in the order `query_elements` returns them). Default items in the definition are a Designer step. Bind text with key `text`.
+- Status: worked around (Home, /design/sections, /design/component-test filled); definition defaults not set
+- Found by: claude
+
 ### 2026-12-16 · A variant's background-position shorthand is dropped
 - Area: mcp
 - Scope: template-candidate

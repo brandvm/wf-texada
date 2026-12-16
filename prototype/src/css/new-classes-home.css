@@ -571,11 +571,10 @@ body { text-decoration-skip-ink: none; }
   .support-form { padding: 1.5em; }
 }
 
-/* Hub Panel — the dark panel two Home sections share: Integrations (Connect
-   Texada to the tools you already use, Figma 726:15116) and No Trade-Off
-   (Figma 2106:4360). The dots (hub-panel-dots.svg) over the glow
-   (hub-panel-glow.svg), from the bottom; a centred Section Head with its
-   buttons. */
+/* Hub Panel — the dark panel of No Trade-Off (Figma 2106:4360). The dots
+   (hub-panel-dots.svg) over the glow (hub-panel-glow.svg), from the bottom;
+   a centred Section Head with its buttons. Hub Head and Hub Buttons also stack the
+   copy of Integrations. */
 .section.hub-panel { margin-right: 1.25em; margin-left: 1.25em; border-radius: 1.25em; overflow: clip; background-color: var(--_colors---neutral--dark-bg); background-image: url("/images/home/hub-panel-dots.svg"), url("/images/home/hub-panel-glow.svg"); background-position: 50% 100%; background-size: 100% 100%, 100% auto; background-repeat: no-repeat; }
 .hub-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 3.5em; width: 100%; }
 .hub-head { display: flex; flex-direction: column; align-items: center; grid-row-gap: 1.5em; }
@@ -583,6 +582,43 @@ body { text-decoration-skip-ink: none; }
 @media screen and (max-width: 767px) {
   .section.hub-panel { margin-right: 0.75em; margin-left: 0.75em; background-size: 100% 100%, cover; }
   .hub-w { grid-row-gap: 3em; }
+}
+
+/* Integrations — Connect Texada to the tools you already use (Figma
+   2704:141723): a white section, a picture card on the left with the kinds of
+   integrations rolling through its middle, the Section Head, buttons and the
+   partners' logos on the right. The copy reuses Hub Head and Hub Buttons.
+   Integration Type: Icon, Label; its tile Yellow (base) or Blue (Partner Type
+   Tile Is Blue stands for the variant). integration-roll.ts places the items
+   when it runs; without it (the Designer) they stand in a column.
+   Partner Logo: a round chip, Light (base) or Dark (Is Dark stands for the
+   variant); each chip overlaps the one before, logo-strip.ts drifts them. */
+.partners-w { display: grid; grid-template-columns: 37.5em minmax(0, 1fr); grid-template-rows: auto; grid-column-gap: 4em; grid-row-gap: 3em; align-items: center; width: 100%; }
+.partners-visual { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1 / 1; overflow: clip; border-radius: 1.5em; background-color: var(--_colors---neutral--surface-alt); background-image: linear-gradient(180deg, #f9f9fb00 10%, #ffffff99 50%, #f9f9fb00 90%), radial-gradient(circle at 1px 1px, #dde0e5 1px, #dde0e500 1.2px); background-size: auto, 0.625em 0.625em; }
+.partners-roll { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; grid-row-gap: 0.5em; width: 100%; height: 100%; margin: 0; padding: 0; list-style: none; }
+.partner-type { position: relative; display: flex; flex: none; align-items: center; grid-column-gap: 1.125em; width: max-content; min-width: 21.25em; min-height: 5.25em; padding: 1.25em 1.25em 1.25em 1.4375em; border: 1px solid #ffffffe6; border-radius: 1.375em; background-color: #ffffff99; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #272f36cc; }
+.partner-type.is-active { background-color: var(--_colors---brand--white); box-shadow: 0 1em 2.5em 0 #272f361a; color: var(--_colors---brand--ink); }
+.partner-type-tile { display: flex; flex: none; align-items: center; justify-content: center; width: 2.75em; height: 2.75em; border-radius: 0.6875em; background-color: #fce9a8; color: var(--_colors---brand--ink); }
+.partner-type-tile.is-blue { background-color: #d6e4ef; color: var(--_colors---brand--blue); }
+.partner-type-label { font-size: 1.5em; font-weight: 500; line-height: 1.2; white-space: nowrap; }
+.partners-copy { display: flex; flex-direction: column; align-items: center; grid-row-gap: 3.375em; width: 100%; max-width: 30.25em; justify-self: end; }
+.partners-logos { position: relative; width: 100%; padding: 0.1875em; overflow: clip; border: 1px solid #efefef; border-radius: 100em; background-color: #f7f7f7; }
+.partners-logos-window { overflow: hidden; border-radius: 100em; cursor: grab; touch-action: pan-y; user-select: none; }
+.partners-logos-window.is-dragging { cursor: grabbing; }
+.partners-logos-move { display: flex; width: max-content; }
+.partners-logos-list { display: flex; flex: none; padding-right: 0.9125em; }
+.partner-logo { display: flex; flex: none; align-items: center; justify-content: center; width: 3.8125em; height: 3.8125em; margin-right: -0.9125em; border: 1px solid #efefef; border-radius: 100em; background-color: var(--_colors---brand--white); box-shadow: 0 1px 2px 0 #0000000f; }
+.partner-logo.is-dark { background-color: #000000; }
+.partner-logo-image { display: block; width: 1.875em; height: 1.875em; object-fit: contain; pointer-events: none; }
+.partners-logos-fade { position: absolute; inset: 0; border-radius: 100em; background-image: linear-gradient(90deg, #f6f6f6, #f6f6f600 26%, #f6f6f600 74%, #f6f6f6); pointer-events: none; }
+@media screen and (max-width: 991px) {
+  .partners-w { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; justify-items: center; }
+  .partners-visual { max-width: 37.5em; grid-row: 2; }
+  .partners-copy { justify-self: center; }
+}
+@media screen and (max-width: 767px) {
+  .partners-w { grid-row-gap: 2.5em; }
+  .partners-visual { border-radius: 1.25em; }
 }
 
 /* No Trade-Off — Industry depth on a modern platform (Figma 2106:4360): the
@@ -754,6 +790,15 @@ body { text-decoration-skip-ink: none; }
   .footer-top { flex-direction: column; }
   .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* repo-css: js-state — integration-roll.ts: once it runs, the Integration
+   Types stand on top of each other in the card's middle; it moves each one
+   (transform, opacity) and marks the middle one Is Active */
+[data-roll][data-rolling] [data-roll-item] { position: absolute; top: 50%; left: 50%; transition: transform 700ms cubic-bezier(0.65, 0, 0.35, 1), opacity 700ms cubic-bezier(0.65, 0, 0.35, 1), background-color 400ms ease, box-shadow 400ms ease; will-change: transform, opacity; }
+[data-roll][data-rolling] [data-roll-item][data-jumping] { transition: none; }
+[data-roll-item] .partner-type-tile, [data-roll-item] .partner-type-label { transition: background-color 400ms ease, color 400ms ease, font-weight 400ms ease; }
+[data-roll-item].is-active .partner-type-tile { background-color: #12537f; color: #ffffff; }
+[data-roll-item].is-active .partner-type-label { font-weight: 600; }
 
 /* repo-css: js-state — each logo's height: logo-strip.ts sets --logo-k from
    the logo's shape and its Size field */

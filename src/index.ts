@@ -24,6 +24,7 @@ import { initGridOverlay } from './modules/grid-overlay';
 import { initHero } from './modules/hero';
 import { initHubspotForm } from './modules/hubspot-form';
 import { initIndustries } from './modules/industries';
+import { initIntegrationRoll } from './modules/integration-roll';
 import { initListQuery } from './modules/list-query';
 import { initLogoFit } from './modules/logo-fit';
 import { initLogoStrip } from './modules/logo-strip';
@@ -88,6 +89,7 @@ function boot() {
   run('hero', initHero);
   run('rotate-word', initRotateWord);
   run('logo-strip', initLogoStrip);
+  run('integration-roll', initIntegrationRoll);
   run('logo-fit', initLogoFit);
   run('challenges', initChallenges);
   run('yard', initYard);
