@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-16 · Turning a used text property into Rich Text: paragraphs lose their gap
+- Area: designer
+- Scope: template-candidate
+- Symptom: Form Section's Text had to take italics and a link (the SAQ note). A property's type can't be changed, and 17 pages used it. Two pages' text had a blank line, which the plain property published as `<br><br>`.
+- Cause: in a Rich Text property a blank line becomes a new `<p>`, and this site's `p` tag style has margin 0, so the paragraphs would have touched.
+- Fix: a new richText property and a Rich Text element bound to it (classes Body M › Is Regular › Is Rich › Is Form Text: flex column, row-gap 1lh), each page's text copied over first (read every instance, page by page), then the old paragraph and property removed and the new one renamed "Text". Link inside: class Text Link (see "A link in a Rich Text property looked like plain text"). Before changing a shared property, find every page that uses it on staging and keep a copy of each value.
+- Status: done in Webflow and the prototype, waits for publish
+- Found by: claude
+
 ### 2026-12-16 · Making the hero cards bigger moved them on tablets too
 - Area: designer
 - Scope: template-candidate

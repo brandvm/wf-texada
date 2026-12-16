@@ -80,6 +80,10 @@
 .form-section { display: flex; justify-content: space-between; align-items: flex-start; grid-column-gap: 5em; grid-row-gap: 2.5em; width: 100%; }
 .form-section-copy { display: flex; flex: 0 1 27em; flex-direction: column; grid-row-gap: 1em; color: var(--_colors---brand--white); }
 .form-section-card { flex: 0 1 36em; min-width: 0; }
+/* Form Section's Text is a Rich Text property in Webflow (Body M › Is Regular › Is Rich
+   › Is Form Text): paragraphs keep one blank line between them, as the old line breaks did. */
+.body-m.is-regular.is-rich { font-size: inherit; }
+.body-m.is-regular.is-rich.is-form-text { display: flex; flex-direction: column; row-gap: 1lh; }
 .form-section-card > .post-form { padding: 2em; }
 
 .anchor-offset { scroll-margin-top: var(--nav-bottom, 6em); }

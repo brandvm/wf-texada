@@ -165,6 +165,7 @@ Designer styles it (otherwise it lives in repo CSS).
 - **Form Section** (`.form-section`)
 - **Form Section Copy** (`.form-section-copy`)
 - **Form Section Card** (`.form-section-card`)
+- **Is Form Text** (`.body-m.is-regular.is-rich.is-form-text`): Form Section's Text, a Rich Text property; one blank line between paragraphs
 - **Anchor Offset** (`.anchor-offset`)
 - **Hero Split Is Wide** (`.hero-split.is-wide`) · combo
 - **Badge Cards Is Three** (`.badge-cards.is-three`) · combo

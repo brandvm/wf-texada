@@ -223,7 +223,7 @@ const awards = (s) => `
 const formTemplate = readFileSync(resolve(root, 'branded-texada/index.html'), 'utf8').match(/      <section class="section compare-panel" data-component="Form Section">[\s\S]*?\n      <\/section>/)[0];
 const form = (s) => '\n' + formTemplate
   .replace(/(data-prop="Title">)[^<]*/, `$1${esc(s.title)}`)
-  .replace(/(<p class="body-m is-regular" data-prop="Text">)[^<]*/, `$1${esc(s.text)}`)
+  .replace(/(<div class="body-m is-regular is-rich is-form-text" data-prop="Text">)[\s\S]*?(<\/div>)/, (m, a, b) => `${a}${s.textHtml ? rich(s.textHtml) : s.text ? `<p>${esc(s.text)}</p>` : ''}${b}`)
   .replace(/data-hubspot-form="4914482\/[^"]+"/, `data-hubspot-form="4914482/${s.form}"`)
   // No Department: the field stays, hidden, and Company Name takes the row
   // (Product Form's No Department look, from Template 4).

@@ -152,7 +152,7 @@ const formTemplate = readFileSync(resolve(root, 'texada-vs-point-of-rental/index
   .replace(/^ *<!-- sg:(start|end)[^\n]*\n/gm, '');
 const form = (s) => '\n' + formTemplate
   .replace(/(data-prop="Title">)[^<]*/, `$1${esc(s.title)}`)
-  .replace(/(<p class="body-m is-regular" data-prop="Text">)[^<]*/, `$1${esc(s.text)}`)
+  .replace(/(<div class="body-m is-regular is-rich is-form-text" data-prop="Text">)[\s\S]*?(<\/div>)/, (m, a, b) => `${a}${s.text ? `<p>${esc(s.text)}</p>` : ''}${b}`)
   .trimEnd();
 
 // Resource cards: each picks one CMS item; the card shows the item's own
