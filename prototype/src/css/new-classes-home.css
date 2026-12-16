@@ -42,13 +42,16 @@ body { text-decoration-skip-ink: none; }
    photo covers the hero, so it grows with the wider of the screen's width
    and height; the card grows and moves with it (on squarer or taller
    screens, such as iPads, it grows at most 25% past its width-based size
-   and stops 2.5em from the right edge): Figma's place, counted from
+   and stops 2.5em from the right edge; the Job site card, the one above
+   the heading, rises on short windows to stay 1.5em above it: the heading
+   starts 17.45em above the hero's bottom, the card ends 0.8439 of its
+   width below its top): Figma's place, counted from
    the middle, times the photo's scale. */
 .hero-card-w.is-right-low { top: calc(50% + 13.5 * max(0.069444vw, 0.118906svh)); left: calc(50% + 265 * max(0.069444vw, 0.118906svh)); }
 .hero-card-w.is-right-high { top: calc(50% + -81.5 * max(0.069444vw, 0.118906svh)); left: calc(50% + 294 * max(0.069444vw, 0.118906svh)); }
 .hero-card-w.is-left { top: calc(50% + -102.5 * max(0.069444vw, 0.118906svh)); left: calc(50% + -148 * max(0.069444vw, 0.118906svh)); }
 /* Job site (Figma 2209:14695): the route map, 178 wide; its drawing is 198 units with the shadow margin. */
-.hero-card-w.is-center-left { top: calc(50% + -88.5 * max(0.069444vw, 0.118906svh)); left: min(calc(50% + -113 * max(0.069444vw, 0.118906svh)), calc(100% - 2.5em - 0.8596 * min(max(17.1874vw, 29.4293svh), 21.4842vw))); width: min(max(17.1874vw, 29.4293svh), 21.4842vw); transform: translate(-14.0408%, calc(-12.5128% + 0.75em)); }
+.hero-card-w.is-center-left { top: min(calc(50% + -88.5 * max(0.069444vw, 0.118906svh)), calc(100% - 18.95em - 0.8439 * min(max(17.1874vw, 29.4293svh), 21.4842vw))); left: min(calc(50% + -113 * max(0.069444vw, 0.118906svh)), calc(100% - 2.5em - 0.8596 * min(max(17.1874vw, 29.4293svh), 21.4842vw))); width: min(max(17.1874vw, 29.4293svh), 21.4842vw); transform: translate(-14.0408%, calc(-12.5128% + 0.75em)); }
 .hero-card-w.is-center-left.is-active { transform: translate(-14.0408%, -12.5128%); }
 /* Yard (Figma 2209:14728): the inventory card, 209 wide, inside its 380 × 280 drawing. */
 .hero-card-w.is-center { top: calc(50% + -62.93 * max(0.069444vw, 0.118906svh)); left: min(calc(50% + -39.43 * max(0.069444vw, 0.118906svh)), calc(100% - 2.5em - 0.8453 * min(max(21.0051vw, 35.9661svh), 26.2564vw))); width: min(max(21.0051vw, 35.9661svh), 26.2564vw); transform: translate(-15.4736%, calc(-15.1432% + 0.75em)); }

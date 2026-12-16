@@ -47,7 +47,8 @@ collected from client repos into those files.
 - Cause: the variant's `translate` was set at the main breakpoint only, so it also applied at 991, where the card is pinned with `right: 2.5em`. And the hero's copy sits on top of the tab row there: taller tabs push the heading up into the cards.
 - Fix: at medium the combo and each Hero Scene variant keep their old `translate`; the card width is `max(15.2308em, min(19.0385em, 100vw - 39.5em))` (bigger only where it clears the heading), Counter stays 21.5em, and the tablet tabs keep 4.25em. When a size change goes with a new offset, check every breakpoint that inherits the offset, and check short screens (900 × 700) as well as tall ones.
 - Also: cards sized by `max(vw, svh)` grow with the screen's height, so on squarer or taller desktop screens (iPads at 1024 × 768, 1366 × 1024, 1024 × 1366 portrait) the right-side cards ran 40 to 600px past the edge. Fix: width `min(max(Avw, Bsvh), 1.25 × A vw)` and left `min(<place on photo>, 100% - 2.5em - (1 + translate) × width)`. Laptop sizes (1280 and up at 16:9 or 16:10) are unchanged. Test 4:3 and portrait desktop sizes, not only 16:9.
-- Status: published 2026-12-16 (sizes); iPad edge fix in Webflow, not published
+- Also: the copy sits a fixed 17.45em above the hero's bottom while the cards follow the photo, so on short laptop windows (1440 × 760, 1536 × 730, 1366 × 680) the Job site card ran 20 to 43px into the heading. Its `top` is now `min(<place on photo>, 100% - 18.95em - 0.8439 × width)`: it rises to stay 1.5em above the heading. Test short windows (a browser's real height on a laptop), not only full screens.
+- Status: published 2026-12-16 (sizes, and the iPad edge fix, checked on staging in Chromium and WebKit); Job site lift in Webflow, not published
 - Found by: claude
 
 ### 2026-12-16 · A link in a Rich Text property looked like plain text
