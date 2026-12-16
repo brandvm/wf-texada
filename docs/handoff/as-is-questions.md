@@ -111,7 +111,7 @@ Questions", 2026-12-15) and are not repeated here.
 /discover-texada/, /texada-g2-welcome/, /discover-texada-software-welcome-g2-feature/,
 /customertrax-by-texada-redirect/.
 
-- All four — every "GET YOUR DEMO" button links to "#" (goes nowhere). Ours takes the visitor to the demo form at the top of the page (#demo), as in the approved prototype. Keep, or make them dead like live?
+- All four — every "GET YOUR DEMO" button links to "#" (goes nowhere). Ours takes the visitor to the demo form at the top of the page (#demo), as in the approved prototype. (answered: keep them going to the form, project owner, 2026-12-16)
 - All four — mini footer, Contact: "Australia: 1 9800) 304-926" (a 9 where the bracket should be).
 - All four — mini footer, Legal: "US/CA: Privacy Policy" and "AU/NZ: Privacy Policy" are plain text, not links.
 - All four — mini footer: a "[1] Capterra Reviews" note, but no "[1]" anywhere on the page.
