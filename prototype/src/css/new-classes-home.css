@@ -420,7 +420,7 @@ body { text-decoration-skip-ink: none; }
    repair. The site's Slider, with a bubble that rides the thumb, and its
    Number fields. In Webflow a component: Section Head props, the label, the
    button's link and the note; the starting values are the fields' own. */
-.section.calc-panel { margin: 1.25em 1.25em 0; border-radius: 1.25em; overflow: clip; background-color: var(--_colors---neutral--dark-bg); background-image: url("/images/home/calc-panel-dots.svg"), url("/images/home/calc-panel-glow.svg"); background-position: 50% 50%; background-size: 100% 100%, cover; background-repeat: no-repeat; }
+.section.calc-panel { margin: 1.25em; border-radius: 1.25em; overflow: clip; background-color: var(--_colors---neutral--dark-bg); background-image: url("/images/home/calc-panel-dots.svg"), url("/images/home/calc-panel-glow.svg"); background-position: 50% 50%; background-size: 100% 100%, cover; background-repeat: no-repeat; }
 .calc { display: flex; flex-direction: column; align-items: center; width: 100%; }
 .calc-result { display: flex; flex-direction: column; align-items: center; grid-row-gap: 0.625em; margin-top: 4.5em; }
 .calc-label { color: var(--_colors---paper-tint--paper-64); text-align: center; }

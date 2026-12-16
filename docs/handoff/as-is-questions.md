@@ -125,3 +125,13 @@ Questions", 2026-12-15) and are not repeated here.
 - /customertrax-by-texada-redirect/ — "Speak with a texada expert" (small t; the live button shows it in capitals).
 - All four — open to Google on the live site (robots index); the sheet hides the Discover and G2 pages. Ours follows the sheet: CustomerTRAX stays in search, the other three don't.
 - All four — the share picture (OG image) is the old Chevron.png. Ours has none yet.
+
+## Demo libraries and Equipped24 (Templates 8 and 9), 2026-12-16
+
+- /equipment-service-mobile-demo-library/ — the whole page below the title is a copy of the Equipment CRM Mobile page: the hero text says "Equipment CRM Mobile’s key functionality", and the eight tours, pictures and texts are the CRM ones. Its SEO title is the CRM page's too. Ours keeps the copy.
+- /rental-management-demo-library/ — "eCommerce & Payments" is an H3, while "Contract Creation" above it is an H2. Ours makes both H2.
+- /rental-management-demo-library/ — the Texada Pay tour opens in a phone-shaped popup; the others open full screen. Ours opens it full screen like the rest.
+- All three demo pages — the SEO description is the start of the page text cut off, not a written description.
+- All three demo pages — open to Google on the live site (robots index); the sheet hides them. Ours follows the sheet.
+- /equipped24-payment-confirmation/ — the Agenda card links to a picture on the WordPress site (wp-content/uploads). Ours links to the same picture uploaded to Webflow.
+- /equipped24-payment-confirmation/ — the Accommodations and Agenda pictures have no alt text. Ours has none either (the card title says what they are).

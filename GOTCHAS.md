@@ -25,6 +25,23 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-16 · An id property can't start empty, and link values take link_mode and link_to
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `create_prop` type id with `default_text: {value: ""}` answered "cannot be normalized"; `set_component_instance_prop_values` with a `link_value` key was refused; a text search for a placeholder in a Rich Text property found its String node, and `return_parent` on it found nothing.
+- Cause: an id property refuses an empty default; link values are flat keys; the String node's parent is not returned by the parent lookup.
+- Fix: create the id property with no `default_text` at all (it starts empty, and the element's id is left out). Links: `{type: "link", link_mode: "url", link_to: "#Anchor"}`. To find a placeholder paragraph: query type Paragraph with `children_depth: 1` and read the String child's text.
+- Status: worked around (Demo Library Hero, Text Feature Row Anchor ID)
+- Found by: claude
+
+### 2026-12-16 · Links in a dark Intro Text came out dark blue
+- Area: designer
+- Scope: template-candidate
+- Symptom: on /equipped24-payment-confirmation the two links and the bold room rate in the Dark Intro Text were dark blue and dark ink on the dark panel.
+- Cause: the `a` tag style has a fixed brand blue and `strong` Brand/Ink (see "Bold card text stays dark ink on a dark panel"); the Dark variant changes the text colour only.
+- Fix: a combo Text Link › Is Inherit (color inherit) on links in dark text, and `<b>` for bold there. Checked on staging: both take the panel's text colour. On a dark panel, check every link and bold word, not only the paragraphs.
+- Status: fixed, published 2026-12-16
+
 ### 2026-12-16 · HubSpot's Forms API doesn't do what the embed did on its own
 - Area: js
 - Scope: template-candidate

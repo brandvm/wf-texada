@@ -34,6 +34,7 @@ import { initPdfFrame } from './modules/pdf-frame';
 import { initPlaceholders } from './modules/placeholders';
 import { initPlayInView } from './modules/play-in-view';
 import { initPostToc } from './modules/post-toc';
+import { initJumpLinks } from './modules/jump-links';
 import { initQuotes } from './modules/quotes';
 import { initRelatedPosts } from './modules/related-posts';
 import { initSmoothScroll } from './modules/smooth-scroll';
@@ -109,6 +110,7 @@ function boot() {
   // /design pages only: fetches style-guide.js and style-guide.css.
   run('style-guide-loader', initStyleGuideLoader);
   run('post-toc', initPostToc);
+  run('jump-links', initJumpLinks);
   run('list-query', initListQuery);
   // Last: Finsweet Attributes start a microtask later (recipes/finsweet).
   run('finsweet', initFinsweetLoader);

@@ -34,6 +34,7 @@ import { initOnboarding } from './modules/onboarding';
 import { initParallax } from './modules/parallax';
 import { initPlayInView } from './modules/play-in-view';
 import { initPostToc } from './modules/post-toc';
+import { initJumpLinks } from './modules/jump-links';
 import { initQuotes } from './modules/quotes';
 import { initSmoothScroll } from './modules/smooth-scroll';
 import { initStyleGuideDemos } from './modules/style-guide-demos';
@@ -101,6 +102,7 @@ function boot() {
   run('parallax', initParallax);
   run('nav', initNav);
   run('post-toc', initPostToc);
+  run('jump-links', initJumpLinks);
   run('list-query', initListQuery);
   run('finsweet', initFinsweet); // last: Finsweet Attributes start a microtask later (recipes/finsweet)
 }
