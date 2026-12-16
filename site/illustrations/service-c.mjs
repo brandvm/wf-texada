@@ -108,7 +108,7 @@ export default function (make, { scan, inventory, win, warn, dmgRow, mid }) {
       + d.a('right', 2.6, 0.6, d.r(23.5, 23.5, 278.7, 37.7, '#fde7e9', { rx: 19 }) + d.loop('pulse', 1.6, tri(38.6, 33, 19)) + d.t(69.2, 30.4, 'New damage flagged', 19.4, 600, DR))
       + d.r(23.5, 251.4, 133.2, 42.9, INK, { rx: 9.4 }) + d.t(37.6, 262.4, 'Bill damage', 17, 600, '#fff') + d.r(166.1, 251.4, 190.3, 42.9, '#fff', { rx: 9.4, s: LINE, sw: 1.6 }) + d.t(181.8, 262.4, 'Create work order', 17, 600)
       + d.only(3.9, 4.35, d.r(23.5, 251.4, 133.2, 42.9, '#fff', { rx: 9.4, 'fill-opacity': 0.25 }));
-    d.add(d.at(16, 143, card, 236 / 376));
+    d.add(d.at(16, 135, card, 236 / 376));
   });
 
   /* ---------------------------------------------- AI Damage Detection card (2259:7420) */
@@ -124,7 +124,7 @@ export default function (make, { scan, inventory, win, warn, dmgRow, mid }) {
       + d.a('up', 2.4, 0.5, d.r(175.2, 206.2, 14.5, 14.5, TINT, { rx: 3.1 }) + d.loop('pulse', 1.6, warn(d, 179.6, 210.9, 5.8, 0.65)) + d.t(196.3, 209, 'New damage flagged', 7.58, 600), { by: 4 })
       + d.a('up', 2.6, 0.5, d.t(175.2, 226.5, 'More damage found', 5.73, 500) + d.r(282.1, 223.1, 21, 13.8, TINT, { rx: 2.4 })
         + d.count(2.7, 0.9, [0, 1, 2, 3, 4, 5], (n) => d.t(292.6, 225.5, `+${n}%`, 7.25, 700, BLUE, { a: 'm' })), { by: 4 });
-    d.add(d.at(371 * 538 / 532 - 166.7, 122 - 127.8, d.a('up', 0.1, 0.7, dmgRow(d, 178.5, 117, 122.8, 25.6, 0.91) + dmgRow(d, 171.9, 122.2, 135.9, 28.4, 1.09) + card, { by: 10 })));
+    d.add(d.at(371 * 538 / 532 - 166.7 - 2, 122 - 127.8 - 12, d.a('up', 0.1, 0.7, dmgRow(d, 178.5, 117, 122.8, 25.6, 0.91) + dmgRow(d, 171.9, 122.2, 135.9, 28.4, 1.09) + card, { by: 10 })));
   });
 
   /* ---------------------------------------------- Feature Cards (2259:7051, 7076, 7103, 7128) */
@@ -133,7 +133,7 @@ export default function (make, { scan, inventory, win, warn, dmgRow, mid }) {
   // Figma's Rectangle 18059 over the screen's foot.
   const card = (id, name, figma, alt, fade, body) => make(id, 'Service', name, figma, 285, 245, { T: 7.5, alt }, (d) => {
     const [a, b] = fade;
-    const m = d.r(-40, -40, 365, a + 40, '#fff') + d.r(-40, a, 365, b - a, d.grad([[0, '#fff', 1], [1, '#fff', 0]]));
+    const m = d.r(-40, 0, 365, a, '#fff') + d.r(-40, a, 365, b - a, d.grad([[0, '#fff', 1], [1, '#fff', 0]]));
     d.add(d.mask(m, body(d)));
   });
   // A chip: an icon tile, a title, a caption (one or two lines) and a status pill.
