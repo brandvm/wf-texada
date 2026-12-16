@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-16 · HubSpot's Forms API doesn't do what the embed did on its own
+- Area: js
+- Scope: template-candidate
+- Symptom: forms sent through the Forms API from our own markup sent the HubSpot cookie (hutk) to forms that have cookie tracking off. They also left out the hidden values the embed used to send (`form_submit_type` "Blog", "On-Demand Webinar", "Google Ads", and UTMs from the address), so those leads arrived without a source.
+- Cause: the embed reads the form's settings and hidden fields itself; the API sends only what the page gives it. Tested with empty sends, which create nothing: HubSpot does not refuse a well-formed hutk on a cookie-off form, but a malformed one refuses the whole send (INVALID_HUTK, before any field check).
+- Fix: `hubspot-form.ts` reads the form's public definition (`forms.hsforms.com/embed/v3/form/<portal>/<guid>/json`) on the first touch of the form. It sends hutk only when `metaData` has no `disableCookieSubmission: true` and the cookie is 32 hex digits, and adds each hidden field the markup doesn't send, with HubSpot's value or the page address's value of the same name.
+- Status: fixed, not merged
+- Found by: claude
+
 ### 2026-12-16 · Bold card text stays dark ink on a dark panel
 - Area: designer
 - Scope: template-candidate

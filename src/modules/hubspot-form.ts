@@ -4,6 +4,20 @@
 // HubSpot as the embedded form's did, with the page and the visitor's
 // HubSpot cookie (hutk) when there is one.
 //
+// The cookie follows the form's own setting, as HubSpot's embed does: a form
+// with cookie tracking off in HubSpot (most webinar and eBook forms) gets no
+// hutk, so the send isn't linked to the visitor's earlier page views. The
+// setting is read from the form's public definition on the first touch of
+// the form; if it can't be read, the cookie is left out. A cookie that isn't
+// HubSpot's 32 hex digits is never sent: HubSpot refuses the whole send
+// for it (INVALID_HUTK).
+//
+// Hidden values follow the form's definition too, as the embed's did: each
+// hidden field of the HubSpot form (form_submit_type, a campaign name) is
+// sent with its value from HubSpot; one with no value there takes the page
+// address's value of the same name (utm_source=…), if any. A field the
+// markup sends itself keeps the markup's value.
+//
 // Markup:
 //   form[data-hubspot-form="<portal id>/<form guid>"]
 //   form[data-hubspot-form="<portal id>"][data-hubspot-guid="<form guid>"]
@@ -36,17 +50,48 @@
 
 type HsField = { objectTypeId: string; name: string; value: string };
 type HsDef = { name: string; objectTypeId: string; label: string; required: boolean; hidden: boolean; selectedOptions?: string[]; defaultValue?: string };
+type HsForm = { formFieldGroups: { fields: HsDef[] }[]; metaData?: { name: string; value: string }[] };
 
 // The HubSpot properties each role can be, in the order they're looked for.
 const ROLES: Record<string, string[]> = { firstname: ['firstname'], lastname: ['lastname'], email: ['email'], phone: ['phone', 'mobilephone'], company: ['company', 'name'] };
 
+// A form's public definition, read once per page (null if it can't be read).
+const definitions = new Map<string, Promise<HsForm | null>>();
+function definition(portal: string, guid: string) {
+  const key = `${portal}/${guid}`;
+  if (!definitions.has(key)) {
+    definitions.set(key, fetch(`https://forms.hsforms.com/embed/v3/form/${key}/json`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => (data ? (data.form ?? data) as HsForm : null))
+      .catch(() => null));
+  }
+  return definitions.get(key)!;
+}
+
+// The visitor's HubSpot cookie, when the form takes it (see the top).
+async function cookieFor(def: Promise<HsForm | null>) {
+  const form = await def;
+  if (!form || form.metaData?.some((m) => m.name === 'disableCookieSubmission' && m.value === 'true')) return undefined;
+  const hutk = document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/)?.[1];
+  return hutk && /^[0-9a-f]{32}$/i.test(hutk) ? hutk : undefined;
+}
+
+// The form's hidden fields the markup doesn't send (see the top).
+async function hiddenFor(def: Promise<HsForm | null>, fields: HsField[]) {
+  const form = await def;
+  const query = new URLSearchParams(location.search);
+  return (form?.formFieldGroups.flatMap((g) => g.fields) ?? [])
+    .filter((d) => d.hidden && !fields.some((f) => f.name === d.name))
+    .map((d) => ({ objectTypeId: d.objectTypeId, name: d.name, value: d.selectedOptions?.join(';') || d.defaultValue || query.get(d.name)?.trim() || '' }))
+    .filter((f) => f.value);
+}
+
 // Fit the form's fields to its HubSpot definition (see data-hs-adapt above).
-async function adapt(form: HTMLFormElement, portal: string, guid: string) {
+async function adapt(form: HTMLFormElement, def: Promise<HsForm | null>) {
   try {
-    const res = await fetch(`https://forms.hsforms.com/embed/v3/form/${portal}/${guid}/json`);
-    if (!res.ok) return;
-    const data = await res.json();
-    const defs: HsDef[] = (data.form ?? data).formFieldGroups.flatMap((g: { fields: HsDef[] }) => g.fields);
+    const data = await def;
+    if (!data) return;
+    const defs: HsDef[] = data.formFieldGroups.flatMap((g) => g.fields);
     form.querySelectorAll<HTMLElement>('[data-hs-role]').forEach((box) => {
       const input = box.querySelector<HTMLInputElement>('[data-hs-field]');
       const label = box.querySelector<HTMLElement>('[data-label]');
@@ -93,7 +138,13 @@ export function initHubspotForm() {
     const fail = box.querySelector<HTMLElement>('[data-form-fail]');
     const button = form.querySelector<HTMLButtonElement>('[type="submit"]');
     const live = (!LOCAL.test(location.hostname) && !STAGING.test(location.hostname)) || new URLSearchParams(location.search).get('hubspot') === 'send';
-    const ready = form.hasAttribute('data-hs-adapt') ? adapt(form, portal, guid) : Promise.resolve();
+    // An adapting form reads its definition at once; any other on the first
+    // touch (or at the send), so a page that is only read asks HubSpot nothing.
+    let def: Promise<HsForm | null> | undefined;
+    const read = () => (def ??= definition(portal, guid));
+    const ready = form.hasAttribute('data-hs-adapt') ? adapt(form, read()) : Promise.resolve();
+    form.addEventListener('focusin', read, { once: true });
+    form.addEventListener('pointerdown', read, { once: true });
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -107,7 +158,8 @@ export function initHubspotForm() {
       const fields: HsField[] = [...form.querySelectorAll<HTMLInputElement>('[data-hs-field]')]
         .filter((i) => !i.disabled && sent(i))
         .map((i) => { const [objectTypeId, name] = i.dataset.hsField!.split('/'); return { objectTypeId, name, value: sent(i) }; });
-      const hutk = document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/)?.[1];
+      fields.push(...await hiddenFor(read(), fields));
+      const hutk = await cookieFor(read());
       const payload = { fields, context: { pageUri: pageUri(), pageName: document.title, ...(hutk ? { hutk } : {}) } };
 
       let ok = false;
