@@ -128,6 +128,8 @@ The content collections (Blog, News, Case Studies, Webinars, eBooks, White Paper
 | Icon List Item | in Icon List | Icon (Phosphor class, such as ph ph-check), Title, Show Text with Text | none |
 | ROI Calculator | the campaign pages | every word of the calculator: title, text, field labels, button, results | the sums: `roi-calc.ts` |
 | Service ROI Calculator, Damage ROI Calculator | the long product pages | every word of the calculator: title, text, field labels, button, results, note | the sums: `roi-calc.ts` |
+| Demo Library Hero | the demo library pages | Tag, Title, Text (rich text: bold words), Show Button (Label, Link), Links Title; a slot of Jump Links | a click on a jump link glides to its row: `jump-links.ts` |
+| Jump Link | in Demo Library Hero | Label, Link (# and a row's Anchor ID) | — |
 | Tour Popup Full Screen | G \| Components, on the campaign pages | a slot of Tour Embeds (Tour ID, the tour's address) | a Text Feature Row with the Tour Picture look opens the one with its Tour ID; closing stops the tour and its sound: `tour.ts` |
 | Tour Popup | G \| Components, on pages with tours | one frame per tour (an Embed with the tour tool's iframe) | opens from Take the tour; Escape, backdrop or close shut it; focus kept inside and given back: `tour.ts` |
 
