@@ -491,19 +491,66 @@
   .support-form { padding: 1.5em; }
 }
 
-/* Integrations — Connect Texada to the tools you already use (Figma
-   726:15116): a dark panel, its glow and dots one picture (hub-panel-bg.webp,
-   from the bottom), a centred Section Head with two buttons, and the hub
-   drawing (h19-hub.svg, animated). In Webflow a component: Section Head
-   props, the buttons' labels and links, the drawing. */
+/* Hub Panel — the dark panel two Home sections share: Integrations (Connect
+   Texada to the tools you already use, Figma 726:15116) and No Trade-Off
+   (Figma 2106:4360). Its glow and dots are one picture (hub-panel-bg.webp,
+   from the bottom); a centred Section Head with its buttons. */
 .section.hub-panel { margin-right: 1.25em; margin-left: 1.25em; border-radius: 1.25em; overflow: clip; background-color: var(--_colors---neutral--dark-bg); background-image: url("/images/home/hub-panel-bg.webp"); background-position: 50% 100%; background-size: 100% auto; background-repeat: no-repeat; }
-.hub-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 6.375em; width: 100%; }
+.hub-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 3.5em; width: 100%; }
 .hub-head { display: flex; flex-direction: column; align-items: center; grid-row-gap: 1.5em; }
 .hub-buttons { display: flex; flex-wrap: wrap; justify-content: center; grid-column-gap: 0.75em; grid-row-gap: 0.75em; }
-.hub-drawing { display: block; width: 65.375em; max-width: 100%; height: auto; }
 @media screen and (max-width: 767px) {
   .section.hub-panel { margin-right: 0.75em; margin-left: 0.75em; background-size: cover; }
   .hub-w { grid-row-gap: 3em; }
+}
+
+/* No Trade-Off — Industry depth on a modern platform (Figma 2106:4360): the
+   diagram under the Hub Panel's head. Texada in the middle, Legacy systems on
+   the left, New entrants on the right, three Trade-Off Items each (Icon,
+   Label). The lines, rings, glow and the Texada mark are one animated drawing
+   (h34-no-trade-off.svg, 1040 × 436, the old hub drawing without its nodes,
+   labels and brand logos); the nodes and words are HTML on top, placed in %
+   of the drawing, so they meet the lines at any width. Below 992px the
+   middle stands on top (the mark and its rings, the lines faded out), a
+   line forks from it to the two sides standing under it, side by side, and
+   a line joins each item to the one above (Trade-Off Link, Item Line:
+   decorative, shown only there). In Webflow: a component with the captions, the
+   middle label and two slots of Trade-Off Items; an item's place is its
+   combo (Is Top Left … Is Bottom Right). */
+.trade-off { position: relative; width: 65em; max-width: 100%; aspect-ratio: 1040 / 436; }
+.trade-off-hub { position: absolute; inset: 0; }
+.trade-off-lines { display: block; width: 100%; height: 100%; }
+.trade-off-hub-label { position: absolute; top: 63.3%; left: 50%; text-transform: uppercase; white-space: nowrap; transform: translateX(-50%); }
+.trade-off-caption { position: absolute; top: 0; color: #fccb30e6; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; transform: translateX(-50%); }
+.trade-off-caption.is-left { left: 9.59%; }
+.trade-off-caption.is-right { left: 90.41%; }
+.trade-off-list { margin: 0; padding: 0; list-style: none; }
+.trade-off-item { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; grid-row-gap: 0.75em; white-space: nowrap; transform: translate(-50%, -1.875em); }
+.trade-off-item.is-top-left { top: 15.14%; left: 9.59%; }
+.trade-off-item.is-middle-left { top: 49.54%; left: 18.25%; }
+.trade-off-item.is-bottom-left { top: 83.94%; left: 9.59%; }
+.trade-off-item.is-top-right { top: 15.14%; left: 90.41%; }
+.trade-off-item.is-middle-right { top: 49.54%; left: 81.75%; }
+.trade-off-item.is-bottom-right { top: 83.94%; left: 90.41%; }
+.trade-off-link { display: none; }
+.trade-off-item-line { display: none; }
+.trade-off-node { display: flex; justify-content: center; align-items: center; width: 3.75em; height: 3.75em; border: 1px solid #ffffff29; border-radius: var(--_radius---pill); background-image: linear-gradient(180deg, #33383d33, #14171a33); box-shadow: 0 1em 2.5em #00000033, inset 0 1px 0 #ffffff1f; color: #ffffffd9; -webkit-backdrop-filter: blur(37px); backdrop-filter: blur(37px); }
+@media screen and (max-width: 991px) {
+  .trade-off { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto; grid-column-gap: 1em; grid-row-gap: 0; width: 100%; max-width: 40em; aspect-ratio: auto; }
+  .trade-off-hub { position: relative; inset: auto; grid-column: 1 / -1; grid-row: 1; height: 13em; overflow: hidden; -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 4.5em, transparent 7em); mask-image: radial-gradient(circle at 50% 50%, #000 4.5em, transparent 7em); }
+  .trade-off-lines { position: absolute; top: 50%; left: 50%; width: 41.6em; max-width: none; height: auto; transform: translate(-50%, -50%); }
+  .trade-off-hub-label { top: 50%; margin-top: 2.4em; }
+  .trade-off-link { display: flex; flex-direction: column; align-items: center; grid-column: 1 / -1; grid-row: 2; margin-top: -1.25em; }
+  .trade-off-link-stem { width: 1px; height: 2.5em; background-color: #ffffff2e; }
+  .trade-off-link-fork { width: calc(50% + 0.5em); height: 1.5em; border: 1px solid #ffffff2e; border-bottom-style: none; border-top-left-radius: 0.75em; border-top-right-radius: 0.75em; }
+  .trade-off-side { display: flex; flex-direction: column; align-items: center; grid-row-gap: 0.5em; grid-row: 3; padding-top: 0.5em; }
+  .trade-off-side.is-left { grid-column: 1; }
+  .trade-off-side.is-right { grid-column: 2; }
+  .trade-off-caption, .trade-off-caption.is-left, .trade-off-caption.is-right { position: static; transform: none; }
+  .trade-off-list { display: flex; flex-direction: column; grid-row-gap: 0.5em; }
+  .trade-off-item-line { display: block; width: 1px; height: 1.5em; background-color: #ffffff2e; }
+  .trade-off-node { margin-bottom: 0.75em; }
+  .trade-off-item, .trade-off-item.is-top-left, .trade-off-item.is-middle-left, .trade-off-item.is-bottom-left, .trade-off-item.is-top-right, .trade-off-item.is-middle-right, .trade-off-item.is-bottom-right { position: static; grid-row-gap: 0; text-align: center; white-space: normal; transform: none; }
 }
 
 /* Testimonials (Figma 726:15182): a photo card with the people's photos in a
