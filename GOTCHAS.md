@@ -1313,3 +1313,12 @@ collected from client repos into those files.
 - Fix: in Safari each play fetches the file once and shows a copy at a `blob:` address of its own, swapped in only after it has loaded (no blank frame). On touch screens (`hover: none` and `pointer: coarse`) nothing plays: the same copy, with every animation set to its last frame (`animation-delay: -1000s`), shows the finished picture a screen before it is seen.
 - Status: open
 - Found by: claude
+
+### 2026-12-16 · Changing a variable's Base mode also moved breakpoint modes that only looked set
+- Area: mcp
+- Scope: template-candidate
+- Symptom: setting the Base mode of Typography Role Size/Body Small (14→15) and Body Extra Small (13→14) with `update_size_variable` `mode_id: "base"` also moved their Tablet, Mobile Landscape and Mobile values. Size/Body and Body Large, changed the same way, kept theirs.
+- Cause: a mode can inherit the Base value, and `query_variables` / `get_variables` with `include_all_modes` show that inherited value as if it were set. Nothing in the read-back tells an inherited value from an explicit one.
+- Fix: after changing a Base mode, read every mode back and set the other modes explicitly where they must stay (here 14 and 13 on all three smaller modes). For a desktop-only change, set the smaller modes first, then Base.
+- Status: fixed (body text one step bigger on desktop, 2026-12-16)
+- Found by: claude

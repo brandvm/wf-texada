@@ -88,6 +88,7 @@
   --_typography-scale---size--11: 0.6875em;
   --_typography-scale---size--13: 0.8125em;
   --_typography-scale---size--15: 0.9375em;
+  --_typography-scale---size--17: 1.0625em;
   --_typography-scale---size--28: 1.75em;
   --_typography-scale---size--38: 2.375em;
   --_typography-scale---size--44: 2.75em;
@@ -142,14 +143,14 @@
   --_typography-role---size--h4: var(--_typography-scale---size--24);
   --_typography-role---size--h5: var(--_typography-scale---size--20);
   --_typography-role---size--h6: var(--_typography-scale---size--18);
-  --_typography-role---size--body: var(--_typography-scale---size--15);
-  --_typography-role---size--body-large: var(--_typography-scale---size--18);
-  --_typography-role---size--body-small: var(--_typography-scale---size--14);
+  --_typography-role---size--body: var(--_typography-scale---size--17);
+  --_typography-role---size--body-large: var(--_typography-scale---size--20);
+  --_typography-role---size--body-small: var(--_typography-scale---size--15);
   --_typography-role---size--label: var(--_typography-scale---size--11);
   --_typography-role---size--button: var(--_typography-scale---size--15);
   --_typography-role---size--display-m: var(--_typography-scale---size--96);
   --_typography-role---size--display-s: var(--_typography-scale---size--72);
-  --_typography-role---size--body-extra-small: var(--_typography-scale---size--13);
+  --_typography-role---size--body-extra-small: var(--_typography-scale---size--14);
   --_typography-role---size--button-small: var(--_typography-scale---size--13);
   --_typography-role---size--mono: var(--_typography-scale---size--11);
   --_typography-role---weight--display: var(--_typography-scale---weight--semibold);
