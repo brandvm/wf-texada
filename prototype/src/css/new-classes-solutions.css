@@ -291,3 +291,26 @@ html.is-tour-open { overflow: hidden; }
 @media screen and (max-width: 991px) {
   .hero-glass { display: none; }
 }
+
+/* Promo Banner (Rental, Page 14 2758:6709): a dark card like the CTA (its
+   dots over its glow) with a drawing on the left and a left-aligned Section
+   Head and one button on the right. On tablets and phones they stack. */
+.section.promo { padding-top: 1.5em; padding-bottom: 1.5em; }
+.section.promo-card { display: grid; grid-template-columns: 29em minmax(0, 30.375em); grid-template-rows: auto; grid-column-gap: 5.75em; grid-row-gap: 2.5em; align-items: center; width: 100%; min-height: 37.4375em; padding: 4.5em 3em 4.5em 4.75em; border: 1px solid var(--_colors---alpha--white-20); border-radius: 1.25em; overflow: clip; background-color: var(--_colors---neutral--dark-bg); background-image: url("/images/home/cta-dots.svg"), url("/images/home/cta-glow.svg"); background-position: 50% 100%; background-size: 100% 100%, cover; background-repeat: no-repeat; }
+.promo-visual { display: flex; justify-content: center; }
+.promo-drawing { display: block; width: 100%; max-width: 29em; height: auto; }
+.promo-copy { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1.5em; }
+@media screen and (max-width: 991px) {
+  .section.promo-card { grid-template-columns: minmax(0, 1fr); grid-row-gap: 1.5em; justify-items: center; min-height: 0; padding: 3.5em 2.5em; }
+  .promo-copy { max-width: 36em; }
+}
+@media screen and (max-width: 767px) {
+  .section.promo-card { padding: 2.5em 1.25em; }
+}
+
+/* AI Features, variant Blue Glow (Solutions pages, Page 14): the panel's
+   dots over one soft blue glow at the top instead of Home's yellow and blue
+   one. Figma's ellipse 2758:6287 (1103 × 841, #12537F at 60%, centred
+   340px above the card's middle) as a radial gradient, which the Designer
+   can set. */
+.section.ai-panel.is-blue { background-image: url("/images/home/ai-panel-dots.svg"), radial-gradient(34.47em 26.28em at 50% 17.84em, rgba(18, 83, 127, 0.6), rgba(18, 83, 127, 0)); background-position: 50% 100%, 0 0; background-size: 100% 100%, 100% 100%; }

@@ -141,6 +141,10 @@ const store = (d, h, file, at) => {
 make('h11-storefront', 'Home', 'Online storefront', '726:14302', 306, 246, { pad: [28, 36, 60, 24], T: 8, alt: 'An online storefront where a telehandler is reserved' }, (d) => d.add(d.at(56, 0, store(d, 246, 'tele-228.webp', 0.4)),
   d.a('pop', 2, 0.5, d.loop('float', 4, d.card(0, 50, 119, 27, 8, { sh: [6, 18, 0.16] }) + d.t(10, 56, '24/7', 12, 700, BLUE) + d.t(44, 57, 'Rent online', 11, 500), { by: 4 }))));
 
+// Rental's online rentals banner (Page 14, 2758:6732): the same storefront, the
+// size Figma gives it (400 wide), with the banner's crane photo.
+make('r25-storefront-banner', 'Rental', 'Online storefront, banner', '2758:6732', 464, 450, { T: 8, alt: 'An online storefront: a telehandler available Monday 14 to Friday 18, reserved online' }, (d) => d.add(d.at(32, 24, store(d, 239, 'crane-760.webp', 0.4), 1.6)));
+
 make('h12-financial', 'Home', 'Paid against invoiced', '726:14347', 326, 140, { T: 6.5, alt: 'Bars for paid and invoiced amounts in April' }, (d) => {
   const bars = [[229.5, 254.2], [205.6, 283], [265.4, 265.4], [229.5, 254.2], [242.2, 281.6], [204.9, 281.6], [223.2, 223.2], [244.3, 254.2], [223.2, 244.3]];
   const pid = d.uid('p'); d.defs += `<pattern id="${pid}" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#d3f3fb"/><rect width="1.4" height="3" fill="#bcecf7"/></pattern>`;

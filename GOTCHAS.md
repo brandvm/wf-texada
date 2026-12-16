@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-16 · A variant's background-position shorthand is dropped
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `set_variant_styles` with `background-position: "50% 100%, 0% 0%"` answered success, but the read-back had no position (AI Features, Three Cards, Blue Glow).
+- Cause: the API stores the longhands only.
+- Fix: send `background-position-x` and `background-position-y` (one list each, `"50%, 0%"` and `"100%, 0%"`). Also: `move_element` refuses a component instance as the anchor ("Cannot move an element before a component instance"): put a plain div in the slot, move the instances around it, remove it.
+- Status: worked around (Rental, published 2026-12-16)
+- Found by: claude
+
 ### 2026-12-16 · An id property can't start empty, and link values take link_mode and link_to
 - Area: mcp
 - Scope: template-candidate

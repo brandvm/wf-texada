@@ -141,6 +141,40 @@ export default function (make) {
   make('v4-voice-notes', 'Service', 'Review Enhancements on a phone', '2446:6046', 520, 360, { crop: true, T: 8.5, alt: 'A technician’s work order note on a phone, rewritten by AI: faulty relay and damaged wiring found and repaired' }, (d) => {
     d.add(d.a('up', 0.1, 0.8, phone(d, 34, 36, 181, review(d)), { by: 24 }));
   });
+  /* ---------------------------------------------- Rental, Page 14 (2758:7517, 2758:7851) */
+  // Work Orders, placed as Rental's frame has it (a little bigger than Service's).
+  make('r23-work-orders-phone', 'Rental', 'Work Orders on a phone', '2758:7517', 520, 360, { crop: true, T: 8, alt: 'Work orders on a phone: 15688 Diesel Air Compressor 185 CFM assigned, 46555 Skid Steer Loader in progress, 26580 Boom Lift 20’ paused' }, (d) => {
+    d.add(d.a('up', 0.1, 0.8, phone(d, 147, 60, 225, workOrders(d)), { by: 24 }));
+  });
+
+  // Check-In: a contract's items ticked off one by one. Laid out in the
+  // pixels of Figma's screenshot of the screen (1185 × 2576 as read here),
+  // which fills the phone's screen (13, 10.5, 294 × 640).
+  const checkIn = (d) => {
+    const F = '#2b3138', BL = '#3aa6dd', H = '#4a4f54', G = '#5d6267';
+    const box = (y, at) => d.a('fade', at - 0.9, 0.4, d.r(25, y, 82, 82, BL, { rx: 9 })) + d.a('pop', at, 0.35, d.tick(43, y + 27, 46, '#fff', 9));
+    const done = (cy, at) => d.a('pop', at, 0.4, d.c(1098, cy, 28, BL) + d.tick(1085, cy - 7, 26, '#fff', 5.5));
+    const row = (y, title, tw, code, cw, at) => d.a('up', at, 0.5, d.r(0, y, 1185, 226, '#fff') + d.p(`M0 ${y + 226}H1185`, { s: '#e4e7ea', sw: 2 })
+      + tx(d, 150, y + 78, title, tw, 700, H) + tx(d, 150, y + 143, code, cw, 500, G)
+      + tx(d, 1027, y + 80, '1 / 1', 82, 700, H, { a: 'e' }) + tx(d, 1027, y + 150, 'Rental', 140, 500, '#6b7076', { a: 'e' }), { by: 20 })
+      + box(y + 74, at + 0.9) + done(y + 115, at + 1.1);
+    const s = d.r(0, 0, 1185, 2576, '#f4f6f9') + d.r(0, 0, 1185, 295, F)
+      + tx(d, 92, 108, '1:50', 93, 600, '#fff') + d.p('M203 116l30-20l-10 32l-4-12Z', { f: '#fff' })
+      + [0, 1, 2, 3].map((i) => d.r(907 + i * 14, 124 - (12 + i * 7), 10, 12 + i * 7, '#fff', { rx: 2 })).join('') + tx(d, 983, 108, '5G', 50, 600, '#fff')
+      + d.r(1057, 92, 68, 33, 'none', { rx: 9, s: '#fff', sw: 3, 'stroke-opacity': 0.6 }) + d.r(1063, 98, 56, 21, '#fff', { rx: 5 })
+      + d.p('M64 210l-26 24l26 24', { s: '#fff', sw: 8 }) + tx(d, 592, 232, 'Check - In', 222, 600, '#fff', { a: 'm' })
+      + d.a('fade', 0.4, 0.5, d.r(0, 295, 1185, 135, '#eceef1') + tx(d, 150, 362, 'CONTRACT #', 300, 700, '#555b60') + tx(d, 484, 362, '2547', 119, 600, '#444a50')
+        + d.r(851, 333, 309, 60, '#fff', { rx: 30 }) + tx(d, 890, 363, '- TRS - Guelph', 238, 500, '#555b60'))
+      + row(430, '20 YARD BIN', 307, 'BIN20Y-000', 250, 0.7) + row(656, 'OPERATING MANUAL - EXAV...', 727, '6099-M1', 173, 1.0)
+      + box(322, 2.5)
+      + d.a('up', 3, 0.5, d.r(35, 2400, 1112, 127, '#3cc6b0', { rx: 63.5 }) + tx(d, 592, 2463, 'Review Check - In', 407, 600, '#fff', { a: 'm' }))
+      + d.only(4.2, 4.65, d.r(35, 2400, 1112, 127, '#000', { rx: 63.5, 'fill-opacity': 0.15 }));
+    return d.at(13, 10.5, s, 294 / 1185);
+  };
+  make('r24-check-in', 'Rental', 'Check-In on a phone', '2758:7851', 520, 360, { crop: true, T: 8, alt: 'Check-In on a phone: contract 2547, a 20 yard bin and an operating manual, both ticked, then Review Check-In' }, (d) => {
+    d.add(d.a('up', 0.1, 0.8, phone(d, 37, 143, 210, checkIn(d)), { by: 24 }));
+  });
+
   make('v5-tech-assistant', 'Service', 'Review Enhancements on a phone, AI card', '2442:3550', 538, 257, { crop: true, T: 8.5, alt: 'A technician’s work order note on a phone, rewritten by AI: faulty relay and damaged wiring found and repaired' }, (d) => {
     d.add(d.a('up', 0.1, 0.8, phone(d, 206.75, 0, 124.5, review(d), { sh: 0.5 }), { by: 20 }));
   });
