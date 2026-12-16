@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-16 · Bold card text stays dark ink on a dark panel
+- Area: designer
+- Scope: template-candidate
+- Symptom: on /cat-texada the bold line in the dark blue Intro Text ("We Don't Compete With Your ERP…") was dark ink on the dark panel, nearly invisible.
+- Cause: `Card Text › strong` has a fixed colour, Brand/Ink. Switching it to the semantic Text Primary (white in dark sections) fixed the panel but turned bold words white inside the white comparison tables, which sit in dark sections without resetting the colour. Reverted within minutes.
+- Fix: the dark panel's bold line uses `<b>` (a DOM element "b"), which inherits the section's text colour; `strong` keeps Brand/Ink. Before changing a tag style's colour to a semantic variable, check white boxes inside dark sections (the comparison tables).
+- Status: worked around, published to staging 2026-12-16
+- Found by: claude
+
 ### 2026-12-16 · An SVG in an Embed that keeps its wrapper's class is sized twice
 - Area: designer
 - Scope: template-candidate

@@ -38,6 +38,7 @@ Questions", 2026-12-15) and are not repeated here.
 - /spe/ — the picture's alt text on the live page is "#image_title" (a WordPress placeholder). Ours is empty until the client gives a description.
 - /texada-parts-service-quoter/ — the hero text links "service quoting solution" to /solutions/service-management/. Our hero text has no links, so the words are kept without the link. Keep it as plain text, or move the link elsewhere?
 - /service-agreement-quoting/ and /equipment-quoting/ — the Resources row links a case study (Bobcat Central) and a video ("Texada's Impact at Ohio CAT") that are not in our CMS, so those cards are left out (three cards instead of four).
+- /equipment-dealer-crm/ — the same: the Resources row's video card ("Texada's Impact at Ohio CAT") has no CMS item, so three cards show. The eBook card is titled "Dealer Digest 2024 - Digitization" on the live page and "2024 Dealer Digest" in our CMS (the card shows the CMS title).
 - /equipment-quoting/ — "Connected Quoting": the first point sits in a list of its own, the next two in a second list (shown as one list with a small gap).
 
 ## Academy: Service, Rental, and Financials onboarding, 2026-12-15
@@ -98,6 +99,8 @@ Questions", 2026-12-15) and are not repeated here.
 - /cat-texada/ — "Whether your’e adopting Dynamics or evaluating options…" (your’e).
 - /cat-texada/ — "We Don't Compete With Your ERP. We enhance it.." (two full stops).
 - /cat-texada/ — the four Power in the Platform cards (CRM, Service, Quoting, Rental) all say "AI features embedded in your existing workflows."
+- /cat-texada/ — form text: "Let Us show you in 10 minutes." (capital U).
+- /cat-texada/ — One Growth Platform: "…without locking you into a one-size-fits all model." (one-size-fits-all).
 - /crm-core/, /dealer-growth-platform-solution/, /document-designer/ — the SEO description is the start of the page text cut off ("The CRM Platform Built for Equipment Dealers Forget generic software… TOUR THE PLATFORM Speak with an Expert Why Your Team…"), not a written description.
 - /document-designer/ — open to Google on the live site (robots index); the sheet hides it (Decision 4). Ours follows the sheet.
 - /ai-damage-detection/ — the sheet says "New title and H1 for the keyword", but gives no new title or H1. Ours keeps the live ones until they are given.
