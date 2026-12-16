@@ -88,3 +88,17 @@ Questions", 2026-12-15) and are not repeated here.
 - /rental-roi-calculator/ — SEO description is the page text cut off: "Texada ROI Calculator Rental ROI Calculator See how much more…".
 - All four — the share picture (OG image) is the old Chevron.png.
 - /speak-with-an-expert/ and /contact/ — the world map is a 687px picture (redrawn as a sharp SVG on our side, same pins).
+
+## Long product pages (Template 3), 2026-12-15
+
+- /equipment-dealer-crm/ — the page's H1 is the small tag "EQUIPMENT CRM"; the title "A Modern Dealer CRM for Equipment Businesses" is an H2. Ours makes the title the H1.
+- /dealer-growth-platform-solution/ — no H1 on the page ("Dealer Growth Platform" is an H2), and the Service ROI Calculator widget has its own H1 ("Service ROI Calculator"). Ours: the title is the H1, the calculator an H2.
+- /cat-texada/ — the H1 is the line under the title ("Texada helps you do both, with specialized tools…"); the big title "Grow Now. Prepare For The Future." is an H2. Ours makes the title the H1.
+- /cat-texada/ — quote: "Time Brakefield, Southside Lifts & Rentals" (Tim Brakefield in our Testimonials; we show the Testimonials item).
+- /cat-texada/ — "Whether your’e adopting Dynamics or evaluating options…" (your’e).
+- /cat-texada/ — "We Don't Compete With Your ERP. We enhance it.." (two full stops).
+- /cat-texada/ — the four Power in the Platform cards (CRM, Service, Quoting, Rental) all say "AI features embedded in your existing workflows."
+- /crm-core/, /dealer-growth-platform-solution/, /document-designer/ — the SEO description is the start of the page text cut off ("The CRM Platform Built for Equipment Dealers Forget generic software… TOUR THE PLATFORM Speak with an Expert Why Your Team…"), not a written description.
+- /document-designer/ — open to Google on the live site (robots index); the sheet hides it (Decision 4). Ours follows the sheet.
+- /ai-damage-detection/ — the sheet says "New title and H1 for the keyword", but gives no new title or H1. Ours keeps the live ones until they are given.
+- /dealer-growth-platform-solution/ — the Service ROI Calculator shows money with up to three decimals ($1,333.333). Ours shows cents, like the Rental calculator.

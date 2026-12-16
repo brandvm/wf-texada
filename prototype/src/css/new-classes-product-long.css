@@ -1,0 +1,72 @@
+/* Long product pages (Template 3): /crm-core and its six siblings. New parts
+   only, approved by the owner on 2026-12-15 (A to E); the rest are the
+   classes of Templates 1, 2 and 4 as they are. All of these are Designer
+   styles in Webflow (classes, combos and variants). */
+
+/* A. Page Hero with Picture, Button 2: the second button is the Secondary
+   button beside the first (Hero Actions already wraps them). No new class. */
+
+/* B. Tab Panel, Text Only: no picture, so the title and text take the
+   panel's width. In Webflow a variant of Tab Panel. */
+.tab-panel.is-text-only { justify-content: flex-start; padding: 3em 3.5em; }
+.tab-panel.is-text-only > .tab-panel-copy { max-width: 52em; }
+@media screen and (max-width: 767px) {
+  .tab-panel.is-text-only { padding: 2em 1.5em; }
+}
+
+/* C. Intro Text, Video: a wide 16:9 video under the text (Show Video,
+   Video Address). The frame is Lesson Video's (webinar-video). */
+.intro-video { width: 100%; max-width: 56em; margin: 2.5em auto 0; }
+.intro-video > .webinar-video { grid-column: auto; }
+
+/* D. Text Card, Button and Points: a small button at the card's foot,
+   pushed down so the buttons of a row line up; points as on Text Feature
+   Row. Text Cards, Tag: Section Head's own tag (no new class). */
+.badge-card-actions { display: flex; flex-wrap: wrap; grid-column-gap: 0.75em; grid-row-gap: 0.75em; margin-top: auto; padding-top: 0.5em; }
+.badge-card > .feature-accordion { width: 100%; }
+
+/* A Text Feature Row whose picture is a wordmark (TexadaOne on /cat-texada):
+   the picture keeps its own size instead of filling the column. */
+.feature-visual.is-logo { justify-content: center; align-items: center; }
+.feature-visual.is-logo > .feature-visual-cutout { width: 80%; height: auto; }
+
+/* E. Calculator, Service and Damage Detection: variants of the Calculator.
+   Service has three fields (the Rental row's look); Damage Detection one
+   field, centred. Both carry a note under the results (Note property): the
+   live pages' "On average…" and the 2.5% assumption. The sums are in
+   roi-calc.ts, picked by the fields there. */
+.calc-inputs.is-one { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-column-gap: 0; grid-row-gap: 1em; width: 100%; max-width: 24em; margin-left: auto; margin-right: auto; }
+.calc-assumption { max-width: 40em; margin: 1em auto 0; color: var(--_colors---paper-tint--paper-64); text-align: center; }
+.calc-assumption strong { color: var(--_colors-semantic---text--primary); font-weight: var(--_typography-scale---weight--semibold, 600); }
+
+/* Intro Text, Dark (asked for on 2026-12-15 for "See the Impact"): the dark
+   rounded panel of Tabs and Form Section; its text turns light. In Webflow a
+   variant of Intro Text. */
+.card-text.is-intro.is-light { color: var(--_colors---paper-tint--paper-64); }
+.card-text.is-intro.is-light strong { color: var(--_colors-semantic---text--primary); }
+
+/* Intro Text, Picture and Text Below (/cat-texada "The Best of Both
+   Worlds", stacked and centred as live): a picture under the text, then a
+   second text. */
+.intro-picture-img { display: block; width: 100%; max-width: 40em; height: auto; margin: 0 auto; border-radius: 1em; }
+.intro-after { margin-top: 2em; }
+
+/* Text Cards, Dark ("Power in the Platform" on /cat-texada): a plain dark
+   section, and the cards turn with it: a see-through white card, a light
+   border, white titles and light text, the icon in yellow. In Webflow a
+   Dark variant of Text Cards (section Is Dark) with a Dark variant of Text
+   Card for the cards in its slot. */
+.badge-card.is-dark { border-color: var(--_colors---alpha--white-20); background-color: var(--_colors---alpha--white-10); color: var(--_colors---brand--white); }
+.badge-card.is-dark > .card-text { color: var(--_colors---paper-tint--paper-64); }
+.badge-card.is-dark > .badge-icon { background-color: var(--_colors---alpha--white-10); color: var(--_colors---brand--yellow); }
+
+/* Feature Rows, Title Line (/cat-texada "ACCELERATION" and "SCALE"): a
+   short yellow line under the section's title. The line is a div (Show
+   Line), so Webflow needs no pseudo-element. */
+.section-rule { width: 6.5em; height: 2px; margin: 1em auto 0; border-radius: 1px; background-color: var(--_colors---brand--yellow); }
+
+/* Dark panel, Blue (/cat-texada "The Best of Both Worlds"): the panel's
+   dots and blue glow without the yellow one (panel-glow-blue.svg is
+   ai-panel-glow.svg with its two yellow layers taken out). In Webflow a
+   combo or variant with its own background image. */
+.section.compare-panel.is-blue { background-image: url("/images/home/compare-panel-dots.svg"), url("/images/product-long/panel-glow-blue.svg"); }

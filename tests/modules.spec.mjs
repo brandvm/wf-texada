@@ -239,6 +239,31 @@ test('ROI calculator: counts on Calculate ROI and asks for empty fields', async 
   expect(errors).toEqual([]);
 });
 
+test('ROI calculator: the Service and Damage Detection sums, picked by the fields', async ({ page }) => {
+  test.skip(!on('roi-calc'), 'roi-calc is switched off in src/index.ts');
+  const field = (k) => `<label><div>${k}</div><input type="text" data-roi-in="${k}"></label>`;
+  const calc = (keys, outs) => `<div data-roi-calc><div data-roi-gain-label>Big:</div>${outs.map((o) => `<div data-roi-out="${o}">–</div>`).join('')}
+    <form action="#">${keys.map(field).join('')}<button type="submit">Calculate ROI</button><div data-roi-wait><p>Please fill in all fields.</p></div></form><div data-roi-say></div></div>`;
+  const errors = await setup(page, `<section>${calc(['wage', 'rate', 'techs'], ['revenue-year', 'hours', 'wage-month', 'revenue-month', 'wage-year'])}${calc(['returns'], ['damage-year', 'missed', 'damage-month'])}</section>`);
+  const [svc, dmg] = [page.locator('[data-roi-calc]').nth(0), page.locator('[data-roi-calc]').nth(1)];
+  await svc.locator('[data-roi-in="wage"]').fill('30');
+  await svc.locator('[data-roi-in="rate"]').fill('$120');
+  await svc.locator('[data-roi-in="techs"]').fill('10');
+  await svc.getByRole('button').click();
+  await expect(svc.locator('[data-roi-out="hours"]')).toHaveText('66.7 hours');
+  await expect(svc.locator('[data-roi-out="wage-month"]')).toHaveText('$2,000.00');
+  await expect(svc.locator('[data-roi-out="revenue-month"]')).toHaveText('$8,000.00');
+  await expect(svc.locator('[data-roi-out="wage-year"]')).toHaveText('$24,000.00');
+  await expect(svc.locator('[data-roi-out="revenue-year"]')).toHaveText('$96,000.00');
+  await expect(svc.locator('[data-roi-say]')).toHaveText('Big: $96,000.00');
+  await dmg.locator('[data-roi-in="returns"]').fill('400');
+  await dmg.getByRole('button').click();
+  await expect(dmg.locator('[data-roi-out="missed"]')).toHaveText('10.0');
+  await expect(dmg.locator('[data-roi-out="damage-month"]')).toHaveText('$10,000');
+  await expect(dmg.locator('[data-roi-out="damage-year"]')).toHaveText('$120,000');
+  expect(errors).toEqual([]);
+});
+
 test('tour popup: its name comes from the row\'s Tour Title, or stays Product tour', async ({ page }) => {
   test.skip(!on('tour'), 'tour is switched off in src/index.ts');
   const row = (id, name) => `<div data-feature-row><div class="tag">${id}</div><div data-tour-open="${id}"${name ? ` data-tour-name="${name}"` : ''} class="slot-contents"><a href="#">Take the tour</a></div></div>`;
