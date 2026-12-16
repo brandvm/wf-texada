@@ -225,6 +225,7 @@ only; every default keeps the other pages as they were.
   by name shows him twice, and the component filter can't use the slug.
 - Open: the three Resources cards still show Rental's picks; links inside
   FAQ answers 6 and 7, the AI damage card and the first fleet item are
-  plain text for now; the live site redirects `/solutions/service-management`
-  to `/service-management`, which has to go at launch.
+  plain text for now. At launch the redirects point to this page, as the
+  Sitemap sheet says: `/service-management/`, `/solutions/service/` and the
+  13 older URLs all go to `/solutions/service-management/`.
 
