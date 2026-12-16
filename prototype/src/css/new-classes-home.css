@@ -40,22 +40,24 @@ body { text-decoration-skip-ink: none; }
    card grows from its middle, or leftward when it sits on the right.
    Where the card sits on the photo: variants of Hero Scene in Webflow. The
    photo covers the hero, so it grows with the wider of the screen's width
-   and height; the card grows and moves with it: Figma's place, counted from
+   and height; the card grows and moves with it (on squarer or taller
+   screens, such as iPads, it grows at most 25% past its width-based size
+   and stops 2.5em from the right edge): Figma's place, counted from
    the middle, times the photo's scale. */
 .hero-card-w.is-right-low { top: calc(50% + 13.5 * max(0.069444vw, 0.118906svh)); left: calc(50% + 265 * max(0.069444vw, 0.118906svh)); }
 .hero-card-w.is-right-high { top: calc(50% + -81.5 * max(0.069444vw, 0.118906svh)); left: calc(50% + 294 * max(0.069444vw, 0.118906svh)); }
 .hero-card-w.is-left { top: calc(50% + -102.5 * max(0.069444vw, 0.118906svh)); left: calc(50% + -148 * max(0.069444vw, 0.118906svh)); }
 /* Job site (Figma 2209:14695): the route map, 178 wide; its drawing is 198 units with the shadow margin. */
-.hero-card-w.is-center-left { top: calc(50% + -88.5 * max(0.069444vw, 0.118906svh)); left: calc(50% + -113 * max(0.069444vw, 0.118906svh)); width: max(17.1874vw, 29.4293svh); transform: translate(-14.0408%, calc(-12.5128% + 0.75em)); }
+.hero-card-w.is-center-left { top: calc(50% + -88.5 * max(0.069444vw, 0.118906svh)); left: min(calc(50% + -113 * max(0.069444vw, 0.118906svh)), calc(100% - 2.5em - 0.8596 * min(max(17.1874vw, 29.4293svh), 21.4842vw))); width: min(max(17.1874vw, 29.4293svh), 21.4842vw); transform: translate(-14.0408%, calc(-12.5128% + 0.75em)); }
 .hero-card-w.is-center-left.is-active { transform: translate(-14.0408%, -12.5128%); }
 /* Yard (Figma 2209:14728): the inventory card, 209 wide, inside its 380 × 280 drawing. */
-.hero-card-w.is-center { top: calc(50% + -62.93 * max(0.069444vw, 0.118906svh)); left: calc(50% + -39.43 * max(0.069444vw, 0.118906svh)); width: max(21.0051vw, 35.9661svh); transform: translate(-15.4736%, calc(-15.1432% + 0.75em)); }
+.hero-card-w.is-center { top: calc(50% + -62.93 * max(0.069444vw, 0.118906svh)); left: min(calc(50% + -39.43 * max(0.069444vw, 0.118906svh)), calc(100% - 2.5em - 0.8453 * min(max(21.0051vw, 35.9661svh), 26.2564vw))); width: min(max(21.0051vw, 35.9661svh), 26.2564vw); transform: translate(-15.4736%, calc(-15.1432% + 0.75em)); }
 .hero-card-w.is-center.is-active { transform: translate(-15.4736%, -15.1432%); }
 /* Repair (Figma 2209:14762): the service summary, 270 wide, inside its 414 × 276 drawing. */
-.hero-card-w.is-right { top: calc(50% + -47.2 * max(0.069444vw, 0.118906svh)); left: calc(50% + 340 * max(0.069444vw, 0.118906svh)); width: max(27.5693vw, 47.2056svh); transform: translate(-26.3768%, calc(-17.536% + 0.75em)); }
+.hero-card-w.is-right { top: calc(50% + -47.2 * max(0.069444vw, 0.118906svh)); left: min(calc(50% + 340 * max(0.069444vw, 0.118906svh)), calc(100% - 2.5em - 0.7362 * min(max(27.5693vw, 47.2056svh), 34.4616vw))); width: min(max(27.5693vw, 47.2056svh), 34.4616vw); transform: translate(-26.3768%, calc(-17.536% + 0.75em)); }
 .hero-card-w.is-right.is-active { transform: translate(-26.3768%, -17.536%); }
 /* A wide, short card (Rental period): drawn at Figma's size, so it is wider and its shadow margin is smaller. */
-.hero-card-w.is-right-wide { top: calc(50% + -71.5 * max(0.069444vw, 0.118906svh)); left: calc(50% + 261 * max(0.069444vw, 0.118906svh)); width: max(30.7291vw, 52.6159svh); transform: translate(-22.26%, calc(-14.6152% + 0.75em)); }
+.hero-card-w.is-right-wide { top: calc(50% + -71.5 * max(0.069444vw, 0.118906svh)); left: min(calc(50% + 261 * max(0.069444vw, 0.118906svh)), calc(100% - 2.5em - 0.7774 * min(max(30.7291vw, 52.6159svh), 38.4114vw))); width: min(max(30.7291vw, 52.6159svh), 38.4114vw); transform: translate(-22.26%, calc(-14.6152% + 0.75em)); }
 .hero-card-w.is-right-wide.is-active { transform: translate(-22.26%, -14.6152%); }
 
 /* Hero Tab — shows a scene. On the scene that is on it pauses and plays. */
