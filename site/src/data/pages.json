@@ -1,5 +1,5 @@
 {
- "version": "2026-12-15",
+ "version": "2026-12-16",
  "pages": [
   {
    "id": "/",
@@ -62,14 +62,14 @@
    "url": "/solutions/insight-action/",
    "title": "Insight & Action (Analytics)",
    "type": "Page",
-   "decision": "Not decided",
-   "outcome": "Open decision: a possible redesign, so not built as is for now. New URL, not live yet (Texada, Decision 1). /analytics/ and 1 older URL redirect here.",
+   "decision": "New page",
+   "outcome": "Redesigned: a new design and build (sitemap sheet, NEW REDESIGN). New URL, not live yet (Texada, Decision 1). /analytics/ and 1 older URL redirect here.",
    "to": "/solutions/insight-action/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Not found (404)",
    "note": "",
-   "question": "The sitemap sheet marks this page as a possible redesign. Not built as is for now, until Texada decides: redesign, or move it as it is."
+   "question": ""
   },
   {
    "id": "/analytics/",
@@ -160,14 +160,14 @@
    "url": "/construction-equipment-fleet-management-software/",
    "title": "Construction equipment fleet management software",
    "type": "Page",
-   "decision": "Not decided",
-   "outcome": "Open decision: a possible redesign, so not built as is for now. Moves as is. Texada builds the new Construction page internally after launch. 1 old URL redirects here.",
+   "decision": "Keep",
+   "outcome": "Redesigned: a new design and build (sitemap sheet, NEW REDESIGN). Texada builds the new Construction page internally after launch. 1 old URL redirects here.",
    "to": "/construction-equipment-fleet-management-software/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": "The sitemap sheet marks this page as a possible redesign. Not built as is for now, until Texada decides: redesign, or move it as it is."
+   "question": ""
   },
   {
    "id": "/construction-equipment-maintenance-software/",
@@ -342,14 +342,14 @@
    "url": "/equipment-dealership-software/",
    "title": "Equipment dealership software",
    "type": "Page",
-   "decision": "Not decided",
-   "outcome": "Open decision: a possible redesign, so not built as is for now. Copy from /construction-equipment-dealer-software/ moves here word for word. 9 old URLs redirect here.",
+   "decision": "Keep",
+   "outcome": "Redesigned: a new design and build (sitemap sheet, NEW REDESIGN). 9 old URLs redirect here.",
    "to": "/equipment-dealership-software/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": "The sitemap sheet marks this page as a possible redesign. Not built as is for now, until Texada decides: redesign, or move it as it is."
+   "question": ""
   },
   {
    "id": "/equipment-monitoring-toolkit/",
@@ -426,14 +426,14 @@
    "url": "/equipment-rental-software-rental-management/",
    "title": "Equipment rental software",
    "type": "Page",
-   "decision": "Not decided",
-   "outcome": "Open decision: a possible redesign, so not built as is for now. Current copy carried forward. 14 old URLs redirect here.",
+   "decision": "Keep",
+   "outcome": "Redesigned: a new design and build (sitemap sheet, NEW REDESIGN). 14 old URLs redirect here.",
    "to": "/equipment-rental-software-rental-management/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "Rental Growth Platform is this page (Texada, Decision 3).",
-   "question": "The sitemap sheet marks this page as a possible redesign. Not built as is for now, until Texada decides: redesign, or move it as it is."
+   "question": ""
   },
   {
    "id": "/equipped24-payment-confirmation/",
