@@ -32,6 +32,24 @@ collected from client repos into those files.
 - Cause: the embed reads the form's settings and hidden fields itself; the API sends only what the page gives it. Tested with empty sends, which create nothing: HubSpot does not refuse a well-formed hutk on a cookie-off form, but a malformed one refuses the whole send (INVALID_HUTK, before any field check).
 - Fix: `hubspot-form.ts` reads the form's public definition (`forms.hsforms.com/embed/v3/form/<portal>/<guid>/json`) on the first touch of the form. It sends hutk only when `metaData` has no `disableCookieSubmission: true` and the cookie is 32 hex digits, and adds each hidden field the markup doesn't send, with HubSpot's value or the page address's value of the same name.
 - Status: fixed, not merged
+
+### 2026-12-16 · A section dropped in through the API comes with empty slots
+- Area: mcp
+- Scope: template-candidate
+- Symptom: Text Cards, Feature Rows, Thank You Quotes and Awards inserted on the G2 and CustomerTRAX pages had no cards, rows or badges at all, though the components show sample ones in the Designer.
+- Cause: `insert_in_slot` with only a component name gives the instance's slots no children; nothing is copied from another page.
+- Fix: pass the children in the same call, `component_schema: {name, slots: [{name: "Cards", children: [{name: "Text Card"}, …]}]}` (by name, not `component_id`), then read the new ids with `query_elements` and fill the props.
+- Also: `move_element` can't put an element before or after a component instance ("Cannot move an element after/before a component instance"). Put a plain Div Block in the slot as a marker, move the instance next to it, then remove the marker.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-16 · A variant styles its class, not the tags nested in it
+- Area: designer
+- Scope: template-candidate
+- Symptom: the dark Scale row on the campaign pages needed its list items white with a yellow check, but Card Text › li (the nested tag style) can't change by Text Feature Row's variant.
+- Cause: a variant publishes as `.card-text.w-variant-<id>`; a nested `li` style has no variant form in the Designer or the API.
+- Fix: one rule in `src/styles.css` (`repo-css: designer-cant`) on `.card-text.w-variant-08d5bafb… li`. If the variant is ever recreated, its id changes: update the rule.
+- Status: in the repo, waits for push
 - Found by: claude
 
 ### 2026-12-16 · Bold card text stays dark ink on a dark panel

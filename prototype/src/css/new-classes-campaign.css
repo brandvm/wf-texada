@@ -103,3 +103,43 @@
    site's label style on the dark card. */
 .quotes-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 3em; width: 100%; }
 .quote-topic { color: var(--_colors---brand--yellow); }
+
+/* Campaign pages G2 and Discover (Template 5): /discover-texada and its three
+   siblings. New parts approved by the owner on 2026-12-16. */
+
+/* I. Page Hero with Form, Show Picture: a product picture under the text
+   (the live pages' product line-up). Show Department uses Product Form's own
+   Department field (B above), shown. */
+.hero-form-picture { display: block; width: 100%; max-width: 34em; height: auto; margin-top: 2.5em; }
+@media screen and (max-width: 991px) {
+  .hero-form-picture { margin-top: 1.5em; }
+}
+
+/* J. Icon List: three columns of points, each a yellow icon beside a title
+   and an optional line of text, with no boxes. Two columns on tablets, one on
+   phones. In Webflow: Icon List (section, a slot of Icon List Items) and
+   Icon List Item (Icon, Title, Show Text, Text). */
+.icon-list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; grid-column-gap: 2.5em; grid-row-gap: 2.5em; width: 100%; }
+.icon-list-item { display: flex; align-items: flex-start; grid-column-gap: 1em; }
+.icon-list-icon { flex: none; display: flex; justify-content: center; align-items: center; width: 2.75em; height: 2.75em; border-radius: 0.5em; background-color: var(--_colors---neutral--dark-bg); color: var(--_colors---brand--yellow); font-size: 1em; }
+.icon-list-icon .icon { font-size: 1.375em; }
+.icon-list-text { display: flex; flex-direction: column; grid-row-gap: 0.5em; padding-top: 0.5em; color: var(--_colors---neutral--gray); }
+.icon-list-text .d5 { color: var(--_colors---brand--ink); }
+.section.icon-list-section { padding-top: 0; }
+@media screen and (max-width: 991px) {
+  .icon-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-column-gap: 2em; grid-row-gap: 2em; }
+}
+@media screen and (max-width: 767px) {
+  .icon-list { grid-template-columns: minmax(0, 1fr); grid-row-gap: 1.5em; }
+}
+
+/* K. Feature Rows, Dark: the rows on the dark band, for a picture drawn in
+   white lines (Scale Your Business). White titles, light text, and the list's
+   check marks in yellow. In Webflow a variant of Feature Rows that sets these
+   on Feature Row Text, Card Text and its list items. */
+.feature-rows-dark .feature-row-text { color: var(--_colors---brand--white); }
+.feature-rows-dark .card-text { color: var(--_colors---paper-tint--paper-64); }
+.feature-rows-dark .card-text li { color: var(--_colors---brand--white); background-image: url("/images/campaign-g2/check-yellow.svg"); }
+.feature-rows-dark .feature-visual { border-color: transparent; background-color: transparent; background-image: none; }
+/* The tag above a Text Feature Row's title stays as wide as its word. */
+.feature-row-text > .tag { align-self: flex-start; }

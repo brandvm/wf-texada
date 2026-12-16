@@ -957,6 +957,16 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
   background-color: currentColor;
 }
 
+/* repo-css: designer-cant — Text Feature Row's Picture Left, Dark variant
+   (w-variant-08d5bafb…, the dark band of the campaign pages): list items
+   white with a yellow check. A variant styles a class, not the tag nested
+   in it (Card Text › li), so the items can't change in Webflow. The file
+   is the Webflow asset check-yellow.svg. */
+.card-text.w-variant-08d5bafb-9cf0-4485-fa4c-f36f26362ab4 li {
+  color: #fff;
+  background-image: url("https://cdn.prod.website-files.com/6b1192ef5bc0cdce619539b5/6b22f7a7d94b58128edeee4c_check-yellow.svg");
+}
+
 /* ============================================================
    06. UTILITIES
    ============================================================ */

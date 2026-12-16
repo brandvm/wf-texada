@@ -105,3 +105,23 @@ Questions", 2026-12-15) and are not repeated here.
 - /document-designer/ — open to Google on the live site (robots index); the sheet hides it (Decision 4). Ours follows the sheet.
 - /ai-damage-detection/ — the sheet says "New title and H1 for the keyword", but gives no new title or H1. Ours keeps the live ones until they are given.
 - /dealer-growth-platform-solution/ — the Service ROI Calculator shows money with up to three decimals ($1,333.333). Ours shows cents, like the Rental calculator.
+
+## Campaign pages: G2, Discover and CustomerTRAX (Template 5), 2026-12-16
+
+/discover-texada/, /texada-g2-welcome/, /discover-texada-software-welcome-g2-feature/,
+/customertrax-by-texada-redirect/.
+
+- All four — every "GET YOUR DEMO" button links to "#" (goes nowhere). Ours takes the visitor to the demo form at the top of the page (#demo), as in the approved prototype. Keep, or make them dead like live?
+- All four — mini footer, Contact: "Australia: 1 9800) 304-926" (a 9 where the bracket should be).
+- All four — mini footer, Legal: "US/CA: Privacy Policy" and "AU/NZ: Privacy Policy" are plain text, not links.
+- All four — mini footer: a "[1] Capterra Reviews" note, but no "[1]" anywhere on the page.
+- All four — quote: "Accountant, Construction," then "51-200 employees" on its own line; the Trowelex logo's alt text is "Trowelx Rentals and Sales".
+- Discover and both G2 pages — list item: "…maintain vendor catalogs for parts.." (two full stops).
+- /discover-texada/ — the form sends the visitor to HubSpot's own thank-you page (hub.texadasoftware.com), not a page of the site.
+- Both G2 pages — the form sends the visitor to /thank-you-submit/?utm_source=g2crowd…, a page that is not in the Sitemap sheet.
+- /customertrax-by-texada-redirect/ — the H1 is "Get a 360-Degree View of Your Business", half way down the page; the hero has no heading, only a logo picture. Ours: "CustomerTRAX by Texada" is the H1 in the hero (owner's choice).
+- /customertrax-by-texada-redirect/ — "CustomerTRAX" and "CustomerTrax" in the same paragraph.
+- /customertrax-by-texada-redirect/ — "Read MORE ABOUT CUSTOMERTRAX BY TEXADA HERE" links to blog.texadasoftware.com. Ours links to /news/customertrax-acquisition/, the same article on the new site.
+- /customertrax-by-texada-redirect/ — "Speak with a texada expert" (small t; the live button shows it in capitals).
+- All four — open to Google on the live site (robots index); the sheet hides the Discover and G2 pages. Ours follows the sheet: CustomerTRAX stays in search, the other three don't.
+- All four — the share picture (OG image) is the old Chevron.png. Ours has none yet.
