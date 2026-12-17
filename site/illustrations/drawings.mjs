@@ -6,6 +6,7 @@ import rental2279 from './rental-2279.mjs';
 import service2259 from './service-2259.mjs';
 import financial2758 from './financial-2758.mjs';
 import ecommerce2758 from './ecommerce-2758.mjs';
+import integrations2106 from './integrations-2106.mjs';
 import { Drawing, INK, GREY, BLUE, YEL, GREEN, AMBER, LINE, TINT, CREAM, textWidth } from './lib.mjs';
 
 const list = [];
@@ -428,6 +429,9 @@ make('i7-custom', 'Integrations', 'Custom connector flow', '2106:6438', 330, 300
   const line = (y, at) => d.a('growY', at, 0.4, d.p(`M${cx} ${y + 2}V${y + 26}`, { s: YEL, sw: 2, 'stroke-dasharray': '3 4', 'stroke-linecap': 'butt' }), { org: 'top' });
   const cw = textWidth('Custom connector', 13, 600) + 24;
   d.add(box(56, 'Your system', (x, y) => d.r(x, y, 28, 28, '#f4f5f7', { rx: 8 }), 0.3), line(108, 0.9), d.a('pop', 1.3, 0.5, d.r(cx - cw / 2, 136, cw, 28, YEL, { rx: 14 }) + d.t(cx, 142, 'Custom connector', 13, 600, INK, { a: 'm' })), line(164, 1.8), box(192, 'Texada', (x, y) => d.r(x, y, 28, 28, '#12171c', { rx: 8 }) + d.mark(x + 8, y + 6, 15.88), 2.2)); });
+
+// Integrations & APIs, Figma 2106:6156 (2026-12-17).
+integrations2106(make);
 
 /* ------------------------------------------------ Request a Demo */
 make('d1-progress', 'Request a Demo', 'Step progress bar', '786:8684', 570, 30, { T: 9, alt: 'Step 1 of 4' }, (d) => { const N = ['STEP 1 OF 4 · INTERESTS', 'STEP 2 OF 4 · YOUR BUSINESS', 'STEP 3 OF 4 · YOUR DETAILS', 'STEP 4 OF 4 · PICK A TIME'];

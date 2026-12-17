@@ -3,12 +3,12 @@
 // [data-step-number]) and its line fills ([data-step-fill], a CSS transition).
 // With reduced motion every step is lit at once. The first step is lit in
 // the markup, so the row reads right without the script (and in Webflow's
-// canvas).
+// canvas). Forms with data-steps are Book a Demo's (demo-steps.ts), not ours.
 const GAP = 1100;
 
 export function initSteps() {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll<HTMLElement>('[data-steps]').forEach((row) => {
+  document.querySelectorAll<HTMLElement>('[data-steps]:not(form)').forEach((row) => {
     const steps = [...row.querySelectorAll<HTMLElement>('[data-step]')];
     if (!steps.length) return;
     const light = (i: number) => {

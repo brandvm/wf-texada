@@ -43,6 +43,7 @@ import { initRelatedPosts } from './modules/related-posts';
 import { initSmoothScroll } from './modules/smooth-scroll';
 import { initStyleGuideLoader } from './modules/style-guide-loader';
 import { initTabs } from './modules/tabs';
+import { initSteps } from './modules/steps';
 import { initTeams } from './modules/teams';
 import { initTour } from './modules/tour';
 import { initTimeline } from './modules/timeline';
@@ -110,6 +111,7 @@ function boot() {
   run('onboarding', initOnboarding);
   run('tabs', initTabs);
   run('faq', initFaq);
+  run('steps', initSteps);
   run('tour', initTour);
   run('play-in-view', initPlayInView);
   // Last: it measures where the nav ends once everything above has run.

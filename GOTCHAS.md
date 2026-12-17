@@ -25,6 +25,22 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-17 · The WHTML importer's CSS: variables come in unlinked, a repeated combo name comes in empty
+- Area: mcp
+- Scope: template-candidate
+- Symptom: classes imported with `data_whtml_builder` and its `css` for the Integrations sections had `var(--…)` values that were plain text, not links to the Webflow variables, and their names in small letters ("security card" for Security Card). A combo whose name already existed on another chain (Picture Point Fill › Is Active) came in with no styles.
+- Cause: the importer stores the CSS text as given and names a class from its selector; a combo name it already knows is reused, not filled.
+- Fix: after each import, set every colour, radius and size again with `update_style` and `variable_as_value`, then `rename_style` to the plain name. Fill a repeated combo by hand (here `transform: scaleX(1)`). Read every imported class back before using it.
+- Status: worked around (Integrations sections)
+- Found by: claude
+
+### 2026-12-17 · One heading class for two sizes: a variant can switch the type mode
+- Area: designer
+- Scope: template-candidate
+- Symptom: Tab Panel's Logo Panel look needed its title at D2 size; the title is a D3 heading shared by every Tab Panel.
+- Cause: D2 and D3 differ only by the Typography Role mode they set; a variant can't swap a class.
+- Fix: `set_style_variable_mode` on style D3 with the Logo Panel `variant_id` and D2's mode. Other Tab Panels keep D3. Check the published stylesheet for the `w-variant-<id>` rule.
+- Status: done in Webflow, not published
 ### 2026-12-17 · Turning a section with a CMS list into a component
 - Area: mcp
 - Scope: template-candidate
