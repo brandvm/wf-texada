@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-17 · A <use> copy of a moving part keeps moving with reduced motion on
+- Area: css
+- Scope: template-candidate
+- Symptom: the staging deploy failed in `site/tests/illustrations.mjs`: "i18-saleslink: reduced motion is not the finished design". The blurred strip along the drawing's bottom showed the SalesLink window at its starting place.
+- Cause: the strip was a `<use>` of the whole scene, moving window included. The drawing's `@media (prefers-reduced-motion) { #id * { animation: none } }` doesn't reach the copy a `<use>` makes, so the copy kept its first frame.
+- Fix: `<use>` only still parts (the photo, the window's group), and give the copy its own animation wrapper, which the rule does reach. Run `node site/tests/illustrations.mjs` (after `pnpm build` in site/, `pnpm build:pages` in prototype/ and `node scripts/pages-site.mjs`) before pushing new drawings: `pnpm test` doesn't run it.
+- Status: fixed
+- Found by: claude
+
 ### 2026-12-17 · The WHTML importer's CSS: variables come in unlinked, a repeated combo name comes in empty
 - Area: mcp
 - Scope: template-candidate

@@ -163,13 +163,16 @@ export default function integrations2106(make) {
   // strip along the bottom blurs whatever is under it, as Figma's backdrop blur.
   make('i18-saleslink', PAGE, 'SalesLink window on a job site', '2863:17873', 1200, 535, { crop: true, T: 8, alt: 'Equipment CRM’s SalesLink: an opportunity for Apple Construction, a new backhoe, with its delivery date, revenue and industry code' }, (d) => {
     const b64 = (f) => `data:image/webp;base64,${fs.readFileSync(new URL(`./img/${f}`, import.meta.url)).toString('base64')}`;
-    const scene = d.uid('scene'), blur = d.uid('b');
+    const bg = d.uid('bg'), pane = d.uid('pane'), blur = d.uid('b');
     d.defs += `<filter id="${blur}" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="6"/></filter>`;
     const win = d.r(162, 55.67, 859, 589, '#fff', { rx: 12.06, s: LINE, 'stroke-opacity': 0.1, sw: 7.24, filter: d.shadow(9.65, 28.95, 0.08, INK, [162, 55.67, 859, 589]) })
       + d.clip(d.r(162, 55.67, 859, 589, '#fff', { rx: 12.06 }), d.r(162, 54.67, 877, 28, '#fafbfc') + `<image x="162" y="82.67" width="859" height="454" preserveAspectRatio="xMidYMid slice" href="${b64('ui-saleslink.webp')}"/>`)
       + [178.5, 191.28, 204.05].map((x) => d.c(x, 69.37, 3.72, LINE)).join('');
-    d.add(`<g id="${scene}"><image x="0" y="0" width="1200" height="535" preserveAspectRatio="none" href="${b64('data-bg.webp')}"/>${d.a('up', 0.2, 1, win, { by: 60 })}</g>`);
-    d.add(d.clip(d.r(0, 467.67, 1200, 70), `<use href="#${scene}" filter="url(#${blur})"/>`) + d.r(0, 467.67, 1200, 70, '#d9d9d9', { 'fill-opacity': 0.01 }));
+    // The strip reuses the photo and the still window, and moves its own copy of
+    // the window: a <use> of the moving one would keep its animation even with
+    // reduced motion on, as the page's CSS doesn't reach a <use> copy.
+    d.add(`<image id="${bg}" x="0" y="0" width="1200" height="535" preserveAspectRatio="none" href="${b64('data-bg.webp')}"/>${d.a('up', 0.2, 1, `<g id="${pane}">${win}</g>`, { by: 60 })}`);
+    d.add(d.clip(d.r(0, 467.67, 1200, 70), `<g filter="url(#${blur})"><use href="#${bg}"/>${d.a('up', 0.2, 1, `<use href="#${pane}"/>`, { by: 60 })}</g>`) + d.r(0, 467.67, 1200, 70, '#d9d9d9', { 'fill-opacity': 0.01 }));
     d.body = d.clip(d.r(0, 0, 1200, 535, '#fff', { rx: 20 }), d.body);
   });
 
@@ -182,7 +185,8 @@ export default function integrations2106(make) {
     const R = 'M640 69.5H821.75C833.75 69.5 843.75 73.5 851.75 81.5L966.65 173.7', Lp = 'M520 69.5H338.25C326.25 69.5 316.25 73.5 308.25 81.5L193.35 173.7', V = 'M580 122V174';
     d.add(d.draw(0.9, 1.1, R, { st }), d.draw(0.9, 1.1, Lp, { st }), d.draw(0.9, 0.5, V, { st }));
     d.add([[779.75, 69.5, 1.4], [380.25, 69.5, 1.4], [580, 150.5, 1.2]].map(([x, y, at]) => d.a('pop', at, 0.4, d.c(x, y, 2.5, YEL))).join(''));
-    [R, Lp, V].forEach((p, i) => d.add(d.follow(p, 3, 2.4 + i * 0.5, d.c(0, 0, 5, YEL, { 'fill-opacity': 0.2 }) + d.c(0, 0, 2, YEL), { travel: 55 })));
+    // The dots run into the cards' tops, the frame's bottom edge: cut them there.
+    d.add(d.clip(d.r(0, -70, 1160, 244.66), [R, Lp, V].map((p, i) => d.follow(p, 3, 2.4 + i * 0.5, d.c(0, 0, 5, YEL, { 'fill-opacity': 0.2 }) + d.c(0, 0, 2, YEL), { travel: 55 })).join('')));
     const fill = d.grad([[0, '#ffd659'], [1, '#fa9e14']], { x1: 0, y1: 0, x2: 1, y2: 1 });
     d.add(d.a('pop', 0.2, 0.7, d.loop('glow', 3, d.r(520, 0, 120, 120, '#ffb226', { rx: 32, filter: d.shadow(0, 50, 0.45, '#ffb226', [520, 0, 120, 120]) })) + d.r(520, 0, 120, 120, fill, { rx: 32 })
       + d.at(559, 34.33, d.p('M21 0L40.17 4.26C41.24 4.5 42 5.44 42 6.54V29.84C42 34.52 39.66 38.89 35.77 41.49L21 51.33L6.23 41.49C2.34 38.89 0 34.52 0 29.84V6.54C0 5.44 .76 4.5 1.83 4.26L21 0ZM21 4.78L4.67 8.41V29.84C4.67 32.96 6.23 35.88 8.82 37.61L21 45.72L33.18 37.61C35.77 35.88 37.33 32.96 37.33 29.84V8.41L21 4.78ZM31.39 16.85L34.69 20.15L19.84 35L9.94 25.1L13.24 21.8L19.84 28.4L31.39 16.85Z', { f: '#fff' })), { by: 0.7, ease: 'cubic-bezier(.16,1,.3,1)' }));
