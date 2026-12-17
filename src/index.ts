@@ -27,6 +27,7 @@ import { initHubspotForm } from './modules/hubspot-form';
 import { initIndustries } from './modules/industries';
 import { initIntegrationRoll } from './modules/integration-roll';
 import { initListQuery } from './modules/list-query';
+import { initLeaders } from './modules/leaders';
 import { initLogoFit } from './modules/logo-fit';
 import { initLogoStrip } from './modules/logo-strip';
 import { initNav } from './modules/nav';
@@ -44,6 +45,7 @@ import { initStyleGuideLoader } from './modules/style-guide-loader';
 import { initTabs } from './modules/tabs';
 import { initTeams } from './modules/teams';
 import { initTour } from './modules/tour';
+import { initTimeline } from './modules/timeline';
 import { initUniqueFormIds } from './modules/unique-form-ids';
 import { initYard } from './modules/yard';
 
@@ -97,6 +99,8 @@ function boot() {
   run('yard', initYard);
   run('card-stack', initCardStack);
   run('teams', initTeams);
+  run('leaders', initLeaders);
+  run('timeline', initTimeline);
   run('calc', initCalc);
   run('roi-calc', initRoiCalc);
   run('industries', initIndustries);

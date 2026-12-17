@@ -32,6 +32,50 @@ collected from client repos into those files.
 - Cause: a component can't hold a live CMS binding (see 2026-12-07); the importer keeps no `for`; `set_style` never makes a combo.
 - Fix: move the Trust Card out to the Body, `transform_element_to_component` the section, add a ComponentSlot (class Slot Contents, display name "Aside"), put a plain div in the slot on the page, `move_element` the Trust Card "after" it, remove the div. The list and its bindings came through. Set `for` again with `set_attributes`, rename the select with `set_settings` key `name` (its domId stays), and `create_style` each combo before `set_style`.
 - Status: done (Demo Booking on /request-demo)
+
+### 2026-12-17 · Year buttons a script made became a second CMS list
+- Area: designer
+- Scope: template-candidate
+- Symptom: the About timeline's prototype made its year buttons in `timeline.ts` from each milestone's year, so an editor could not see or change them in Webflow (PROJECT-RULES §2).
+- Cause: the prototype had one list of steps and drew the row of years from it.
+- Fix: a second Collection List of the same collection (Timeline Steps) in the component's Years slot, each item a DOM button bound to the Year field; both lists sort by Order. The script pairs button n with milestone n (step n + 1, after the intro) and adds only clicks, Is Active and aria-pressed. Any control a script builds from CMS items can be a second list the same way.
+- Status: done in Webflow and `src/modules/timeline.ts`
+- Found by: claude
+
+### 2026-12-17 · A Collection List sort takes "ascending", not "asc"
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `set_settings` key `sort` with `[{"fieldSlug":"order","direction":"asc"}]` was refused.
+- Cause: the list's sort words are `ascending` and `descending`, unlike `list_collection_items`, which takes `asc`/`desc`.
+- Fix: `[{"fieldSlug":"order","direction":"ascending"}]`, sent in the same call as `source`.
+- Status: noted
+- Found by: claude
+
+### 2026-12-17 · A link bound to a CMS field can't open in a new tab through the API
+- Area: mcp
+- Scope: template-candidate
+- Symptom: About's Affiliation buttons and Leader LinkedIn links are bound to CMS Link fields; the prototype opens them in a new tab, and no API call sets it on a bound link (a static link takes `open_in_new_tab`).
+- Cause: the binding replaces the link value, and its tab setting is a Designer step.
+- Fix: for LinkedIn, `leaders.ts` sets `target` and `rel` as it labels the links. The Affiliation buttons open in the same tab until the setting is made in the Designer (Link settings › Open in new tab on the bound link).
+- Status: open for the Affiliation buttons
+- Found by: claude
+
+### 2026-12-17 · A slot name that doesn't match leaves an empty instance
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `insert_in_slot` with a slot name the instance doesn't have answered an error, but an empty component instance was left on the page.
+- Cause: the instance is made before the slot is looked up.
+- Fix: read the slot names first (`query_elements` with `component_filter`, the `slots[].name` of the instance), and after a failed call search the page for the stray instance and remove it.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-17 · The importer left a stray class attribute on a figcaption
+- Area: mcp
+- Scope: template-candidate
+- Symptom: after a WHTML import of a `<figure>` with `<figcaption class="…">`, the figcaption kept a custom `class` attribute beside its Webflow class.
+- Cause: the importer turns a figcaption's class into a Webflow class and also copies it as a plain attribute.
+- Fix: `remove_attribute ["class"]` on the figcaption after the import; read its attributes back.
+- Status: worked around
 - Found by: claude
 
 ### 2026-12-16 · A sibling rule hid the hero's heading on the canvas only

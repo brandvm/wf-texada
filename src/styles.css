@@ -986,6 +986,45 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
   background-image: url("https://cdn.prod.website-files.com/6b1192ef5bc0cdce619539b5/6b22f7a7d94b58128edeee4c_check-yellow.svg");
 }
 
+/* repo-css: js-state — About, Timeline (timeline.ts adds Is Active to the
+   year of the step on screen). The step and the year's border are Is Active
+   combos in Webflow; the dot inside the year is a descendant, which a combo
+   can't style. */
+.timeline-year.is-active .timeline-year-dot {
+  display: block;
+}
+
+/* repo-css: js-state — About, Leadership (leaders.ts): the open person
+   (Is Active) shows their card and a yellow line under their name; Full bio
+   adds Is Bio Open; a person whose Photo field is empty gets Is No Photo,
+   a dark card with the name on it. The classes go on the CMS item
+   (Leader), and each rule styles a part inside it. Literal colours, not
+   Webflow variable names (AGENTS.md CSS policy 4): #fccb30 is Brand/Yellow,
+   #12537f the brand blue. */
+.leader.is-active .leader-row {
+  border-bottom: 2px solid #fccb30;
+  padding-bottom: calc(1.5em - 1px);
+}
+.leader.is-active .leader-panel {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 400ms ease, visibility 0s;
+}
+.leader.is-bio-open .leader-full {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 300ms ease, visibility 0s;
+}
+.leader.is-no-photo .leader-panel {
+  background-image: none;
+}
+.leader.is-no-photo .leader-shade {
+  background-image: radial-gradient(circle at 30% 100%, #12537f66, #12171c00 70%);
+}
+.leader.is-no-photo .leader-bio-name {
+  display: block;
+}
+
 /* ============================================================
    06. UTILITIES
    ============================================================ */
@@ -1180,6 +1219,19 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
   .image-w:hover img,
   .button-link:hover .icon {
     transform: none;
+  }
+}
+
+/* repo-css: designer-cant — prefers-reduced-motion: About's timeline steps
+   and leader cards change at once, without the fade. */
+@media (prefers-reduced-motion: reduce) {
+  .timeline-step,
+  .timeline-step.is-active,
+  .leader-panel,
+  .leader.is-active .leader-panel,
+  .leader-full,
+  .leader.is-bio-open .leader-full {
+    transition: none;
   }
 }
 
