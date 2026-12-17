@@ -73,6 +73,9 @@
 }
 @media screen and (max-width: 767px) {
   .g-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* A label too long for a phone wraps onto two lines; the height becomes a minimum. */
+  .button-content { white-space: normal; text-align: center; }
+  .button-size { height: auto; min-height: var(--_layout---button--height); padding-top: 0.75em; padding-bottom: 0.75em; }
 }
 
 /* repo-css: designer-cant — :nth-child: the columns a smaller screen drops */

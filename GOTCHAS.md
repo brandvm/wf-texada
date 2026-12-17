@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-17 · A long button label ran off a phone screen
+- Area: designer
+- Scope: template-candidate
+- Symptom: on /welcome-to-equipped26 at 390 the button "LET ME KNOW WHEN OUR 2027 LOCATION IS LIVE" ran past the screen's edge; on /solutions/rental five "See service and parts manageme…" buttons were cut off too.
+- Cause: Button Content had `white-space: nowrap` and Button Size a fixed height at every width, so a label could neither wrap nor grow the button.
+- Fix: at the small breakpoint only, Button Content wraps (`white-space: normal`, centred) and Button Size takes `height: auto`, `min-height` the button height variable, and 0.75em padding top and bottom. Short labels keep their height; long ones go to two lines. Same in `prototype/src/css/new-classes.css`. Check a page's longest button label at 390.
+- Status: fixed in Webflow (published to staging 2026-12-17) and the prototype
+- Found by: claude
+
 ### 2026-12-17 · Adding fields to a shared form: three builder traps, and a switch that must read "false"
 - Area: mcp
 - Scope: template-candidate
