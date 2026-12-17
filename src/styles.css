@@ -1025,6 +1025,239 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
   display: block;
 }
 
+/* ---- /platform/ (Texada Ascend): the section modules
+   (card-carousel.ts, counter-story.ts, stage-ring.ts, work-order.ts,
+   route-map.ts, module-orbit.ts, insight-demo.ts) ----
+   Everything else is in Webflow. Colours are written out: the dark 7 AM
+   panel is the Counter Panel's Dark variant, so its rules name that
+   variant's class (w-variant-16514757-a1af-4e93-2bef-53cea0231037): if the variant is ever made again,
+   its id changes, so update it here. */
+
+/* repo-css: designer-cant — ::-webkit-scrollbar (Safari, older Chrome) */
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+/* repo-css: js-state — card-carousel.ts disables back/next at the ends, sets
+   aria-pressed on pause, and hides pause when nothing plays by itself */
+.button.carousel-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+.button.carousel-button[hidden] {
+  display: none;
+}
+.carousel-button[aria-pressed="true"] .carousel-pause-icon {
+  display: none;
+}
+.carousel-button[aria-pressed="true"] .carousel-play-icon {
+  display: flex;
+}
+
+/* repo-css: js-state — counter-story.ts sets each tag's tone (data-tone),
+   moves the truck, books the re-rent and hides steps until their time.
+   The bold words sit inside text properties, where no class can reach. */
+.counter-tag[data-tone="amber"] {
+  background-color: #fccb3038;
+  color: #b45309;
+}
+.counter-tag[data-tone="green"] {
+  background-color: #1a7f4b29;
+  color: #1a7f4b;
+}
+.counter-tag[data-tone="red"] {
+  background-color: #c6282824;
+  color: #c62828;
+}
+.counter-panel.w-variant-16514757-a1af-4e93-2bef-53cea0231037 .counter-tag[data-tone="amber"] {
+  color: #fbbf24;
+}
+.counter-panel.w-variant-16514757-a1af-4e93-2bef-53cea0231037 .counter-tag[data-tone="green"] {
+  background-color: #4ade8029;
+  color: #4ade80;
+}
+.counter-panel.w-variant-16514757-a1af-4e93-2bef-53cea0231037 .counter-tag[data-tone="red"] {
+  background-color: #f8717124;
+  color: #f87171;
+}
+.counter-panel.is-moving .counter-road-fill {
+  width: 100%;
+}
+.counter-panel.is-moving .counter-truck {
+  right: 100%;
+  opacity: 1;
+  transform: translate(100%, -50%) scaleX(-1);
+}
+.counter-rerent strong {
+  color: #12537f;
+}
+.counter-panel.w-variant-16514757-a1af-4e93-2bef-53cea0231037 .counter-rerent strong {
+  color: #fccb30;
+}
+.counter-rerent.is-booked strong {
+  color: #1a7f4b;
+}
+.counter-panel.w-variant-16514757-a1af-4e93-2bef-53cea0231037 .counter-rerent.is-booked strong {
+  color: #4ade80;
+}
+.counter-step-text strong {
+  font-weight: 700;
+}
+.counter-step[hidden],
+.counter-outcome[hidden],
+.counter-rerent[hidden] {
+  display: none;
+}
+
+/* repo-css: designer-cant — the Venn picture's notes and the Insight
+   answers are Rich Text properties; their bold words can't take a class */
+.insight-note-text strong {
+  color: #fccb30;
+}
+/* repo-css: designer-cant — a bar's hover brightens its own columns (a
+   descendant of a hovered parent, with :not()) */
+.insight-bar:hover .insight-col-fill:not(.is-hot) {
+  filter: brightness(1.15);
+}
+
+/* repo-css: designer-cant — the orbit's lines are an SVG (stroke, @keyframes);
+   the hub's icon is an Icon instance, sized from its parent */
+.orbit-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.orbit-ring {
+  fill: none;
+  stroke: #ffffff1a;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 7;
+}
+.orbit-line {
+  stroke: #ffffff24;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 8;
+  animation: orbit-flow 2.4s linear infinite;
+  transition: stroke 250ms ease;
+}
+.orbit-line.is-active {
+  stroke: #fccb30;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 8;
+  animation-duration: 0.9s;
+  filter: drop-shadow(0 0 6px #fccb3099);
+}
+@keyframes orbit-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.orbit-node-button:hover .orbit-node-icon:not(.is-active) {
+  border-color: #fccb3099;
+  transform: scale(1.06);
+}
+@media screen and (max-width: 767px) {
+  .orbit-lines {
+    display: none;
+  }
+}
+
+/* repo-css: js-state — the team panels: the open and finished ring stages,
+   a scheduled alert, finished work order steps, syncing, the feature just
+   touched and the live voice wave (stage-ring.ts, work-order.ts,
+   route-map.ts); @keyframes and :nth-child are designer-cant */
+.ring-node.is-done .ring-node-mark {
+  box-shadow: 0 0 0 0.25em #fccb30;
+}
+.ring-node.is-active .ring-node-mark {
+  background-color: #fccb30;
+  box-shadow: 0 0 0 0.25em #fccb30, 0 0.625em 1.5em #00000026;
+}
+.service-alert.is-done .button-color {
+  border-color: #fccb30;
+  background-color: #fccb30;
+  cursor: default;
+}
+.wo-step.is-done .wo-step-mark {
+  border-color: #1a7f4b;
+  background-color: #1a7f4b;
+  color: #ffffff;
+}
+.wo-sync.is-busy .wo-sync-dot {
+  animation: team-blink 800ms steps(1) infinite;
+}
+@keyframes team-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.team-feature.is-active .team-feature-icon {
+  background-color: #fccb30;
+}
+.route-wave.is-live .route-wave-bar {
+  animation: team-wave 900ms ease-in-out infinite;
+}
+.route-wave.is-live .route-wave-bar:nth-child(2n) {
+  animation-delay: -300ms;
+}
+.route-wave.is-live .route-wave-bar:nth-child(3n) {
+  animation-delay: -550ms;
+}
+@keyframes team-wave {
+  0%,
+  100% {
+    height: 0.375em;
+  }
+  50% {
+    height: 1.375em;
+  }
+}
+@keyframes team-in {
+  from {
+    opacity: 0;
+    transform: translate(0, 1em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media screen and (max-width: 991px) {
+  .ring-panel.is-active {
+    animation: team-in 450ms ease;
+  }
+}
+
+/* repo-css: designer-cant — @media (prefers-reduced-motion) */
+@media (prefers-reduced-motion: reduce) {
+  .insight-step,
+  .insight-chip,
+  .insight-toast,
+  .insight-tr,
+  .orbit-node-icon,
+  .orbit-node-name,
+  .ring-panel,
+  .team-toast {
+    transition: none;
+  }
+  .ring-panel,
+  .ring-panel.is-active,
+  .team-toast {
+    transform: none;
+    animation: none;
+  }
+  .orbit-line,
+  .wo-sync.is-busy .wo-sync-dot,
+  .route-wave.is-live .route-wave-bar {
+    animation: none;
+  }
+}
+
 /* ============================================================
    06. UTILITIES
    ============================================================ */

@@ -74,7 +74,7 @@ export function initTour() {
   };
 
   document.addEventListener('click', (e) => {
-    const b = (e.target as Element).closest<HTMLElement>('[data-tour-open]');
+    const b = (e.target as Element).closest<HTMLElement>('[data-tour-open]:not([data-tour-open=""])'); // an empty Tour ID (Page Hero) is a plain link
     if (!b || b.closest('[data-sg-demo], .sg-preview')) return;
     e.preventDefault();
     open(b.dataset.tourOpen ?? '', b);

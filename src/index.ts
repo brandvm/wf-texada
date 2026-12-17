@@ -4,6 +4,13 @@
 // The order follows the prototype's main.ts (prototype/src/main.ts).
 import { initAriaRoles } from './modules/aria-roles';
 import { initCalc } from './modules/calc';
+import { initCardCarousel } from './modules/card-carousel';
+import { initCounterStory } from './modules/counter-story';
+import { initInsightDemo } from './modules/insight-demo';
+import { initModuleOrbit } from './modules/module-orbit';
+import { initRouteMap } from './modules/route-map';
+import { initStageRing } from './modules/stage-ring';
+import { initWorkOrder } from './modules/work-order';
 import { initRoiCalc } from './modules/roi-calc';
 import { initRotateWord } from './modules/rotate-word';
 import { initCardStack } from './modules/card-stack';
@@ -110,8 +117,15 @@ function boot() {
   // Before tabs: it marks the lessons' panels, which tabs.ts opens.
   run('onboarding', initOnboarding);
   run('tabs', initTabs);
+  run('stage-ring', initStageRing);
+  run('work-order', initWorkOrder);
+  run('route-map', initRouteMap);
   run('faq', initFaq);
   run('steps', initSteps);
+  run('card-carousel', initCardCarousel);
+  run('counter-story', initCounterStory);
+  run('module-orbit', initModuleOrbit);
+  run('insight-demo', initInsightDemo);
   run('tour', initTour);
   run('play-in-view', initPlayInView);
   // Last: it measures where the nav ends once everything above has run.

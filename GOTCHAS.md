@@ -32,6 +32,32 @@ collected from client repos into those files.
 - Cause: Button Content had `white-space: nowrap` and Button Size a fixed height at every width, so a label could neither wrap nor grow the button.
 - Fix: at the small breakpoint only, Button Content wraps (`white-space: normal`, centred) and Button Size takes `height: auto`, `min-height` the button height variable, and 0.75em padding top and bottom. Short labels keep their height; long ones go to two lines. Same in `prototype/src/css/new-classes.css`. Check a page's longest button label at 390.
 - Status: fixed in Webflow (published to staging 2026-12-17) and the prototype
+
+### 2026-12-17 · A switch bound to an attribute is always there: scripts that only check presence switch everything on
+- Area: js
+- Scope: template-candidate
+- Symptom: on /platform, every Card Carousel would have run one slide at a time, every 7 AM story effect would have emptied the yard, and every rates card started on Day, though the props said otherwise.
+- Cause: the prototype's scripts read a bare attribute (`hasAttribute('data-carousel-slides')`, `data-units !== undefined`, `aria-pressed="true"`). Webflow publishes a bound boolean on every instance as "true"/"false" (sometimes "True"/"False"), an empty text prop as `attr=""`, and a static `aria-pressed="false"` on every item.
+- Fix: `card-carousel.ts`, `counter-story.ts` read "false" (any case) as off and "" as no value; `stage-ring.ts` starts on the rate whose price matches the total the editor typed. Before porting a prototype script, list every attribute it tests for presence and ask what Webflow will publish there when the prop is off or empty.
+- Status: fixed, not pushed
+- Found by: claude
+
+### 2026-12-17 · A hook on a button's label can't live inside the nested Button Color
+- Area: js
+- Scope: template-candidate
+- Symptom: the Service Alert "Schedule → Scheduled" and route map "Optimize → Reset" label swaps did nothing in Webflow; the clicks worked.
+- Cause: the prototype put `data-alert-label` / `data-route-optimize-label` on the label div, which in Webflow sits inside the Button Color component, where a page can't add attributes. Same for the orbit's pause labels on C | Icon Button.
+- Fix: the scripts fall back to the Button Color text element (`.button-content` child that is not an icon), and `module-orbit.ts` reads the pause/resume labels from the `[data-orbit]` root. Put hooks on the outer element a section owns, never inside a nested shared component.
+- Status: fixed, not pushed
+- Found by: claude
+
+### 2026-12-17 · Building a big page with parallel helpers: what the transform and slots leave behind
+- Area: mcp
+- Scope: template-candidate
+- Symptom: /platform was built by five helpers at once. Each `transform_element_to_component` left a loose instance in the Body; a ComponentSlot can't be made on a page ("Slot elements can only be inserted within a Component"); sections couldn't be put "after" G | Page W (an instance) and stayed at the Body's end.
+- Cause: the transform replaces its source with an instance in place; slots exist only in definitions; nothing goes next to an instance.
+- Fix: build items on the page, transform, remove the leftover instances; add slots in the definition afterwards (`scope_component_id`) and name them with `set_display_name`. At the end, one marker div in G | Main (`insert_in_slot` with `element_schema`), `move_element` every section "before" it in order, remove the marker. A whole section with 70 nested instances goes in with one `component_schema` call; set props by id afterwards. Class batches (384 actions) ran clean through `data_style_tool` in 18 calls from a CSS-to-longhand converter.
+- Status: done (/platform, not published)
 - Found by: claude
 
 ### 2026-12-17 · Adding fields to a shared form: three builder traps, and a switch that must read "false"
