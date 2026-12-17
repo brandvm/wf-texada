@@ -135,3 +135,9 @@ Questions", 2026-12-15) and are not repeated here.
 - All three demo pages — open to Google on the live site (robots index); the sheet hides them. Ours follows the sheet.
 - /equipped24-payment-confirmation/ — the Agenda card links to a picture on the WordPress site (wp-content/uploads). Ours links to the same picture uploaded to Webflow.
 - /equipped24-payment-confirmation/ — the Accommodations and Agenda pictures have no alt text. Ours has none either (the card title says what they are).
+
+## Welcome to EQUIPPED'26, 2026-12-17
+
+- /welcome-to-equipped26/ — last feature row, button "LET ME KNOW WHEN OUR 2027 LOCATION IS LIVE" links to "#End", which is on no section, so the button does nothing. Kept as it is; where should it go (a sign-up form, an email)?
+- /welcome-to-equipped26/ — hero button "TEAM TRAINING" links to "#academy", but the live page has no section with that id, so it doesn't move. Ours lands on the "Share the Knowledge with Your Team" row.
+- /welcome-to-equipped26/ — Photo Gallery, fifth photo's title: "Nothstar Rentals wins big at the customer awards" (Northstar).

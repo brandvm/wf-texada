@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Welcome to EQUIPPED’26 - Texada Software | Equipment Growth Platform</title>
+<meta name="description" content="Welcome to EQUIPPED'26! We're excited to have you.">
+<!-- @include partials/head.html -->
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<div class="g-page-w">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- @include partials/nav.html -->
+
+  <div class="g-main-w">
+    <main class="g-main" id="main" data-footer="top-space">
+      <!-- The rest of this "Keep as is" page uses existing parts only (Page Hero
+           with Picture, Intro Text, Feature Rows with Text Feature Rows): they are
+           built straight in Webflow. The prototype holds the one new part. -->
+
+      <!-- sg:start section=page-sections | name=Photo Gallery | class=.photo-gallery-grid | note=A centred heading over a grid of Gallery Photos (four across, two on phones). A click opens the photo large with the others as thumbnails (the Picture Popup inside the section). Add, remove or reorder Gallery Photos in the Photos slot; each has a Photo and a Photo Description. -->
+      <section class="section" data-component="Photo Gallery">
+        <div class="s-wrapper">
+          <div class="affiliations">
+            <div class="section-head is-center" data-component="Section Head"><div class="section-head-text"><div class="section-head-title"><h2 class="d2" data-prop="Heading">Photo Gallery</h2></div></div></div>
+            <div class="photo-gallery-grid" data-zoom-group>
+              <button class="gallery-photo" type="button" data-zoom-open="/images/equipped26/pa071208.webp" data-component="Gallery Photo"><img class="gallery-photo-image" src="/images/equipped26/pa071208.webp" alt="Customer Awards" width="1707" height="2560" loading="lazy" data-prop="Photo"></button>
+              <button class="gallery-photo" type="button" data-zoom-open="/images/equipped26/pa070728.webp" data-component="Gallery Photo"><img class="gallery-photo-image" src="/images/equipped26/pa070728.webp" alt="David Vuong Presenting" width="2560" height="1707" loading="lazy" data-prop="Photo"></button>
+              <button class="gallery-photo" type="button" data-zoom-open="/images/equipped26/pa071398.webp" data-component="Gallery Photo"><img class="gallery-photo-image" src="/images/equipped26/pa071398.webp" alt="John Fennell&#39;s farewell" width="2560" height="1707" loading="lazy" data-prop="Photo"></button>
+              <button class="gallery-photo" type="button" data-zoom-open="/images/equipped26/pa071361.webp" data-component="Gallery Photo"><img class="gallery-photo-image" src="/images/equipped26/pa071361.webp" alt="John Fennell&#39;s farewell speech" width="2560" height="1707" loading="lazy" data-prop="Photo"></button>
+              <button class="gallery-photo" type="button" data-zoom-open="/images/equipped26/pa071241.webp" data-component="Gallery Photo"><img class="gallery-photo-image" src="/images/equipped26/pa071241.webp" alt="Nothstar Rentals wins big at the customer awards" width="2560" height="1707" loading="lazy" data-prop="Photo"></button>
+              <button class="gallery-photo" type="button" data-zoom-open="/images/equipped26/pa070876.webp" data-component="Gallery Photo"><img class="gallery-photo-image" src="/images/equipped26/pa070876.webp" alt="Bonnie with keynote speaker, Tony Kanaan" width="2560" height="1707" loading="lazy" data-prop="Photo"></button>
+              <button class="gallery-photo" type="button" data-zoom-open="/images/equipped26/pa070143.webp" data-component="Gallery Photo"><img class="gallery-photo-image" src="/images/equipped26/pa070143.webp" alt="Ben Cox delivers his keynote" width="1707" height="2560" loading="lazy" data-prop="Photo"></button>
+              <button class="gallery-photo" type="button" data-zoom-open="/images/equipped26/pa070914.webp" data-component="Gallery Photo"><img class="gallery-photo-image" src="/images/equipped26/pa070914.webp" alt="Customer panel on AI" width="2560" height="1707" loading="lazy" data-prop="Photo"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- sg:end -->
+    </main>
+    <!-- @include partials/footer.html -->
+  </div>
+</div>
+<div class="tour-popup is-picture" role="dialog" aria-modal="true" aria-label="Picture" data-zoom data-component="Picture Popup">
+  <div class="tour-popup-backdrop is-picture"></div>
+  <div class="tour-popup-card is-picture">
+    <button class="tour-popup-close" type="button" aria-label="Close the picture" data-zoom-close><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-x" aria-hidden="true">&nbsp;</i></div></button>
+    <div class="picture-popup-stage" data-zoom-stage><img class="picture-popup-image is-active" alt=""></div>
+    <div class="picture-popup-controls" data-zoom-controls><button class="picture-slider-arrow" type="button" aria-label="Previous picture" data-zoom-prev><div class="icon"><i class="icon-glyph ph ph-arrow-left" aria-hidden="true">&nbsp;</i></div></button><div class="picture-popup-thumbs" role="group" aria-label="Pictures" data-zoom-thumbs><button class="picture-popup-thumb is-active" type="button" aria-label="Picture"><img class="picture-popup-thumb-image" alt=""></button></div><button class="picture-slider-arrow" type="button" aria-label="Next picture" data-zoom-next><div class="icon"><i class="icon-glyph ph ph-arrow-right" aria-hidden="true">&nbsp;</i></div></button></div>
+    <div class="sr-only" aria-live="polite" data-zoom-status></div>
+  </div>
+</div>
+</body>
+</html>

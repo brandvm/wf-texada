@@ -36,3 +36,16 @@
    Scenes Is Wide). */
 .s-wrapper.is-wide { max-width: var(--_layout---container--max-width-wide); }
 
+
+/* Photo Gallery (2026-12-17, /welcome-to-equipped26/): a centred Section Head
+   over a grid of Gallery Photos, each a button that opens the photo large in
+   the Picture Popup (picture-zoom.ts, grouped by [data-zoom-group]). Wrapper:
+   the existing Affiliations class. Four across, two at 767 and below. */
+.photo-gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 1em; grid-row-gap: 1em; width: 100%; }
+.gallery-photo { display: block; width: 100%; aspect-ratio: 3 / 2; padding: 0; overflow: hidden; border-style: none; border-radius: var(--_radius---12); background-color: var(--_colors---neutral--dark-bg); cursor: zoom-in; transition: opacity 200ms ease; }
+.gallery-photo:hover { opacity: 0.85; }
+.gallery-photo:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 3px; }
+.gallery-photo-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+@media screen and (max-width: 767px) {
+  .photo-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column-gap: 0.75em; grid-row-gap: 0.75em; }
+}

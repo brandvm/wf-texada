@@ -1,5 +1,5 @@
 // Pictures opened large ([data-zoom], the Tour Popup without its box), with the other
-// pictures of the same tab (or of the same list item) as thumbnails under it.
+// pictures of the same tab, list item or gallery ([data-zoom-group]) as thumbnails under it.
 //   [data-zoom-open]  a button round a picture; opens the picture's own file
 //   [data-zoom-stage]    the large pictures, on top of each other; holds one
 //                        picture as the model, the rest are copies of it
@@ -14,7 +14,7 @@
 // page moves along to the last picture seen, which gets the focus back.
 import { getLenis } from './lenis-instance';
 
-const GROUP = '[data-faq-item], .lesson-panel';
+const GROUP = '[data-faq-item], .lesson-panel, [data-zoom-group]';
 
 export function initPictureZoom() {
   const pop = document.querySelector<HTMLElement>('[data-zoom]');
