@@ -1,0 +1,36 @@
+/* /platform/ (Texada Ascend): additions to shared parts, each off by default.
+   New interactive parts have their own files: new-classes-ascend-*.css. */
+
+/* Page Hero › Facts slot: a row of glass boxes under the buttons (Hero | Fact). */
+.hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: var(--_spacing---12); grid-row-gap: var(--_spacing---12); width: 100%; max-width: 40em; margin-top: 1.5em; }
+.hero-fact { display: flex; flex-direction: column; grid-row-gap: 0.375em; padding: 1em 1.125em; border: 1px solid var(--_colors---alpha--white-10); border-radius: 0.875em; background-color: var(--_colors---alpha--white-10); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--_colors---brand--white); }
+.hero-fact-value { color: var(--_colors---brand--yellow); font-size: 1.5em; line-height: 1.15; font-weight: var(--_typography-scale---weight--bold); }
+
+/* Hero | Pill on a light section. */
+.hero-pill.is-light { border-color: var(--_colors---neutral--border); background-color: var(--_colors---brand--white); color: var(--_colors---brand--ink); }
+.hero-pill.is-light:hover { background-color: var(--_colors---neutral--surface); }
+
+/* AI Features: four cards, two a row; the drawing fills the picture with no photo. */
+.ai-features.is-four { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
+.ai-feature-media.is-plain { aspect-ratio: 540 / 260; background-color: var(--_colors---brand--ink); }
+.ai-feature-label { color: var(--_colors---brand--blue); text-transform: uppercase; letter-spacing: 0.04em; }
+.ai-features-close { color: var(--_colors---brand--white); text-align: center; }
+
+@media screen and (max-width: 991px) {
+  .hero-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ai-features.is-four { grid-template-columns: minmax(0, 1fr); }
+}
+@media screen and (max-width: 767px) {
+  .hero-facts { grid-template-columns: minmax(0, 1fr); max-width: 22em; }
+}
+
+/* Feature Row › Venn Notes: three short captions under the Venn drawing (Venn Note: Title, Text; Yellow and Blue looks). */
+.feature-visual.is-venn { display: flex; flex-direction: column; grid-row-gap: 1.5em; }
+.venn-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 1.25em; grid-row-gap: 1em; width: 100%; }
+.venn-note { display: flex; flex-direction: column; grid-row-gap: 0.25em; color: var(--_colors---brand--ink); }
+.venn-note-dot { width: 0.625em; height: 0.625em; margin-bottom: 0.25em; border-radius: 50%; background-color: var(--_colors---neutral--border); }
+.venn-note.is-yellow .venn-note-dot { background-color: var(--_colors---brand--yellow); }
+.venn-note.is-blue .venn-note-dot { background-color: var(--_colors---brand--blue); }
+@media screen and (max-width: 767px) {
+  .venn-notes { grid-template-columns: minmax(0, 1fr); }
+}

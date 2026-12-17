@@ -1,0 +1,256 @@
+/* Texada Ascend (/platform/), Built for every team (#teams): the three panels
+   inside the Tabs component (partials/ascend/team-panels.html). The section
+   is Tabs on Section Is Dark; each panel is a component of its own in the
+   Tab Panels slot: Stage Ring, Offline Work Order, Route Map. Sizes are the
+   live page's at 1440, in em of 16px. Rules a script toggles are marked
+   js-state; the ones on the element itself can be combos in Webflow, the
+   ones that reach a child go to the repo's styles.css (literal values, no
+   Webflow variable names). */
+
+/* Team Panel: a Tab Panel without its card (combo on Tab Panel). The intro
+   (Title, Text) over a white Team Demo card. */
+.tab-panel.team-panel { flex-direction: column; justify-content: flex-start; align-items: stretch; grid-column-gap: 0; grid-row-gap: 1.5em; padding: 0; border-style: none; border-radius: 0; background-color: #ffffff00; }
+.team-panel-intro { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-rows: auto; grid-column-gap: 2em; grid-row-gap: 0.75em; align-items: end; color: var(--_colors-semantic---text--primary); }
+.body-l.team-panel-text { color: var(--_colors-semantic---text--secondary); }
+/* Team Demo: the white stage on the dark section. In Webflow: the Base
+   (light) mode of the semantic colours on Team Demo, as Leader Panel takes
+   the Dark one. */
+.team-demo { --_colors-semantic---background--page: var(--_colors---brand--white); --_colors-semantic---background--surface: var(--_colors---neutral--surface); --_colors-semantic---background--overlay: var(--_colors---ink-tint--ink-48); --_colors-semantic---background--surface-alt: var(--_colors---neutral--surface-alt); --_colors-semantic---background--highlight: var(--_colors---tint--yellow-tint); --_colors-semantic---background--info: var(--_colors---tint--blue-tint); --_colors-semantic---text--primary: var(--_colors---brand--ink); --_colors-semantic---text--secondary: var(--_colors---neutral--gray); --_colors-semantic---text--accent: var(--_colors---brand--blue); --_colors-semantic---border--subtle: var(--_colors---neutral--border); --_colors-semantic---button--background: var(--_colors---brand--yellow); --_colors-semantic---button--text: var(--_colors---brand--ink); --_colors-semantic---button--background-hover: var(--_colors---state--yellow-hover); --_colors-semantic---button--secondary-background: var(--_colors---brand--white); --_colors-semantic---button--secondary-text: var(--_colors---brand--ink); --_colors-semantic---button--secondary-border: var(--_colors---alpha--blue-20); --_colors-semantic---button--secondary-background-hover: var(--_colors---tint--blue-tint); --_colors-semantic---button--secondary-pressed: var(--_colors---alpha--black-16); --_colors-semantic---form--focus: var(--_colors---brand--blue); --_colors-semantic---link--hover: var(--_colors---brand--blue); --_colors-semantic---status--success: var(--_colors---status--success); --_colors-semantic---status--warning: var(--_colors---status--warning); --_colors-semantic---status--error: var(--_colors---status--error);
+  position: relative; padding: 2.75em 2.5em; border-radius: 1.75em; background-color: var(--_colors---brand--white); box-shadow: 0 2.5em 5em #00000073; color: var(--_colors---brand--ink); }
+.body-xs.team-muted, .body-s.team-muted { color: var(--_colors-semantic---text--secondary); }
+
+/* Stage Ring: the Rental teams panel. One grid: the ring and the open
+   stage's caption and card side by side, the Stage Chips under both. Each
+   Ring Stage (Label, Sub-label, Icon, Caption, a slot Demo) has no box of
+   its own (display: contents): its node sits on the ring, its panel in the
+   cell beside it. stage-ring.ts places the nodes round the ring by count
+   (margins in % of the ring column, which is as wide as the ring). */
+.stage-ring { position: relative; display: grid; grid-template-columns: minmax(0, 32.5em) minmax(0, 1fr); grid-template-rows: auto auto; grid-column-gap: 3.125em; grid-row-gap: 2.125em; align-items: center; max-width: 71.875em; margin-right: auto; margin-left: auto; }
+.ring-loop { position: relative; grid-area: 1 / 1 / 2 / 2; width: 100%; aspect-ratio: 1; }
+.ring-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.ring-center { position: absolute; top: 50%; left: 50%; display: flex; flex-direction: column; align-items: center; grid-row-gap: 0.25em; width: 44%; text-align: center; transform: translate(-50%, -50%); }
+.ring-next { display: inline-flex; align-items: center; grid-column-gap: 0.25em; padding: 0.25em 0; border-style: none; background-color: #ffffff00; color: var(--_colors-semantic---text--accent); font-family: inherit; font-size: inherit; cursor: pointer; }
+.ring-next:hover { text-decoration: underline; text-underline-offset: 0.1875em; }
+.ring-next:active { opacity: 0.72; }
+.ring-next:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; border-radius: var(--_radius---4); }
+.ring-stage { display: contents; }
+.ring-node { position: absolute; top: 50%; left: 50%; z-index: 1; grid-area: 1 / 1 / 2 / 2; display: flex; flex-direction: column; align-items: center; width: 9.5em; margin: 0; padding: 0; border-style: none; background-color: #ffffff00; color: var(--_colors---brand--ink); font-family: inherit; font-size: inherit; text-align: center; cursor: pointer; transform: translate(-50%, -1.75em); }
+.ring-node:active { opacity: 0.8; }
+.ring-node:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 3px; border-radius: var(--_radius---8); }
+.ring-node-mark { display: flex; justify-content: center; align-items: center; width: 3.5em; height: 3.5em; border-radius: 50%; background-color: var(--_colors---brand--white); box-shadow: 0 0 0 0.25em var(--_colors---neutral--surface), 0 0.5em 1.25em #00000014; transition: background-color 300ms ease, box-shadow 300ms ease; }
+.ring-node-text { display: flex; flex-direction: column; align-items: center; margin-top: 0.5em; padding: 0 0.25em; border-radius: 0.375em; background-color: #ffffffe6; }
+.body-xs.ring-node-sub { color: var(--_colors-semantic---text--secondary); }
+.ring-panel { grid-area: 1 / 2 / 2 / 3; display: flex; flex-direction: column; grid-row-gap: 1.125em; align-self: center; opacity: 0; visibility: hidden; transform: translate(0, 1em); transition: opacity 450ms ease, transform 450ms ease, visibility 0s 450ms; }
+/* repo-css: js-state — stage-ring.ts marks the open stage and the ones before it */
+.ring-panel.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity 450ms ease, transform 450ms ease, visibility 0s 0s; }
+.ring-node.is-done .ring-node-mark { box-shadow: 0 0 0 0.25em #fccb30; }
+.ring-node.is-active .ring-node-mark { background-color: #fccb30; box-shadow: 0 0 0 0.25em #fccb30, 0 0.625em 1.5em #00000026; }
+
+/* Stage Chips: a label and one Stage Chip (Label) per stage, in order. */
+.stage-chips { grid-area: 2 / 1 / 3 / 3; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; grid-column-gap: 0.625em; grid-row-gap: 0.625em; }
+.stage-chips-label { padding: 0.5em 1em; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--ink); color: var(--_colors---brand--yellow); }
+.stage-chip { padding: 0.5em 1em; border-style: none; border-radius: var(--_radius---pill); background-color: var(--_colors---neutral--surface); color: var(--_colors---brand--ink); font-family: inherit; font-size: inherit; cursor: pointer; transition: background-color 200ms ease, box-shadow 200ms ease; }
+.stage-chip:hover { background-color: var(--_colors---neutral--border); }
+.stage-chip:active { opacity: 0.8; }
+.stage-chip:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+/* repo-css: js-state — the chip of the open stage */
+.stage-chip.is-active { background-color: #fccb30; box-shadow: 0 0.5em 1.25em #fccb3359; }
+
+/* Stage Card: the white card each stage's demo sits in. Reservation Card,
+   Rates Card, Dispatch Board, Fleet Card and Service Alerts share it. Stage
+   Pill has the variants OK and Warning (is-ok, is-warn). */
+.stage-card { display: flex; flex-direction: column; min-height: 18.75em; padding: 1.625em; border: 1px solid var(--_colors---neutral--border); border-radius: 1.375em; background-color: var(--_colors---brand--white); box-shadow: 0 1.875em 4.375em #0000001a; color: var(--_colors---brand--ink); }
+.stage-card-head { display: flex; justify-content: space-between; align-items: center; grid-column-gap: 0.75em; margin-bottom: 1em; color: var(--_colors-semantic---text--secondary); }
+.stage-pill { flex: none; padding: 0.3125em 0.625em; border-radius: var(--_radius---pill); background-color: var(--_colors---neutral--surface); color: var(--_colors---brand--ink); transition: background-color 300ms ease, color 300ms ease; }
+.stage-pill.is-ok { background-color: #1a7f4b1a; color: var(--_colors---status--success); }
+.stage-pill.is-warn { background-color: var(--_colors---tint--yellow-tint); color: var(--_colors---status--warning); }
+.stage-row { display: flex; align-items: center; grid-column-gap: 0.875em; padding: 0.875em 0; border-top: 1px solid var(--_colors---neutral--border); }
+.stage-row-icon { display: flex; flex: none; justify-content: center; width: 2.125em; color: var(--_colors---brand--blue); }
+.stage-row-text { display: flex; flex: 1 1 0; flex-direction: column; grid-row-gap: 0.125em; min-width: 0; }
+.stage-card-actions { display: flex; padding-top: 0.875em; }
+.body-xs.stage-note { margin-top: 0.875em; color: var(--_colors-semantic---text--secondary); }
+
+/* Rates Card: Rate Options (Label, Price); the picked one sets the total. */
+.rate-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 0.625em; grid-row-gap: 0.625em; }
+.rate-option { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 0.125em; padding: 0.75em; border: 1.5px solid var(--_colors---neutral--border); border-radius: 0.875em; background-color: var(--_colors---brand--white); color: var(--_colors---brand--ink); font-family: inherit; font-size: inherit; text-align: left; cursor: pointer; transition: border-color 200ms ease, background-color 200ms ease; }
+.rate-option:hover { border-color: var(--_colors---neutral--field-border); }
+.rate-option:active { opacity: 0.8; }
+.rate-option:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+/* repo-css: js-state — the picked rate */
+.rate-option.is-active { border-color: #272f36; background-color: #fff6da; }
+.rate-total { display: flex; justify-content: space-between; align-items: baseline; grid-column-gap: 1em; margin-top: 1em; padding-top: 0.875em; border-top: 1px solid var(--_colors---neutral--border); }
+.rate-special { display: flex; align-items: center; grid-column-gap: 0.5em; margin-top: 0.875em; padding: 0.625em 0.875em; border-radius: 0.75em; background-color: var(--_colors---tint--yellow-tint); }
+.rate-special-icon { display: flex; flex: none; color: var(--_colors---brand--blue); }
+
+/* Dispatch Board: Dispatch Lanes (Label; the first is the pool, variant
+   Pool) holding Dispatch Tickets (Kind, Text). Drag a ticket onto a truck,
+   or pick it and then the truck's name (keyboard too). */
+.dispatch-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 0.75em; grid-row-gap: 0.75em; }
+.dispatch-lane { display: flex; flex-direction: column; grid-row-gap: 0.5em; min-width: 0; min-height: 13.125em; padding: 0.75em; border-radius: 1em; background-color: var(--_colors---neutral--surface); cursor: pointer; transition: background-color 200ms ease, box-shadow 200ms ease; }
+.dispatch-lane.is-pool { cursor: default; }
+.dispatch-lane-head { display: flex; align-items: center; grid-column-gap: 0.375em; margin-bottom: 0.25em; padding: 0; border-style: none; background-color: #ffffff00; color: var(--_colors-semantic---text--secondary); font-family: inherit; font-size: inherit; text-align: left; cursor: inherit; }
+.dispatch-lane-head:active { opacity: 0.72; }
+.dispatch-lane-head:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; border-radius: var(--_radius---4); }
+.dispatch-lane-tickets { display: flex; flex: 1 1 auto; flex-direction: column; grid-row-gap: 0.5em; }
+.dispatch-ticket { padding: 0.625em 0.75em; border: 1px solid var(--_colors---neutral--border); border-radius: 0.75em; background-color: var(--_colors---brand--white); box-shadow: 0 0.125em 0.375em #00000014; cursor: grab; transition: border-color 200ms ease, opacity 200ms ease; }
+.dispatch-ticket:active { cursor: grabbing; opacity: 0.8; }
+.dispatch-ticket:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+.body-xs.dispatch-ticket-kind { color: var(--_colors---brand--blue); font-weight: var(--_typography-scale---weight--bold); }
+/* repo-css: js-state — dragging, the picked ticket, a lane under the
+   pointer, and a ticket on a truck (a green frame all round, never a
+   coloured edge on one side: PROJECT-RULES 7) */
+.dispatch-lane.is-over { background-color: #fff6da; box-shadow: inset 0 0 0 2px #fccb30; }
+.dispatch-ticket.is-dragging { opacity: 0.4; }
+.dispatch-ticket.is-picked { border-color: #fccb30; box-shadow: 0 0 0 2px #fccb30; }
+.dispatch-ticket.is-assigned { border-color: #1a7f4b; }
+
+/* Fleet Card: Fleet Units (variant Status: On rent, Available, In service)
+   and their legend. */
+.fleet-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 0.5em; grid-row-gap: 0.5em; margin-top: 0.625em; margin-bottom: 1em; }
+.fleet-unit { aspect-ratio: 1; border-radius: 0.375em; background-color: var(--_colors---brand--blue); }
+.fleet-unit.is-available, .fleet-key.is-available { background-color: var(--_colors---brand--yellow); }
+.fleet-unit.is-service, .fleet-key.is-service { background-color: var(--_colors---status--warning); }
+.fleet-legend { display: flex; flex-wrap: wrap; grid-column-gap: 1.125em; grid-row-gap: 0.5em; }
+.fleet-legend-item { display: flex; align-items: center; grid-column-gap: 0.375em; }
+.fleet-key { flex: none; width: 0.75em; height: 0.75em; border-radius: 0.1875em; background-color: var(--_colors---brand--blue); }
+
+/* Service Alerts: Service Alert rows (Title, Text, Button Label). */
+.service-alert { display: flex; align-items: center; grid-column-gap: 0.75em; padding: 0.75em 0; border-top: 1px solid var(--_colors---neutral--border); }
+/* repo-css: js-state — a scheduled alert's button turns yellow */
+.service-alert.is-done .button-color { border-color: #fccb30; background-color: #fccb30; cursor: default; }
+
+/* Offline Work Order: the Service and field teams panel. A work order card
+   beside Team Features; the step touched lights its feature. */
+.work-order-w { position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); grid-template-rows: auto; grid-column-gap: 3.125em; grid-row-gap: 2em; align-items: start; max-width: 71.875em; margin-right: auto; margin-left: auto; }
+.work-order { width: 100%; max-width: 35em; margin: 0.625em auto; overflow: hidden; border: 1px solid #0000000f; border-radius: 1.375em; background-color: var(--_colors---brand--white); box-shadow: 0 1.875em 4.375em #0000001f; }
+.work-order-bar { display: flex; justify-content: space-between; align-items: center; grid-column-gap: 1em; padding: 1em 1.25em; background-color: var(--_colors---brand--ink); color: var(--_colors---brand--white); }
+.work-order-title { display: flex; flex-direction: column; grid-row-gap: 0.25em; min-width: 0; }
+.body-xs.work-order-kicker { color: var(--_colors---brand--yellow); font-weight: var(--_typography-scale---weight--semibold); }
+.net-toggle { display: flex; flex: none; align-items: center; grid-column-gap: 0.5em; padding: 0.4375em 0.75em; border-style: none; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--white); color: var(--_colors---status--success); font-family: inherit; font-size: inherit; cursor: pointer; transition: background-color 200ms ease, color 200ms ease; }
+.net-toggle:hover { background-color: var(--_colors---neutral--surface); }
+.net-toggle:active { opacity: 0.8; }
+.net-toggle:focus-visible { outline: 2px solid var(--_colors---brand--yellow); outline-offset: 2px; }
+.net-toggle-dot { flex: none; width: 0.5em; height: 0.5em; border-radius: 50%; background-color: currentColor; }
+/* repo-css: js-state — offline */
+.net-toggle.is-offline { color: #c62828; }
+.wo-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 0.5em; grid-row-gap: 0.5em; margin: 1.125em 1.25em 0; }
+/* repo-css: designer-cant — the last step spans the row (:last-child) */
+.wo-step:last-child { grid-column: 1 / -1; }
+.wo-step { display: flex; align-items: center; grid-column-gap: 0.75em; width: 100%; padding: 0.875em; border-style: none; border-radius: 0.875em; background-color: var(--_colors---neutral--surface); color: var(--_colors---brand--ink); font-family: inherit; font-size: inherit; text-align: left; cursor: pointer; transition: background-color 200ms ease, color 200ms ease; }
+.wo-step:hover { background-color: var(--_colors---neutral--border); }
+.wo-step:active { opacity: 0.8; }
+.wo-step:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+.wo-step-mark { display: flex; flex: none; justify-content: center; align-items: center; width: 1.375em; height: 1.375em; border: 2px solid var(--_colors---neutral--field-border); border-radius: 50%; color: #ffffff00; font-size: 1em; transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease; }
+/* repo-css: js-state — a finished step */
+.wo-step.is-done { color: #6b7580; }
+.wo-step.is-done .wo-step-mark { border-color: #1a7f4b; background-color: #1a7f4b; color: #ffffff; }
+.wo-sign { display: none; margin: 0.75em 1.25em 0; }
+/* repo-css: js-state — the pad opens for the signature step */
+.wo-sign.is-open { display: block; }
+.wo-sign-pad { display: block; width: 100%; height: 7.5em; border: 1.5px dashed var(--_colors---state--yellow-hover); border-radius: 0.875em; background-color: var(--_colors---tint--yellow-tint); cursor: crosshair; touch-action: none; }
+.wo-sign-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-rows: auto; grid-column-gap: 0.5em; grid-row-gap: 0.5em; align-items: center; margin-top: 0.5em; }
+.wo-sync { display: flex; align-items: center; grid-column-gap: 0.625em; margin: 1em 1.25em 1.25em; padding: 0.75em 0.875em; border-radius: 0.875em; background-color: #1a7f4b1a; color: var(--_colors---status--success); transition: background-color 300ms ease, color 300ms ease; }
+.wo-sync-dot { flex: none; width: 0.5625em; height: 0.5625em; border-radius: 50%; background-color: currentColor; }
+/* repo-css: js-state — offline (changes kept on the device), and syncing */
+.wo-sync.is-offline { background-color: #fff6da; color: #b45309; }
+.wo-sync.is-busy { background-color: #f0f6fa; color: #12537f; }
+/* repo-css: designer-cant — @keyframes for the dot while syncing */
+.wo-sync.is-busy .wo-sync-dot { animation: team-blink 800ms steps(1) infinite; }
+@keyframes team-blink { 50% { opacity: 0; } }
+
+/* Team Features: Team Feature items (Icon, Title, Text), shared by the work
+   order and the route. */
+.team-features { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-column-gap: 0; grid-row-gap: 0.375em; }
+.team-feature { display: flex; align-items: flex-start; grid-column-gap: 1em; padding: 1em; border-radius: 1.25em; transition: background-color 300ms ease, box-shadow 300ms ease; }
+.team-feature-icon { display: flex; flex: none; justify-content: center; align-items: center; width: 3.25em; height: 3.25em; border-radius: 0.875em; background-color: var(--_colors---neutral--surface); color: var(--_colors---brand--ink); transition: background-color 300ms ease; }
+.team-feature-text { display: flex; flex-direction: column; grid-row-gap: 0.25em; min-width: 0; }
+/* repo-css: js-state — the feature of the step just touched */
+.team-feature.is-active { background-color: #ffffff; box-shadow: 0 0.75em 1.875em #00000012; }
+.team-feature.is-active .team-feature-icon { background-color: #fccb30; }
+
+/* Team Toast: the short message at the foot of the window (Synced, Signed). */
+.team-toast { position: fixed; left: 50%; bottom: calc(1.75em + env(safe-area-inset-bottom, 0px)); z-index: 200; padding: 0.875em 1.25em; border-radius: 0.625em; background-color: var(--_colors---brand--white); box-shadow: 0 1.25em 2.5em #00000066; color: var(--_colors---brand--ink); opacity: 0; pointer-events: none; transform: translate(-50%, 1.25em); transition: opacity 300ms ease, transform 300ms ease; }
+/* repo-css: js-state — work-order.ts shows it for 2.6 s */
+.team-toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
+
+/* Route Map: the Sales teams panel. The route card (map, Route Stops,
+   drive time, voice note) beside Team Features and a dark Team Note. */
+.route-map-w { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 3.125em; grid-row-gap: 2em; align-items: start; max-width: 71.875em; margin-right: auto; margin-left: auto; }
+.route-card { min-width: 0; padding: 1.375em; border-radius: 1.75em; background-color: var(--_colors---neutral--surface); }
+.route-map { position: relative; overflow: hidden; border-radius: 1.125em; background-color: var(--_colors---neutral--border); }
+.route-map-svg { display: block; width: 100%; height: auto; }
+.route-start-label { position: absolute; top: 83.3%; left: 13.5%; color: var(--_colors---brand--ink); pointer-events: none; transform: translate(0, -50%); }
+.route-head { display: flex; justify-content: space-between; align-items: center; grid-column-gap: 1em; margin: 1.125em 0.25em 0.625em; }
+.route-head-text { display: flex; flex-direction: column; grid-row-gap: 0.25em; min-width: 0; }
+.route-stops { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-column-gap: 0; grid-row-gap: 0.375em; margin: 0; padding: 0; list-style: none; }
+.route-stop { display: flex; align-items: flex-start; grid-column-gap: 0.625em; padding: 0.625em 0.75em; border-radius: 0.75em; background-color: var(--_colors---brand--white); }
+.route-stop-num { display: flex; flex: none; justify-content: center; align-items: center; width: 1.625em; height: 1.625em; border-radius: 50%; background-color: var(--_colors---brand--yellow); color: var(--_colors---brand--ink); }
+.route-stop-text { display: flex; flex-direction: column; min-width: 0; }
+.route-foot { display: flex; justify-content: space-between; align-items: center; grid-column-gap: 1em; margin: 0.625em 0.25em 0; }
+.body-xs.route-foot-note { color: var(--_colors-semantic---text--secondary); font-style: italic; }
+.route-voice { margin-top: 1em; padding-top: 0.875em; border-top: 1px solid var(--_colors---ink-tint--ink-12); }
+.route-voice-out { display: none; }
+.route-said { display: flex; align-items: flex-start; grid-column-gap: 0.625em; margin-top: 0.75em; }
+.route-wave { display: flex; flex: none; align-items: center; grid-column-gap: 0.1875em; height: 1.375em; }
+.route-wave-bar { display: block; width: 0.25em; height: 0.375em; border-radius: 0.125em; background-color: var(--_colors---brand--blue); }
+.route-task { display: none; align-items: flex-start; grid-column-gap: 0.625em; margin-top: 0.625em; padding: 0.75em; border: 1px solid var(--_colors---neutral--border); border-radius: 0.75em; background-color: var(--_colors---brand--white); }
+.route-task-icon { display: flex; flex: none; color: var(--_colors---status--success); }
+/* repo-css: js-state — the voice note's output and its follow-up appear */
+.route-voice-out.is-shown { display: block; }
+.route-task.is-shown { display: flex; }
+/* repo-css: designer-cant — @keyframes and :nth-child for the live wave */
+.route-wave.is-live .route-wave-bar { animation: team-wave 900ms ease-in-out infinite; }
+.route-wave.is-live .route-wave-bar:nth-child(2n) { animation-delay: -300ms; }
+.route-wave.is-live .route-wave-bar:nth-child(3n) { animation-delay: -550ms; }
+@keyframes team-wave { 0%, 100% { height: 0.375em; } 50% { height: 1.375em; } }
+.route-side { display: flex; flex-direction: column; grid-row-gap: 1.25em; min-width: 0; }
+.team-note { padding: 1.25em 1.375em; border-radius: 1.25em; background-color: var(--_colors---brand--ink); color: var(--_colors---brand--white); }
+.team-note-title { color: var(--_colors---brand--yellow); font-weight: var(--_typography-scale---weight--bold); }
+.body-m.team-note-link { display: inline-block; margin-top: 0.375em; color: var(--_colors---brand--yellow); font-weight: var(--_typography-scale---weight--semibold); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.1875em; }
+.body-m.team-note-link:hover { text-decoration-thickness: 2px; }
+.body-m.team-note-link:focus-visible { outline: 2px solid var(--_colors---brand--yellow); outline-offset: 2px; border-radius: var(--_radius---2); }
+
+@keyframes team-in { from { opacity: 0; transform: translate(0, 1em); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ring-panel, .ring-panel.is-active, .team-toast { transition: none; transform: none; animation: none; }
+  .wo-sync.is-busy .wo-sync-dot, .route-wave.is-live .route-wave-bar { animation: none; }
+}
+
+@media screen and (max-width: 991px) {
+  /* repo-css: js-state — one stage at a time under the ring, so the chips
+     follow its card (as live); it fades in (designer-cant: @keyframes) */
+  .ring-panel.is-active { display: flex; animation: team-in 450ms ease; }
+  .tab-panel.team-panel { align-items: stretch; padding: 0; }
+  .team-demo { padding: 2.25em 2em; }
+  /* The ring in a middle column as wide as the ring (so the nodes' margins
+     still count from it), the open stage and the chips across under it. */
+  .stage-ring { grid-template-columns: minmax(0, 1fr) minmax(0, 32.5em) minmax(0, 1fr); grid-template-rows: auto auto auto; grid-column-gap: 0; grid-row-gap: 2em; }
+  .ring-loop { grid-area: 1 / 2 / 2 / 3; }
+  .ring-node { grid-area: 1 / 2 / 2 / 3; }
+  .ring-panel { grid-area: 2 / 1 / 3 / 4; display: none; align-self: start; }
+  .stage-chips { grid-area: 3 / 1 / 4 / 4; }
+  .work-order-w { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; grid-column-gap: 0; grid-row-gap: 2em; }
+  .route-map-w { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; grid-column-gap: 0; grid-row-gap: 2em; }
+}
+@media screen and (max-width: 767px) {
+  .tab-panel.team-panel { padding: 0; }
+  .team-panel-intro { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; grid-column-gap: 0; grid-row-gap: 0.75em; }
+  .team-demo { padding: 1.5em 1em; border-radius: 1.25em; }
+  .ring-node { width: 5.75em; transform: translate(-50%, -1.375em); }
+  .ring-node-mark { width: 2.75em; height: 2.75em; }
+  .body-xs.ring-node-sub { display: none; }
+  .ring-center { width: 40%; }
+  .stage-card { padding: 1.25em; }
+  .dispatch-board { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; grid-column-gap: 0; grid-row-gap: 0.75em; }
+  .dispatch-lane { min-height: 0; }
+  .fleet-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .route-card { padding: 1em; border-radius: 1.25em; }
+}
+@media screen and (max-width: 479px) {
+  .wo-steps { grid-template-columns: minmax(0, 1fr); margin-right: 1em; margin-left: 1em; }
+  .work-order-bar { padding-right: 1em; padding-left: 1em; }
+  .wo-sign, .wo-sync { margin-right: 1em; margin-left: 1em; }
+  .rate-options { grid-column-gap: 0.375em; }
+  .rate-option { padding: 0.625em 0.5em; }
+  .service-alert { flex-wrap: wrap; grid-row-gap: 0.5em; }
+}

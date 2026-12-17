@@ -1,0 +1,66 @@
+<!-- sg:start section=page-sections | name=Module Orbit | class=.module-orbit | note=Everything you run, in one platform: a Section Head and a pause button on the left; on the right a ring of Orbit Modules (Icon, Name, Description, Show Badge, Badge) around a centre card that shows the picked one. Picks one in turn every 5 s while on screen (module-orbit.ts); hover, keyboard focus and the pause button hold it. On phones the card sits above a three-column grid of the modules. -->
+<section class="section is-dark module-orbit-section" id="platform" data-component="Module Orbit">
+  <div class="s-wrapper">
+    <div class="module-orbit" data-orbit>
+      <div class="module-orbit-copy">
+        <div class="section-head" data-component="Section Head"><div class="section-head-text"><div class="section-head-title"><h2 class="d2" data-prop="Title">Everything you run, in one platform</h2></div><div class="section-head-intro"><p class="body-l" data-prop="Text">Every area shares one data model, so growth adds revenue, not more software to juggle. Pick an area, or watch them cycle.</p></div></div></div>
+        <button class="button" type="button" aria-label="Pause automatic cycling" data-orbit-pause data-label-pause="Pause automatic cycling" data-label-play="Resume automatic cycling" data-component="C | Icon Button"><div class="icon-button-box w-variant-dfb6235f-76ea-8fb6-7df7-17486e2c7d7c"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-pause" aria-hidden="true">&nbsp;</i></div></div></button>
+      </div>
+      <div class="orbit" data-orbit-stage>
+        <!-- The centre card: module-orbit.ts copies the picked module's icon,
+             name, description and badge into it. Not props: the words live
+             in the modules. -->
+        <div class="orbit-hub" data-orbit-hub aria-live="off">
+          <div class="orbit-hub-icon"><div class="icon w-variant-5d98fcb5-a6a5-151f-a201-b059ea992cef"><i class="icon-glyph ph ph-calendar-check" data-orbit-hub-icon aria-hidden="true">&nbsp;</i></div></div>
+          <div class="orbit-hub-name d4" data-orbit-hub-name>Rental management</div>
+          <p class="orbit-hub-text body-s" data-orbit-hub-text>Reservations, contracts, dispatch and live fleet tracking, from the first call to the final invoice.</p>
+          <div class="orbit-hub-badge label-text" data-orbit-hub-badge></div>
+        </div>
+        <!-- Slot: Orbit Modules (slot-contents stands for Webflow's slot
+             wrapper, display: contents). Show Badge is off on all nine (live has no
+             badges); on, a module carries, after its description:
+             <div class="orbit-node-badge" data-prop="Show Badge"><div class="label-text" data-prop="Badge" data-orbit-badge>New</div></div>
+             and the centre card shows the badge under its text. -->
+        <div class="orbit-nodes" role="list"><div class="slot-contents">
+            <div class="orbit-node" role="listitem" data-component="Orbit Module" data-orbit-node>
+              <button class="orbit-node-button is-active" type="button" aria-pressed="true" data-orbit-pick><div class="orbit-node-icon" data-orbit-mark><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-calendar-check" data-prop="Icon" data-orbit-icon aria-hidden="true">&nbsp;</i></div></div><div class="orbit-node-name body-xs is-semibold" data-prop="Name" data-orbit-name>Rental management</div></button>
+              <div class="orbit-node-details"><p class="body-s" data-prop="Description" data-orbit-text>Reservations, contracts, dispatch and live fleet tracking, from the first call to the final invoice.</p></div>
+            </div>
+            <div class="orbit-node" role="listitem" data-component="Orbit Module" data-orbit-node>
+              <button class="orbit-node-button" type="button" aria-pressed="false" data-orbit-pick><div class="orbit-node-icon" data-orbit-mark><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-wrench" data-prop="Icon" data-orbit-icon aria-hidden="true">&nbsp;</i></div></div><div class="orbit-node-name body-xs is-semibold" data-prop="Name" data-orbit-name>Service and parts</div></button>
+              <div class="orbit-node-details"><p class="body-s" data-prop="Description" data-orbit-text>Work orders, inspections and preventive maintenance, with service history that stays with the unit.</p></div>
+            </div>
+            <div class="orbit-node" role="listitem" data-component="Orbit Module" data-orbit-node>
+              <button class="orbit-node-button" type="button" aria-pressed="false" data-orbit-pick><div class="orbit-node-icon" data-orbit-mark><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-cube" data-prop="Icon" data-orbit-icon aria-hidden="true">&nbsp;</i></div></div><div class="orbit-node-name body-xs is-semibold" data-prop="Name" data-orbit-name>Inventory</div></button>
+              <div class="orbit-node-details"><p class="body-s" data-prop="Description" data-orbit-text>Stock and availability across every location, with cost and pricing side by side.</p></div>
+            </div>
+            <div class="orbit-node" role="listitem" data-component="Orbit Module" data-orbit-node>
+              <button class="orbit-node-button" type="button" aria-pressed="false" data-orbit-pick><div class="orbit-node-icon" data-orbit-mark><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-currency-circle-dollar" data-prop="Icon" data-orbit-icon aria-hidden="true">&nbsp;</i></div></div><div class="orbit-node-name body-xs is-semibold" data-prop="Name" data-orbit-name>Payments and financials</div></button>
+              <div class="orbit-node-details"><p class="body-s" data-prop="Description" data-orbit-text>Automated invoicing and cycle billing, pushed straight into built-in accounting.</p></div>
+            </div>
+            <div class="orbit-node" role="listitem" data-component="Orbit Module" data-orbit-node>
+              <button class="orbit-node-button" type="button" aria-pressed="false" data-orbit-pick><div class="orbit-node-icon" data-orbit-mark><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-storefront" data-prop="Icon" data-orbit-icon aria-hidden="true">&nbsp;</i></div></div><div class="orbit-node-name body-xs is-semibold" data-prop="Name" data-orbit-name>Customer Portal &amp; eCommerce</div></button>
+              <div class="orbit-node-details"><p class="body-s" data-prop="Description" data-orbit-text>Customers rent, buy and book service more easily, online and 24/7.</p></div>
+            </div>
+            <div class="orbit-node" role="listitem" data-component="Orbit Module" data-orbit-node>
+              <button class="orbit-node-button" type="button" aria-pressed="false" data-orbit-pick><div class="orbit-node-icon" data-orbit-mark><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-map-pin" data-prop="Icon" data-orbit-icon aria-hidden="true">&nbsp;</i></div></div><div class="orbit-node-name body-xs is-semibold" data-prop="Name" data-orbit-name>Field Sales Tracker</div></button>
+              <div class="orbit-node-details"><p class="body-s" data-prop="Description" data-orbit-text>A lightweight sales app for outside reps, connected to the platform.</p></div>
+            </div>
+            <div class="orbit-node" role="listitem" data-component="Orbit Module" data-orbit-node>
+              <button class="orbit-node-button" type="button" aria-pressed="false" data-orbit-pick><div class="orbit-node-icon" data-orbit-mark><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-stack-simple" data-prop="Icon" data-orbit-icon aria-hidden="true">&nbsp;</i></div></div><div class="orbit-node-name body-xs is-semibold" data-prop="Name" data-orbit-name>Sales</div></button>
+              <div class="orbit-node-details"><p class="body-s" data-prop="Description" data-orbit-text>Sell equipment and parts and turn quotes into sales orders from the same customer record.</p></div>
+            </div>
+            <div class="orbit-node" role="listitem" data-component="Orbit Module" data-orbit-node>
+              <button class="orbit-node-button" type="button" aria-pressed="false" data-orbit-pick><div class="orbit-node-icon" data-orbit-mark><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-plug" data-prop="Icon" data-orbit-icon aria-hidden="true">&nbsp;</i></div></div><div class="orbit-node-name body-xs is-semibold" data-prop="Name" data-orbit-name>Open API and partners</div></button>
+              <div class="orbit-node-details"><p class="body-s" data-prop="Description" data-orbit-text>Connect the tools you already use and build what’s unique to your business.</p></div>
+            </div>
+            <div class="orbit-node" role="listitem" data-component="Orbit Module" data-orbit-node>
+              <button class="orbit-node-button" type="button" aria-pressed="false" data-orbit-pick><div class="orbit-node-icon" data-orbit-mark><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-chart-bar" data-prop="Icon" data-orbit-icon aria-hidden="true">&nbsp;</i></div></div><div class="orbit-node-name body-xs is-semibold" data-prop="Name" data-orbit-name>Texada Insight &amp; Action</div></button>
+              <div class="orbit-node-details"><p class="body-s" data-prop="Description" data-orbit-text>Dashboards, plain-language questions and one click from a chart to the record.</p></div>
+            </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- sg:end -->

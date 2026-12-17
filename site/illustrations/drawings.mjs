@@ -7,6 +7,7 @@ import service2259 from './service-2259.mjs';
 import financial2758 from './financial-2758.mjs';
 import ecommerce2758 from './ecommerce-2758.mjs';
 import integrations2106 from './integrations-2106.mjs';
+import ascendPlatform from './ascend-platform.mjs';
 import { Drawing, INK, GREY, BLUE, YEL, GREEN, AMBER, LINE, TINT, CREAM, textWidth } from './lib.mjs';
 
 const list = [];
@@ -432,6 +433,7 @@ make('i7-custom', 'Integrations', 'Custom connector flow', '2106:6438', 330, 300
 
 // Integrations & APIs, Figma 2106:6156 (2026-12-17).
 integrations2106(make);
+ascendPlatform(make);
 
 /* ------------------------------------------------ Request a Demo */
 make('d1-progress', 'Request a Demo', 'Step progress bar', '786:8684', 570, 30, { T: 9, alt: 'Step 1 of 4' }, (d) => { const N = ['STEP 1 OF 4 · INTERESTS', 'STEP 2 OF 4 · YOUR BUSINESS', 'STEP 3 OF 4 · YOUR DETAILS', 'STEP 4 OF 4 · PICK A TIME'];

@@ -1,0 +1,75 @@
+/* Module Orbit (/platform/ #platform, "Everything you run, in one
+   platform"): a Section Head and a pause button on the left; on the right a
+   ring of Orbit Modules around a centre card that shows the picked one.
+   module-orbit.ts places the modules on the ring (inline left/top), draws
+   the ring and the lines, and picks one in turn every 5 s. In Webflow
+   components: Module Orbit (Section Head props, the pause button, a slot of
+   Orbit Modules) and Orbit Module (Icon, Name, Description, Show Badge,
+   Badge). Sizes are the live page's at 1440, in em of 16px. */
+.section.module-orbit-section { background-image: radial-gradient(circle at 0% 100%, var(--_colors---alpha--blue-20), #12537f00 55%); }
+.module-orbit { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); grid-template-rows: auto; grid-column-gap: 2.5em; grid-row-gap: 2.5em; align-items: center; width: 100%; }
+.module-orbit-copy { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 2.5em; }
+
+/* The ring: a square stage, the centre card in the middle. */
+.orbit { position: relative; width: 100%; max-width: 42.5em; aspect-ratio: 1; margin-right: auto; margin-left: auto; }
+.orbit-hub { position: absolute; top: 28%; left: 28%; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; grid-row-gap: 0.5em; width: 44%; height: 44%; padding: 6% 8%; overflow: hidden; border: 1px solid var(--_colors---alpha--white-20); border-radius: var(--_radius---pill); background-image: radial-gradient(circle at 30% 25%, var(--_colors---brand--blue), var(--_colors---neutral--dark-raised) 60%, var(--_colors---neutral--dark-bg)); box-shadow: 0 0 0 0.625em #12537f26, 0 0 0 1.375em #12537f14, 0 1.875em 5em #00000099; color: var(--_colors---brand--white); text-align: center; }
+.orbit-hub-icon { display: flex; flex: none; justify-content: center; align-items: center; width: 3em; height: 3em; margin-bottom: 0.25em; border-radius: var(--_radius---12); background-color: var(--_colors---brand--yellow); color: var(--_colors---brand--ink); font-size: 1em; }
+.orbit-hub-icon .icon { font-size: 1.625em; }
+.orbit-hub-name { color: var(--_colors---brand--white); }
+.orbit-hub-text { color: var(--_colors---paper-tint--paper-64); }
+.orbit-hub-badge { display: none; padding: 0.25em 0.75em; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--yellow); color: var(--_colors---brand--ink); }
+/* js-state: module-orbit.ts shows the badge when the picked module has one. */
+.orbit-hub-badge.is-active { display: block; }
+
+/* The modules: placed on the ring by module-orbit.ts, the icon's centre on
+   the ring (half the icon, 1.8125em, above the point). */
+.orbit-nodes { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 2; pointer-events: none; }
+.orbit-node { position: absolute; top: 50%; left: 50%; width: 7.5em; transform: translate(-50%, -1.8125em); pointer-events: auto; }
+.orbit-node-button { display: flex; flex-direction: column; align-items: center; grid-row-gap: 0.5em; width: 100%; padding: 0; border-style: none; border-radius: var(--_radius---12); background-color: #ffffff00; color: var(--_colors---paper-tint--paper-64); text-align: center; cursor: pointer; }
+.orbit-node-button:hover { color: var(--_colors---brand--white); }
+.orbit-node-button:focus-visible { outline: 2px solid var(--_colors---brand--yellow); outline-offset: 0.25em; }
+.orbit-node-icon { display: flex; flex: none; justify-content: center; align-items: center; width: 3.625em; height: 3.625em; border: 1px solid var(--_colors---alpha--white-20); border-radius: var(--_radius---pill); background-color: var(--_colors---neutral--dark-raised); box-shadow: 0 0.625em 1.5em #00000066; color: var(--_colors---brand--white); transition: background-color 250ms ease, border-color 250ms ease, transform 250ms ease, box-shadow 250ms ease, color 250ms ease; }
+/* The shadow keeps a name readable where a line runs under it. */
+.orbit-node-name { color: inherit; text-shadow: 0 0 0.375em var(--_colors---neutral--dark-bg), 0 0 0.125em var(--_colors---neutral--dark-bg); transition: color 250ms ease; }
+/* The description and the badge are read by the centre card, never shown here. */
+.orbit-node-details { display: none; }
+/* js-state: module-orbit.ts marks the picked module (button, icon, name). */
+.orbit-node-button.is-active { color: var(--_colors---brand--white); }
+.orbit-node-icon.is-active { border-color: var(--_colors---brand--yellow); background-color: var(--_colors---brand--yellow); box-shadow: 0 0 0 0.5em #fccb3026, 0 0.75em 1.875em #fccb3040; color: var(--_colors---brand--ink); transform: scale(1.12); }
+.orbit-node-name.is-active { color: var(--_colors---brand--white); }
+
+@media screen and (max-width: 991px) {
+  .module-orbit { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-column-gap: 2.5em; grid-row-gap: 3em; }
+}
+@media screen and (max-width: 767px) {
+  .module-orbit { grid-row-gap: 2.5em; }
+  .module-orbit-copy { grid-row-gap: 1.5em; }
+  /* Phones, as live at 390: the card on top, the modules three a row under it. */
+  .orbit { display: flex; flex-direction: column; grid-row-gap: 1.5em; max-width: none; aspect-ratio: auto; }
+  .orbit-hub { position: static; width: 100%; height: auto; min-height: 14.375em; padding: 1.75em 1.375em; border-radius: var(--_radius---24); box-shadow: 0 0 0 0.625em #12537f26, 0 1.875em 5em #00000099; }
+  .orbit-nodes { position: static; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 0.5em; grid-row-gap: 1.125em; pointer-events: auto; }
+  .orbit-node { position: static; width: auto; transform: none; }
+  .orbit-node-icon { width: 3.125em; height: 3.125em; }
+}
+
+/* repo-css: designer-cant — an SVG module-orbit.ts draws (ring, lines,
+   @keyframes for the flowing dashes), and a parent's hover styling a child.
+   The module also writes left/top on each Orbit Module from 768px up (from
+   how many there are), and clears them on phones. */
+.orbit-lines { position: absolute; top: 0; left: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.orbit-ring { fill: none; stroke: var(--_colors---alpha--white-10); stroke-width: 1.5; stroke-dasharray: 3 7; }
+.orbit-line { stroke: #ffffff24; stroke-width: 1.5; stroke-dasharray: 4 8; animation: orbit-flow 2.4s linear infinite; transition: stroke 250ms ease; }
+.orbit-line.is-active { stroke: var(--_colors---brand--yellow); stroke-width: 2.5; stroke-dasharray: 6 8; animation-duration: 0.9s; filter: drop-shadow(0 0 6px #fccb3099); }
+@keyframes orbit-flow { to { stroke-dashoffset: -24; } }
+.orbit-node-button:hover .orbit-node-icon:not(.is-active) { border-color: #fccb3099; transform: scale(1.06); }
+@media screen and (max-width: 767px) { .orbit-lines { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .orbit-line { animation: none; }
+  .orbit-node-icon, .orbit-node-name { transition: none; }
+}
+
+/* Slot Contents — already in Webflow (GOTCHAS 2026-12-07): the class on
+   every slot element, so a slot's own div lays out nothing. Here it stands
+   for the slot wrappers in the Ascend partials, to test the scripts and the
+   layout through them. Not a new class. */
+.slot-contents { display: contents; }

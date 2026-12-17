@@ -16,6 +16,7 @@ const pages = {
   requestDemo: 'request-demo/index.html', // Request a Demo (Figma 2103:8489)
   about: 'about/index.html', // About (Figma 2106:8644)
   'erp-integrations': 'erp-integrations/index.html', // Integrations & APIs (Figma 2106:6156), at its URL in the list of pages
+  platform: 'platform/index.html', // Texada Ascend (/platform/, Keep as is): the live page's words, built from components
   texadaVsPointOfRental: 'texada-vs-point-of-rental/index.html', // Comparison template, master page (docs/content/comparison-pages.md)
   ...Object.fromEntries(['equipment-monitoring', 'spe'].map((s) => [s, `${s}/index.html`])), // short product pages (scripts/gen-product-short.mjs)
   ...Object.fromEntries(['referral-program-template-rental', 'branded-texada'].map((s) => [s, `${s}/index.html`])), // campaign pages (Template 4)

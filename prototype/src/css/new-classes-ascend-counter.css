@@ -1,0 +1,115 @@
+/* Counter Story (/platform/: 7 AM at the rental counter). A Section Head with
+   Replay, two Counter Panels side by side, then a More Banner, variant Dark.
+   counter-story.ts plays the story. Sizes are the live page's at 1440, in em
+   of 16px.
+   Counter Panel, variant Dark (is-dark): the panel takes the dark colour
+   mode (the same variables Section Is Dark sets), so its branches, steps and
+   tags follow from the semantic variables; only the label, the clock, the
+   road and the outcome need the variant themselves. */
+
+.counter-w { display: flex; flex-direction: column; grid-row-gap: 3em; width: 100%; }
+.counter-head { display: flex; justify-content: space-between; align-items: flex-end; grid-column-gap: 2.5em; grid-row-gap: 1.5em; width: 100%; }
+.counter-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 1.5em; grid-row-gap: 1.5em; align-items: start; width: 100%; }
+
+.counter-panel { display: flex; flex-direction: column; min-width: 0; min-height: 32.5em; padding: 1.625em; border: 1px solid var(--_colors-semantic---border--subtle); border-radius: var(--_radius---24); background-color: var(--_colors-semantic---background--page); color: var(--_colors-semantic---text--primary); }
+.counter-panel.is-dark {
+  --_colors-semantic---background--page: var(--_colors---neutral--dark-bg);
+  --_colors-semantic---background--surface: var(--_colors---alpha--white-10);
+  --_colors-semantic---background--highlight: var(--_colors---alpha--white-10);
+  --_colors-semantic---text--primary: var(--_colors---brand--white);
+  --_colors-semantic---text--secondary: var(--_colors---paper-tint--paper-64);
+  --_colors-semantic---text--accent: var(--_colors---brand--yellow);
+  --_colors-semantic---border--subtle: var(--_colors---alpha--white-20);
+  --_colors-semantic---status--success: var(--_colors---status--success-on-dark);
+  --_colors-semantic---status--warning: var(--_colors---status--warning-on-dark);
+  --_colors-semantic---status--error: var(--_colors---status--error-on-dark);
+  --_colors-semantic---form--focus: var(--_colors---brand--yellow);
+}
+
+.counter-panel-head { display: flex; justify-content: space-between; align-items: center; grid-column-gap: 1em; grid-row-gap: 0.5em; margin-bottom: 1.25em; }
+.counter-label { display: flex; flex: none; align-items: center; height: 2.25em; padding: 0 0.875em; border-radius: var(--_radius---pill); background-color: var(--_colors-semantic---background--surface); color: var(--_colors-semantic---text--secondary); }
+.counter-label.is-dark { background-color: var(--_colors---brand--yellow); color: var(--_colors---brand--ink); }
+.counter-clock { display: flex; align-items: baseline; grid-column-gap: 0.625em; }
+.counter-clock-label { color: var(--_colors-semantic---text--secondary); }
+.counter-time { color: var(--_colors-semantic---status--error); font-size: 2.125em; line-height: 1; font-weight: var(--_typography-scale---weight--bold); letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.counter-time.is-dark { color: var(--_colors-semantic---text--primary); }
+
+/* Counter Branch: name, note, tag and six unit slots. */
+.counter-branches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 0.625em; grid-row-gap: 0.625em; margin: 0; padding: 0; list-style-type: none; }
+.counter-branch { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 0.1875em; min-width: 0; padding: 0.75em; border: 1.5px solid transparent; border-radius: var(--_radius---12); background-color: var(--_colors-semantic---background--surface); transition: border-color 300ms ease, opacity 300ms ease; }
+.counter-branch-note { color: var(--_colors-semantic---text--secondary); }
+.counter-tag { max-width: 100%; margin-top: 0.375em; padding: 0.1875em 0.5em; border-radius: var(--_radius---4); background-color: var(--_colors-semantic---background--surface); color: var(--_colors-semantic---text--secondary); white-space: nowrap; }
+.counter-yard { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 3px; grid-row-gap: 3px; width: 100%; margin-top: 0.5em; }
+.counter-slot { aspect-ratio: 1; border: 1px dashed var(--_colors-semantic---border--subtle); border-radius: 3px; transition: background-color 400ms ease, border-color 400ms ease; }
+.counter-slot.is-unit { border-style: solid; border-color: var(--_colors---brand--yellow); background-color: var(--_colors---brand--yellow); }
+
+/* The road between the branches: a truck drives it on Book it (dark only);
+   dashed and empty without. */
+.counter-road { position: relative; height: 1.75em; margin: 0.75em 8% 0.25em; background-image: linear-gradient(90deg, var(--_colors-semantic---border--subtle) 50%, transparent 50%); background-position: 0% 50%; background-size: 1em 2px; background-repeat: repeat-x; }
+.counter-road.is-dark { background-image: linear-gradient(90deg, var(--_colors-semantic---border--subtle), var(--_colors-semantic---border--subtle)); background-size: 100% 2px; }
+.counter-road-fill { position: absolute; top: calc(50% - 1px); right: 0; width: 0; height: 2px; background-color: var(--_colors---brand--yellow); transition: width 1.4s cubic-bezier(0.65, 0, 0.35, 1); }
+.counter-truck { position: absolute; top: 50%; right: 0; display: flex; color: var(--_colors---brand--yellow); opacity: 0; transform: translate(0, -50%) scaleX(-1); transition: right 1.4s cubic-bezier(0.65, 0, 0.35, 1), transform 1.4s cubic-bezier(0.65, 0, 0.35, 1), opacity 200ms ease; }
+
+/* Re-rent: a dashed yellow line under the road, solid green once booked.
+   Its bold words are rich text (All Bold inside, in the Designer). */
+.counter-rerent { display: flex; align-items: center; grid-column-gap: 0.5em; margin-top: 0.75em; padding: 0.5625em 0.75em; border: 1px dashed var(--_colors---brand--yellow); border-radius: var(--_radius---12); background-color: var(--_colors-semantic---background--highlight); color: var(--_colors-semantic---text--primary); }
+.counter-rerent strong { color: var(--_colors-semantic---text--accent); }
+
+/* Story Step: the time and what happened. Its effects never show. */
+.counter-log { display: flex; flex-direction: column; grid-row-gap: 0.5em; margin: 0.75em 0 0; padding: 0; list-style-type: none; }
+.counter-step { display: grid; grid-template-columns: 3em minmax(0, 1fr); grid-template-rows: auto; grid-column-gap: 0.625em; grid-row-gap: 0; padding: 0.625em 0.75em; border-radius: var(--_radius---12); background-color: var(--_colors-semantic---background--surface); }
+.counter-step-time { color: var(--_colors-semantic---text--accent); font-variant-numeric: tabular-nums; }
+.counter-step-text strong { font-weight: var(--_typography-scale---weight--bold); }
+.counter-fx { display: none; }
+
+/* repo-css: designer-cant — color-mix(): the error colour at 10% */
+.counter-outcome { margin-top: 0.875em; padding: 0.875em 1em; border-radius: var(--_radius---12); background-color: color-mix(in srgb, var(--_colors-semantic---status--error) 10%, transparent); color: var(--_colors-semantic---status--error); }
+.counter-outcome.is-dark { background-color: var(--_colors---brand--yellow); color: var(--_colors---brand--ink); }
+.counter-outcome-time { margin-right: 0.375em; white-space: nowrap; }
+
+/* More Banner, variant Dark: the dark CTA bar under the story. */
+.more-banner.is-dark { border-color: var(--_colors---alpha--white-10); background-color: var(--_colors---neutral--dark-bg); background-image: radial-gradient(37.5em 16.25em at 100% 0%, var(--_colors---alpha--blue-20), transparent 70%); --_colors-semantic---form--focus: var(--_colors---brand--yellow); }
+.more-banner-dots.is-dark { display: none; }
+.more-banner-copy.is-dark { color: var(--_colors---brand--white); }
+.more-banner-copy.is-dark .body-m { color: var(--_colors---paper-tint--paper-64); }
+
+/* repo-css: js-state — counter-story.ts: tones on [data-tone] (set from each
+   effect), the branch looks (is-lit, is-lost, is-missed), the panel moving,
+   unit and re-rent slots, the booked re-rent line, and steps, the outcome and
+   the re-rent line hidden until their time. color-mix() is designer-cant. */
+.counter-tag[data-tone="amber"] { background-color: color-mix(in srgb, var(--_colors---brand--yellow) 22%, transparent); color: var(--_colors-semantic---status--warning); }
+.counter-tag[data-tone="green"] { background-color: color-mix(in srgb, var(--_colors-semantic---status--success) 16%, transparent); color: var(--_colors-semantic---status--success); }
+.counter-tag[data-tone="red"] { background-color: color-mix(in srgb, var(--_colors-semantic---status--error) 14%, transparent); color: var(--_colors-semantic---status--error); }
+.counter-branch.is-lit { border-color: var(--_colors---brand--yellow); }
+.counter-branch.is-lost { opacity: 0.45; }
+.counter-branch.is-missed { border-style: dashed; border-color: var(--_colors-semantic---status--error); }
+.counter-slot.is-rerent { border: 1.5px dashed var(--_colors---brand--yellow); background-color: color-mix(in srgb, var(--_colors---brand--yellow) 25%, transparent); }
+.counter-panel.is-moving .counter-road-fill { width: 100%; }
+.counter-panel.is-moving .counter-truck { right: 100%; opacity: 1; transform: translate(100%, -50%) scaleX(-1); }
+.counter-rerent.is-booked { border-style: solid; border-color: var(--_colors-semantic---status--success); }
+.counter-rerent.is-booked strong { color: var(--_colors-semantic---status--success); }
+.counter-step[hidden], .counter-outcome[hidden], .counter-rerent[hidden] { display: none; }
+
+@media screen and (max-width: 991px) {
+  .counter-panels { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; }
+  .counter-panel { min-height: 0; }
+}
+@media screen and (max-width: 767px) {
+  .counter-w { grid-row-gap: 2em; }
+  .counter-head { flex-direction: column; align-items: flex-start; }
+  .counter-panel { padding: 1.125em; }
+  .counter-branches { grid-column-gap: 0.375em; }
+  .counter-branch { padding: 0.625em 0.5em; }
+  .counter-branch-note { display: none; }
+  .counter-time { font-size: 1.5em; }
+  .counter-clock-label { display: none; }
+  .counter-tag { padding: 0.1875em 0.375em; font-size: 0.8125em; }
+}
+/* A phone: each branch is a row (name, tag, yard), so no tag is cut. */
+@media screen and (max-width: 479px) {
+  .counter-branches { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-column-gap: 0; grid-row-gap: 0.375em; }
+  .counter-branch { flex-direction: row; align-items: center; grid-column-gap: 0.625em; padding: 0.5em 0.625em; }
+  .counter-branch-name { flex: 1 1 auto; min-width: 0; }
+  .counter-tag { margin-top: 0; }
+  .counter-yard { flex: none; width: 6.5em; margin-top: 0; }
+}

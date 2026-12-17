@@ -62,6 +62,19 @@ export function initTabs() {
     });
     const hold = (why: string, on: boolean) => { if (on) holds.add(why); else holds.delete(why); play(); };
     document.addEventListener('visibilitychange', () => hold('hidden', document.hidden));
+    // A panel with data-tab-hold holds a demo: no turn while the mouse is over it, focus is in it,
+    // or for 12 s after someone uses it.
+    panels.forEach((p) => {
+      if (!p.hasAttribute('data-tab-hold')) return;
+      let t = 0;
+      const used = () => { hold('use', true); clearTimeout(t); t = window.setTimeout(() => hold('use', false), 12000); };
+      p.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold('over', true); });
+      p.addEventListener('pointerleave', () => hold('over', false));
+      p.addEventListener('focusin', () => hold('focus', true));
+      p.addEventListener('focusout', (e) => { if (!p.contains(e.relatedTarget as Node)) hold('focus', false); });
+      p.addEventListener('pointerdown', used);
+      p.addEventListener('keydown', used);
+    });
     new IntersectionObserver(([e]) => hold('away', e.intersectionRatio < 0.4), { threshold: [0, 0.4, 1] }).observe(root);
     for (const m of [calm, wide]) m.addEventListener('change', () => { decide(); show(now); });
     decide();
