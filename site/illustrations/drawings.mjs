@@ -5,6 +5,7 @@ import home2209 from './home-2209.mjs';
 import rental2279 from './rental-2279.mjs';
 import service2259 from './service-2259.mjs';
 import financial2758 from './financial-2758.mjs';
+import ecommerce2758 from './ecommerce-2758.mjs';
 import { Drawing, INK, GREY, BLUE, YEL, GREEN, AMBER, LINE, TINT, CREAM, textWidth } from './lib.mjs';
 
 const list = [];
@@ -342,6 +343,7 @@ const serviceParts = service2259(make, { scan, inventory, compare, ...rentalPart
 
 // Financial Management, Figma 2758:12219 (2026-12-16).
 financial2758(make, { ...rentalParts, ...serviceParts });
+ecommerce2758(make, { ...rentalParts, ...serviceParts });
 
 /* ------------------------------------------------ Hero cards */
 const hero = (d, s) => d.add(d.at(36, 26, d.card(0, 0, 320, 260, 18, { sh: [20, 50, 0.1] }) + s));
