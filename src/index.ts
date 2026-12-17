@@ -8,6 +8,7 @@ import { initRoiCalc } from './modules/roi-calc';
 import { initRotateWord } from './modules/rotate-word';
 import { initCardStack } from './modules/card-stack';
 import { initChallenges } from './modules/challenges';
+import { initDemoSteps } from './modules/demo-steps';
 import { initEmbedFrame } from './modules/embed-frame';
 import { initEmptyLinks } from './modules/empty-links';
 import { initFaq } from './modules/faq';
@@ -81,6 +82,7 @@ function boot() {
   run('form-date', initFormDate);
   run('form-controls', initFormControls);
   run('form-send', initFormSend);
+  run('demo-steps', initDemoSteps);
   run('hubspot-form', initHubspotForm);
   run('related-posts', initRelatedPosts);
   run('pdf-frame', initPdfFrame);

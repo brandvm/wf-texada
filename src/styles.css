@@ -576,6 +576,13 @@ html:not(.wf-design-mode) .tab-panel.is-active { opacity: 1; visibility: visible
 .form-value > .form-option-image { display: inline-block; margin-right: 0.4286em; vertical-align: -0.2857em; }
 .form-option-image + .form-option-text { flex: 1; }
 
+/* repo-css: js-state — demo-steps.ts adds Is Active to the open step of
+   Demo Booking (Book a Demo) and to the done block once the meeting is
+   booked. The Designer runs no script, so there every step stands under the
+   one before, each visible and editable (canvas-preview). */
+html:not(.wf-design-mode) .demo-step:not(.is-active),
+html:not(.wf-design-mode) .demo-done:not(.is-active) { display: none; }
+
 /* repo-css: js-state — tour.ts opens the Tour Popup: the card rises in and
    only the chosen tour's frame shows (the page lock is in §04) */
 .tour-popup-card { transform: translateY(1.5em) scale(0.98); transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1); }

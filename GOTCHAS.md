@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-17 · Turning a section with a CMS list into a component
+- Area: mcp
+- Scope: template-candidate
+- Symptom: Book a Demo's section held the Trust Card, whose Logos slot has a Customer Logos list. The WHTML importer also dropped every label's `for` and named the imported select "Field", and `set_style` with a combo name that didn't exist yet ("Form Field › Demo Question") answered "styles not found".
+- Cause: a component can't hold a live CMS binding (see 2026-12-07); the importer keeps no `for`; `set_style` never makes a combo.
+- Fix: move the Trust Card out to the Body, `transform_element_to_component` the section, add a ComponentSlot (class Slot Contents, display name "Aside"), put a plain div in the slot on the page, `move_element` the Trust Card "after" it, remove the div. The list and its bindings came through. Set `for` again with `set_attributes`, rename the select with `set_settings` key `name` (its domId stays), and `create_style` each combo before `set_style`.
+- Status: done (Demo Booking on /request-demo)
+- Found by: claude
+
 ### 2026-12-16 · A sibling rule hid the hero's heading on the canvas only
 - Area: designer
 - Scope: template-candidate
