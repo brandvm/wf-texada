@@ -42,6 +42,7 @@ import { initSmoothScroll } from './modules/smooth-scroll';
 import { initStyleGuideDemos } from './modules/style-guide-demos';
 import { initStyleGuideNav } from './modules/style-guide-nav';
 import { initTabs } from './modules/tabs';
+import { initProductStats } from './modules/product-stats';
 import { initTeams } from './modules/teams';
 import { initTimeline } from './modules/timeline';
 import { initSteps } from './modules/steps';
@@ -104,6 +105,7 @@ function boot() {
   run('quotes', initQuotes);
   run('feature-tabs', initFeatureTabs);
   run('tabs', initTabs);
+  run('product-stats', initProductStats);
   run('stage-ring', initStageRing);
   run('work-order', initWorkOrder);
   run('route-map', initRouteMap);

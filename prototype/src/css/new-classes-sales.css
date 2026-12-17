@@ -1,0 +1,127 @@
+/* Sales Management (/equipment-rental-sales-app/, Figma 2321:3481): the
+   parts this page adds to the Solutions template. Each is a Webflow class
+   or a variant of an existing component; other pages are unchanged. */
+
+/* Section Head, width Medium: a centred title and intro wider than the
+   default (Figma's 864 and 800). In Webflow a variant of Section Head. */
+.section-head.is-center.is-mid { max-width: 54em; }
+.section-head.is-center.is-mid .section-head-title { max-width: 54em; }
+.section-head.is-center.is-mid .section-head-intro { max-width: 50em; }
+
+/* Tabs, look Segmented (Figma 2456:7793): the pill row holds words only, in
+   a bordered pill; the open one is dark with a dot. In Webflow a variant of
+   Pill Tab and Tabs (Segmented); the dot is part of Pill Tab, shown by the
+   variant. */
+.pill-tabs.is-segment { grid-column-gap: 0.25em; padding: 0.3125em; border: 1px solid var(--_colors---neutral--border); box-shadow: 0 0.5em 1.75em #7884a51a; }
+.pill-tab.is-segment { height: 3em; padding: 0 1.75em; color: #272f36b3; }
+.pill-tab.is-segment:hover { background-color: var(--_colors---neutral--surface); color: var(--_colors---brand--ink); }
+.pill-tab.is-segment.is-active { background-color: #12171c; background-image: linear-gradient(90deg, #12537f, #12171c 70%); color: var(--_colors---brand--white); }
+.pill-tab-dot { display: none; flex: none; width: 0.375em; height: 0.375em; border-radius: 50%; background-color: var(--_colors---brand--white); }
+.pill-tab.is-segment.is-active .pill-tab-dot { display: block; }
+
+/* Product Panel — a product in a tab: tag, title, text, an outcome box and
+   a button beside a picture that runs to the panel's right and bottom
+   edges. Variant Dark (the dark panel with a blue and yellow glow). In
+   Webflow a component: Tag, Title, Text, Outcome Icon, Outcome, Button
+   Label, Button Link, Picture. */
+.product-panel { position: relative; display: flex; justify-content: space-between; align-items: stretch; min-height: 30.25em; overflow: hidden; border-radius: 1em; background-color: #f4f5f7; color: var(--_colors---brand--ink); opacity: 0; visibility: hidden; transition: opacity 450ms ease, visibility 0s 450ms; grid-area: 1 / 1; }
+.product-panel.is-active { opacity: 1; visibility: visible; transition: opacity 450ms ease, visibility 0s 0s; }
+/* The Dark variant switches the panel to the dark colour mode, as
+   .section.is-dark does (in Webflow: set_style_variable_mode on the
+   variant), so its tag, button and focus ring take their dark colours. */
+.product-panel.is-dark { --_colors-semantic---text--primary: var(--_colors---brand--white); --_colors-semantic---text--accent: var(--_colors---brand--yellow); --_colors-semantic---background--page: var(--_colors---neutral--dark-bg); --_colors-semantic---button--secondary-background: var(--_colors---alpha--white-10); --_colors-semantic---button--secondary-text: var(--_colors---brand--white); --_colors-semantic---button--secondary-border: var(--_colors---alpha--white-20); --_colors-semantic---button--secondary-background-hover: var(--_colors---alpha--white-20); --_colors-semantic---button--secondary-pressed: var(--_colors---alpha--white-20); --_colors-semantic---form--focus: var(--_colors---brand--yellow); background-color: #12171c; background-image: radial-gradient(60% 80% at 100% 0%, #12537fcc, #12537f00), radial-gradient(45% 60% at 70% 110%, #fccb3073, #fccb3000); color: var(--_colors---brand--white); }
+.product-panel-copy { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; grid-row-gap: 1.5em; width: 50%; max-width: 31.5em; padding: 3.5em; }
+.product-panel-text { display: flex; flex-direction: column; grid-row-gap: 1em; }
+.product-panel-text > .body-m { color: #272f36b3; }
+.product-panel.is-dark .product-panel-text > .body-m { color: var(--_colors---paper-tint--paper-64); }
+.product-outcome { display: flex; align-items: center; grid-column-gap: 0.875em; max-width: 20em; padding: 0.875em 1.25em 0.875em 0.875em; border: 1px solid var(--_colors---neutral--border); border-radius: 0.75em; background-color: var(--_colors---brand--white); }
+.product-panel.is-dark .product-outcome { border-color: #ffffff1f; background-color: #ffffff0d; }
+.product-outcome-icon { display: flex; flex: none; justify-content: center; align-items: center; width: 2.5em; height: 2.5em; border-radius: 0.5em; background-color: var(--_colors---tint--blue-tint); color: var(--_colors---brand--blue); }
+.product-panel.is-dark .product-outcome-icon { background-color: var(--_colors---brand--white); }
+.product-panel-visual { position: absolute; right: 0; bottom: 0; width: 40.25em; max-width: 52%; }
+.product-panel-img { display: block; width: 100%; height: auto; }
+@media screen and (max-width: 991px) {
+  .product-panel { flex-direction: column; min-height: 0; }
+  .product-panel-copy { width: 100%; max-width: 40em; padding: 2.5em 2.5em 1.5em; }
+  .product-panel-visual { position: relative; align-self: flex-end; width: 90%; max-width: 40.25em; }
+}
+@media screen and (max-width: 767px) {
+  .pill-tab.is-segment { padding: 0 1.125em; }
+  .product-panel-copy { padding: 1.75em 1.5em 1.25em; }
+  .product-panel-visual { width: 100%; }
+}
+
+/* Feature List, look Tall (the Fleet Sales list, Figma 2321:5376): a
+   portrait picture, 560 × 758, with the list beside it. In Webflow a
+   variant of Feature List (Tall). */
+.feature-list-w.is-tall { grid-column-gap: 5em; }
+.feature-list-visual.is-tall { width: 35em; aspect-ratio: 560 / 758; }
+@media screen and (max-width: 991px) {
+  .feature-list-w.is-tall { grid-column-gap: 2.5em; }
+}
+@media screen and (max-width: 767px) {
+  .feature-list-visual.is-tall { aspect-ratio: 560 / 640; }
+}
+
+/* Product Stats — a product's promise in three numbers beside its phone
+   (Figma 2710:141806). As the section passes, each number lights up in turn
+   (product-stats.ts adds Is Active); with no script, or reduced motion, all
+   three are lit. In Webflow a component: Tag, Title, Text, Picture, a slot of
+   Product Stat (Number, Label), Button 1 and 2. */
+.section.stats-panel { margin: 1.25em; border-radius: 1.25em; overflow: clip; background-color: var(--_colors---neutral--dark-bg); background-image: url("/images/home/calc-panel-dots.svg"), url("/images/home/calc-panel-glow.svg"); background-position: 50% 50%; background-size: 100% 100%, cover; background-repeat: no-repeat; }
+.stats-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 3.5em; width: 100%; }
+.stats-body { display: grid; grid-template-columns: minmax(0, 1fr) 20.6875em minmax(0, 1fr); grid-template-rows: auto; grid-column-gap: 6.25em; grid-row-gap: 2.5em; align-items: center; width: 100%; }
+.stats-lead { max-width: 19em; color: var(--_colors---brand--white); }
+.stats-phone { display: block; width: 100%; height: auto; }
+.stats-list { display: flex; flex-direction: column; }
+.product-stat { display: flex; flex-direction: column; grid-row-gap: 0.5em; padding-top: 1.5em; padding-bottom: 3.75em; border-top: 1px solid #ffffff1f; transition: opacity 500ms ease; }
+.product-stat-number { color: var(--_colors---brand--yellow); white-space: nowrap; }
+.product-stat-label { color: var(--_colors---paper-tint--paper-64); }
+.stats-actions { display: flex; flex-wrap: wrap; justify-content: center; grid-column-gap: 0.75em; grid-row-gap: 0.75em; }
+/* repo-css: js-state — the numbers not yet reached are dim only once the
+   script runs, so the Designer and a page without script show all three. */
+[data-stats-ready] .product-stat:not(.is-active) { opacity: 0.24; }
+[data-stats-ready] .product-stat:not(.is-active) .product-stat-number { color: var(--_colors---brand--white); }
+@media screen and (max-width: 991px) {
+  .section.stats-panel { margin-right: 0.75em; margin-left: 0.75em; }
+  .stats-body { grid-template-columns: 16em minmax(0, 1fr); grid-column-gap: 3em; }
+  .stats-lead { grid-column: 1 / -1; max-width: 32em; justify-self: center; text-align: center; }
+  .product-stat { padding-bottom: 2.5em; }
+}
+@media screen and (max-width: 767px) {
+  .stats-body { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .stats-phone { width: 14em; }
+  .stats-list { width: 100%; }
+  .product-stat { padding-bottom: 1.5em; }
+}
+
+/* Comparison Table, look Light (the Compare section, Figma 2732:3902): on
+   a white section, the head and the cells grey-white, each column headed by
+   an icon tile and its name; no column tinted. In Webflow a variant of
+   Comparison Table (Light) and Comparison Row (Light, three columns). */
+.compare-table.is-light { border: 1px solid var(--_colors---neutral--border); border-radius: 1.5em; background-color: #f9fafb; }
+.compare-row.is-three { grid-template-columns: 1.06fr 1.25fr 1.25fr 1.25fr; border-top-color: var(--_colors---neutral--border); }
+.compare-row.is-three.is-head { background-color: #ffffff00; }
+.compare-row.is-three .compare-cell + .compare-cell { border-left: 1px solid var(--_colors---neutral--border); }
+.compare-row.is-three .compare-cell { display: flex; flex-direction: column; justify-content: center; padding: 1.25em 1.75em; }
+.compare-row.is-three.is-head .compare-cell { justify-content: flex-start; padding-top: 2em; padding-bottom: 1.75em; }
+.compare-col-head { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1em; }
+.compare-col-icon { display: flex; justify-content: center; align-items: center; width: 2.5em; height: 2.5em; border-radius: 0.5em; background-color: var(--_colors---brand--white); color: var(--_colors---brand--blue); }
+.compare-name.is-row { flex-direction: row; align-items: center; grid-column-gap: 0.625em; }
+.compare-name.is-row .icon { color: var(--_colors---brand--blue); }
+.compare-row.is-three .card-text { color: #272f36cc; }
+.text-cards-w > .section-buttons { margin-top: -1em; }
+.section-buttons { display: flex; flex-wrap: wrap; justify-content: center; grid-column-gap: 0.75em; grid-row-gap: 0.75em; }
+@media screen and (max-width: 991px) {
+  .compare-row.is-three .compare-cell { padding: 1.125em 1.25em; }
+}
+@media screen and (max-width: 767px) {
+  .compare-row.is-three { grid-template-columns: minmax(0, 1fr); }
+  .compare-row.is-three .compare-cell + .compare-cell { border-left-style: none; }
+  .compare-row.is-three .compare-cell { padding: 0.75em 1.25em; }
+  .compare-row.is-three .compare-cell.is-name { padding-top: 1.25em; }
+  .compare-row.is-three .compare-cell:last-child { padding-bottom: 1.25em; }
+}
+
+/* Feature Item, second button: a switch (Show Button 2), off by default. */
+.feature-item-actions.is-stack { flex-direction: column; align-items: flex-start; }

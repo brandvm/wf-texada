@@ -13,6 +13,7 @@ const pages = {
   start: 'start.html', // the start page on GitHub Pages (scripts/build-pages.mjs)
   solutionsRental: 'solutions/rental/index.html', // Solutions template, Rental Management
   solutionsService: 'solutions/service-management/index.html', // Solutions template, Service & Parts Management (Figma 2259:6719)
+  salesApp: 'equipment-rental-sales-app/index.html', // Sales Management (Figma 2321:3481)
   requestDemo: 'request-demo/index.html', // Request a Demo (Figma 2103:8489)
   about: 'about/index.html', // About (Figma 2106:8644)
   'erp-integrations': 'erp-integrations/index.html', // Integrations & APIs (Figma 2106:6156), at its URL in the list of pages

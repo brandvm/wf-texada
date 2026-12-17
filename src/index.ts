@@ -52,6 +52,7 @@ import { initRelatedPosts } from './modules/related-posts';
 import { initSmoothScroll } from './modules/smooth-scroll';
 import { initStyleGuideLoader } from './modules/style-guide-loader';
 import { initTabs } from './modules/tabs';
+import { initProductStats } from './modules/product-stats';
 import { initSteps } from './modules/steps';
 import { initTeams } from './modules/teams';
 import { initTour } from './modules/tour';
@@ -124,6 +125,7 @@ function boot() {
   run('stage-ring', initStageRing);
   run('work-order', initWorkOrder);
   run('route-map', initRouteMap);
+  run('product-stats', initProductStats);
   run('faq', initFaq);
   run('steps', initSteps);
   run('card-carousel', initCardCarousel);

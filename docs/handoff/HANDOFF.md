@@ -272,4 +272,11 @@ The content collections (Blog, News, Case Studies, Webinars, eBooks, White Paper
 - Rental page, AI Quoting: "[What AI does for quoting at the counter: TBC with Texada]" as in Figma; no chip.
 - Rental page, CTA faces: Figma's two stock photos of support staff.
 - Links not decided in the Excel stay "#": the hero pill, See Analytics, Book a Demo, Get your full ROI estimate, Book a demo, Privacy Policy, View All Resources, the resources, See all integrations, Explore the API, Read Case Study.
+- Sales Management page (`/equipment-rental-sales-app/`), in Webflow 2026-12-17:
+  - Resources shows one card, the Field Sales Tracker blog post (project owner, 2026-12-17). The prototype's other two are not in the CMS yet: the post "Why Your Rental Reps Only Make Five Stops a Day" (not published) and "Texada's Impact at Ohio CAT" (a YouTube video, no Webinar or Case Study item). Add a Blog Post Card or Webinar Card to the Cards slot once each is in the CMS.
+  - Drive Time Calculator: the formula is ours, to confirm with Texada; "Email me my breakdown" has no target yet.
+  - Figma placeholders kept: the voice-notes picture and the GET STARTED tag.
+  - Hero photo: the original is 1676px wide, under 2x on wide screens (client).
+  - Fleet Sales list: the Scenes' photos have no description (Feature List Scene has no such property), so screen readers skip them.
+  - FAQ 2's answer names Equipment CRM Suite without the link the prototype has: add it in the Designer.
 - Yard: Figma's photo is 1672px wide, under 2x on screens over 836px; a sharper aerial photo would help (client). The cards and times are demo data.

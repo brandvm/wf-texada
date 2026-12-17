@@ -566,6 +566,24 @@ html.is-pointer :focus-within {
 html:not(.wf-design-mode) .tab-panel { grid-row-start: 1; opacity: 0; visibility: hidden; }
 html:not(.wf-design-mode) .tab-panel.is-active { opacity: 1; visibility: visible; }
 .wf-design-mode .tab-panels { row-gap: 1.5em; }
+/* Product Panel (Sales): the same as Tab Panel, one grid cell, the open one
+   shows. Its fade timing is on Product Panel and Is Active in Webflow. */
+html:not(.wf-design-mode) .product-panel { grid-row-start: 1; grid-column-start: 1; opacity: 0; visibility: hidden; }
+html:not(.wf-design-mode) .product-panel.is-active { opacity: 1; visibility: visible; }
+/* Pill Tab, look Segmented: the variant shows the dot; only the open tab
+   keeps it (tabs.ts moves Is Active). */
+.pill-tab:not(.is-active) .pill-tab-dot { display: none; }
+/* The open Segmented tab is dark with a blue glow on the left. tabs.ts adds
+   Is Active, and a variant can't style a combo, so the variant's class is read
+   here (Pill Tab › Segmented, w-variant-0c8baa36…). If the variant is ever
+   made again, its id changes: update this rule. */
+.pill-tab.is-active.w-variant-0c8baa36-2861-af0d-caf8-6d50cf31dcb4 { background-color: #12171c; background-image: linear-gradient(90deg, #12537f, #12171c 70%); color: #fff; }
+
+/* repo-css: js-state — product-stats.ts adds data-stats-ready once it runs
+   and Is Active to the number in view: the others dim and turn white. With
+   no script (and on the canvas) all three show lit. */
+[data-stats-ready] .product-stat:not(.is-active) { opacity: 0.24; }
+[data-stats-ready] .product-stat:not(.is-active) .product-stat-number { color: #fff; }
 
 /* repo-css: canvas-preview — steps.ts shows one Picture Point's picture at a
    time above the row (Picture Point Visual › Is Active). The Designer runs no
