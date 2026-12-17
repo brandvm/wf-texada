@@ -313,6 +313,21 @@ html.is-loading {
   overflow: hidden;
 }
 
+/* repo-css: js-state — page-loader.ts: the page behind Home's loading
+   screen (Page Loader) does not scroll while it shows. */
+html.is-loader-open {
+  overflow: hidden;
+}
+
+/* repo-css: canvas-preview — the Designer runs no script, so the Page
+   Loader would cover all of Home on the canvas. There it stands as a block
+   at the top of the page, to be seen and edited. */
+html.wf-design-mode .page-loader {
+  position: relative;
+  z-index: auto;
+  height: 40em;
+}
+
 /* repo-css: js-state — nav.ts: the page behind an open menu does not
    scroll (Lenis is stopped too). */
 html.is-nav-locked {

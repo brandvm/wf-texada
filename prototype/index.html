@@ -12,6 +12,20 @@
 <script type="module" src="/src/main.ts"></script>
 </head>
 <body>
+<!-- Page Loader (Figma 2970:13682, option A): Home only, first visit in a
+     browser tab. In Webflow a component at the top of Home's Body, with
+     the Loader Text as a property. The Embed (the script below) removes it
+     before the first paint when this tab has seen it, and after 5 s if the
+     bundle never runs. page-loader.ts moves the line and the number. -->
+<div class="page-loader" data-page-loader data-component="Page Loader" data-lenis-prevent aria-hidden="true">
+  <div class="page-loader-dots"></div>
+  <div class="page-loader-body">
+    <img class="page-loader-logo" src="/images/logo-on-dark.svg" width="1200" height="200" alt="">
+    <div class="page-loader-track"><div class="page-loader-fill" data-loader-fill></div></div>
+    <div class="page-loader-meta"><div class="page-loader-text" data-prop="Loader Text">Loading your platform</div><div class="page-loader-count" data-loader-count>0%</div></div>
+  </div>
+  <div class="page-loader-embed"><script>(function(s){var l=s.closest('[data-page-loader]');try{if(sessionStorage.getItem('texada-loader-seen')){l.remove();return}}catch(e){}setTimeout(function(){if(l.isConnected){l.remove();document.documentElement.classList.remove('is-loader-open')}},5000)})(document.currentScript)</script></div>
+</div>
 <!-- Page shell (conventions.md §1). G | Components sits directly under
      body in Webflow; the prototype has nothing to put in it. G | Page W is
      one component in Webflow; main#main is its slot. -->

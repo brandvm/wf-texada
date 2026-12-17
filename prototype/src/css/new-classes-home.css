@@ -863,3 +863,21 @@ body { text-decoration-skip-ink: none; }
 /* repo-css: designer-cant — with reduced motion the yard does not stick: the
    track is as tall as the finished picture */
 @media (prefers-reduced-motion: reduce) { .yard-track { height: auto; } .section.yard { position: relative; } }
+
+/* Page Loader — Home's loading screen (Figma 2970:13682, option A): the
+   dark screen with the dot ring and the blue glow, the logo in the middle,
+   a thin yellow line under it and "Loading your platform" with the count.
+   Shows on the first visit to Home in a browser tab only (page-loader.ts).
+   In Webflow: a component, its classes made in the Designer; Is Done
+   (the fade) is a combo the script adds. */
+.page-loader { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100001; display: flex; justify-content: center; align-items: center; overflow: hidden; background-color: var(--_colors---neutral--dark-bg); background-image: radial-gradient(50% 50% at 50% 50%, #1254801f 0%, #0f121400 100%), radial-gradient(34em 34em at 50% calc(100% + 9.5em), #12537f 0%, #12537f00 100%); opacity: 1; transition: opacity 600ms ease, visibility 600ms ease; }
+.page-loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.page-loader-dots { position: absolute; top: 50%; left: 50%; width: 80.0625em; height: 69.0625em; padding: 0; background-image: radial-gradient(circle, #7896c3 0.0703em, #7896c300 0.0859em); background-position: 50% 50%; background-size: 0.9063em 0.9063em; opacity: 0.12; transform: translate(-50%, -41.4%); -webkit-mask-image: radial-gradient(closest-side, #0000 0%, #000 48.6%, #0000 100%); mask-image: radial-gradient(closest-side, #0000 0%, #000 48.6%, #0000 100%); pointer-events: none; }
+.page-loader-body { position: relative; display: flex; flex-direction: column; align-items: center; width: 17.5em; padding: 0; transform: translateY(1.125em); }
+.page-loader-logo { display: block; width: 15.9375em; height: auto; }
+.page-loader-track { position: relative; width: 17.5em; height: 2px; margin-top: 2.75em; padding: 0; overflow: visible; border-radius: 1px; background-color: var(--_colors---paper-tint--paper-12); }
+.page-loader-fill { position: absolute; top: 0; left: 0; width: 100%; height: 100%; padding: 0; border-radius: 1px; background-color: var(--_colors---brand--yellow); box-shadow: 0 0 0.75em #fccb3099; transform: scaleX(0); transform-origin: 0% 50%; }
+.page-loader-meta { display: flex; justify-content: space-between; align-items: center; width: 23.3333em; margin-top: 1.1667em; padding: 0; font-size: 0.75em; line-height: 1.25; }
+.page-loader-text { color: var(--_colors---paper-tint--paper-48); font-weight: 500; }
+.page-loader-count { color: #ffffffd9; font-family: var(--_typography-scale---family--mono); font-variant-numeric: tabular-nums; }
+.page-loader-embed { display: none; }

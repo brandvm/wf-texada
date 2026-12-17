@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-17 · Webflow answered 403 "insufficient user-level permissions" until this session reconnected
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `list_sites` worked and showed only the right site, but `list_pages`, `get_site` and `query_variables` all answered 403 `insufficient_permissions` ("Your token does not have sufficient user-level permissions"). Re-authorising in another window didn't help.
+- Cause: the session's MCP connection kept its old sign-in; a sign-in made elsewhere doesn't reach a session already running.
+- Fix: reconnect from the session's own `/mcp` (webflow-wf-texada › Reconnect or Authenticate, Texada only). Then every call worked. `list_sites` alone is no proof the connection can write.
+- Status: worked around
+- Found by: claude
+
 ### 2026-12-17 · A long button label ran off a phone screen
 - Area: designer
 - Scope: template-candidate

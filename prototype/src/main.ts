@@ -32,6 +32,7 @@ import { initLogoStrip } from './modules/logo-strip';
 import { initNav } from './modules/nav';
 import { initNavVariant } from './modules/nav-variant';
 import { initOnboarding } from './modules/onboarding';
+import { initPageLoader } from './modules/page-loader';
 import { initParallax } from './modules/parallax';
 import { initPlayInView } from './modules/play-in-view';
 import { initPostToc } from './modules/post-toc';
@@ -68,6 +69,7 @@ function run(name: string, init: () => void) {
 function boot() {
   run('nav-variant', initNavVariant); // first, so the pill never shows at the other width
   document.documentElement.classList.remove('is-loading');
+  run('page-loader', initPageLoader); // early: the line starts counting at boot
   run('year', () => document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear()))));
   run('style-guide-nav', initStyleGuideNav);
   run('smooth-scroll', () => { initSmoothScroll(); });

@@ -42,6 +42,7 @@ import { initNavVariant } from './modules/nav-variant';
 import { initOnboarding } from './modules/onboarding';
 import { initPdfFrame } from './modules/pdf-frame';
 import { initPlaceholders } from './modules/placeholders';
+import { initPageLoader } from './modules/page-loader';
 import { initPlayInView } from './modules/play-in-view';
 import { initPostToc } from './modules/post-toc';
 import { initJumpLinks } from './modules/jump-links';
@@ -75,6 +76,7 @@ function boot() {
   // gets ~0 while the page is still locked. The head snippet also has a
   // fallback timeout.
   document.documentElement.classList.remove('is-loading');
+  run('page-loader', initPageLoader); // early: the line starts counting at boot
 
   // Starter fixes for markup Webflow publishes (conventions.md §9–11),
   // before the modules read that markup.
