@@ -17,6 +17,7 @@ export default function service2970(make) {
       + d.a('up', 3.7, 0.5, d.r(20, 87, 17, 17, TINT, { rx: 3.6 }) + d.p('M28.5 91.4l.95 2.65l2.65.95l-2.65.95l-.95 2.65l-.95-2.65l-2.65-.95l2.65-.95Z', { f: BLUE }), { by: 3 })
       + d.type(4, 1.6, 45, 91, 'Faulty relay replaced, wiring repaired.', 7.85, 500, INK)
       + d.a('pop', 5.9, 0.45, d.r(20, 113, 96, 15, 'rgb(46,179,107)', { rx: 7.5, 'fill-opacity': 0.16 }) + d.c(29, 120.5, 2, 'rgb(46,179,107)') + d.t(35, 117, 'Work order note ready', 6.29, 600, 'rgb(26,128,77)'), { by: 0.8 });
-    d.add(d.a('up', 0.1, 0.7, back(28, 10, 178, 37) + back(18, 18, 197, 41) + card, { by: 10 }));
+    // moved 24 to the right of Figma's place, so the card's shadow stays inside the frame
+    d.add(`<g transform="translate(24 0)">${d.a('up', 0.1, 0.7, back(28, 10, 178, 37) + back(18, 18, 197, 41) + card, { by: 10 })}</g>`);
   });
 }
