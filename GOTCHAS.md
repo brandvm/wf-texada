@@ -33,6 +33,15 @@ collected from client repos into those files.
 - Fix: move the Trust Card out to the Body, `transform_element_to_component` the section, add a ComponentSlot (class Slot Contents, display name "Aside"), put a plain div in the slot on the page, `move_element` the Trust Card "after" it, remove the div. The list and its bindings came through. Set `for` again with `set_attributes`, rename the select with `set_settings` key `name` (its domId stays), and `create_style` each combo before `set_style`.
 - Status: done (Demo Booking on /request-demo)
 
+### 2026-12-17 · A bare Is Active class with a transform trapped an absolute card
+- Area: designer
+- Scope: template-candidate
+- Symptom: on staging /about the open leader's photo card covered every name in the list, so no name could be clicked; the prototype was fine.
+- Cause: the site has a lone class Is Active with `transform: scaleX(1)`, so any element given `is-active` by a script gets a transform. A transformed element is the containing block for absolute children, so the card was placed inside the open item instead of the list.
+- Fix: a combo Leader › Is Active with `transform: none`. When a script adds `is-active` to an element that has absolute children, check the published `.is-active` rule and reset it on that element's combo.
+- Status: fixed in Webflow, waits for publish
+- Found by: claude
+
 ### 2026-12-17 · Year buttons a script made became a second CMS list
 - Area: designer
 - Scope: template-candidate
