@@ -8,7 +8,7 @@
 //   [data-form-done]           hubspot-form.ts shows it after the send; it holds
 //                              the last step (the calendar) and the done block
 //   iframe[data-meeting-frame] the HubSpot calendar; its link gets the visitor's
-//                              name and email, so they don't type them again
+//                              name, email, company and phone, so they don't type them again
 //   [data-steps-done]          shown once the calendar says the meeting is
 //                              booked; [data-summary="<field name>"] filled
 // Sending is hubspot-form.ts's job (dry run on staging). Every word, the form
@@ -93,8 +93,11 @@ export function initDemoSteps() {
       if (frame && calendar) {
         const data = new FormData(form);
         const url = new URL(calendar, location.href);
-        for (const key of ['firstname', 'lastname', 'email']) {
-          const v = String(data.get(key) ?? '').trim();
+        // HubSpot's prefill keys: firstName, lastName, email, then contact
+        // property names. Fields it already knows are filled or skipped.
+        const prefill: Record<string, string> = { firstname: 'firstName', lastname: 'lastName', email: 'email', company: 'company', phone: 'phone' };
+        for (const [field, key] of Object.entries(prefill)) {
+          const v = String(data.get(field) ?? '').trim();
           if (v) url.searchParams.set(key, v);
         }
         frame.src = url.href;
