@@ -1568,3 +1568,21 @@ collected from client repos into those files.
 - Fix: after changing a Base mode, read every mode back and set the other modes explicitly where they must stay (here 14 and 13 on all three smaller modes). For a desktop-only change, set the smaller modes first, then Base.
 - Status: fixed (body text one step bigger on desktop, 2026-12-16)
 - Found by: claude
+
+### 2026-12-17 · query_elements can't filter by a component's id
+- Area: mcp
+- Scope: template-candidate
+- Symptom: on /ai, `query_elements` with `component_filter: {component_id}` to list the instances inside a slot was refused: the filter has no `component_id` key.
+- Cause: `component_filter` matches by name and props, not by id.
+- Fix: query the parent instance by its element id with `children_depth` (2 or 3 reaches a slot's instances) and read the ids from the tree.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-17 · The worktree vanished mid-session when the external drive dropped
+- Area: ci
+- Scope: project
+- Symptom: while building /ai, the Bash shell's folder "no longer exists" twice in a few minutes; `ls /Volumes` showed only Macintosh HD. Other sessions on the same drive couldn't take messages either.
+- Cause: the repo lives on the "Extreme SSD" external drive, which unmounted (cable or port).
+- Fix: keep Webflow (MCP) work going and hold every repo step (build, checks, commit, push) until the drive is back. Before committing, run `git status` and the checks again: a drop mid-write can leave a half-written file. A steady cable or port stops it.
+- Status: open
+- Found by: claude

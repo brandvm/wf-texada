@@ -52,6 +52,7 @@ import { initRotateWord } from './modules/rotate-word';
 import { initYard } from './modules/yard';
 import { initCardCarousel } from './modules/card-carousel';
 import { initCounterStory } from './modules/counter-story';
+import { initAiStory } from './modules/ai-story';
 import { initModuleOrbit } from './modules/module-orbit';
 import { initInsightDemo } from './modules/insight-demo';
 import { initStageRing } from './modules/stage-ring';
@@ -111,6 +112,7 @@ function boot() {
   run('steps', initSteps);
   run('card-carousel', initCardCarousel);
   run('counter-story', initCounterStory);
+  run('ai-story', initAiStory);
   run('module-orbit', initModuleOrbit);
   run('insight-demo', initInsightDemo);
   run('leaders', initLeaders);

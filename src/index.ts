@@ -2,6 +2,7 @@
 // Feature code lives in src/modules/<name>.ts and exports an init
 // function that no-ops when its selector is absent from the page.
 // The order follows the prototype's main.ts (prototype/src/main.ts).
+import { initAiStory } from './modules/ai-story';
 import { initAriaRoles } from './modules/aria-roles';
 import { initCalc } from './modules/calc';
 import { initCardCarousel } from './modules/card-carousel';
@@ -111,6 +112,7 @@ function boot() {
   run('teams', initTeams);
   run('leaders', initLeaders);
   run('timeline', initTimeline);
+  run('ai-story', initAiStory);
   run('calc', initCalc);
   run('roi-calc', initRoiCalc);
   run('industries', initIndustries);
