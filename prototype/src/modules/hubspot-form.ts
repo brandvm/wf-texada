@@ -35,6 +35,11 @@
 //     hides the ones the form doesn't have (phone shows only when it does),
 //     and adds the form's hidden fields (e.g. form_submit_type). If the
 //     definition can't be read, the markup's defaults are sent.
+//     Roles website, address, city, country, state, zip and department work
+//     the same way; a role's select with no options of its own is filled
+//     with the HubSpot field's options (Country, State/Province).
+//     data-hs-adapt="false" turns it off, so a component can bind the
+//     attribute to an on/off property (Form Section: Fields From HubSpot).
 // The browser's own checks run first (form-controls.ts shows the messages),
 // so a submit event means every required field is filled.
 //
@@ -49,11 +54,12 @@
 // (capture) and stops webflow.js from sending it to Webflow.
 
 type HsField = { objectTypeId: string; name: string; value: string };
-type HsDef = { name: string; objectTypeId: string; label: string; required: boolean; hidden: boolean; selectedOptions?: string[]; defaultValue?: string };
+type HsDef = { name: string; objectTypeId: string; label: string; required: boolean; hidden: boolean; selectedOptions?: string[]; defaultValue?: string; options?: { label: string; value: string }[] };
 type HsForm = { formFieldGroups: { fields: HsDef[] }[]; metaData?: { name: string; value: string }[] };
 
 // The HubSpot properties each role can be, in the order they're looked for.
-const ROLES: Record<string, string[]> = { firstname: ['firstname'], lastname: ['lastname'], email: ['email'], phone: ['phone', 'mobilephone'], company: ['company', 'name'] };
+const ROLES: Record<string, string[]> = { firstname: ['firstname'], lastname: ['lastname'], email: ['email'], phone: ['phone', 'mobilephone'], company: ['company', 'name'],
+  website: ['website'], address: ['address'], city: ['city'], country: ['country_dropdown_', 'country'], state: ['state_province', 'state'], zip: ['zip'], department: ['department'] };
 
 // A form's public definition, read once per page (null if it can't be read).
 const definitions = new Map<string, Promise<HsForm | null>>();
@@ -102,6 +108,10 @@ async function adapt(form: HTMLFormElement, def: Promise<HsForm | null>) {
       input.disabled = false;
       input.dataset.hsField = `${def.objectTypeId}/${def.name}`;
       input.required = def.required;
+      // A select with no options of its own takes the HubSpot field's.
+      if (input instanceof HTMLSelectElement && def.options?.length && ![...input.options].some((o) => o.value)) {
+        input.append(...def.options.map((o) => new Option(o.label, o.value)));
+      }
       // The template's own wording, with the form's *; phone takes the form's
       // label ("Phone" or "Phone number"), since it only shows with it.
       if (label) label.textContent = `${box.dataset.hsRole === 'phone' ? def.label : label.textContent!.replace(/\*$/, '')}${def.required ? '*' : ''}`;
@@ -142,7 +152,8 @@ export function initHubspotForm() {
     // touch (or at the send), so a page that is only read asks HubSpot nothing.
     let def: Promise<HsForm | null> | undefined;
     const read = () => (def ??= definition(portal, guid));
-    const ready = form.hasAttribute('data-hs-adapt') ? adapt(form, read()) : Promise.resolve();
+    const adapting = form.hasAttribute('data-hs-adapt') && form.dataset.hsAdapt !== 'false';
+    const ready = adapting ? adapt(form, read()) : Promise.resolve();
     form.addEventListener('focusin', read, { once: true });
     form.addEventListener('pointerdown', read, { once: true });
 
