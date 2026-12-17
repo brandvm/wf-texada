@@ -6,6 +6,10 @@ import rental2279 from './rental-2279.mjs';
 import service2259 from './service-2259.mjs';
 import financial2758 from './financial-2758.mjs';
 import ecommerce2758 from './ecommerce-2758.mjs';
+import rental2970 from './rental-2970.mjs';
+import financial2970 from './financial-2970.mjs';
+import ecommerce2970 from './ecommerce-2970.mjs';
+import service2970 from './service-2970.mjs';
 import integrations2106 from './integrations-2106.mjs';
 import ascendPlatform from './ascend-platform.mjs';
 import { Drawing, INK, GREY, BLUE, YEL, GREEN, AMBER, LINE, TINT, CREAM, textWidth } from './lib.mjs';
@@ -344,8 +348,14 @@ export const rentalParts = rental2279(make, { scan, inventory });
 const serviceParts = service2259(make, { scan, inventory, compare, ...rentalParts });
 
 // Financial Management, Figma 2758:12219 (2026-12-16).
-financial2758(make, { ...rentalParts, ...serviceParts });
+const financialParts = financial2758(make, { ...rentalParts, ...serviceParts });
 ecommerce2758(make, { ...rentalParts, ...serviceParts });
+
+// Page 14 rebuild, Figma 2970 (2026-12-17).
+rental2970(make, { scan, inventory, ...rentalParts, ...serviceParts });
+financial2970(make, { ...rentalParts, ...serviceParts, ...financialParts });
+ecommerce2970(make, { ...rentalParts, ...serviceParts });
+service2970(make, { ...rentalParts, ...serviceParts });
 
 /* ------------------------------------------------ Hero cards */
 const hero = (d, s) => d.add(d.at(36, 26, d.card(0, 0, 320, 260, 18, { sh: [20, 50, 0.1] }) + s));

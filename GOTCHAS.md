@@ -25,6 +25,22 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-17 · A Collection List filter on a plain text field takes no "contains"
+- Area: mcp
+- Scope: template-candidate
+- Symptom: to let one Testimonials item show on Home and Service, the plan was Show On "#home #service" and filters "Show On contains #home / #service". The filter was refused: "Operator 'contains' is not valid for field 'show-on' (plainText). Valid operators: equals, doesNotEqual, isSet, isNotSet."
+- Cause: a filter on a plain text field only compares the whole value.
+- Fix: a Switch field per page that picks its own items ("Show on Service"), and that page's filter "is on". Other pages keep their filters. An editor picks a page's quotes by flipping a switch.
+- Status: done (Service quotes)
+- Found by: claude
+
+### 2026-12-17 · A quote position as its own component, so a variant list doesn't multiply
+- Area: designer
+- Scope: template-candidate
+- Symptom: Rental needed the Feature Row quote top left on one row and top right in a narrower card on another. Feature Row already had 7 variants (media side, drawing look), and each quote position would have doubled them.
+- Cause: a component has one variant list.
+- Fix: the quote became a nested component, Feature Row Quote (Bottom Left base, Top Left, Top Right, Top Left Wide), its props bound to Feature Row's Quote props, so every instance kept its values. Its Variant was exposed as Feature Row's "Quote Position" in the Designer (dot beside Variant › New Variant property), then set per row through the API. The old "Quote Top" variant stopped working at once (a Feature Row variant can't reach inside the nested component), so every row that used it was moved over before the publish, and it was deleted. The Full Drawing variants also needed left 0 and width 100% at medium on Is Feature Row, which kept its tablet inset (see 2026-12-15, "A variant on the base class loses to a combo").
+- Status: done, published and checked on staging 2026-12-17 (Rental, Financial, eCommerce at 1440, 991, 820, 390)
 ### 2026-12-17 · Webflow answered 403 "insufficient user-level permissions" until this session reconnected
 - Area: mcp
 - Scope: template-candidate

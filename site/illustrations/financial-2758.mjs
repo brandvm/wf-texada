@@ -101,4 +101,7 @@ export default function financial2758(make, shared) {
   card('f9-card-damage', 'Damage charge chip and totals', '2758:12708', 'A damage charge for a 10K telehandler, $1,150.00, added to the invoice; the contract totals', [150, 235], (d) =>
     d.a('up', 0.5, 0.7, win(d, 24, 116, 237, 233, d.r(0, 0, 237, 233, '#fff') + d.at(0, 0, summary(d, 426, 'TOTALS', 30, totalsRows(d), 13, 0.8), 237 / 426), { bar: 0, rx: 8, sh: [12, 28, 0.14] }), { by: 16 })
     + chip(d, 24, 6, 86, ICON.warn(d), 'Damage charge', ['TELEHANDLER 10K · $1,150.00'], 'Added to invoice', pw('Added to invoice'), 0.1, { tile: '#fde8e8' }));
+
+  // The whole payables report, for the Page 14 screens (financial-2970.mjs).
+  return { payablesPage };
 }

@@ -321,3 +321,16 @@ html.is-tour-open { overflow: hidden; }
    340px above the card's middle) as a radial gradient, which the Designer
    can set. */
 .section.ai-panel.is-blue { background-image: url("/images/home/ai-panel-dots.svg"), radial-gradient(34.47em 26.28em at 50% 17.84em, rgba(18, 83, 127, 0.6), rgba(18, 83, 127, 0)); background-position: 50% 100%, 0 0; background-size: 100% 100%, 100% 100%; }
+
+/* Page 14 Rental (2970): the step rows' quotes. Quote: Darren Carter's card
+   top left (Figma 2970:7342, 16px in, 334 wide); Deliver: Tim Brakefield's
+   narrower card top right (2970:7487, 254 wide). On phones both run across
+   the top: along the bottom they would cover the card's button. */
+.challenge-quote.is-top-left { right: auto; left: 1em; }
+.challenge-quote.is-narrow { width: 15.875em; }
+@media screen and (max-width: 991px) {
+  .challenge-quote.is-top-left, .challenge-quote.is-narrow { font-size: 0.8em; }
+}
+@media screen and (max-width: 767px) {
+  .challenge-quote.is-top-left, .challenge-quote.is-narrow { top: 0.75em; right: 0.75em; bottom: auto; left: 0.75em; width: auto; }
+}

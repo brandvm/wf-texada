@@ -478,6 +478,8 @@ the challenges beside their cards (Figma 726:14124). The
 - **Challenge Quote** (`.challenge-quote`) · JS state
 - **Challenge Quote Is Left** (`.challenge-quote.is-left`) · JS state
 - **Challenge Quote Is Bottom Left** (`.challenge-quote.is-bottom-left`) · JS state
+- **Challenge Quote Is Top Left** (`.challenge-quote.is-top-left`) · combo
+- **Challenge Quote Is Narrow** (`.challenge-quote.is-narrow`) · combo
 - **Challenge Quote Photo** (`.challenge-quote-photo`) · JS state
 - **Challenge Quote Text** (`.challenge-quote-text`) · JS state
 - **Challenge Quote By** (`.challenge-quote-by`) · JS state
