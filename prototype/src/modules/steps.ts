@@ -11,11 +11,13 @@ export function initSteps() {
   document.querySelectorAll<HTMLElement>('[data-steps]:not(form)').forEach((row) => {
     const steps = [...row.querySelectorAll<HTMLElement>('[data-step]')];
     if (!steps.length) return;
+    // The marks can sit on the step itself (a Picture Point) or inside it (a Step).
+    const marks = (s: HTMLElement, sel: string) => [s, ...s.querySelectorAll<HTMLElement>(sel)].filter((el) => el.matches(sel));
     const light = (i: number) => {
-      steps[i].querySelectorAll('[data-step-number], [data-step-fill]').forEach((el) => el.classList.add('is-active'));
+      marks(steps[i], '[data-step-number], [data-step-fill]').forEach((el) => el.classList.add('is-active'));
     };
     if (calm) { steps.forEach((_, i) => light(i)); return; }
-    steps.forEach((s, i) => { if (i) s.querySelector('[data-step-number]')?.classList.remove('is-active'); });
+    steps.forEach((s, i) => { if (i) marks(s, '[data-step-number]').forEach((el) => el.classList.remove('is-active')); });
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
