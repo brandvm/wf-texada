@@ -4,6 +4,11 @@
 // the keyboard, the opened card's button takes the focus, since the + goes
 // away. Below 768px every card is open (CSS) and the + is hidden.
 //   [data-industry]       a card; Is Open on the open one
+//   [data-industry-start] the card's Start Open switch. Webflow publishes it
+//                         on every card as "True" or "False" (any case), so
+//                         only "true" counts. The first card switched on opens
+//                         at load; with none, a card marked Is Open, else the
+//                         first card.
 //   [data-industry-open]  its + button
 //   [data-industry-link]  the button in its words
 export function initIndustries() {
@@ -20,6 +25,8 @@ export function initIndustries() {
       show(i);
       if (keys) setTimeout(() => cards[i].querySelector<HTMLElement>('[data-industry-link]')?.focus(), 450);
     }));
-    show(Math.max(0, cards.findIndex((c) => c.classList.contains('is-open'))));
+    const on = (c: HTMLElement) => c.dataset.industryStart?.toLowerCase() === 'true';
+    const start = cards.findIndex(on);
+    show(start >= 0 ? start : Math.max(0, cards.findIndex((c) => c.classList.contains('is-open'))));
   });
 }

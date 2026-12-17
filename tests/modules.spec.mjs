@@ -322,3 +322,13 @@ test('rotating word: words take turns, skip an empty one, and stop on the first'
   await expect(page.locator('.is-active')).toHaveCount(1);
   expect(errors).toEqual([]);
 });
+
+test('industries: Start Open picks the first card, as Webflow publishes it', async ({ page }) => {
+  test.skip(!on('industries'), 'industries is off in src/index.ts');
+  const card = (start) => `<article data-industry data-industry-start="${start}"><button data-industry-open aria-expanded="false">+</button></article>`;
+  const errors = await setup(page, `<div data-industries id="a">${card('False')}${card('True')}${card('False')}</div><div data-industries id="b">${card('False')}${card('')}</div>`);
+  await expect(page.locator('#a [data-industry]').nth(1)).toHaveClass(/is-open/);
+  await expect(page.locator('#a .is-open')).toHaveCount(1);
+  await expect(page.locator('#b [data-industry]').first()).toHaveClass(/is-open/);
+  expect(errors).toEqual([]);
+});
