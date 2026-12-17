@@ -38,7 +38,7 @@
 //     Roles website, address, city, country, state, zip and department work
 //     the same way; a role's select with no options of its own is filled
 //     with the HubSpot field's options (Country, State/Province).
-//     data-hs-adapt="false" turns it off, so a component can bind the
+//     data-hs-adapt="false" (Webflow writes "False") turns it off, so a component can bind the
 //     attribute to an on/off property (Form Section: Fields From HubSpot).
 // The browser's own checks run first (form-controls.ts shows the messages),
 // so a submit event means every required field is filled.
@@ -152,7 +152,7 @@ export function initHubspotForm() {
     // touch (or at the send), so a page that is only read asks HubSpot nothing.
     let def: Promise<HsForm | null> | undefined;
     const read = () => (def ??= definition(portal, guid));
-    const adapting = form.hasAttribute('data-hs-adapt') && form.dataset.hsAdapt !== 'false';
+    const adapting = form.hasAttribute('data-hs-adapt') && form.dataset.hsAdapt?.toLowerCase() !== 'false';
     const ready = adapting ? adapt(form, read()) : Promise.resolve();
     form.addEventListener('focusin', read, { once: true });
     form.addEventListener('pointerdown', read, { once: true });

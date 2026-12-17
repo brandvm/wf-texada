@@ -40,7 +40,8 @@ collected from client repos into those files.
 - Symptom: new Form Section fields for /partners: a DivBlock label built with `set_text` came out empty; a FormTextInput came out required; a prop named "Show State/Province" was split into a group "Show State" with a prop "Province". A boolean bound to an attribute (`data-hs-adapt`) publishes `"false"` on every other Form Section, so a script that only checks the attribute is present switched them all on.
 - Cause: `set_text` doesn't reach a DivBlock; the builder's text input defaults to required; a "/" in a prop name is read as group/name.
 - Fix: labels as TextBlock; set `required` false on each new input; no "/" in prop names ("Show State or Province"). `hubspot-form.ts` treats `data-hs-adapt="false"` as off, and that code is pushed before the publish that adds the binding.
-- Status: done (Form Section, /partners), waits for push and publish
+- Also: Webflow publishes a boolean bound to an attribute as `"True"` / `"False"`, capitalised. The first push compared with lowercase `"false"`, so on staging every other Form Section adapted until the fix (compare case-insensitively). Read the published value before writing a check on it.
+- Status: fixed, case-insensitive check pushed after the first staging publish
 - Found by: claude
 
 ### 2026-12-17 · A <use> copy of a moving part keeps moving with reduced motion on
