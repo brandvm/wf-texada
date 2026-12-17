@@ -64,13 +64,15 @@
 /* Developer CTA: the CTA's dark card, copy on the left and a code window on
    the right. In Webflow a component: Section Head props, a slot of Feature
    lines, Button 1 and 2, Drawing. */
-.dev-cta { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; grid-column-gap: 3em; grid-row-gap: 2.5em; width: 100%; max-width: 75em; }
-.dev-cta-copy { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1.25em; max-width: 30.875em; }
+.dev-cta { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; grid-column-gap: 3em; grid-row-gap: 2.5em; width: 100%; max-width: 75em; }
+.dev-cta-copy { display: flex; margin-top: 2.6875em; flex-direction: column; align-items: flex-start; grid-row-gap: 1.25em; max-width: 30.875em; }
 .dev-features { display: flex; flex-direction: column; grid-row-gap: 0.625em; }
 .dev-feature { display: flex; align-items: center; grid-column-gap: 0.625em; color: var(--_colors---brand--white); }
 .dev-feature-dot { flex: none; width: 0.375em; height: 0.375em; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--yellow); }
 .dev-cta-actions { display: flex; flex-wrap: wrap; grid-column-gap: 1em; grid-row-gap: 0.75em; margin-top: 0.25em; }
-.dev-code { flex: none; width: 35.5em; max-width: 100%; aspect-ratio: 568 / 408; overflow: hidden; border-radius: 1.25em; background-color: var(--_colors---neutral--dark-bg); }
+/* The code window runs past the card's right and bottom edges; the card cuts it off */
+.section.cta.is-dev { justify-content: flex-start; padding-bottom: 0; overflow: clip; }
+.dev-code { flex: none; width: 48.3125em; max-width: none; aspect-ratio: 773 / 555; margin-top: 4.25em; margin-right: -18.9375em; margin-bottom: -0.375em; overflow: hidden; border-radius: 1.25em; background-color: var(--_colors---neutral--dark-bg); }
 .dev-code-drawing { display: block; width: 100%; height: auto; }
 
 /* Badge Cards: Security. A Badge Card is an icon, a title and text. In
@@ -108,9 +110,11 @@
 .picture-points-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 3.5em; width: 100%; }
 .picture-points-head { display: flex; flex-direction: column; align-items: center; grid-row-gap: 2.25em; width: 100%; }
 .picture-points-actions { display: flex; flex-wrap: wrap; justify-content: center; grid-column-gap: 0.5em; grid-row-gap: 0.5em; }
-.picture-points-visual { width: 100%; aspect-ratio: 1200 / 535; overflow: hidden; border-radius: 1.25em; background-color: var(--_colors---neutral--surface); }
-.picture-points-drawing { display: block; width: 100%; height: auto; }
-.picture-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 2em; grid-row-gap: 2.5em; width: 100%; margin-top: -1em; }
+/* The pictures sit in the row's top padding, one over the other (each point's own, absolute to the row) */
+.picture-points { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 2em; grid-row-gap: 2.5em; width: 100%; padding-top: calc(44.5833% + 2.5em); }
+.picture-point-visual { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 1200 / 535; overflow: hidden; border-radius: 1.25em; background-color: var(--_colors---neutral--surface); opacity: 0; visibility: hidden; transition: opacity 600ms ease, visibility 600ms ease; }
+.picture-point-visual.is-active { opacity: 1; visibility: visible; }
+.picture-point-picture { display: block; width: 100%; height: 100%; object-fit: cover; }
 .picture-point { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1.5em; color: var(--_colors---brand--ink); opacity: 0.35; transition: opacity 600ms ease; }
 .picture-point.is-active { opacity: 1; }
 .picture-point-line { position: relative; width: 100%; height: 2px; background-color: var(--_colors---neutral--border); }
@@ -152,12 +156,15 @@
   .connect-cards { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
   .dev-cta { flex-direction: column; align-items: flex-start; }
-  .dev-code { width: 100%; max-width: 35.5em; }
+  .section.cta.is-dev { justify-content: center; padding-bottom: 4.5em; }
+  .dev-cta-copy { margin-top: 0; }
+  .dev-code { width: 100%; max-width: 35.5em; margin: 0; }
   .badge-cards { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
   .partner-rows .feature-row { flex-direction: column; align-items: flex-start; }
   .partner-rows .feature-row-copy { width: 100%; }
   .more-banner { flex-direction: column; align-items: flex-start; }
-  .picture-points { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; margin-top: 0; }
+  .picture-points { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; padding-top: 0; }
+  .picture-point-visual { position: relative; opacity: 1; visibility: visible; }
   .picture-point { opacity: 1; }
   .security-hub-shield { display: none; }
   .security-cards { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; margin-top: 3em; }
@@ -167,6 +174,7 @@
 @media screen and (max-width: 767px) {
   .tab-panel.erp-panel { padding: 0; }
   .security-card { grid-row-gap: 2em; }
+  .section.cta.is-dev { padding-bottom: 3.5em; }
 }
 @media screen and (max-width: 479px) {
   .hero-drawing-w { width: 100%; }

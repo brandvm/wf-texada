@@ -555,8 +555,10 @@ body { text-decoration-skip-ink: none; }
 .support-icon { display: flex; flex: none; justify-content: center; align-items: center; width: 2.5em; height: 2.5em; border: 1px solid var(--_colors---neutral--border); border-radius: 0.375em; background-color: var(--_colors---tint--blue-tint); color: var(--_colors---brand--blue); }
 .support-item-text { display: flex; flex-direction: column; grid-row-gap: 0.125em; color: var(--_colors---brand--ink); }
 .support-item-line { color: var(--_colors---neutral--gray); }
-.support-panel { display: flex; justify-content: center; align-items: center; min-height: 51.25em; padding: 5.625em 7.5em; overflow: hidden; border-radius: 1.25em; background-color: var(--_colors---brand--ink); background-image: url("/images/home/support-panel.webp"); background-position: 50% 50%; background-size: cover; }
-.support-form { display: flex; flex-direction: column; grid-row-gap: 1.125em; width: 100%; max-width: 31.25em; padding: 2.25em; border-radius: 1.25em; background-color: var(--_colors---brand--white); box-shadow: 0 1em 2.5em #272f3614; color: var(--_colors---brand--ink); }
+.support-panel { display: flex; justify-content: center; align-items: center; min-height: 51.25em; padding: 5.625em 7.5em; overflow: hidden; border-radius: 1.25em; position: relative; background-color: var(--_colors---brand--ink); }
+/* The photo behind the form is a prop (Photo), so each page can pick its own */
+.support-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.support-form { position: relative; display: flex; flex-direction: column; grid-row-gap: 1.125em; width: 100%; max-width: 31.25em; padding: 2.25em; border-radius: 1.25em; background-color: var(--_colors---brand--white); box-shadow: 0 1em 2.5em #272f3614; color: var(--_colors---brand--ink); }
 .support-form-head { display: flex; flex-direction: column; grid-row-gap: 0.375em; }
 .support-form-line, .support-form-call { color: var(--_colors---neutral--gray); }
 .support-call-link { color: var(--_colors---brand--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }

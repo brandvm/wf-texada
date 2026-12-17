@@ -37,7 +37,13 @@
 .fact-card-picture.is-start { justify-content: flex-start; padding: 2.5em 1.75em 0; }
 .fact-logos { display: block; width: 100%; height: auto; }
 .fact-badges { display: block; width: 16.875em; max-width: calc(100% - 2em); height: auto; margin-top: 2.25em; }
-.fact-avatar { display: block; width: 8em; height: 8em; border-radius: 50%; background-color: var(--_colors---brand--yellow); box-shadow: 0 0.5em 1.5em #272f3624; object-fit: cover; }
+/* Led by: the leader's photo fills the card, a shade from the bottom, white text */
+.fact-card.is-photo { position: relative; justify-content: flex-end; border-color: #dfe2e699; }
+.fact-card-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+.fact-card-shade { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background-image: linear-gradient(180deg, #0000 40%, #000c); }
+.fact-card-text.is-photo { position: relative; color: var(--_colors---brand--white); }
+.fact-card-label.is-photo { color: var(--_colors---brand--white); }
+.fact-card-value.is-photo { color: var(--_colors---brand--white); }
 .fact-card-text { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: var(--_spacing---8); padding: 0 1.75em 1.75em; color: var(--_colors-semantic---text--primary); }
 .fact-card-label { color: var(--_colors---ink-tint--ink-64); }
 .fact-card-value { color: var(--_colors---brand--blue); font-weight: var(--_typography-scale---weight--bold); }
@@ -207,6 +213,7 @@
   .fact-map { min-height: 22em; padding: 1.25em; }
   .fact-map-image { object-position: 22% 50%; }
   .fact-card { min-height: 0; }
+  .fact-card.is-photo { min-height: 18.5625em; }
   .reviews-card, .reviews-quote { padding: 2.5em 1.25em 1.5em; }
   .reviews-quote-text { margin-top: 2.5em; }
   .reviews-quote-who { margin-top: 2em; }
