@@ -713,17 +713,18 @@ video:not([controls])::-webkit-media-controls-overlay-play-button { display: non
   }
 }
 
-/* repo-css: js-state — ai-story.ts (/ai, "Why AI in Texada") sets
-   is-step-1 … is-step-4 on the AI Story card while its track goes by, from
-   992px up. Without a step (no script, the Designer, tablets and phones)
-   the card is the finished picture its Webflow classes draw. */
-.ai-story.is-step-1 .ai-story-intro { opacity: 1; transform: none; pointer-events: auto; }
-.ai-story.is-step-1 .ai-story-summary { opacity: 0; transform: translateY(1em); }
-.ai-story.is-step-1 .ai-story-tile,
-.ai-story.is-step-2 .ai-story-tile { box-shadow: 0 0 0 0 #ffc72c00, 0 0 6em 2em #12537f80; }
-.ai-story.is-step-1 .ai-story-point,
-.ai-story.is-step-2 .ai-story-point,
-.ai-story.is-step-3 .ai-story-point:nth-child(n+3) { opacity: 0; transform: translateY(0.75em); }
+/* repo-css: js-state — ai-story.ts (/ai, "Why AI in Texada") sets is-intro
+   on the AI Story card, and is-waiting / is-unchecked on its points, while
+   its track goes by, from 992px up. Without them (no script, the Designer,
+   tablets and phones) the card is the finished picture its Webflow classes
+   draw: summary, tile and links lit, every point with its check. */
+.ai-story.is-intro .ai-story-intro { opacity: 1; transform: none; pointer-events: auto; }
+.ai-story.is-intro .ai-story-summary { opacity: 0; transform: translateY(1em); }
+.ai-story.is-intro .ai-story-tile { box-shadow: 0 0 0 0 #ffc72c00, 0 0 6em 2em #12537f80; transform: none; }
+.ai-story.is-intro .ai-story-link { background-color: #ffffff66; box-shadow: 0 0 0 0 #ffc72c00; }
+.ai-story-point.is-waiting { opacity: 0; transform: translateY(0.875em); }
+.ai-story-point.is-unchecked { padding-right: 1.125em; }
+.ai-story-point.is-unchecked .ai-story-point-check { width: 0; margin-left: -0.923em; transform: scale(0); overflow: hidden; }
 /* The Bottom point is centred by its variant's `translate`, which adds to
    this `transform`, so no rule per place is needed. */
 
@@ -1584,6 +1585,8 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
   .ai-story-intro,
   .ai-story-summary,
   .ai-story-point,
+  .ai-story-point-check,
+  .ai-story-link,
   .ai-story-tile {
     transition: none;
   }
