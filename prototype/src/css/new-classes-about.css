@@ -1,18 +1,58 @@
-/* About (Figma 2106:8644, Texada Software Internal): Pillars, Timeline,
-   Affiliations, Leadership and Careers, and the Glass Tag and glass parts
-   shared by them. Page Hero, Support, Testimonials, Resources and CTA are
-   reused as they are. Sizes are Figma's at 1440, in em of 16px. */
+/* About (Figma 2106:8644 "Content", Texada Software Internal): Company
+   Facts, Pillars, Timeline, Affiliations, Customers and Reviews, Leadership,
+   Careers and the CTA's drawing, and the Glass Tag shared by them. Page Hero,
+   Support, FAQ, Resources and CTA are reused as they are. Sizes are Figma's
+   at 1440, in em of 16px. */
 
 /* Glass Tag: a see-through label on a photo (the About hero, the timeline).
    Not a link, so no hover; Hero | Pill stays the link with a yellow tag. */
 .glass-tag { display: flex; align-items: center; padding: 0.3125em 0.75em; border: 1px solid #ffffff24; border-radius: var(--_radius---pill); background-color: #ffffff14; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--_colors---brand--white); text-transform: uppercase; white-space: nowrap; }
 
 
-/* Pillars: four Pillar Cards under a centred Section Head */
+/* Company Facts: a centred Section Head over a bento of six tiles. The
+   top row is the map (794) beside a column of Backed by (168) and Founded
+   (256); the bottom row is three equal light tiles. */
+.facts-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 3.5em; width: 100%; }
+.facts { display: flex; flex-direction: column; grid-row-gap: var(--_spacing---16); width: 100%; }
+.facts-top { display: grid; grid-template-columns: minmax(0, 794fr) minmax(0, 390fr); grid-template-rows: auto; grid-column-gap: var(--_spacing---16); grid-row-gap: var(--_spacing---16); }
+.facts-side { display: flex; flex-direction: column; grid-row-gap: var(--_spacing---16); }
+.facts-bottom { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: var(--_spacing---16); grid-row-gap: var(--_spacing---16); }
+.fact-map { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 27.5em; padding: 1.75em; border-radius: 0.625em; overflow: clip; background-color: var(--_colors---neutral--dark-bg); color: var(--_colors---brand--white); }
+.fact-map-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.fact-map-text { position: relative; display: flex; flex-direction: column; grid-row-gap: var(--_spacing---32); }
+.fact-place { display: flex; flex-direction: column; grid-row-gap: var(--_spacing---8); }
+.fact-place .body-m { color: var(--_colors---paper-tint--paper-64); }
+.fact-backed { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; grid-row-gap: var(--_spacing---16); min-height: 10.5em; padding: 1.75em; border: 1px solid var(--_colors---neutral--border); border-radius: 0.625em; background-color: var(--_colors---neutral--surface-alt); color: var(--_colors-semantic---text--primary); }
+.fact-backed-logo { display: block; width: 13.75em; max-width: 100%; height: auto; }
+.fact-backed-link { position: absolute; top: 1.75em; right: 1.75em; display: flex; align-items: center; justify-content: center; width: 2.25em; height: 2.25em; border-radius: var(--_radius---8); background-color: var(--_colors---brand--white); color: var(--_colors---brand--blue); font-size: 1em; transition: background-color 200ms ease; }
+.fact-backed-link:hover { background-color: var(--_colors---tint--blue-tint); }
+.fact-backed-link:active { background-color: var(--_colors---alpha--blue-20); }
+.fact-founded { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 16em; padding: 1.75em 1.75em 1.75em 1.375em; border-radius: 0.625em; overflow: clip; background-color: var(--_colors---neutral--dark-bg); color: var(--_colors---brand--white); }
+.fact-founded-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; }
+/* 132px SemiBold, white to grey: the type role Display with a clipped gradient */
+.fact-founded-year { position: relative; font-size: var(--_typography-role---size--display); font-weight: var(--_typography-scale---weight--semibold); line-height: 0.85; letter-spacing: -0.04em; background-image: linear-gradient(180deg, #ffffff, #ffffff8f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fact-founded-label { position: relative; padding-left: 0.375em; color: var(--_colors---brand--white); }
+.fact-card { display: flex; flex-direction: column; justify-content: space-between; grid-row-gap: var(--_spacing---20); min-height: 18.5625em; border: 1px solid var(--_colors---neutral--border); border-radius: 0.625em; overflow: clip; background-color: var(--_colors---neutral--surface-alt); }
+.fact-card-picture { display: flex; flex: 1 1 auto; align-items: center; justify-content: center; }
+.fact-card-picture.is-start { justify-content: flex-start; padding: 2.5em 1.75em 0; }
+.fact-logos { display: block; width: 100%; height: auto; }
+.fact-badges { display: block; width: 16.875em; max-width: calc(100% - 2em); height: auto; margin-top: 2.25em; }
+/* Led by: the leader's photo fills the card, a shade from the bottom, white text */
+.fact-card.is-photo { position: relative; justify-content: flex-end; border-color: #dfe2e699; }
+.fact-card-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+.fact-card-shade { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background-image: linear-gradient(180deg, #0000 40%, #000c); }
+.fact-card-text.is-photo { position: relative; color: var(--_colors---brand--white); }
+.fact-card-label.is-photo { color: var(--_colors---brand--white); }
+.fact-card-value.is-photo { color: var(--_colors---brand--white); }
+.fact-card-text { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: var(--_spacing---8); padding: 0 1.75em 1.75em; color: var(--_colors-semantic---text--primary); }
+.fact-card-label { color: var(--_colors---ink-tint--ink-64); }
+.fact-card-value { color: var(--_colors---brand--blue); font-weight: var(--_typography-scale---weight--bold); }
+
+/* Pillars: three Pillar Cards under a centred Section Head */
 .pillars-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 3.5em; width: 100%; }
-.pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: var(--_spacing---20); grid-row-gap: var(--_spacing---40); width: 100%; }
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: var(--_spacing---20); grid-row-gap: var(--_spacing---40); width: 100%; }
 .pillar { display: flex; flex-direction: column; grid-row-gap: var(--_spacing---20); }
-.pillar-photo { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 285 / 360; border-radius: var(--_radius---16); overflow: clip; background-color: var(--_colors---neutral--surface); }
+.pillar-photo { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 387 / 360; border-radius: var(--_radius---16); overflow: clip; background-color: var(--_colors---neutral--surface); }
 .pillar-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
 .pillar-drawing { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .pillar-text { display: flex; flex-direction: column; grid-row-gap: var(--_spacing---12); color: var(--_colors-semantic---text--secondary); }
@@ -56,10 +96,29 @@
 .affiliation { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: var(--_spacing---12); height: 100%; padding: 2em; border: 1px solid #dfe2e699; border-radius: var(--_radius---12); background-color: var(--_colors---neutral--surface); }
 .affiliation-logo-box { display: flex; align-items: center; height: 4em; }
 .affiliation-logo { display: block; width: auto; max-width: 11em; height: auto; max-height: 3.5em; }
-.affiliation-text { flex: 1 1 auto; color: var(--_colors-semantic---text--secondary); }
+.affiliation-text { flex: 1 1 auto; color: var(--_colors-semantic---text--primary); }
 .affiliation-action { margin-top: var(--_spacing---4); }
 
-/* Leadership: the open person's photo on the left, the names on the right */
+/* Customers and Reviews: a light card beside a dark quote card */
+.reviews { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; grid-column-gap: var(--_spacing---24); grid-row-gap: var(--_spacing---24); width: 100%; }
+.reviews-card { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: var(--_spacing---32); padding: 4em 2.5em; border: 1px solid var(--_colors---neutral--border); border-radius: var(--_radius---20); background-color: var(--_colors---neutral--surface-alt); }
+.reviews-text { margin-top: var(--_spacing---8); color: var(--_colors---neutral--gray); }
+.rating { display: flex; align-items: center; grid-column-gap: 0.75em; padding: 0.625em 0.75em 0.625em 0.625em; border-radius: var(--_radius---8); background-color: var(--_colors---brand--white); box-shadow: 0 0.125em 0.5em #272f360d; color: var(--_colors-semantic---text--primary); }
+.rating-logo { display: flex; align-items: center; justify-content: center; width: 2.875em; height: 2.875em; border: 1px solid var(--_colors---neutral--border); border-radius: 0.375em; background-color: var(--_colors---tint--blue-tint); }
+.rating-logo-image { display: block; width: 1.75em; height: 1.75em; }
+.rating-text { display: flex; flex-direction: column; grid-row-gap: 0.25em; }
+.rating-stars { display: flex; align-items: center; grid-column-gap: 0.125em; color: #ffd54a; font-size: 0.9375em; }
+.rating-star-half { display: block; width: 1.0625em; height: auto; }
+.reviews-quote { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 33.375em; margin: 0; padding: 4em 2.5em 2.5em; border-radius: var(--_radius---20); overflow: clip; background-color: #272f36; color: var(--_colors---brand--white); }
+.reviews-quote-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.reviews-quote .quote-mark { position: relative; width: 6.25em; }
+.reviews-quote-text { position: relative; margin: 4.75em 0 0; font-weight: var(--_typography-scale---weight--bold); }
+.reviews-quote-text .d5 { font-weight: var(--_typography-scale---weight--bold); }
+.reviews-quote-who { position: relative; display: flex; flex-direction: column; grid-row-gap: 0.25em; margin-top: 4em; }
+.reviews-quote-company { color: var(--_colors---paper-tint--paper-64); }
+.reviews-quote-action { position: relative; align-self: flex-end; margin-top: auto; padding-top: 2em; }
+
+/* Leadership: the open person's card on the left, the names on the right */
 .leaders-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 4em; width: 100%; }
 .leaders-list-w { width: 100%; }
 .leaders { position: relative; display: flex; flex-direction: column; width: 100%; min-height: 40.5em; padding-left: calc(31.375em + 4.5em); }
@@ -74,16 +133,42 @@
 .leader-linkedin { display: flex; flex: none; align-items: center; justify-content: center; width: 2em; height: 2em; border: 1px solid #e6e9ed; border-radius: var(--_radius---8); background-color: var(--_colors---brand--white); color: var(--_colors---brand--blue); font-size: 1.125em; transition: background-color 200ms ease; }
 .leader-linkedin:hover { background-color: var(--_colors---tint--blue-tint); }
 .leader-linkedin:active { background-color: var(--_colors---alpha--blue-20); }
-.leader-panel { position: absolute; top: 0; left: 0; display: flex; flex-direction: column; justify-content: flex-end; width: 31.375em; height: 40.5em; padding: 1.5em 1.5em 1em; border-radius: var(--_radius---20); overflow: clip; background-color: var(--_colors---neutral--dark-bg); visibility: hidden; opacity: 0; transition: opacity 400ms ease, visibility 0s 400ms; }
+.leader-panel { position: absolute; top: 0; left: 0; display: flex; flex-direction: column; justify-content: flex-end; width: 31.375em; height: 40.5em; padding: 1.5em; border: 1px solid var(--_colors---neutral--border); border-radius: var(--_radius---20); overflow: clip; background-color: var(--_colors---neutral--dark-bg); background-image: radial-gradient(circle, #272f3614 1px, #0000 1.5px), linear-gradient(180deg, #f9f9fb, #d2d2d2); background-size: 1em 1em, 100% 100%; visibility: hidden; opacity: 0; transition: opacity 400ms ease, visibility 0s 400ms; }
 .leader.is-active .leader-panel { visibility: visible; opacity: 1; transition: opacity 400ms ease, visibility 0s; }
-.leader-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
-.leader-shade { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background-image: radial-gradient(circle at 30% 100%, #12171c99, #12171c00 70%); }
+/* Progressive blur (Figma 1017:12658), built as on Testimonials (.quotes-bg):
+   the photo runs past the card, and three softer copies of it lie on top,
+   softest at the bottom. A person with no photo has no copies. */
+.leader-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+.leader-shade { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background-image: linear-gradient(180deg, #12171c00 55%, #12171cb3 88%, #12171ce0); }
+.leader.is-no-photo .leader-panel { background-image: none; }
+.leader.is-no-photo .leader-shade { background-image: radial-gradient(circle at 30% 100%, #12537f66, #12171c00 70%); }
+/* The whole bio, opened on the card by Full bio (leaders.ts adds is-bio-open) */
+.leader-full { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 2; display: flex; flex-direction: column; grid-row-gap: var(--_spacing---24); padding: 2em; overflow-y: auto; overscroll-behavior: contain; background-image: linear-gradient(180deg, #12171cb3, #12171c59); -webkit-backdrop-filter: blur(34px); backdrop-filter: blur(34px); color: var(--_colors---brand--white); visibility: hidden; opacity: 0; transition: opacity 300ms ease, visibility 0s 300ms; }
+.leader-full-head { display: flex; align-items: flex-start; justify-content: space-between; grid-column-gap: var(--_spacing---16); padding-bottom: var(--_spacing---24); border-bottom: 1px solid var(--_colors---alpha--white-20); }
+.leader-full-who { display: flex; flex-direction: column; grid-row-gap: 0.375em; }
+.leader-full-role { color: var(--_colors---brand--white); }
+.leader-full-linkedin { display: flex; flex: none; align-items: center; justify-content: center; width: 3em; height: 3em; border: 1px solid var(--_colors---alpha--white-20); border-radius: var(--_radius---8); background-color: var(--_colors---alpha--white-10); color: var(--_colors---brand--white); font-size: 1.25em; transition: background-color 200ms ease; }
+.leader-full-linkedin:hover { background-color: var(--_colors---alpha--white-20); }
+.leader-full-text { flex: 1 0 auto; color: var(--_colors---brand--white); }
+/* In Webflow: Leader Full Text › All Paragraphs (a Rich Text child style) */
+.leader-full-text p { margin: 0 0 1em; }
+.leader-full-text p:last-child { margin-bottom: 0; }
+.leader-full-close { display: flex; flex: none; align-items: center; justify-content: center; align-self: center; width: 2.875em; height: 2.875em; padding: 0; border: 1px solid var(--_colors---alpha--white-20); border-radius: 50%; background-color: #12171c99; color: var(--_colors---brand--white); font-size: 1em; cursor: pointer; transition: background-color 200ms ease; }
+.leader-full-close:hover { background-color: var(--_colors---neutral--dark-bg); }
+.leader-full-close:active { opacity: 0.72; }
 .leader-bio { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: var(--_spacing---16); max-width: 27.125em; color: var(--_colors---brand--white); }
 .leader-bio-name { display: none; }
 .leader.is-no-photo .leader-bio-name { display: block; }
 /* The panel is dark on a light section: in Webflow, the Dark mode of the
    semantic colours on Leader Panel (as on Section Is Dark). */
 .leader-panel { --_colors-semantic---text--primary: var(--_colors---brand--white); --_colors-semantic---text--secondary: var(--_colors---paper-tint--paper-64); --_colors-semantic---button--secondary-background: var(--_colors---alpha--white-10); --_colors-semantic---button--secondary-text: var(--_colors---brand--white); --_colors-semantic---button--secondary-border: var(--_colors---alpha--white-20); --_colors-semantic---button--secondary-background-hover: var(--_colors---alpha--white-20); --_colors-semantic---button--secondary-pressed: var(--_colors---alpha--white-20); --_colors-semantic---form--focus: var(--_colors---brand--yellow); }
+
+/* repo-css: js-state — the whole bio shows while leaders.ts sets is-bio-open */
+.leader.is-bio-open .leader-full { visibility: visible; opacity: 1; transition: opacity 300ms ease, visibility 0s; }
+
+/* CTA with a drawing under its copy (Banneker): the variant Drawing */
+.section.cta.is-drawing { justify-content: flex-start; min-height: 0; padding-bottom: 0; overflow: clip; background-image: url("/images/home/cta-dots.svg"), radial-gradient(ellipse 60% 55% at 50% 88%, #12537f8c, #12537f00); background-position: 50% 0%, 50% 100%; background-size: 100% 100%, 100% 100%; }
+.cta-drawing { display: block; width: calc(100% + 5em); max-width: none; height: auto; margin: 2.5em -2.5em 0; -webkit-mask-image: linear-gradient(180deg, #000 60%, #0000); mask-image: linear-gradient(180deg, #000 60%, #0000); }
 
 /* Careers: a photo with a window of open jobs, beside the copy */
 .careers { display: flex; align-items: center; justify-content: space-between; grid-column-gap: var(--_spacing---48); grid-row-gap: var(--_spacing---40); width: 100%; }
@@ -94,11 +179,17 @@
 .careers-text { color: var(--_colors---ink-tint--ink-64); }
 
 @media (prefers-reduced-motion: reduce) {
-  .timeline-step, .timeline-step.is-active, .leader-panel, .leader.is-active .leader-panel { transition: none; }
+  .timeline-step, .timeline-step.is-active, .leader-panel, .leader.is-active .leader-panel, .leader-full, .leader.is-bio-open .leader-full { transition: none; }
 }
 
 @media screen and (max-width: 991px) {
+  .facts-top { grid-template-columns: minmax(0, 1fr); }
+  .facts-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: var(--_spacing---16); grid-row-gap: var(--_spacing---16); }
+  .facts-bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact-founded-year { font-size: var(--_typography-role---size--display-m); }
   .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reviews { grid-template-columns: minmax(0, 1fr); }
+  .reviews-quote { min-height: 0; }
   .affiliation-list { grid-template-columns: minmax(0, 1fr); }
   .timeline-photo { object-position: 50% 50%; }
   .timeline-frost { display: none; }
@@ -117,6 +208,18 @@
   .leader-row { flex-wrap: wrap; justify-content: flex-start; grid-row-gap: var(--_spacing---8); }
   .leader-name { flex: none; width: 100%; }
   .leader-role { width: auto; }
+  .facts-side { grid-template-columns: minmax(0, 1fr); }
+  .facts-bottom { grid-template-columns: minmax(0, 1fr); }
+  .fact-map { min-height: 22em; padding: 1.25em; }
+  .fact-map-image { object-position: 22% 50%; }
+  .fact-card { min-height: 0; }
+  .fact-card.is-photo { min-height: 18.5625em; }
+  .reviews-card, .reviews-quote { padding: 2.5em 1.25em 1.5em; }
+  .reviews-quote-text { margin-top: 2.5em; }
+  .reviews-quote-who { margin-top: 2em; }
+  .leader-full { padding: 1.5em 1.25em; }
+  .section.cta.is-drawing { padding-right: 1.25em; padding-left: 1.25em; }
+  .cta-drawing { width: 180%; margin: 2em -40% 0; }
 }
 @media screen and (max-width: 479px) {
   .pillars { grid-template-columns: minmax(0, 1fr); }

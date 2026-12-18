@@ -4,7 +4,9 @@
 // three tours until the client's tours exist).
 //   [data-tour-card]   the card that rises in
 //   [data-tour-close]  the backdrop and the close button
-//   [data-tour-title]  the dialog's name: the Feature Row's tag + "tour"
+//   [data-tour-title]  the dialog's name: the Feature Row's tag (or title) + "tour"
+//   iframe[data-src]   a tour tool's frame, loaded on open and unloaded on
+//                      close, so a tour's sound stops with the popup
 // Opening locks the page (Lenis stops, html Is Tour Open) and moves the focus
 // to the close button; Tab stays inside the card; Escape, the backdrop or the
 // close button shut it, and the focus goes back to the button that opened it.
@@ -29,7 +31,10 @@ export function initTour() {
     opener = from;
     const pick = frames.find((f) => f.dataset.tourFrame === id) ?? frames[0];
     frames.forEach((f) => f.classList.toggle('is-active', f === pick));
-    const name = from.closest('[data-feature-row]')?.querySelector('[data-prop="Tag"]')?.textContent?.trim();
+    // A tour tool's iframe waits in data-src until its tour is opened.
+    pick?.querySelectorAll<HTMLIFrameElement>('iframe[data-src]').forEach((i) => { if (i.getAttribute('src') !== i.dataset.src) i.src = i.dataset.src ?? ''; });
+    const row = from.closest('[data-feature-row], [data-component="Text Feature Row"]');
+    const name = row?.querySelector('[data-prop="Tag"]')?.textContent?.trim() || row?.querySelector('[data-prop="Title"]')?.textContent?.trim();
     if (title) title.textContent = name ? `${name} tour` : 'Product tour';
     pop.classList.add('is-open');
     lock(true);
@@ -38,6 +43,8 @@ export function initTour() {
   const close = () => {
     if (!pop.classList.contains('is-open')) return;
     pop.classList.remove('is-open');
+    // Unload the tour tool's frame: hiding it keeps it playing, sound and all.
+    pop.querySelectorAll<HTMLIFrameElement>('iframe[data-src]').forEach((i) => { if (i.getAttribute('src')) i.src = 'about:blank'; });
     lock(false);
     opener?.focus({ preventScroll: true });
   };

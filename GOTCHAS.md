@@ -28,10 +28,247 @@ collected from client repos into those files.
 ### 2026-12-18 · Home: loading screen over the canvas, first hero photo blank
 - Area: designer
 - Scope: template-candidate
-- Symptom: in the Designer the Home canvas was covered by the Page Loader, and the hero showed no photo.
-- Cause: the canvas runs no scripts. Page Loader is `position: fixed` at opacity 1 and is removed or faded by script on the live site. Hero Photo is `opacity: 0` and Hero Card W `visibility: hidden` until hero.ts adds Is Active. The assets were fine (checked with `get_asset`). The component description said the loader "stands as a block" on the canvas, but its class is fixed. The Page Loader's `page-loader.ts` is also not in `src/modules` yet.
-- Fix: two `canvas-preview` rules in `src/styles.css` §08 (`html:not([data-wf-domain])`): hide `.page-loader`, show the first scene's photo and card. Webflow has no "canvas only" state, so nothing in the Designer could do it. They reach the canvas only after a push. Any script-set state that hides a part needs the same, or a canvas look.
-- Status: fixed in `src/styles.css` and `dist/`, not committed or pushed (MANUAL-TODO AS)
+- Symptom: in the Designer the Home canvas showed the Page Loader, and the hero showed no photo.
+- Cause: the canvas runs no scripts. Page Loader is `position: fixed`, opacity 1, and page-loader.ts removes it on the live site; §02's canvas rule left it as a 40em block for editing. Hero Photo is `opacity: 0` and Hero Card W `visibility: hidden` until hero.ts adds Is Active. The assets were fine (checked with `get_asset`).
+- Fix: two `canvas-preview` rules in `src/styles.css` §08 (`html.wf-design-mode` and `html:not([data-wf-domain])`): hide `.page-loader`, show the first scene's photo and card. Webflow has no "canvas only" state. They reach the canvas after a push. Select the loader in the Navigator to edit it. Any script-set state that hides a part needs the same.
+- Status: fixed in `src/styles.css`, pushed with MANUAL-TODO AS to check in the Designer
+- Found by: claude
+
+### 2026-12-17 · A Collection List filter on a plain text field takes no "contains"
+- Area: mcp
+- Scope: template-candidate
+- Symptom: to let one Testimonials item show on Home and Service, the plan was Show On "#home #service" and filters "Show On contains #home / #service". The filter was refused: "Operator 'contains' is not valid for field 'show-on' (plainText). Valid operators: equals, doesNotEqual, isSet, isNotSet."
+- Cause: a filter on a plain text field only compares the whole value.
+- Fix: a Switch field per page that picks its own items ("Show on Service"), and that page's filter "is on". Other pages keep their filters. An editor picks a page's quotes by flipping a switch.
+- Status: done (Service quotes)
+- Found by: claude
+
+### 2026-12-17 · A quote position as its own component, so a variant list doesn't multiply
+- Area: designer
+- Scope: template-candidate
+- Symptom: Rental needed the Feature Row quote top left on one row and top right in a narrower card on another. Feature Row already had 7 variants (media side, drawing look), and each quote position would have doubled them.
+- Cause: a component has one variant list.
+- Fix: the quote became a nested component, Feature Row Quote (Bottom Left base, Top Left, Top Right, Top Left Wide), its props bound to Feature Row's Quote props, so every instance kept its values. Its Variant was exposed as Feature Row's "Quote Position" in the Designer (dot beside Variant › New Variant property), then set per row through the API. The old "Quote Top" variant stopped working at once (a Feature Row variant can't reach inside the nested component), so every row that used it was moved over before the publish, and it was deleted. The Full Drawing variants also needed left 0 and width 100% at medium on Is Feature Row, which kept its tablet inset (see 2026-12-15, "A variant on the base class loses to a combo").
+- Status: done, published and checked on staging 2026-12-17 (Rental, Financial, eCommerce at 1440, 991, 820, 390)
+### 2026-12-17 · Webflow answered 403 "insufficient user-level permissions" until this session reconnected
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `list_sites` worked and showed only the right site, but `list_pages`, `get_site` and `query_variables` all answered 403 `insufficient_permissions` ("Your token does not have sufficient user-level permissions"). Re-authorising in another window didn't help.
+- Cause: the session's MCP connection kept its old sign-in; a sign-in made elsewhere doesn't reach a session already running.
+- Fix: reconnect from the session's own `/mcp` (webflow-wf-texada › Reconnect or Authenticate, Texada only). Then every call worked. `list_sites` alone is no proof the connection can write.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-17 · A long button label ran off a phone screen
+- Area: designer
+- Scope: template-candidate
+- Symptom: on /welcome-to-equipped26 at 390 the button "LET ME KNOW WHEN OUR 2027 LOCATION IS LIVE" ran past the screen's edge; on /solutions/rental five "See service and parts manageme…" buttons were cut off too.
+- Cause: Button Content had `white-space: nowrap` and Button Size a fixed height at every width, so a label could neither wrap nor grow the button.
+- Fix: at the small breakpoint only, Button Content wraps (`white-space: normal`, centred) and Button Size takes `height: auto`, `min-height` the button height variable, and 0.75em padding top and bottom. Short labels keep their height; long ones go to two lines. Same in `prototype/src/css/new-classes.css`. Check a page's longest button label at 390.
+- Status: fixed in Webflow (published to staging 2026-12-17) and the prototype
+
+### 2026-12-17 · A switch bound to an attribute is always there: scripts that only check presence switch everything on
+- Area: js
+- Scope: template-candidate
+- Symptom: on /platform, every Card Carousel would have run one slide at a time, every 7 AM story effect would have emptied the yard, and every rates card started on Day, though the props said otherwise.
+- Cause: the prototype's scripts read a bare attribute (`hasAttribute('data-carousel-slides')`, `data-units !== undefined`, `aria-pressed="true"`). Webflow publishes a bound boolean on every instance as "true"/"false" (sometimes "True"/"False"), an empty text prop as `attr=""`, and a static `aria-pressed="false"` on every item.
+- Fix: `card-carousel.ts`, `counter-story.ts` read "false" (any case) as off and "" as no value; `stage-ring.ts` starts on the rate whose price matches the total the editor typed. Before porting a prototype script, list every attribute it tests for presence and ask what Webflow will publish there when the prop is off or empty.
+- Status: fixed, not pushed
+- Found by: claude
+
+### 2026-12-17 · A hook on a button's label can't live inside the nested Button Color
+- Area: js
+- Scope: template-candidate
+- Symptom: the Service Alert "Schedule → Scheduled" and route map "Optimize → Reset" label swaps did nothing in Webflow; the clicks worked.
+- Cause: the prototype put `data-alert-label` / `data-route-optimize-label` on the label div, which in Webflow sits inside the Button Color component, where a page can't add attributes. Same for the orbit's pause labels on C | Icon Button.
+- Fix: the scripts fall back to the Button Color text element (`.button-content` child that is not an icon), and `module-orbit.ts` reads the pause/resume labels from the `[data-orbit]` root. Put hooks on the outer element a section owns, never inside a nested shared component.
+- Status: fixed, not pushed
+- Found by: claude
+
+### 2026-12-17 · Building a big page with parallel helpers: what the transform and slots leave behind
+- Area: mcp
+- Scope: template-candidate
+- Symptom: /platform was built by five helpers at once. Each `transform_element_to_component` left a loose instance in the Body; a ComponentSlot can't be made on a page ("Slot elements can only be inserted within a Component"); sections couldn't be put "after" G | Page W (an instance) and stayed at the Body's end.
+- Cause: the transform replaces its source with an instance in place; slots exist only in definitions; nothing goes next to an instance.
+- Fix: build items on the page, transform, remove the leftover instances; add slots in the definition afterwards (`scope_component_id`) and name them with `set_display_name`. At the end, one marker div in G | Main (`insert_in_slot` with `element_schema`), `move_element` every section "before" it in order, remove the marker. A whole section with 70 nested instances goes in with one `component_schema` call; set props by id afterwards. Class batches (384 actions) ran clean through `data_style_tool` in 18 calls from a CSS-to-longhand converter.
+- Status: done (/platform, not published)
+- Found by: claude
+
+### 2026-12-17 · Adding fields to a shared form: three builder traps, and a switch that must read "false"
+- Area: mcp
+- Scope: template-candidate
+- Symptom: new Form Section fields for /partners: a DivBlock label built with `set_text` came out empty; a FormTextInput came out required; a prop named "Show State/Province" was split into a group "Show State" with a prop "Province". A boolean bound to an attribute (`data-hs-adapt`) publishes `"false"` on every other Form Section, so a script that only checks the attribute is present switched them all on.
+- Cause: `set_text` doesn't reach a DivBlock; the builder's text input defaults to required; a "/" in a prop name is read as group/name.
+- Fix: labels as TextBlock; set `required` false on each new input; no "/" in prop names ("Show State or Province"). `hubspot-form.ts` treats `data-hs-adapt="false"` as off, and that code is pushed before the publish that adds the binding.
+- Also: Webflow publishes a boolean bound to an attribute as `"True"` / `"False"`, capitalised. The first push compared with lowercase `"false"`, so on staging every other Form Section adapted until the fix (compare case-insensitively). Read the published value before writing a check on it.
+- Status: fixed, case-insensitive check pushed after the first staging publish
+- Found by: claude
+
+### 2026-12-17 · A <use> copy of a moving part keeps moving with reduced motion on
+- Area: css
+- Scope: template-candidate
+- Symptom: the staging deploy failed in `site/tests/illustrations.mjs`: "i18-saleslink: reduced motion is not the finished design". The blurred strip along the drawing's bottom showed the SalesLink window at its starting place.
+- Cause: the strip was a `<use>` of the whole scene, moving window included. The drawing's `@media (prefers-reduced-motion) { #id * { animation: none } }` doesn't reach the copy a `<use>` makes, so the copy kept its first frame.
+- Fix: `<use>` only still parts (the photo, the window's group), and give the copy its own animation wrapper, which the rule does reach. Run `node site/tests/illustrations.mjs` (after `pnpm build` in site/, `pnpm build:pages` in prototype/ and `node scripts/pages-site.mjs`) before pushing new drawings: `pnpm test` doesn't run it.
+- Status: fixed
+- Found by: claude
+
+### 2026-12-17 · The WHTML importer's CSS: variables come in unlinked, a repeated combo name comes in empty
+- Area: mcp
+- Scope: template-candidate
+- Symptom: classes imported with `data_whtml_builder` and its `css` for the Integrations sections had `var(--…)` values that were plain text, not links to the Webflow variables, and their names in small letters ("security card" for Security Card). A combo whose name already existed on another chain (Picture Point Fill › Is Active) came in with no styles.
+- Cause: the importer stores the CSS text as given and names a class from its selector; a combo name it already knows is reused, not filled.
+- Fix: after each import, set every colour, radius and size again with `update_style` and `variable_as_value`, then `rename_style` to the plain name. Fill a repeated combo by hand (here `transform: scaleX(1)`). Read every imported class back before using it.
+- Status: worked around (Integrations sections)
+- Found by: claude
+
+### 2026-12-17 · One heading class for two sizes: a variant can switch the type mode
+- Area: designer
+- Scope: template-candidate
+- Symptom: Tab Panel's Logo Panel look needed its title at D2 size; the title is a D3 heading shared by every Tab Panel.
+- Cause: D2 and D3 differ only by the Typography Role mode they set; a variant can't swap a class.
+- Fix: `set_style_variable_mode` on style D3 with the Logo Panel `variant_id` and D2's mode. Other Tab Panels keep D3. Check the published stylesheet for the `w-variant-<id>` rule.
+- Status: done in Webflow, not published
+### 2026-12-17 · Turning a section with a CMS list into a component
+- Area: mcp
+- Scope: template-candidate
+- Symptom: Book a Demo's section held the Trust Card, whose Logos slot has a Customer Logos list. The WHTML importer also dropped every label's `for` and named the imported select "Field", and `set_style` with a combo name that didn't exist yet ("Form Field › Demo Question") answered "styles not found".
+- Cause: a component can't hold a live CMS binding (see 2026-12-07); the importer keeps no `for`; `set_style` never makes a combo.
+- Fix: move the Trust Card out to the Body, `transform_element_to_component` the section, add a ComponentSlot (class Slot Contents, display name "Aside"), put a plain div in the slot on the page, `move_element` the Trust Card "after" it, remove the div. The list and its bindings came through. Set `for` again with `set_attributes`, rename the select with `set_settings` key `name` (its domId stays), and `create_style` each combo before `set_style`.
+- Status: done (Demo Booking on /request-demo)
+
+### 2026-12-17 · A bare Is Active class with a transform trapped an absolute card
+- Area: designer
+- Scope: template-candidate
+- Symptom: on staging /about the open leader's photo card covered every name in the list, so no name could be clicked; the prototype was fine.
+- Cause: the site has a lone class Is Active with `transform: scaleX(1)`, so any element given `is-active` by a script gets a transform. A transformed element is the containing block for absolute children, so the card was placed inside the open item instead of the list.
+- Fix: a combo Leader › Is Active with `transform: none`. When a script adds `is-active` to an element that has absolute children, check the published `.is-active` rule and reset it on that element's combo.
+- Status: fixed in Webflow, waits for publish
+- Found by: claude
+
+### 2026-12-17 · Year buttons a script made became a second CMS list
+- Area: designer
+- Scope: template-candidate
+- Symptom: the About timeline's prototype made its year buttons in `timeline.ts` from each milestone's year, so an editor could not see or change them in Webflow (PROJECT-RULES §2).
+- Cause: the prototype had one list of steps and drew the row of years from it.
+- Fix: a second Collection List of the same collection (Timeline Steps) in the component's Years slot, each item a DOM button bound to the Year field; both lists sort by Order. The script pairs button n with milestone n (step n + 1, after the intro) and adds only clicks, Is Active and aria-pressed. Any control a script builds from CMS items can be a second list the same way.
+- Status: done in Webflow and `src/modules/timeline.ts`
+- Found by: claude
+
+### 2026-12-17 · A Collection List sort takes "ascending", not "asc"
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `set_settings` key `sort` with `[{"fieldSlug":"order","direction":"asc"}]` was refused.
+- Cause: the list's sort words are `ascending` and `descending`, unlike `list_collection_items`, which takes `asc`/`desc`.
+- Fix: `[{"fieldSlug":"order","direction":"ascending"}]`, sent in the same call as `source`.
+- Status: noted
+- Found by: claude
+
+### 2026-12-17 · A link bound to a CMS field can't open in a new tab through the API
+- Area: mcp
+- Scope: template-candidate
+- Symptom: About's Affiliation buttons and Leader LinkedIn links are bound to CMS Link fields; the prototype opens them in a new tab, and no API call sets it on a bound link (a static link takes `open_in_new_tab`).
+- Cause: the binding replaces the link value, and its tab setting is a Designer step.
+- Fix: for LinkedIn, `leaders.ts` sets `target` and `rel` as it labels the links. The Affiliation buttons open in the same tab until the setting is made in the Designer (Link settings › Open in new tab on the bound link).
+- Status: open for the Affiliation buttons
+- Found by: claude
+
+### 2026-12-17 · A slot name that doesn't match leaves an empty instance
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `insert_in_slot` with a slot name the instance doesn't have answered an error, but an empty component instance was left on the page.
+- Cause: the instance is made before the slot is looked up.
+- Fix: read the slot names first (`query_elements` with `component_filter`, the `slots[].name` of the instance), and after a failed call search the page for the stray instance and remove it.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-17 · The importer left a stray class attribute on a figcaption
+- Area: mcp
+- Scope: template-candidate
+- Symptom: after a WHTML import of a `<figure>` with `<figcaption class="…">`, the figcaption kept a custom `class` attribute beside its Webflow class.
+- Cause: the importer turns a figcaption's class into a Webflow class and also copies it as a plain attribute.
+- Fix: `remove_attribute ["class"]` on the figcaption after the import; read its attributes back.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-16 · A sibling rule hid the hero's heading on the canvas only
+- Area: designer
+- Scope: template-candidate
+- Symptom: in the Designer, Solutions heroes showed no tag pill and no heading; the published pages were fine.
+- Cause: `.hero-pill + .hero-pill.is-static` and `[data-rotate-title] + h1` hide the plain part when a switched-on alternative sits before it. On the canvas a part switched off by a visibility binding stays in the DOM (`.w-condition-invisible`, display none); the published page leaves it out, so only the canvas matched.
+- Fix: `:not(.w-condition-invisible)` on the first part of each rule. Any `+` or `~` rule that stands in for "show when the switch is off" needs it.
+- Status: fixed, waits for push
+- Found by: human
+
+### 2026-12-16 · A slot in a definition takes no default items through the API
+- Area: mcp
+- Scope: template-candidate
+- Symptom: Integrations' new Types and Logos slots had to start with sample items, so a fresh drop isn't empty. `insert_component_instance` with the slot element (in the definition) as parent answered "Missing element". Binding a text block's text with key `textContent` answered "not applicable".
+- Cause: the API treats a definition's slot as no parent at all (as with `move_element`, 2026-12-08). A text block's text setting is called `text`.
+- Fix: fill the slot on each page instance (`insert_in_slot` with `component_schema`, then set props by id, in the order `query_elements` returns them). Default items in the definition are a Designer step. Bind text with key `text`.
+- Status: worked around (Home, /design/sections, /design/component-test filled); definition defaults not set
+- Found by: claude
+
+### 2026-12-16 · A variant's background-position shorthand is dropped
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `set_variant_styles` with `background-position: "50% 100%, 0% 0%"` answered success, but the read-back had no position (AI Features, Three Cards, Blue Glow).
+- Cause: the API stores the longhands only.
+- Fix: send `background-position-x` and `background-position-y` (one list each, `"50%, 0%"` and `"100%, 0%"`). Also: `move_element` refuses a component instance as the anchor ("Cannot move an element before a component instance"): put a plain div in the slot, move the instances around it, remove it.
+- Status: worked around (Rental, published 2026-12-16)
+- Found by: claude
+
+### 2026-12-16 · An id property can't start empty, and link values take link_mode and link_to
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `create_prop` type id with `default_text: {value: ""}` answered "cannot be normalized"; `set_component_instance_prop_values` with a `link_value` key was refused; a text search for a placeholder in a Rich Text property found its String node, and `return_parent` on it found nothing.
+- Cause: an id property refuses an empty default; link values are flat keys; the String node's parent is not returned by the parent lookup.
+- Fix: create the id property with no `default_text` at all (it starts empty, and the element's id is left out). Links: `{type: "link", link_mode: "url", link_to: "#Anchor"}`. To find a placeholder paragraph: query type Paragraph with `children_depth: 1` and read the String child's text.
+- Status: worked around (Demo Library Hero, Text Feature Row Anchor ID)
+- Found by: claude
+
+### 2026-12-16 · Links in a dark Intro Text came out dark blue
+- Area: designer
+- Scope: template-candidate
+- Symptom: on /equipped24-payment-confirmation the two links and the bold room rate in the Dark Intro Text were dark blue and dark ink on the dark panel.
+- Cause: the `a` tag style has a fixed brand blue and `strong` Brand/Ink (see "Bold card text stays dark ink on a dark panel"); the Dark variant changes the text colour only.
+- Fix: a combo Text Link › Is Inherit (color inherit) on links in dark text, and `<b>` for bold there. Checked on staging: both take the panel's text colour. On a dark panel, check every link and bold word, not only the paragraphs.
+- Status: fixed, published 2026-12-16
+
+### 2026-12-16 · HubSpot's Forms API doesn't do what the embed did on its own
+- Area: js
+- Scope: template-candidate
+- Symptom: forms sent through the Forms API from our own markup sent the HubSpot cookie (hutk) to forms that have cookie tracking off. They also left out the hidden values the embed used to send (`form_submit_type` "Blog", "On-Demand Webinar", "Google Ads", and UTMs from the address), so those leads arrived without a source.
+- Cause: the embed reads the form's settings and hidden fields itself; the API sends only what the page gives it. Tested with empty sends, which create nothing: HubSpot does not refuse a well-formed hutk on a cookie-off form, but a malformed one refuses the whole send (INVALID_HUTK, before any field check).
+- Fix: `hubspot-form.ts` reads the form's public definition (`forms.hsforms.com/embed/v3/form/<portal>/<guid>/json`) on the first touch of the form. It sends hutk only when `metaData` has no `disableCookieSubmission: true` and the cookie is 32 hex digits, and adds each hidden field the markup doesn't send, with HubSpot's value or the page address's value of the same name.
+- Status: fixed, not merged
+
+### 2026-12-16 · A section dropped in through the API comes with empty slots
+- Area: mcp
+- Scope: template-candidate
+- Symptom: Text Cards, Feature Rows, Thank You Quotes and Awards inserted on the G2 and CustomerTRAX pages had no cards, rows or badges at all, though the components show sample ones in the Designer.
+- Cause: `insert_in_slot` with only a component name gives the instance's slots no children; nothing is copied from another page.
+- Fix: pass the children in the same call, `component_schema: {name, slots: [{name: "Cards", children: [{name: "Text Card"}, …]}]}` (by name, not `component_id`), then read the new ids with `query_elements` and fill the props.
+- Also: `move_element` can't put an element before or after a component instance ("Cannot move an element after/before a component instance"). Put a plain Div Block in the slot as a marker, move the instance next to it, then remove the marker.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-16 · A variant styles its class, not the tags nested in it
+- Area: designer
+- Scope: template-candidate
+- Symptom: the dark Scale row on the campaign pages needed its list items white with a yellow check, but Card Text › li (the nested tag style) can't change by Text Feature Row's variant.
+- Cause: a variant publishes as `.card-text.w-variant-<id>`; a nested `li` style has no variant form in the Designer or the API.
+- Fix: one rule in `src/styles.css` (`repo-css: designer-cant`) on `.card-text.w-variant-08d5bafb… li`. If the variant is ever recreated, its id changes: update the rule.
+- Status: in the repo, waits for push
+- Found by: claude
+
+### 2026-12-16 · Bold card text stays dark ink on a dark panel
+- Area: designer
+- Scope: template-candidate
+- Symptom: on /cat-texada the bold line in the dark blue Intro Text ("We Don't Compete With Your ERP…") was dark ink on the dark panel, nearly invisible.
+- Cause: `Card Text › strong` has a fixed colour, Brand/Ink. Switching it to the semantic Text Primary (white in dark sections) fixed the panel but turned bold words white inside the white comparison tables, which sit in dark sections without resetting the colour. Reverted within minutes.
+- Fix: the dark panel's bold line uses `<b>` (a DOM element "b"), which inherits the section's text colour; `strong` keeps Brand/Ink. Before changing a tag style's colour to a semantic variable, check white boxes inside dark sections (the comparison tables).
+- Status: worked around, published to staging 2026-12-16
 - Found by: claude
 
 ### 2026-12-16 · An SVG in an Embed that keeps its wrapper's class is sized twice
@@ -43,6 +280,313 @@ collected from client repos into those files.
 - Status: fixed in Webflow (Yard: hub logo, spark, cycle), not published
 - Found by: claude
 
+### 2026-12-16 · Two CMS items with the same name break a filter by name
+- Area: designer
+- Scope: template-candidate
+- Symptom: the Service page's quotes showed Achille Ettore twice, though its Testimonial Filter named him once.
+- Cause: Testimonials has two items called Achille Ettore (Home's copy and an older one), and a filter "Name equals" matches both. A component filter property can't filter by slug ("Unknown field 'slug'").
+- Fix: filter on a field that tells them apart (here Show On equals #home). When an item is copied for one page, give the copy a name of its own, or check every page that filters by that name.
+### 2026-12-16 · Turning a used text property into Rich Text: paragraphs lose their gap
+- Area: designer
+- Scope: template-candidate
+- Symptom: Form Section's Text had to take italics and a link (the SAQ note). A property's type can't be changed, and 17 pages used it. Two pages' text had a blank line, which the plain property published as `<br><br>`.
+- Cause: in a Rich Text property a blank line becomes a new `<p>`, and this site's `p` tag style has margin 0, so the paragraphs would have touched.
+- Fix: a new richText property and a Rich Text element bound to it (classes Body M › Is Regular › Is Rich › Is Form Text: flex column, row-gap 1lh), each page's text copied over first (read every instance, page by page), then the old paragraph and property removed and the new one renamed "Text". Link inside: class Text Link (see "A link in a Rich Text property looked like plain text"). Before changing a shared property, find every page that uses it on staging and keep a copy of each value.
+- Status: done in Webflow and the prototype, waits for publish
+- Found by: claude
+
+### 2026-12-16 · Making the hero cards bigger moved them on tablets too
+- Area: designer
+- Scope: template-candidate
+- Symptom: after the Home hero cards grew 25% (with a new `translate` so each grows from its middle, or leftward on the right), on tablets they slid 80 to 100px left, and on a landscape tablet (900 × 700) the bigger cards and taller tabs reached the heading.
+- Cause: the variant's `translate` was set at the main breakpoint only, so it also applied at 991, where the card is pinned with `right: 2.5em`. And the hero's copy sits on top of the tab row there: taller tabs push the heading up into the cards.
+- Fix: at medium the combo and each Hero Scene variant keep their old `translate`; the card width is `max(15.2308em, min(19.0385em, 100vw - 39.5em))` (bigger only where it clears the heading), Counter stays 21.5em, and the tablet tabs keep 4.25em. When a size change goes with a new offset, check every breakpoint that inherits the offset, and check short screens (900 × 700) as well as tall ones.
+- Also: cards sized by `max(vw, svh)` grow with the screen's height, so on squarer or taller desktop screens (iPads at 1024 × 768, 1366 × 1024, 1024 × 1366 portrait) the right-side cards ran 40 to 600px past the edge. Fix: width `min(max(Avw, Bsvh), 1.25 × A vw)` and left `min(<place on photo>, 100% - 2.5em - (1 + translate) × width)`. Laptop sizes (1280 and up at 16:9 or 16:10) are unchanged. Test 4:3 and portrait desktop sizes, not only 16:9.
+- Also: the copy sits a fixed 17.45em above the hero's bottom while the cards follow the photo, so on short laptop windows (1440 × 760, 1536 × 730, 1366 × 680) the Job site card ran 20 to 43px into the heading. Its `top` is now `min(<place on photo>, 100% - 18.95em - 0.8439 × width)`: it rises to stay 1.5em above the heading. Test short windows (a browser's real height on a laptop), not only full screens.
+- Status: published 2026-12-16 (sizes, and the iPad edge fix, checked on staging in Chromium and WebKit); Job site lift in Webflow, not published
+- Found by: claude
+
+### 2026-12-16 · A link in a Rich Text property looked like plain text
+- Area: designer
+- Scope: template-candidate
+- Symptom: the new links in Rental's AI cards went live in the text's own colour, with no underline. Nobody could tell they were links.
+- Cause: the prototype's `.text-link` underline was never made in Webflow, and nothing styles a link inside Body M › Is Rich. A nested `a` style can't be made through the API ("Style \"Body M > Is Rich > a\" not found").
+- Fix: a class Text Link (underline 1px, offset 0.25em, 2px on hover) on each link (`set_style`). Better: nest an "All Links" style inside Body M › Is Rich in the Designer, so a link an editor adds gets it too. After adding a link, read its computed `text-decoration-line` on staging.
+- Status: worked around, published 2026-12-16
+- Found by: claude
+
+### 2026-12-16 · A name came out with two dashes
+- Area: designer
+- Scope: template-candidate
+- Symptom: on staging the Feature Row quotes read "— — Darren Carter".
+- Cause: Challenge Quote By adds the dash with `::before`, and the prototype's text had it typed as well.
+- Fix: the name only in the prop (and the default), with the tooltip "The name only: the dash in front is added for you." Before copying text from the prototype into a prop, check the class for `::before`/`::after` content.
+- Status: fixed, published 2026-12-16
+- Found by: claude
+
+### 2026-12-15 · A logo on some pages only: a filter property on the list, and a switch in the CMS
+- Area: designer
+- Scope: template-candidate
+- Symptom: the campaign pages' logo strips differ from the site's (one extra customer, Robertson Rent-All, on the referral pages; two fewer on /dealer), but Logo Strip's Collection List sits inside the component, so a page had no way to pick its logos.
+- Cause: a list inside a component can only be filtered through a component property, and only the Designer makes one (like Sort properties, see 2026-12-07).
+- Fix: a Switch field "Only Where Picked" on Customer Logos (off on the 9 usual logos, on for Robertson), and in the Designer a filter property "Logo Filter" on the strip's list, default "Only Where Picked is off". Every page that never touches the property keeps its 9 logos. A page that wants more sets the filter to match any: the default, or Name is that logo; /dealer lists its 8 names. Checked on staging: master and Altitude 10, dealer 8, Home, Rental and the comparison pages 9.
+- Status: done, published 2026-12-15
+- Found by: claude
+
+### 2026-12-15 · An empty tag still draws its pill
+- Area: designer
+- Scope: template-candidate
+- Symptom: on /rental-campaign and /branded-texada three Feature Rows sections showed an empty yellow pill above the heading. The first check of /branded-texada passed, because it looked for text, not for empty boxes.
+- Cause: the live sections have no tag, but Feature Rows had no switch for its Section Head's chip, so an empty text property still showed the chip's box.
+- Fix: a Show Tag property on Feature Rows (on by default, so other pages keep their tags), bound to the nested Section Head's Show Chip, and off on those three sections. Every optional label needs its own switch. When checking a page, also look for visible boxes with no text in them.
+- Status: fixed, published 2026-12-15
+- Found by: claude
+
+### 2026-12-15 · A page with a background video never reaches "networkidle"
+- Area: ci
+- Scope: template-candidate
+- Symptom: a Playwright capture of /branded-texada stopped with "page.goto: Timeout 30000ms exceeded" while waiting for "networkidle"; the other campaign pages were fine.
+- Cause: the hero video keeps loading in ranges, so the network never stays quiet for 500ms.
+- Fix: `waitUntil: 'load'`, then a few seconds' wait and a scroll through the page for lazy images. In the capture, a video or an iframe may still show as a grey box: say so in the note beside the screenshot.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-15 · Heading tag properties are made in the Designer only
+- Area: mcp
+- Scope: template-candidate
+- Symptom: the ROI Calculator needed an H1 on its own page and an H2 everywhere else. The API has no way to make a tag property, and `update_prop` refused to rename one ("not an updatable prop type").
+- Cause: a Webflow limit: tag properties are Designer-only, like variant and sort properties.
+- Fix: in the Designer, Settings › purple dot beside Tag › New Tag property, set the default, Create. On a nested instance: Properties panel › dot beside the nested property › New Tag property. Pick the name there, since it can't be changed through the API later. The API then sets an instance's value with type "string" ("h1").
+- Status: done (Section Head "Heading tag", ROI Calculator "Title Tag")
+- Found by: claude
+
+### 2026-12-15 · A placeholder on a custom input can be a component property
+- Area: mcp
+- Scope: template-candidate
+- Symptom: the ROI Calculator's three number fields needed hints the editor can change; a Form Block field's placeholder can't be set through the API at all.
+- Cause: on a DOM element (`dom_tag` "input") the placeholder is a plain attribute, not a form setting.
+- Fix: `set_settings` key "attributes" with the placeholder's `value_binding` (source_type prop) to a text property. The call replaces the whole list, so send every other attribute (name, type, autocomplete, data hooks) with it. An empty property leaves an empty attribute, which shows nothing.
+- Status: done (Fleet, Revenue and Cost Hint)
+- Found by: claude
+
+### 2026-12-15 · An on/off switch on a Form Block hides only the form inside
+- Area: mcp
+- Scope: template-candidate
+- Symptom: Page Hero with Form's demo form card was bound to "Show Book a Demo Form". With the switch off, staging still showed the card with its "Book a Demo" title, and only the `<form>` was gone.
+- Cause: a Form Block's wrapper and its form share one set of settings through the API (same domId, same visibility), so `set_visibility` on the wrapper lands on the inner form.
+- Fix: put the Form Block in a plain div with Slot Contents (`display: contents`) and bind that div's visibility; set the form's own visibility back to visible. Form field placeholders still can't be set through the API ("Setting placeholder is not applicable"): type them in the Designer (Settings › Placeholder, check the focus first), then reload and read the canvas iframe's inputs.
+- Status: fixed in Webflow, waits for publish
+- Found by: claude
+
+### 2026-12-15 · A tag style inside a component's Rich Text property: nest it on a stand-in
+- Area: designer
+- Scope: template-candidate
+- Symptom: the Office Card's lines (a Rich Text property) had no space between them, and `update_style` "p" inside "Office Text" answered "Style \"Office Text > p\" not found". In the Designer the paragraphs of the property can't be selected, on the page or in the component, so "Nest selector inside of" never shows.
+- Cause: a nested tag selector is made in the Designer only, and only from a tag it can select.
+- Fix: add a plain Rich Text with the same class anywhere on a page (`data_element_builder` type RichText, it comes with sample paragraphs), select one of its paragraphs (`designer_tool select_element`), pick All Paragraphs in the style selector, click "Nest selector inside of <class>", then set the values through the API (`update_style` style "p", parent "Office Text", also `last-child`) and remove the stand-in. Minimise the MCP Bridge App panel, don't close it: closing it ends the connection.
+- Status: done (Office Text › p)
+- Found by: claude
+
+### 2026-12-15 · Webflow drops the `hidden` attribute
+- Area: designer
+- Scope: template-candidate
+- Symptom: the ROI Calculator's "Please fill in all required fields." showed on staging before anything was pressed, though `hidden` had been set on it through the API (accepted, no error).
+- Cause: the published HTML had no `hidden` attribute. Webflow leaves it out.
+- Fix: hide it by class in Webflow (Calc Note › Is Wait, display none) and show it with a combo the script adds (Is Shown, display block); `roi-calc.ts` toggles `is-shown`. Same rule as 2026-12-04 "A class's display wins over the hidden attribute": a part that starts hidden is hidden by its class.
+- Status: fixed in Webflow (waits for publish) and in `src/`
+- Found by: claude
+
+### 2026-12-15 · Tab Panels were invisible in the Designer
+- Area: designer
+- Scope: template-candidate
+- Symptom: on the canvas no Tab Panel showed, so no panel could be seen or edited.
+- Cause: the Tab Panel class had opacity 0 and visibility hidden, and all panels shared one grid cell. Only Is Active, added by tabs.ts, shows one, and the Designer runs no script.
+- Fix: the hiding moved to `src/styles.css` under `html:not(.wf-design-mode)`, as the lesson panels do: opacity, visibility and grid-row-start for `.tab-panel`, and the Is Active look again (that selector outranks Webflow's `.tab-panel.is-active`, so it has to be repeated). The fade timing stays on the classes in Webflow. On the canvas the panels stand under each other with a gap. Push the repo rule before taking the values off the class in Webflow, so the published page never shows all panels. To test before a publish, simulate the class change on staging: Webflow's stylesheet link has an `integrity` hash, so an edited copy is refused unless the hash is taken off the page too.
+- Status: fixed 4146d01 and in Webflow, published and checked on staging 2026-12-15 (Rental, Equipment Monitoring, /design/sections; Chromium and WebKit, 1440 and 390)
+- Found by: human
+
+### 2026-12-15 · A duplicated frame component kept the old course's menu links
+- Area: mcp
+- Scope: template-candidate
+- Symptom: the Academy frame for each new course was made by duplicating the first one. The copies still showed the first course's links in the navbar menu and the footer, and the API could not change them: the links sit in slots of the Menu and Directory instances nested inside the frame's definition.
+- Cause: the props and slot tools can't reach slot contents of an instance nested in a definition (see 2026-12-07, "Props of an instance in a slot, inside a component definition, can't be set"). Duplicating copies those contents with no way to edit them through the API.
+- Fix: in the duplicated frame, remove the nested Nav and Footer instances and insert new ones with `data_component_builder`, passing the whole tree in `component_schema.slots` (each course's own Menu and Directory component). Give each course its own Menu and Directory component, so a link is changed once for all its pages.
+- Status: worked around (three Academy frames)
+- Found by: claude
+
+### 2026-12-15 · A text Span can't take a component property
+- Area: mcp
+- Scope: template-candidate
+- Symptom: a word styled differently inside a heading or label, built as a text Span (what the importer makes from `<span>`), could not be bound to a text property, so an editor could not change it.
+- Cause: a Span element is part of its parent's text, not an element with text settings of its own.
+- Fix: build it as a DOM element with `dom_tag` "span" (`data_element_builder` type DOM) and bind its text to the property. It renders the same `<span>`.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-15 · A hero video over the upload limit: drop the sound track
+- Area: mcp
+- Scope: template-candidate
+- Symptom: the Academy start video from the live site was 32.6 MB. The S3 upload after `create_asset` answered `EntityTooLarge`, `MaxSizeAllowed` 31457280: the limit is 30 MiB (31,457,280 bytes), not 30,000,000 (the skill's lessons/mcp.md has the limit).
+- Cause: Webflow's limit. The video plays muted, so its AAC track was dead weight.
+- Fix: `ffmpeg -i in.mp4 -c:v copy -an -movflags +faststart out.mp4` keeps the picture byte for byte (no re-encode): 30.1 MB (28.7 MiB), accepted. Check the frames match before uploading; re-encode only when removing sound is not enough.
+- Status: done (Equipment CRM start page)
+- Found by: claude
+
+### 2026-12-15 · Lesson pictures came out 199px wide and soft
+- Area: designer
+- Scope: template-candidate
+- Symptom: pictures in the Academy lessons showed at 199px in a 539px slide; after the class was set to width 100% they filled the slide but looked soft on sharp screens.
+- Cause: an Image bound to a component prop publishes `sizes="(max-width: 479px) 66vw, 199px"`, so the browser picks the 500px copy. With `width: auto` it also draws the picture at that size. The style change through the API did not make Webflow work out `sizes` again, and `sizes` is a reserved attribute the API refuses.
+- Fix: Lesson Picture Image width 100% (class), and in the Designer the image's Settings › Image settings › Width typed as 1080. Webflow then publishes `sizes="… 42vw"` and the browser loads the 1600px file at 2x. After an import, check every Image's published `sizes` for a small fixed px value.
+- Status: fixed, checked on staging 2026-12-15
+- Found by: human
+
+### 2026-12-15 · git rebase stops at "edit" on the exFAT drive
+- Area: ci
+- Scope: template-candidate
+- Symptom: `git rebase origin/master` in a worktree on the external drive stopped at an "edit" step with nothing applied, twice; `--continue` did nothing useful.
+- Cause: macOS writes `._*` files inside the worktree's git folder (`.git/worktrees/<name>/`) on exFAT, and the rebase reads one of them as part of its plan.
+- Fix: `git rebase --abort`, then `git checkout -B <branch> origin/master` and `git cherry-pick <sha>` for each commit. Delete `._*` files before `pnpm check`, which parses them too.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-15 · A customer without a photo: an initials picture in the CMS
+- Area: designer
+- Scope: project
+- Symptom: Marciano Vasquez (Bobcat Central) has no photo, but the quote's round face needs one.
+- Cause: the Testimonials collection has one image field for the face; there is no text fallback.
+- Fix: a small initials picture (`avatar-mv.webp`, "MV" on brand blue) in the photo field. Its alt is empty, because the name is written beside it. Replace it if the client sends a real photo.
+- Status: done
+- Found by: claude
+
+### 2026-12-15 · A variant on the base class loses to a combo on the same element
+- Area: designer
+- Scope: template-candidate
+- Symptom: the Photo Left and Photo Right looks of Text Feature Row set `align-items: center`, but on staging the text stayed at the top beside the photo.
+- Cause: the row's element is Feature Row › Is Top (`align-items: flex-start`). The variant was set on Feature Row and publishes as `.feature-row:where(.w-variant-…)`, which is less specific than `.feature-row.is-top`. Is Top is also the name of `.section.is-top`, so setting the variant on "Is Top" could have landed there (see 2026-12-11, "Variant styles on a combo name").
+- Fix: an empty combo with a unique name at the end of the chain (Text Feature Row Root on `.feature-row.is-top`) carries the variant's align-items. Before setting a variant style, check every class on the element for the same property, and put the variant on the last, uniquely named class of the chain.
+- Status: fixed in Webflow, waits for publish
+- Found by: human
+
+### 2026-12-15 · YouTube videos in blog posts came out as a thin strip
+- Area: mcp
+- Scope: template-candidate
+- Symptom: 11 YouTube videos on 8 blog posts were 793×268px on desktop and 350×118 on a phone (about 3:1), the top and bottom of the picture cut off. Webinars and lessons were fine.
+- Cause: in the CMS, each video's box had `padding-bottom:33.75%` and `data-rt-max-height="33.75%"`, though `data-rt-dimensions="800:450"` says 16:9. Not the importer: `CMS Import/_scripts/build.py` writes 56.25% and no `data-rt-max-height`, and the one post not re-saved since the import still has that. The 8 were re-saved through the API on 2026-12-14 around 04:43 UTC, and came back reshaped by Webflow with 33.75%. Most likely Webflow fills a missing `data-rt-max-height` with 33.75% when a body is saved again.
+- Fix: set both values to 56.25% in each Post Body through the API (kept on save, checked field by field: only those numbers changed). When writing a video figure through the API, always give `data-rt-max-height` the same value as `padding-bottom`. To find them: search the published pages for `figure-type-video` without `padding-bottom:56.25%`.
+- Status: fixed in the CMS, waits for publish
+- Found by: human
+
+### 2026-12-14 · The style guide generator repeats a section once per page
+- Area: ci
+- Scope: template-candidate
+- Symptom: `node scripts/proposed.mjs guide` grew `design/sections` from 25 rows to about 200: Post Head, Related Posts and Webinar Head once for every blog post, news item and webinar.
+- Cause: every generated page carries the same `sg:start` markers, and the generator takes each one it finds. `pnpm check:style-guide` fails on this repo too, because the Webflow-bound pages are not on the style guide yet.
+- Fix: none yet. The two legal rows were put in `prototype/design/sections/index.html` by hand and the other generated pages were left as they were: don't run the generator over them until it takes each specimen name once, from one page.
+- Status: open
+- Found by: claude
+
+### 2026-12-14 · The navbar without a strip stayed 13px on screen
+- Area: designer
+- Scope: project
+- Symptom: on the Academy pages a white edge of the bar, with a piece of the button, stayed at the top when scrolling down.
+- Cause: Is Strip Hidden moves the navbar up by the strip's height (47px), and the bar is 60px. The combo that switched this off was on the chain with Is Dark, which nav.ts takes away once the bar turns white.
+- Fix: Section › Nav Head › Is Academy › Is Strip Hidden moves it by its whole height, and nav.ts brings a nav without a strip back when anything in it gets focus. A style that has to hold in every state can't sit on a chain with a class a script removes.
+- Status: fixed, waits for push and publish
+- Found by: human
+
+### 2026-12-14 · Escape doesn't close a menu in Safari
+- Area: js
+- Scope: template-candidate
+- Symptom: in Safari's engine a navbar menu opened with the mouse stays open on Escape, and the page stays locked.
+- Cause: Safari gives a clicked button no focus, and nav.ts listens for Escape on the navbar only.
+- Fix: none yet. Listen on the document while a menu is open.
+- Status: open
+- Found by: claude
+
+### 2026-12-14 · A video filled only a corner of its box, and the comparison missed it
+- Area: designer
+- Scope: template-candidate
+- Symptom: on staging the YouTube frame was 304 by 154px in a box of 539 by 303px. The position check had passed.
+- Cause: the prototype styles the frame through its parent (`.webinar-video iframe`), which Webflow can't hold, so the frame came in without a class. The check compared divs, links, text and images, not iframes.
+- Fix: the frame has a class of its own (Lesson Video Frame: absolute, 0 on all sides, 100%, no border). Compare iframes, videos and SVGs too, and look at a screenshot before saying a page matches. Before an import, search the prototype's CSS for selectors that end in a tag name.
+- Status: fixed, on staging since the 22:45 GMT publish
+- Found by: claude
+
+### 2026-12-14 · A thank-you inside Webflow's success box was hidden by our own script
+- Area: js
+- Scope: template-candidate
+- Symptom: after a send the Support form's card would have been empty: no form, no thank-you. Found by changing the DOM the way webflow.js does after a send; nothing was sent.
+- Cause: `form-send.ts` hides the whole Form Block and shows `[data-form-done]`, made for a message beside the block. In Webflow the message sits inside `.w-form-done`, so an editor sees it in the form's Success state, and it was hidden with the block.
+- Fix: `form-send.ts` leaves the block alone when the message is inside `.w-form-done`, and only gives it the focus. Test in `tests/modules.spec.mjs` for both places.
+- Status: fixed 96bf447, checked on staging
+- Found by: claude
+
+### 2026-12-14 · A progressive blur was sharp along the card's edges
+- Area: css
+- Scope: template-candidate
+- Symptom: the quote photos stayed sharp along the left and bottom edge, though the middle was blurred. It hardly showed on the truck photo, clearly on the digger and the crane.
+- Cause: `filter: blur()` makes a copy see-through at its own edge, and each copy ended at the card's edge, so the sharp photo under it showed there.
+- Fix: the photo and its copies run past the card (larger than the widest blur spreads) and the card cuts them off. Three or four copies, each softer, each with a mask that starts where the one before ends. On a card that opens, the copies sit in one wrapper that fades in. Check every photo and its edges, not one card.
+- Also: a CMS image inside a component is copied in the Designer (copy and paste keeps its binding); one bound to a component property can be added through the API (`assetId` bound to the property).
+- Status: fixed in Webflow (Testimonials, Industry Card) and the prototype (About's leader card too)
+- Found by: human
+
+### 2026-12-14 · Another session's publish took half a change live
+- Area: release
+- Scope: template-candidate
+- Symptom: staging had the new blur classes but not the fourth photo copy.
+- Cause: publishing sends the whole site. Another session published between two steps of this change.
+- Fix: when sessions work in Webflow side by side, add new elements with their classes before changing a class in use, and read the published HTML for your own parts after every publish, also one you did not start.
+
+### 2026-12-14 · A whole lesson through the API: what each builder takes
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `:focus-visible` in a WHTML import's CSS was refused; an element with a class chain that didn't exist yet was refused; an element could not be inserted beside a component instance on a page; text imported into a Rich Text property lost its spaces next to bold words and inline pictures.
+- Cause: limits of the importer and the element builder. `append` into a Rich Text property fails too, and the importer takes one root element per action (five actions per call).
+- Fix: `update_style` with `pseudo: "focus-visible"`; create the chain first; append on the Body, then `move_element`. Nested `component_schema.slots[].children` places a full page of components in one call. Formatted text: set the property to "x", import each paragraph "before" that paragraph in reading order, then remove it. Put the space outside the bold tag first (`</strong> and`), use `&nbsp;` beside an inline picture, then `set_image_asset` on it.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-14 · Another session's publish sends half-built pages
+- Area: release
+- Scope: template-candidate
+- Symptom: staging showed an onboarding lesson as loose building blocks ("Lesson title", "Heading 1").
+- Cause: a publish sends the whole site, so it also sent the page another session was in the middle of building.
+- Fix: before a publish, ask the sessions in the turn list whether a page is half built. Build loose blocks and take them away in one go.
+
+- Status: fixed, the 22:28 GMT publish has the finished lesson
+- Found by: claude
+
+### 2026-12-14 · One item in a turning list left the section empty
+- Area: js
+- Scope: template-candidate
+- Symptom: the comparison page's Testimonials showed only a dark box and one face after Testimonial Filter left one quote.
+- Cause: `quotes.ts` stopped with fewer than two quotes, before it opened the first. Webflow's markup has no Is Active; the prototype's had it typed in, so it never showed there.
+- Fix: one quote is shown and nothing turns. Test every slider, tab or rotating list with one item, with the markup as Webflow publishes it.
+- Status: fixed
+- Found by: claude
+
+### 2026-12-14 · Filling a component's Rich Text property with headings, lists and links
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `rich_text_inner_text` takes plain text only. The WHTML builder refused the property's `prop` id with the paragraph's id ("does not support text props") and with the instance's id ("Failed to create element from WHTML").
+- Cause: the content of the property is reachable by its own element ids, without `prop`.
+- Fix: set the property to one placeholder paragraph, find it with `query_elements` (type Paragraph), then `data_whtml_builder` with that id, "before" or "after", one root element per action, 5 actions per call. Links, bold, `<br>` and lists come through. Remove the placeholder last and compare the property's innerText with the source. A heading can't hold spans: a two-line title is one text property with a line break and `white-space: pre-line` on the class.
+- Also: variant styles went on "Is Post", a name three classes share (see 2026-12-11, "Variant styles on a combo name"). They were cleared and put on a uniquely named combo, Legal Body.
+- Also: the importer drops `target="_blank"` from links (it keeps `rel`). Set it back with `set_attributes`.
+- Status: done on the 7 legal pages, checked on staging 2026-12-14
+- Found by: claude
+
+### 2026-12-14 · A contents link stopped too low and marked the section before
+- Area: js
+- Scope: template-candidate
+- Symptom: a click in the Table of Contents left the heading 45 to 110px under the nav, so the entry above it was marked. Back went through every entry clicked before it left the page.
+- Cause: the browser aims once, with the nav's height at the click (`scroll-margin-top` on `--nav-bottom`), and the nav shrinks on the way. Each `#` link adds a history step.
+- Fix: `post-toc.ts` takes the click: `glideTo(heading)`, `history.replaceState`, and focus on the heading so Tab goes on from there. `glide.ts` without Lenis (touch, reduced motion) follows the nav for 0.8s instead of jumping once, and only onwards: a correction backwards turns the nav's strip round, and the page flicked up and down for 0.8s. `nav.ts` also tracks `--nav-bottom` with reduced motion now; its single reading came too early and stayed wrong.
+- Status: fixed in the prototype and the repo's modules; test in `tests/modules.spec.mjs`
+- Found by: claude, human
+
 ### 2026-12-14 · Deleting a collection: by hand, empty first, and its images may be shared
 - Area: mcp
 - Scope: template-candidate
@@ -50,6 +594,43 @@ collected from client repos into those files.
 - Cause: a collection must be empty before it can go. The CMS recognises an image by its bytes, so the same picture from another address is not a new file.
 - Fix: delete the items (API), reload the Designer, then CMS › the collection › Settings › View Connections (it must say "No connections") › Delete Collection. For an image with a file of its own, change its bytes without touching the picture (a title in the WebP's XMP data), upload it as an asset, set the field from its URL, then delete the asset: the CMS keeps its copy. Whether Webflow would have removed the shared files is not known; a minute after the deletion they still loaded.
 - Status: done 2026-12-14 (Featured Resources, OK from the owner)
+- Found by: claude
+
+### 2026-12-14 · A matching layout can still hide missing parts
+- Area: designer
+- Scope: template-candidate
+- Symptom: the comparison page was reported as matching the prototype, but the phone code picker was missing, the quotes section showed all six customers (two placeholders), and phone table labels read "Column name".
+- Cause: only positions and sizes were compared. Script-made parts had not been ported to `src/`, and a shared CMS section shows every item until its filter is set on the page.
+- Fix: compare text, images and fields per section as well as boxes, on the published page. To test code before a push, serve local `dist/` for `brandvm.github.io/<repo>/` with Playwright's `page.route`. Set Testimonial Filter on each page that quotes one customer.
+- Status: fixed in Webflow and `src/`
+- Found by: human
+
+### 2026-12-14 · Repo list padding beat the Designer's
+- Area: css
+- Scope: template-candidate
+- Symptom: Card Text lists sat 15px too far right, though the nested `ul` style in Webflow has no padding.
+- Cause: `.w-richtext ul` in `src/styles.css` has the same specificity as `.card-text ul` and loads later.
+- Fix: `:where(.w-richtext) ul`, so any list indent set in Webflow wins. Rich Text lists now use Webflow's 1.5em too.
+- Status: fixed
+- Found by: claude
+
+### 2026-12-14 · Formatted text in a Rich Text property through the API
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `rich_text_inner_text` takes plain text only: no bold, lists or links.
+- Cause: the props tool does not parse formatting.
+- Fix: set the property to "x", query the instance with `element_id {component, element, prop}` for its paragraph, then import WHTML "after" that paragraph, one root element per action and in reverse order, and remove the first paragraph. Links: remove the `href` attribute, then `set_link` to the page.
+- Also: a failed `insert_in_slot` (wrong slot name) leaves an empty instance behind. Select options come in only with an imported `<select>`, and changing a field's name resets its id.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-14 · A full-width button needs its colour layer to grow
+- Area: designer
+- Scope: template-candidate
+- Symptom: the submit button was full width, but its yellow was not.
+- Cause: the prototype's Button Color grows (flex-grow 1); the Webflow class does not.
+- Fix: combo Button Color › Is Full, width 100%. The blog post form has the same fault and is not fixed yet.
+- Status: fixed on the Form Section
 - Found by: claude
 
 ### 2026-12-14 · Publishing turns flex 1 1 0 into flex:0
@@ -124,7 +705,7 @@ collected from client repos into those files.
 - Cause: the props tool can't reach an instance placed in a slot of a nested instance inside a definition (same limit as the 2026-12-07 entry). A link prop's default can't be a page either (`default_link.mode` takes url, email, phone, popover, modal only).
 - Fix: menus and nav through the API, one call per instance. Footer links in the Designer: open the component with `designer_tool open_canvas`, `select_element` each Footer | Link, then in Properties set Link › Type › Page, open the page picker (the search field takes focus) and type the page title; the picker lists static pages only. The Designer tool needs the MCP Bridge app open in the Designer tab (open the `?app=` link in that tab). The Menu | Item, Footer | Link, nav strip, logo, phone and Privacy links still carried an imported custom `href` attribute; the published page used the prop value, but the attributes were removed (`remove_attribute ["href"]`).
 - Also: the footer credit's Link setting had `openInNewTab` and `rel: noopener`, but the published `<a>` had `target="_blank"` and no `rel`. Set `rel` as a custom attribute too (`set_attributes`), then check the published HTML.
-- Status: done 2026-12-11; links with no Webflow page (/partners, /erp-integrations, partner types, events, CAT dealers, login, Academy, Knowledge Base, Customer Center, socials) stay `#`
+- Status: done 2026-12-11; /partners, /erp-integrations and /cat-texada were linked once their pages existed; links with no Webflow page (partner types, events, login, Academy, Knowledge Base, Customer Center, socials) stay `#`
 - Found by: claude
 
 ### 2026-12-11 · Variant styles on a combo name land on another chain
@@ -301,7 +882,6 @@ collected from client repos into those files.
 - Fix: the generator's `live` option, and `src/modules/style-guide-demos.ts`: links and forms stopped inside `[data-sg-demo]`, frames get the mouse only after a click, jumps use `replaceState`. `scripts/check-guide.mjs` clicks everything and compares place, height, address and history.
 - Status: fixed (generator options wait in Planning/wf-template-next.patch)
 - Found by: human
-
 
 ### 2026-12-03 · The style guide shows the snapshot's values, not the proposed ones
 - Area: designer
@@ -554,7 +1134,6 @@ collected from client repos into those files.
 - Fix: rebuild only by restarting the "pages" server (it runs the four steps); to test the drawings, restart it rather than running pages-site alone.
 - Status: fixed (server restarted)
 - Found by: human
-
 
 ### 2026-12-04 · A gradient under a border repeats into it
 - Area: css
@@ -986,4 +1565,49 @@ collected from client repos into those files.
 - Cause: `teams.ts` put `min-height` on `teams[0].parentElement`. In Webflow the items sit in a slot, rendered as a div with Slot Contents (`display: contents`), which can't hold a height. And the first item opens by script there (the prototype's markup has it open), so at start the open panel is still shut and the measured height is too small.
 - Fix: walk up past `display: contents` ancestors to the list's own box, and measure again on the open panel's `transitionend`. Any module that reads or sizes an item's parent needs the same walk.
 - Status: fixed
+- Found by: claude
+
+### 2026-12-14 · Lenis stops short: it can't see a Webflow page grow
+- Area: js
+- Scope: template-candidate
+- Symptom: on staging, 12 of 200 pages (Home, Rental, 10 blog posts) stopped 113 to 6469px above the end with a mouse or trackpad. Resizing the window freed them. The prototype was fine.
+- Cause: Lenis re-measures when its content, `<html>`, changes size. webflow.css sets `html { height: 100% }`, so `<html>` stays as tall as the window while lazy images without a set height make the page longer. The prototype has no such rule.
+- Fix: `smooth-scroll.ts` also watches `body` and calls `lenis.dimensions.resize()`. Not `lenis.resize()`: that sets the target to where the page is now and ends a scroll under way. Test in `tests/modules.spec.mjs`. To check a site, scroll each page with real wheel events and compare `scrollY` with the end: `scrollTo` goes around Lenis and passes.
+- Status: fixed
+- Found by: human
+
+### 2026-12-14 · Safari restarts an animated SVG image from the middle
+- Area: js
+- Scope: template-candidate
+- Symptom: the animated drawings jumped, flashed or showed half a frame in Safari (iPhone and Mac) when they came into view or a scene changed; Chrome was fine.
+- Cause: WebKit keeps one animation clock per image address. `play-in-view.ts` restarted a drawing by putting a clone of its `<img>` in its place; in Safari the clone joins the running clock, mostly near its end, instead of starting over. `?copy=n` did not help either.
+- Fix: in Safari each play fetches the file once and shows a copy at a `blob:` address of its own, swapped in only after it has loaded (no blank frame). On touch screens (`hover: none` and `pointer: coarse`) nothing plays: the same copy, with every animation set to its last frame (`animation-delay: -1000s`), shows the finished picture a screen before it is seen.
+- Status: open
+- Found by: claude
+
+### 2026-12-16 · Changing a variable's Base mode also moved breakpoint modes that only looked set
+- Area: mcp
+- Scope: template-candidate
+- Symptom: setting the Base mode of Typography Role Size/Body Small (14→15) and Body Extra Small (13→14) with `update_size_variable` `mode_id: "base"` also moved their Tablet, Mobile Landscape and Mobile values. Size/Body and Body Large, changed the same way, kept theirs.
+- Cause: a mode can inherit the Base value, and `query_variables` / `get_variables` with `include_all_modes` show that inherited value as if it were set. Nothing in the read-back tells an inherited value from an explicit one.
+- Fix: after changing a Base mode, read every mode back and set the other modes explicitly where they must stay (here 14 and 13 on all three smaller modes). For a desktop-only change, set the smaller modes first, then Base.
+- Status: fixed (body text one step bigger on desktop, 2026-12-16)
+- Found by: claude
+
+### 2026-12-17 · query_elements can't filter by a component's id
+- Area: mcp
+- Scope: template-candidate
+- Symptom: on /ai, `query_elements` with `component_filter: {component_id}` to list the instances inside a slot was refused: the filter has no `component_id` key.
+- Cause: `component_filter` matches by name and props, not by id.
+- Fix: query the parent instance by its element id with `children_depth` (2 or 3 reaches a slot's instances) and read the ids from the tree.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-17 · The worktree vanished mid-session when the external drive dropped
+- Area: ci
+- Scope: project
+- Symptom: while building /ai, the Bash shell's folder "no longer exists" twice in a few minutes; `ls /Volumes` showed only Macintosh HD. Other sessions on the same drive couldn't take messages either.
+- Cause: the repo lives on the "Extreme SSD" external drive, which unmounted (cable or port).
+- Fix: keep Webflow (MCP) work going and hold every repo step (build, checks, commit, push) until the drive is back. Before committing, run `git status` and the checks again: a drop mid-write can leave a half-written file. A steady cable or port stops it.
+- Status: open
 - Found by: claude

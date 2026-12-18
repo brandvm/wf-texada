@@ -1,0 +1,42 @@
+<!-- Spend your time on the machine, not the keyboard (live #service): the /platform/ Offline Work Order with live's words (toast: Signature captured with audit trail). Tabs with one panel and no tab row: tabs.ts leaves it alone (fewer than two tabs). The panel's own intro (Title, Text) is left out and the Tabs Section Head carries the live h2 and text: in Webflow the panel needs its intro switched off (no such switch yet, see report). -->
+<section class="section is-alt" id="service" data-component="Tabs">
+  <div class="s-wrapper">
+    <div class="tabs-w">
+      <div class="section-head is-center" data-component="Section Head"><div class="section-head-text"><div class="section-head-title"><h2 class="d2" data-prop="Title">Spend your time on the machine, not the keyboard</h2></div><div class="section-head-intro"><p class="body-l" data-prop="Text">Work the order. Flip to offline. Nothing gets lost.</p></div></div></div>
+      <div class="tab-panels">
+        <div class="tab-panel team-panel is-active" data-component="Offline Work Order">
+                <div class="team-demo">
+                  <div class="work-order-w" data-work-order>
+                    <div class="work-order">
+                      <div class="work-order-bar">
+                        <div class="work-order-title"><div class="body-xs work-order-kicker" data-prop="Card Label">Work order</div><div class="d5" data-prop="Card Title">Telehandler service</div></div>
+                        <button class="net-toggle" type="button" aria-pressed="false" data-wo-net data-wo-key="offline" data-online="Online" data-offline="Offline"><span class="net-toggle-dot"></span><span class="body-xs is-bold" data-wo-net-label data-prop="Online Label">Online</span></button>
+                      </div>
+                      <div class="wo-steps">
+                        <button class="wo-step" type="button" aria-pressed="false" data-wo-step data-wo-key="inspection" data-component="Work Step"><span class="wo-step-mark"><i class="icon-glyph ph ph-check" aria-hidden="true">&nbsp;</i></span><span class="body-m" data-prop="Label">Inspection complete</span></button>
+                        <button class="wo-step" type="button" aria-pressed="false" data-wo-step data-wo-key="parts" data-component="Work Step"><span class="wo-step-mark"><i class="icon-glyph ph ph-check" aria-hidden="true">&nbsp;</i></span><span class="body-m" data-prop="Label">Parts issued</span></button>
+                        <button class="wo-step" type="button" aria-pressed="false" data-wo-step data-wo-key="photos" data-component="Work Step"><span class="wo-step-mark"><i class="icon-glyph ph ph-check" aria-hidden="true">&nbsp;</i></span><span class="body-m" data-prop="Label">Photos attached</span></button>
+                        <button class="wo-step" type="button" aria-pressed="false" data-wo-step data-wo-key="notes" data-component="Work Step"><span class="wo-step-mark"><i class="icon-glyph ph ph-check" aria-hidden="true">&nbsp;</i></span><span class="body-m" data-prop="Label">Notes dictated</span></button>
+                        <button class="wo-step" type="button" aria-pressed="false" data-wo-step data-wo-key="signature" data-component="Work Step"><span class="wo-step-mark"><i class="icon-glyph ph ph-check" aria-hidden="true">&nbsp;</i></span><span class="body-m" data-prop="Label">Customer signature</span></button>
+                      </div>
+                      <div class="wo-sign" data-wo-sign data-wo-key="signature">
+                        <canvas class="wo-sign-pad" width="560" height="160" aria-label="Signature pad" data-wo-pad></canvas>
+                        <div class="wo-sign-row"><div class="body-xs team-muted" data-prop="Sign Label">Sign here</div><button class="button" type="button" data-wo-clear><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-prop="Clear Label">Clear</div></div></div></div></button><button class="button" type="button" data-wo-confirm><div class="button-color"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-prop="Confirm Label">Confirm</div></div></div></div></button></div>
+                      </div>
+                      <div class="wo-sync" data-wo-sync data-online="Synced to the office" data-offline="Offline · working without Wi-Fi" data-pending-one="Saved on device · {n} change waiting to sync" data-pending-many="Saved on device · {n} changes waiting to sync" data-syncing-one="Syncing {n} change…" data-syncing-many="Syncing {n} changes…"><span class="wo-sync-dot"></span><span class="body-xs is-semibold" data-wo-sync-text data-prop="Synced Text">Synced to the office</span></div>
+                    </div>
+                    <div class="team-features">
+                      <div class="team-feature" data-wo-feature data-wo-key="offline" data-component="Team Feature"><div class="team-feature-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-wifi-high" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="team-feature-text"><h4 class="d6" data-prop="Title">Work anywhere, even offline</h4><p class="body-s team-muted" data-prop="Text">Customer records, work orders and delivery schedules without Wi-Fi; everything syncs when you reconnect.</p></div></div>
+                      <div class="team-feature" data-wo-feature data-wo-key="signature" data-component="Team Feature"><div class="team-feature-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-pen-nib" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="team-feature-text"><h4 class="d6" data-prop="Title">Digital signatures</h4><p class="body-s team-muted" data-prop="Text">Capture delivery and pickup confirmation on the spot.</p></div></div>
+                      <div class="team-feature" data-wo-feature data-wo-key="photos" data-component="Team Feature"><div class="team-feature-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-camera" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="team-feature-text"><h4 class="d6" data-prop="Title">Photo-verified condition</h4><p class="body-s team-muted" data-prop="Text">Attach photos to rental records as proof of delivery and condition.</p></div></div>
+                      <div class="team-feature" data-wo-feature data-wo-key="parts" data-component="Team Feature"><div class="team-feature-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-package" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="team-feature-text"><h4 class="d6" data-prop="Title">Parts and inspections in the field</h4><p class="body-s team-muted" data-prop="Text">Issue parts and complete inspections from the job site.</p></div></div>
+                      <div class="team-feature" data-wo-feature data-wo-key="notes" data-component="Team Feature"><div class="team-feature-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-microphone" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="team-feature-text"><h4 class="d6" data-prop="Title">Notes by voice</h4><p class="body-s team-muted" data-prop="Text">Service Tech Assistant turns spoken notes into clear, professional work order notes.</p></div></div>
+                    </div>
+                    <div class="team-toast" role="status" data-wo-toast data-synced="Synced to the office" data-signed="Signature captured with audit trail"><div class="body-m is-bold" data-wo-toast-text></div></div>
+                  </div>
+                </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

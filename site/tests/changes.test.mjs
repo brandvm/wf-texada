@@ -5,7 +5,7 @@ import * as C from '../src/lib/changes.ts';
 
 const list = JSON.parse(fs.readFileSync(new URL('../src/data/pages.json', import.meta.url), 'utf8'));
 const pages = list.pages;
-const p = pages.find((x) => x.id === '/analytics/');
+const p = pages.find((x) => x.id === '/careers/');
 
 test('the list: unique ids, no client numbers, ad data or Figma decisions', () => {
   assert.equal(new Set(pages.map((x) => x.id)).size, pages.length);

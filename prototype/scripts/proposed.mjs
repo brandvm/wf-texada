@@ -79,7 +79,6 @@ block('P11', 'G | Main: at least one full screen high, so the footer always star
 
 block('P12', 'G | Footer W: white, 24px around the dark footer card', [], '.g-footer-w { padding: 0 1.5em 1.5em; }\n@media screen and (max-width: 767px) { .g-footer-w { padding: 0 0.75em 0.75em; } }');
 block('P13', 'Button: the fill grows with the button, so a button that a layout stretches (Request a Demo’s Continue) is filled edge to edge. A button as wide as its label looks the same', [], '.button-color { flex: 1 1 auto; }');
-block('P14', 'Text wrap: no title or paragraph ends on one word. Balance on every heading tag and the Display classes (lines of even length), Pretty on paragraphs, list items, quotes and the Body classes (no lone last word). Only text-wrap-style, so a one-line label or button keeps its nowrap. In Webflow: the tag styles (All H1 to H6 Headings, All Paragraphs, All List Items, All Block Quotes) and the D0 to D6 and Body classes, Custom properties › text-wrap-style', [], 'h1, h2, h3, h4, h5, h6, .d0, .d1, .d2, .d3, .d4, .d5, .d6 { text-wrap-style: balance; }\np, li, blockquote, figcaption, .body-l, .body-m, .body-s, .body-xs { text-wrap-style: pretty; }')
 
 // ---- merge into a copy of the snapshot
 const mv = structuredClone(V);

@@ -1,0 +1,54 @@
+<!-- Card Carousel, variant Cards (default): Why now. Section Head, the
+     controls (pause, back, count, next), a track that scrolls sideways with a
+     slot of Carousel Cards, and the progress bar. card-carousel.ts runs it.
+     In Webflow a component: Theme (Dark), Title, Text, Carousel Label,
+     Count Word, Back Label, Next Label, Autoplay (data-carousel-auto, ms, 0 = off),
+     slot Cards. -->
+<section class="section is-dark card-carousel" id="why" data-component="Card Carousel" data-carousel>
+  <div class="s-wrapper">
+    <div class="carousel-w">
+      <div class="carousel-head">
+        <div class="section-head" data-component="Section Head"><div class="section-head-text"><div class="section-head-title"><h2 class="d2" data-prop="Title">Staying put has a cost, and it grows every day</h2></div><div class="section-head-intro"><p class="body-l" data-prop="Text">Fewer hands and more branches raise the stakes, while margin leaks a little at a time.</p></div></div></div>
+        <div class="carousel-controls" data-carousel-controls>
+          <button class="button carousel-button" type="button" data-carousel-pause aria-pressed="false" aria-label="Pause automatic scrolling"><div class="icon-button-box w-variant-dfb6235f-76ea-8fb6-7df7-17486e2c7d7c"><div class="carousel-pause-icon"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-pause" aria-hidden="true">&nbsp;</i></div></div><div class="carousel-play-icon"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-play" aria-hidden="true">&nbsp;</i></div></div></div></button>
+          <button class="button carousel-button" type="button" data-carousel-prev aria-label="Previous card" data-prop="Back Label"><div class="icon-button-box w-variant-dfb6235f-76ea-8fb6-7df7-17486e2c7d7c"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-caret-left" aria-hidden="true">&nbsp;</i></div></div></button>
+          <div class="carousel-count" aria-live="polite" data-carousel-count><div class="body-s is-semibold"><span data-carousel-first>1</span><span data-carousel-range>–<span data-carousel-last>3</span></span> <span data-prop="Count Word">of</span> <span data-carousel-total>7</span></div></div>
+          <button class="button carousel-button" type="button" data-carousel-next aria-label="Next card" data-prop="Next Label"><div class="icon-button-box w-variant-dfb6235f-76ea-8fb6-7df7-17486e2c7d7c"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-caret-right" aria-hidden="true">&nbsp;</i></div></div></button>
+        </div>
+      </div>
+      <div class="carousel-body">
+      <div class="carousel-track" role="region" aria-roledescription="carousel" aria-label="Why it matters now" tabindex="0" data-carousel-track data-carousel-auto="5000" data-prop="Carousel Label">
+        <div class="carousel-card" data-carousel-item data-component="Carousel Card">
+          <div class="carousel-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-users" aria-hidden="true" data-prop="Icon">&nbsp;</i></div></div>
+          <div class="carousel-card-text"><div class="tag"><div class="label-text" data-prop="Tag">Labor scarcity</div></div><h3 class="d5" data-prop="Title">Fewer hands, same workload</h3><div class="carousel-card-note"><p class="body-m" data-prop="Text">Your team moves faster and gets more done with the right information in front of them.</p></div></div>
+        </div>
+        <div class="carousel-card" data-carousel-item data-component="Carousel Card">
+          <div class="carousel-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-link" aria-hidden="true" data-prop="Icon">&nbsp;</i></div></div>
+          <div class="carousel-card-text"><div class="tag"><div class="label-text" data-prop="Tag">Growth</div></div><h3 class="d5" data-prop="Title">More branches, one process</h3><div class="carousel-card-note"><p class="body-m" data-prop="Text">Get every branch on the same system to make better decisions across your entire business.</p></div></div>
+        </div>
+        <div class="carousel-card" data-carousel-item data-component="Carousel Card">
+          <div class="carousel-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-lightning" aria-hidden="true" data-prop="Icon">&nbsp;</i></div></div>
+          <div class="carousel-card-text"><div class="tag"><div class="label-text" data-prop="Tag">Rising expectations</div></div><h3 class="d5" data-prop="Title">AI that works for you</h3><div class="carousel-card-note"><p class="body-m" data-prop="Text">Your team expects modern software, and AI that helps them finish the job, not another report to read.</p></div></div>
+        </div>
+        <div class="carousel-card" data-carousel-item data-component="Carousel Card">
+          <div class="carousel-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-clock" aria-hidden="true" data-prop="Icon">&nbsp;</i></div></div>
+          <div class="carousel-card-text"><div class="tag"><div class="label-text" data-prop="Tag">Margin leak</div></div><h3 class="d5" data-prop="Title">Idle fleet</h3><div class="carousel-card-note"><p class="body-m" data-prop="Text">Units earn nothing while another branch turns customers away.</p></div></div>
+        </div>
+        <div class="carousel-card" data-carousel-item data-component="Carousel Card">
+          <div class="carousel-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-warning" aria-hidden="true" data-prop="Icon">&nbsp;</i></div></div>
+          <div class="carousel-card-text"><div class="tag"><div class="label-text" data-prop="Tag">Margin leak</div></div><h3 class="d5" data-prop="Title">Unbilled damage</h3><div class="carousel-card-note"><p class="body-m" data-prop="Text">Rushed inspections let damage leave the yard unbilled.</p></div></div>
+        </div>
+        <div class="carousel-card" data-carousel-item data-component="Carousel Card">
+          <div class="carousel-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-stack" aria-hidden="true" data-prop="Icon">&nbsp;</i></div></div>
+          <div class="carousel-card-text"><div class="tag"><div class="label-text" data-prop="Tag">Margin leak</div></div><h3 class="d5" data-prop="Title">Too many systems</h3><div class="carousel-card-note"><p class="body-m" data-prop="Text">Separate accounting, side apps and double entry eat hours every week.</p></div></div>
+        </div>
+        <div class="carousel-card" data-carousel-item data-component="Carousel Card">
+          <div class="carousel-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-graduation-cap" aria-hidden="true" data-prop="Icon">&nbsp;</i></div></div>
+          <div class="carousel-card-text"><div class="tag"><div class="label-text" data-prop="Tag">Margin leak</div></div><h3 class="d5" data-prop="Title">Slow new-hire ramp</h3><div class="carousel-card-note"><p class="body-m" data-prop="Text">Dated screens keep new staff in training.</p></div></div>
+        </div>
+      </div>
+      <div class="carousel-bar" aria-hidden="true"><div class="carousel-bar-fill" data-carousel-bar></div></div>
+      </div>
+    </div>
+  </div>
+</section>

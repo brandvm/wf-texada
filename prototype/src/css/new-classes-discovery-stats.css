@@ -1,0 +1,36 @@
+/* Stat Cards: three options, each off by default so Home and /ai/ don't
+   change (approved 2026-12-17 for /ascend-discovery/).
+   - Show Head: a centred Section Head above the cards. The section's
+     content sits in Text Cards W (column, 3.5em gap), as Text Cards does.
+   - Variant Dark: the section on the dark panel (in Webflow: the variant
+     sets the Is Dark colour mode and the Compare Panel look on the
+     section's own combo; here the classes is-dark compare-panel). The cards
+     read semantic variables (new-classes-home.css), so they turn by
+     themselves: white 10% card, white 20% border, yellow value.
+   - Card variant No Drawing (Stat Cards | Card): Show Drawing off, no least
+     height, text from the top, and the value one size up (the variant
+     switches the value's Typography Role mode from D3 to D2 and the text's
+     from Body XS to Body M, as Tab Panel's Logo Panel does).
+   - Show Note: a line under the cards, an optional icon and rich text
+     (bold words take the accent colour). */
+
+.stat-card.is-plain { justify-content: flex-start; min-height: 0; }
+.stat-card.is-plain .stat-card-value > .d3 { --_typography-styles---size: var(--_typography-role---size--h2); --_typography-styles---line-height: var(--_typography-role---line-height--h2); --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--h2); }
+.stat-card.is-plain .stat-card-note > .body-xs { --_typography-styles---size: var(--_typography-role---size--body); --_typography-styles---line-height: var(--_typography-role---line-height--body); --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--body); }
+
+.stat-cards-foot { display: flex; justify-content: center; align-items: flex-start; grid-column-gap: 0.75em; max-width: 52em; margin-right: auto; margin-left: auto; color: var(--_colors-semantic---text--secondary); text-align: center; }
+.stat-cards-foot-icon { flex: none; padding-top: 0.125em; color: var(--_colors-semantic---text--accent); font-size: 1.25em; line-height: 1; }
+.stat-cards-foot-text { color: var(--_colors-semantic---text--secondary); }
+.stat-cards-foot-text p { margin: 0; }
+.stat-cards-foot-text b, .stat-cards-foot-text strong { color: var(--_colors-semantic---text--accent); }
+
+/* repo-css: designer-cant — :has(): a card prop left empty (a fact with no
+   title, a certificate with no value) takes no row in the card's text. */
+.stat-card-value:has(> :empty), .stat-card-title:has(> :empty), .stat-card-note:has(> :empty) { display: none; }
+
+@media screen and (max-width: 991px) {
+  .stat-card.is-plain { flex-direction: column; align-items: stretch; }
+}
+@media screen and (max-width: 767px) {
+  .stat-cards-foot { text-align: left; }
+}

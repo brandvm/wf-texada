@@ -87,8 +87,8 @@ try {
 
   // footer
   p = await open({ reducedMotion: 'reduce' }); const f = await p.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); const c = r('.footer-card'); return { w: Math.round(c.width), h: Math.round(c.height), cols: document.querySelectorAll('.footer-column').length, links: document.querySelectorAll('.footer-link').length, gap: Math.round(innerWidth - c.right), names: [...document.querySelectorAll('.footer-social-link')].map((a) => a.getAttribute('aria-label')) }; });
-  assert.deepEqual([f.w, f.gap, f.cols, f.links, f.names.length], [1392, 24, 6, 28, 3]); assert.ok(Math.abs(f.h - 626) <= 8, `card ${f.h}`); // Figma 867:4758: 651, less the draft-copy note left out
-  ok(`footer at 1440: card 1392 × ${f.h}, 24px from the edges, 6 columns, 28 links (Privacy Policy in the base line)`);
+  assert.deepEqual([f.w, f.gap, f.cols, f.links, f.names.length], [1392, 24, 6, 29, 3]); assert.ok(Math.abs(f.h - 626) <= 8, `card ${f.h}`); // Figma 867:4758: 651, less the draft-copy note left out
+  ok(`footer at 1440: card 1392 × ${f.h}, 24px from the edges, 6 columns, 29 links (Privacy Policy and the Brand Vision credit in the base line)`);
   // its two variants: Home has room above the card, the others have not
   for (const [w, gap] of [[1440, 24], [390, 12]]) {
     await p.setViewportSize({ width: w, height: 841 }); await p.waitForTimeout(150);
@@ -155,20 +155,19 @@ try {
   }
   ok('hero: the photos move at 30% of the scroll and the drawing card at 15%; nothing for reduced motion');
 
-  // the yard plays on scroll at every width: the loop draws stop to stop and closes; with reduced motion it is the finished picture
-  const yard = (pg, at) => pg.evaluate(async (at) => { const y = document.querySelector('[data-yard]'), t = y.closest('[data-yard-track]'), cs = getComputedStyle(y); if (at !== undefined) { scrollTo({ top: t.getBoundingClientRect().top + scrollY + (t.offsetHeight - y.offsetHeight) * at, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 1500)); } return { mode: y.dataset.yard ?? '', pos: cs.position, extra: Math.round(t.offsetHeight - y.offsetHeight), closed: 'yardClosed' in y.dataset, chips: [...y.querySelectorAll('.yard-chip')].map((c) => (c.classList.contains('is-done') ? 'D' : c.classList.contains('is-active') ? 'A' : '-')).join(''), lines: [...y.querySelectorAll('.yard-phrase.is-on')].length, chars: [...y.querySelectorAll('.yard-char.is-on')].length, all: [...y.querySelectorAll('.yard-char')].filter((c) => c.textContent.trim()).length }; }, at);
-  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
-    p = await open({ viewport });
-    let y = await yard(p, 0.42);
-    assert.ok(y.mode === 'playing' && y.pos === 'sticky' && y.extra > 1000 && y.chips === 'DA----' && y.lines === 1 && !y.closed, `${viewport.width} step 1: ${JSON.stringify(y)}`);
-    y = await yard(p, 0.62); assert.equal(y.chips, 'DDDA--', `${viewport.width} step 2`);
-    y = await yard(p, 0.99); assert.ok(y.closed && y.chips === 'DDDDDD' && y.chars === y.all, `${viewport.width} closed: ${JSON.stringify(y)}`);
-    y = await yard(p, 0.2); assert.ok(!y.closed && y.chips === '------', `${viewport.width} back: ${JSON.stringify(y)}`);
-    await p.context().close();
-  }
-  p = await open({ reducedMotion: 'reduce' }); const still = await yard(p);
-  assert.ok(still.mode === '' && still.pos === 'relative' && still.extra === 0, `reduced: ${JSON.stringify(still)}`); await p.context().close();
-  ok('yard: plays on scroll at 1440 and 390, stage by stage until the loop closes, and back; reduced motion is the finished picture');
+  // the yard plays on scroll from 768px up; on phones it is the finished picture, and turning the phone switches it
+  const yard = (pg) => pg.evaluate(() => { const y = document.querySelector('[data-yard]'), t = y.closest('[data-yard-track]'), cs = getComputedStyle(y); const vis = (s) => [...y.querySelectorAll(s)].filter((e) => getComputedStyle(e).visibility !== 'hidden' && Number(getComputedStyle(e).opacity) > 0.5).length; return { mode: y.dataset.yard, pos: cs.position, top: cs.top, extra: Math.round(t.offsetHeight - y.offsetHeight), cards: vis('.yard-card-state'), chars: vis('.yard-char'), all: y.querySelectorAll('.yard-char').length, route: getComputedStyle(y.querySelector('.yard-route-draw')).strokeDashoffset }; });
+  p = await open({ viewport: { width: 390, height: 844 } });
+  await p.evaluate(() => document.querySelector('[data-yard]').scrollIntoView()); await p.waitForTimeout(400);
+  let y = await yard(p);
+  assert.deepEqual([y.mode, y.pos, y.top, y.extra, y.cards, y.chars === y.all, y.route], ['still', 'relative', '0px', 0, 2, true, '0px'], `phone: ${JSON.stringify(y)}`);
+  await p.setViewportSize({ width: 844, height: 390 }); await p.waitForTimeout(400);
+  y = await yard(p); assert.ok(y.mode === 'playing' && y.pos === 'sticky' && y.extra > 300, `turned: ${JSON.stringify(y)}`);
+  await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(400);
+  y = await yard(p); assert.ok(y.mode === 'still' && y.pos === 'relative' && y.top === '0px' && y.extra === 0 && y.chars === y.all, `back: ${JSON.stringify(y)}`);
+  await p.context().close();
+  p = await open(); y = await yard(p); assert.ok(y.mode === 'playing' && y.pos === 'sticky' && y.extra > 1000, `1440: ${JSON.stringify(y)}`); await p.context().close();
+  ok('yard: plays on scroll from 768px up; on phones the finished picture, no track to scroll; turning the phone switches it');
 
   assert.deepEqual(errors, []);
   console.log(`${n} home checks passed`);

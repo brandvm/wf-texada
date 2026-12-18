@@ -13,8 +13,7 @@ export function initHero() {
     if (!scenes.length || tabs.some((t) => !t)) return;
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     const name = (i: number) => (scenes[i].querySelector('[data-hero-name]')?.textContent ?? '').trim();
-    const two = (i: number) => String(i + 1).padStart(2, '0');
-    tabs.forEach((t, i) => { const n = t.querySelector('[data-hero-number]'); if (n) n.textContent = two(i); });
+    const two = (i: number) => (tabs[i].querySelector('.hero-tab-number')?.textContent ?? '').trim() || String(i + 1).padStart(2, '0');
 
     let now = Math.max(0, scenes.findIndex((s) => s.querySelector('.is-active')));
     let wants = !calm.matches && scenes.length > 1; // the visitor has not paused it

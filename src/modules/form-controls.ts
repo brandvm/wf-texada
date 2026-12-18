@@ -130,7 +130,7 @@ export function initFormControls() {
       error.classList.toggle('is-open', !!message);
       text.textContent = message;
       drawn().forEach((e) => e.classList.toggle('is-error', !!message));
-      [input, field.querySelector('[role=combobox]')].forEach((e) => { if (!e) return; if (message) { e.setAttribute('aria-invalid', 'true'); e.setAttribute('aria-describedby', error.id); } else { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); } });
+      [input, field.querySelector('[role=combobox]:not([data-select-label] *)')].forEach((e) => { if (!e) return; if (message) { e.setAttribute('aria-invalid', 'true'); e.setAttribute('aria-describedby', error.id); } else { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); } });
     };
     input.addEventListener('invalid', (e) => {
       e.preventDefault();
@@ -138,7 +138,7 @@ export function initFormControls() {
       const name = (field.querySelector('[data-label]')?.textContent ?? 'This').replace(/\*/g, '').trim();
       set(error.dataset.formError || (v.customError ? input.validationMessage : v.valueMissing ? (input.type === 'checkbox' ? 'Tick this box to go on.' : input instanceof HTMLSelectElement ? `Choose one: ${name}.` : `${name} is missing.`) : v.typeMismatch && input.type === 'email' ? 'Use an email like name@company.com.' : v.typeMismatch && input.type === 'url' ? 'Use a link like https://company.com.' : input.validationMessage));
       const form = input.form;
-      if (form && form.querySelector(':invalid') === input) (field.querySelector<HTMLElement>('[role=combobox]') ?? input).focus();
+      if (form && form.querySelector(':invalid') === input) (field.querySelector<HTMLElement>('[role=combobox]:not([data-select-label] *)') ?? input).focus();
     });
     const clear = () => { if (error.classList.contains('is-open') && input.validity.valid) set(''); };
     input.addEventListener('input', clear);

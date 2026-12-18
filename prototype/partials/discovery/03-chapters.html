@@ -1,0 +1,12 @@
+<!-- The strip of links to the five chapters (agreed in place of live's own top bar and dots): component Chapter Links (group Sections), a slot of Chapter Link items, each with Number, Label and Link (an anchor: the chapter section's id). Sticky under the nav from 992px (top from --nav-bottom), sideways scroll below. chapter-links.ts only marks the chapter in view (Is Active, aria-current); jump-links.ts ([data-jump]) glides a click to just under the nav. new-classes-discovery-chapters.css. -->
+<nav class="chapter-links" aria-label="Chapters" data-component="Chapter Links" data-chapter-links data-jump>
+  <div class="chapter-links-scroll">
+    <div class="chapter-links-list">
+      <a class="chapter-link" href="#challenge" data-component="Chapter Link" data-prop="Link"><span class="chapter-link-number mono-text" data-prop="Number">01</span><span class="chapter-link-label body-s is-semibold is-one-line" data-prop="Label">The challenge</span></a>
+      <a class="chapter-link" href="#platform" data-component="Chapter Link" data-prop="Link"><span class="chapter-link-number mono-text" data-prop="Number">02</span><span class="chapter-link-label body-s is-semibold is-one-line" data-prop="Label">The Texada Platform</span></a>
+      <a class="chapter-link" href="#ai" data-component="Chapter Link" data-prop="Link"><span class="chapter-link-number mono-text" data-prop="Number">03</span><span class="chapter-link-label body-s is-semibold is-one-line" data-prop="Label">AI in the workflow</span></a>
+      <a class="chapter-link" href="#value" data-component="Chapter Link" data-prop="Link"><span class="chapter-link-number mono-text" data-prop="Number">04</span><span class="chapter-link-label body-s is-semibold is-one-line" data-prop="Label">Customer and team value</span></a>
+      <a class="chapter-link" href="#proof" data-component="Chapter Link" data-prop="Link"><span class="chapter-link-number mono-text" data-prop="Number">05</span><span class="chapter-link-label body-s is-semibold is-one-line" data-prop="Label">Proof and next steps</span></a>
+    </div>
+  </div>
+</nav>

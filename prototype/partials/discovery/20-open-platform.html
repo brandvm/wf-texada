@@ -1,0 +1,57 @@
+<!-- Open by design: buy the core, build the edge (live #openplatform): Module Orbit (dark: the part has no light look; live is light). Each Orbit Module is one of live's seven partner groups (Name) with its partners as the Description; the centre card shows the picked group. Live's centre (the Ascend logo over Platform) and the partners as separate chips are not in the part. -->
+<section class="section is-dark module-orbit-section" id="open-platform" data-component="Module Orbit">
+  <div class="s-wrapper">
+    <div class="module-orbit" data-orbit>
+      <div class="module-orbit-copy">
+        <div class="section-head" data-component="Section Head"><div class="section-head-text"><div class="section-head-title"><h2 class="d2" data-prop="Title">Open by design: buy the core, build the edge</h2></div><div class="section-head-intro"><p class="body-l" data-prop="Text">Integrations with the tools equipment businesses already run.</p></div></div></div>
+        <button class="button" type="button" aria-label="Pause automatic cycling" data-orbit-pause data-label-pause="Pause automatic cycling" data-label-play="Resume automatic cycling" data-component="C | Icon Button"><div class="icon-button-box w-variant-dfb6235f-76ea-8fb6-7df7-17486e2c7d7c"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-pause" aria-hidden="true">&nbsp;</i></div></div></button>
+      </div>
+      <div class="orbit" data-orbit-stage>
+        <!-- The centre card: module-orbit.ts copies the picked module's icon,
+             name, description and badge into it. Not props: the words live
+             in the modules. -->
+        <div class="orbit-hub" data-orbit-hub aria-live="off">
+          <div class="orbit-hub-icon"><div class="icon w-variant-5d98fcb5-a6a5-151f-a201-b059ea992cef"><i class="icon-glyph ph ph-broadcast" data-orbit-hub-icon aria-hidden="true">&nbsp;</i></div></div>
+          <div class="orbit-hub-name d4" data-orbit-hub-name>Telematics</div>
+          <p class="orbit-hub-text body-s" data-orbit-hub-text>Trackunit, Zonar, Hapn</p>
+          <div class="orbit-hub-badge label-text" data-orbit-hub-badge></div>
+        </div>
+        <!-- Slot: Orbit Modules (slot-contents stands for Webflow's slot
+             wrapper, display: contents). Show Badge is off on all nine (live has no
+             badges); on, a module carries, after its description:
+             <div class="orbit-node-badge" data-prop="Show Badge"><div class="label-text" data-prop="Badge" data-orbit-badge>New</div></div>
+             and the centre card shows the badge under its text. -->
+        <div class="orbit-nodes" role="list"><div class="slot-contents">
+            <div class="orbit-node" role="listitem" data-component="Orbit Module" data-orbit-node>
+              <button class="orbit-node-button is-active" type="button" aria-pressed="true" data-orbit-pick><div class="orbit-node-icon" data-orbit-mark><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-broadcast" data-prop="Icon" data-orbit-icon aria-hidden="true">&nbsp;</i></div></div><div class="orbit-node-name body-xs is-semibold" data-prop="Name" data-orbit-name>Telematics</div></button>
+              <div class="orbit-node-details"><p class="body-s" data-prop="Description" data-orbit-text>Trackunit, Zonar, Hapn</p></div>
+            </div>
+            <div class="orbit-node" role="listitem" data-component="Orbit Module" data-orbit-node>
+              <button class="orbit-node-button" type="button" aria-pressed="false" data-orbit-pick><div class="orbit-node-icon" data-orbit-mark><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-credit-card" data-prop="Icon" data-orbit-icon aria-hidden="true">&nbsp;</i></div></div><div class="orbit-node-name body-xs is-semibold" data-prop="Name" data-orbit-name>Payments and tax</div></button>
+              <div class="orbit-node-details"><p class="body-s" data-prop="Description" data-orbit-text>Global Payments, Avalara, Vertex</p></div>
+            </div>
+            <div class="orbit-node" role="listitem" data-component="Orbit Module" data-orbit-node>
+              <button class="orbit-node-button" type="button" aria-pressed="false" data-orbit-pick><div class="orbit-node-icon" data-orbit-mark><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-chart-line-up" data-prop="Icon" data-orbit-icon aria-hidden="true">&nbsp;</i></div></div><div class="orbit-node-name body-xs is-semibold" data-prop="Name" data-orbit-name>Analytics and BI</div></button>
+              <div class="orbit-node-details"><p class="body-s" data-prop="Description" data-orbit-text>Power BI, Targit</p></div>
+            </div>
+            <div class="orbit-node" role="listitem" data-component="Orbit Module" data-orbit-node>
+              <button class="orbit-node-button" type="button" aria-pressed="false" data-orbit-pick><div class="orbit-node-icon" data-orbit-mark><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-gear-six" data-prop="Icon" data-orbit-icon aria-hidden="true">&nbsp;</i></div></div><div class="orbit-node-name body-xs is-semibold" data-prop="Name" data-orbit-name>Parts and catalog</div></button>
+              <div class="orbit-node-details"><p class="body-s" data-prop="Description" data-orbit-text>SmartEquip, Gearflow</p></div>
+            </div>
+            <div class="orbit-node" role="listitem" data-component="Orbit Module" data-orbit-node>
+              <button class="orbit-node-button" type="button" aria-pressed="false" data-orbit-pick><div class="orbit-node-icon" data-orbit-mark><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-address-book" data-prop="Icon" data-orbit-icon aria-hidden="true">&nbsp;</i></div></div><div class="orbit-node-name body-xs is-semibold" data-prop="Name" data-orbit-name>CRM and marketing</div></button>
+              <div class="orbit-node-details"><p class="body-s" data-prop="Description" data-orbit-text>HubSpot, Venveo</p></div>
+            </div>
+            <div class="orbit-node" role="listitem" data-component="Orbit Module" data-orbit-node>
+              <button class="orbit-node-button" type="button" aria-pressed="false" data-orbit-pick><div class="orbit-node-icon" data-orbit-mark><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-sparkle" data-prop="Icon" data-orbit-icon aria-hidden="true">&nbsp;</i></div></div><div class="orbit-node-name body-xs is-semibold" data-prop="Name" data-orbit-name>AI applications</div></button>
+              <div class="orbit-node-details"><p class="body-s" data-prop="Description" data-orbit-text>GIDR, PIKO, Instapart</p></div>
+            </div>
+            <div class="orbit-node" role="listitem" data-component="Orbit Module" data-orbit-node>
+              <button class="orbit-node-button" type="button" aria-pressed="false" data-orbit-pick><div class="orbit-node-icon" data-orbit-mark><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-truck" data-prop="Icon" data-orbit-icon aria-hidden="true">&nbsp;</i></div></div><div class="orbit-node-name body-xs is-semibold" data-prop="Name" data-orbit-name>Logistics</div></button>
+              <div class="orbit-node-details"><p class="body-s" data-prop="Description" data-orbit-text>Wise Systems</p></div>
+            </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>

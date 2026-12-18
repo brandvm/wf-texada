@@ -10,7 +10,8 @@ export const CMS_TYPES = ['Blog post', 'News post', 'Webinar', 'Ebook or paper',
 
 /** What happens to a page in the new site, as the tree shows it. */
 export const STATUSES: { name: string; dot: string; means: string; tag?: string }[] = [
-  { name: 'Designed by us', dot: 'bg-yellow-400', means: 'One of the 10 pages we design and develop new.', tag: 'border-yellow-400 bg-yellow-300 font-semibold text-black' },
+  { name: 'Designed by us', dot: 'bg-yellow-400', means: 'One of the pages we design and develop new.', tag: 'border-yellow-400 bg-yellow-300 font-semibold text-black' },
+  { name: 'New Designed by us', dot: 'bg-orange-400', means: 'Added to the redesign later (the sitemap sheet\'s NEW REDESIGN column): we design and develop it new.', tag: 'border-orange-400 bg-orange-300 font-semibold text-black' },
   { name: 'Keep as is', dot: 'bg-slate-400', means: 'Moves to the new site as it is, same URL.' },
   { name: 'Keep as is with CMS', dot: 'bg-violet-500', means: 'Moves as it is, same URL, as a CMS collection in Webflow or an item in one.' },
   { name: 'Keep as is, hidden', dot: 'bg-zinc-300', means: 'Moves as it is, same URL, hidden from Google search (ad, onboarding, referral, review site and demo library pages).' },

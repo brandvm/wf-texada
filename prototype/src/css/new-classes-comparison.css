@@ -1,0 +1,119 @@
+/* Comparison pages (texada-vs-…): the Page Hero's Drawing variant with a
+   device picture, Text Cards (the Badge Card with bold text, links and lists),
+   Quick Links, Comparison Table, the Feature Row's accordion and Plain picture,
+   and the Form Section. Logo Strip, Testimonials and FAQ as they are. */
+
+/* Page Hero Drawing, a wide device picture instead of a square drawing, laid
+   out as on the live page: 628px wide at the container's right edge, beside
+   the copy down to tablets, under it on phones. */
+/* 48px under the content at every width; what the least hero height leaves
+   over goes above it, as in the hubs' heroes. */
+.section.hero.is-drawing.is-wide { justify-content: flex-end; padding-bottom: 3em; }
+.hero-split.is-wide > .hero-copy { flex: 0 1 30em; min-width: 0; }
+.hero-drawing-w.is-wide { flex: 0 1 39.25em; width: 39.25em; min-width: 0; margin-right: 0; }
+
+/* Text Cards: a Section Head, a slot of Badge Cards (icon on or off, title,
+   rich text) and, under them, an optional row of Quick Links. Variant Two. */
+.text-cards-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 3.5em; width: 100%; }
+.badge-cards.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Card Text: small rich text: paragraphs, bold, links, lists. */
+.card-text { width: 100%; color: var(--_colors---neutral--gray); }
+.card-text p { margin: 0 0 0.8em; font-size: inherit; line-height: inherit; letter-spacing: inherit; }
+.card-text p:last-child, .card-text ul:last-child { margin-bottom: 0; }
+.card-text h3 { margin: 1.4em 0 0; color: var(--_colors---brand--ink); font-size: 1.2em; line-height: 1.3; font-weight: 600; }
+.card-text h3 + * { margin-top: 0.75em; }
+.card-text ul { margin: 0; padding-left: 0; list-style-type: none; }
+/* A list's points get check marks, so plain rich text does for every list. */
+.card-text li { margin-bottom: 0.6em; padding-left: 1.75em; background-image: url("/images/comparison/check.svg"); background-position: 0% 0.2em; background-size: 1.2em; background-repeat: no-repeat; color: var(--_colors---brand--ink); }
+.card-text li:last-child { margin-bottom: 0; }
+.card-text strong { color: var(--_colors---brand--ink); font-weight: var(--_typography-scale---weight--semibold, 600); }
+.card-text a { color: var(--_colors---brand--blue); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.card-text a:hover { text-decoration: none; }
+.card-text a:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; border-radius: 2px; }
+
+.quick-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; grid-column-gap: 0.75em; grid-row-gap: 0.75em; margin-top: -1em; }
+
+/* Comparison Table, on the dark panel: a head and a slot of rows. Texada's
+   column is tinted. Variant Text: Function, Why It Matters, Texada (points),
+   the other product. Variant Marks: feature, tick, tick or cross. */
+.section.compare-panel { margin-right: 1.25em; margin-bottom: 1.25em; margin-left: 1.25em; border-radius: 1.25em; overflow: clip; background-color: var(--_colors---neutral--dark-bg); background-image: url("/images/home/compare-panel-dots.svg"), url("/images/home/ai-panel-glow.svg"); background-position: 50% 100%; background-size: 100% 100%, 100% auto; background-repeat: no-repeat; scroll-margin-top: var(--nav-bottom, 6em); }
+.compare-table { width: 100%; border-radius: 1.25em; overflow: hidden; background-color: var(--_colors---brand--white); color: var(--_colors---brand--ink); }
+.compare-table.is-marks { max-width: 60em; }
+.compare-row { display: grid; grid-template-columns: 1.05fr 1.1fr 1.25fr 1.1fr; grid-template-rows: auto; grid-column-gap: 0; grid-row-gap: 0; border-top: 1px solid var(--_colors---neutral--border); }
+.compare-row.is-head { border-top-style: none; background-color: var(--_colors---neutral--surface); }
+.compare-row.is-marks { grid-template-columns: 2fr 1fr 1fr; }
+.compare-cell { min-width: 0; padding: 1.75em; }
+.compare-cell.is-head { padding-top: 1.125em; padding-bottom: 1.125em; }
+.compare-cell.is-texada { background-color: var(--_colors---tint--blue-tint); }
+.compare-cell.is-head-texada { padding-top: 1.125em; padding-bottom: 1.125em; background-color: var(--_colors---brand--blue); color: var(--_colors---brand--white); }
+.compare-name { display: flex; flex-direction: column; align-items: flex-start; grid-column-gap: 1em; grid-row-gap: 0.875em; }
+.compare-name.is-inline { flex-direction: row; align-items: center; }
+.compare-row.is-marks .compare-cell { padding-top: 1em; padding-bottom: 1em; }
+.compare-mark { display: flex; justify-content: center; align-items: center; height: 100%; text-align: center; }
+.compare-mark-icon { display: flex; justify-content: center; align-items: center; width: 1.75em; height: 1.75em; border: 1px solid var(--_colors---neutral--field-border); border-radius: var(--_radius---pill); background-color: var(--_colors---brand--white); color: var(--_colors---neutral--gray); }
+.compare-mark-icon.is-yes { border-color: var(--_colors---brand--blue); background-color: var(--_colors---brand--blue); color: var(--_colors---brand--white); }
+/* The column's name, for phones, where each row stands as a card. */
+.compare-cell-label { display: none; margin-bottom: 0.5em; color: var(--_colors---brand--blue); }
+
+/* Feature Row: rich text for its copy, and an optional slot of FAQ Items in
+   their Small look (a line under each, no box), one open at a time (faq.ts).
+   Is Top keeps the title still while one opens. Pages with plain points use a
+   list in the rich text and leave the slot empty. */
+.feature-row.is-top { align-items: flex-start; }
+.feature-accordion { width: 100%; overflow-anchor: none; }
+.faq-item.is-small { border-style: none none solid; border-radius: 0; background-color: #ffffff00; }
+.faq-item.is-small:hover { box-shadow: none; }
+.faq-toggle.is-small { padding: 0.875em 0; border-radius: 0.25em; }
+.faq-toggle.is-small:hover { color: var(--_colors---brand--blue); }
+.faq-toggle.is-small:active { background-color: #ffffff00; }
+.faq-toggle.is-small:focus-visible { outline-offset: 2px; }
+.faq-panel-inner.is-small { padding: 0 2em 0.875em 0; }
+
+/* A visual that holds a cut-out picture on the dotted tile, not a photo. */
+.feature-visual.is-plain { display: flex; justify-content: center; align-items: center; background-image: radial-gradient(circle, #cfd4da99 1px, #cfd4da00 1.5px); background-size: 0.75em 0.75em; }
+.feature-visual-cutout { display: block; width: 88%; height: auto; }
+
+/* Form Section: title and text beside a white HubSpot form card. The section
+   has no Is Dark, so the fields keep their light look; only the copy is
+   white (as Home's Support panel). */
+.form-section { display: flex; justify-content: space-between; align-items: flex-start; grid-column-gap: 5em; grid-row-gap: 2.5em; width: 100%; }
+.form-section-copy { display: flex; flex: 0 1 27em; flex-direction: column; grid-row-gap: 1em; color: var(--_colors---brand--white); }
+.form-section-card { flex: 0 1 36em; min-width: 0; }
+/* Form Section's Text is a Rich Text property in Webflow (Body M › Is Regular › Is Rich
+   › Is Form Text): paragraphs keep one blank line between them, as the old line breaks did. */
+.body-m.is-regular.is-rich { font-size: inherit; }
+.body-m.is-regular.is-rich.is-form-text { display: flex; flex-direction: column; row-gap: 1lh; }
+.form-section-card > .post-form { padding: 2em; }
+
+.anchor-offset { scroll-margin-top: var(--nav-bottom, 6em); }
+
+@media screen and (max-width: 991px) {
+  .hero-split.is-wide { flex-direction: row; align-items: center; grid-column-gap: 1.5em; }
+  .hero-split.is-wide > .hero-copy { flex: 1 1 0; }
+  .hero-drawing-w.is-wide { flex: none; width: 60%; }
+  .badge-cards.is-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section.compare-panel { margin-right: 0.75em; margin-bottom: 0.75em; margin-left: 0.75em; background-size: 100% 100%, cover; }
+  .compare-cell { padding: 1.25em; }
+  .form-section { flex-direction: column; }
+  .form-section-copy, .form-section-card { flex: none; width: 100%; }
+}
+@media screen and (max-width: 767px) {
+  .hero-split.is-wide { flex-direction: column; align-items: flex-start; }
+  .hero-split.is-wide > .hero-copy { flex: none; width: 100%; }
+  .hero-drawing-w.is-wide { width: 100%; max-width: 36em; }
+  .badge-cards.is-two, .badge-cards.is-three { grid-template-columns: minmax(0, 1fr); }
+  .compare-row { grid-template-columns: minmax(0, 1fr); }
+  .compare-row.is-head { display: none; }
+  .compare-row.is-head.is-marks { display: grid; }
+  .compare-row.is-marks { grid-template-columns: 1.7fr 1fr 1fr; }
+  .compare-row.is-marks .compare-cell { padding-right: 0.75em; padding-left: 0.75em; }
+  .compare-cell.is-name { padding-bottom: 0; }
+  .compare-name { flex-direction: row; align-items: center; }
+  .compare-name.is-inline > .badge-icon { display: none; }
+  .compare-cell-label { display: block; }
+}
+@media screen and (max-width: 479px) {
+  .badge-card { padding: 1.5em; }
+  .form-section-card > .post-form { padding: 1.5em 1.25em; }
+}

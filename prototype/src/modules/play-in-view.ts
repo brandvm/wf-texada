@@ -12,20 +12,75 @@
 //     every few seconds. Only a mouse that moves counts: scrolling slides
 //     cards under a still pointer, and the browser reports that as an
 //     enter, which restarted drawings while the page went by.
+// Safari keeps one clock per image address, so a clone joins the animation
+// where it is, mostly at its end: there each play gets a copy of the file at an
+// address of its own (a blob). On phones and tablets nothing plays: the same
+// copy, held at its last frame, shows the full picture.
 // With reduced motion nothing is restarted (the files have their own still).
 const NAME = /(^|[/_])[a-z]\d+-[a-z0-9-]+\.svg([?#]|$)/i;
 const AGAIN = 5000; // ms before a hover may replay a drawing
 const ON = 'is-active';
 const STILL = 200; // ms after a scroll in which the pointer can't hover
+const END = '*{animation-delay:-1000s!important}'; // every animation at its last frame
 
-type Drawing = { img: HTMLImageElement; t: number; waiting: boolean };
+type Drawing = { img: HTMLImageElement; src: string; t: number; waiting: boolean; turn: number };
+
+const files = new Map<string, Promise<string>>();
+const read = (src: string) => {
+  let file = files.get(src);
+  if (!file) {
+    file = fetch(src).then((r) => (r.ok ? r.text() : Promise.reject(new Error(`${r.status} ${src}`))));
+    files.set(src, file);
+  }
+  return file;
+};
+
+// Put a copy of the file in the drawing's place, from its first frame or held
+// at its last. The old image stays until the copy has loaded, so the place is
+// never empty. Without the file (blocked, offline) the old image just shows.
+async function swap(d: Drawing, held: boolean) {
+  const turn = ++d.turn;
+  try {
+    const text = await read(d.src);
+    const url = URL.createObjectURL(new Blob([held ? text.replace('</style>', `${END}</style>`) : text], { type: 'image/svg+xml' }));
+    const fresh = d.img.cloneNode() as HTMLImageElement;
+    fresh.style.removeProperty('opacity');
+    fresh.loading = 'eager';
+    await new Promise((done, fail) => {
+      fresh.onload = done;
+      fresh.onerror = fail;
+      fresh.src = url;
+    }).finally(() => URL.revokeObjectURL(url));
+    if (turn !== d.turn) return;
+    d.img.replaceWith(fresh);
+    d.img = fresh;
+  } catch {
+    if (turn === d.turn) d.img.style.removeProperty('opacity');
+  }
+}
 
 export function initPlayInView() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const drawings: Drawing[] = Array.from(document.querySelectorAll<HTMLImageElement>('img'))
     .filter((img) => img.hasAttribute('data-play-in-view') || NAME.test(img.getAttribute('src') ?? ''))
-    .map((img) => ({ img, t: performance.now(), waiting: false }));
+    .map((img) => ({ img, src: img.currentSrc || img.src, t: performance.now(), waiting: false, turn: 0 }));
   if (!drawings.length) return;
+
+  // Phones and tablets: the full picture, ready a screen before it is seen.
+  if (matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    const near = new IntersectionObserver((entries) => entries.forEach((e) => {
+      const d = e.isIntersecting && drawings.find(({ img }) => img === e.target);
+      if (!d) return;
+      near.unobserve(e.target);
+      void swap(d, true);
+    }), { rootMargin: '100%' });
+    drawings.forEach(({ img }) => {
+      img.style.opacity = '0';
+      near.observe(img);
+    });
+    return;
+  }
+  const safari = 'GestureEvent' in window;
 
   // Copies of one file share one animation in the browser, also under
   // another #fragment: restarting one restarted every copy on the page
@@ -36,10 +91,17 @@ export function initPlayInView() {
     const src = img.getAttribute('src') ?? '';
     const n = (seen.get(src) ?? 0) + 1;
     seen.set(src, n);
-    if (n > 1) img.src = `${src}${src.includes('?') ? '&' : '?'}copy=${n}`;
+    if (n > 1 && !safari) img.src = `${src}${src.includes('?') ? '&' : '?'}copy=${n}`;
   });
 
   const restart = (d: Drawing) => {
+    if (safari) {
+      io.unobserve(d.img);
+      d.t = performance.now();
+      d.waiting = false;
+      void swap(d, false);
+      return;
+    }
     const fresh = d.img.cloneNode() as HTMLImageElement;
     fresh.style.removeProperty('opacity');
     io.unobserve(d.img);

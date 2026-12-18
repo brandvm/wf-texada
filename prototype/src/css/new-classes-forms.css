@@ -36,6 +36,19 @@
 .form-value { overflow: hidden; width: 100%; color: var(--_colors-semantic---form--placeholder); text-overflow: ellipsis; white-space: nowrap; }
 .form-value.is-filled { color: inherit; }
 
+/* Form Control Is Phone — a country code list in front of a phone number
+   (form-phone.ts makes the list and sets Is Phone). */
+.form-control.is-phone { display: flex; grid-column-gap: 0.375em; grid-row-gap: 0.375em; }
+.form-control.is-phone > .form-input { flex: 1; min-width: 0; }
+/* As wide as its flag and code; form-phone.ts eases it to a new width. */
+.form-code { flex: none; width: auto; }
+.form-code .form-value { width: auto; text-overflow: clip; }
+.form-code > .form-icon.is-end { right: 0.375em; }
+/* Kept narrow so "Phone number" fits beside it at 1280 to 1440 */
+.form-input.is-code { width: 100%; padding-right: 1.9286em; padding-left: 0.5714em; }
+.form-code .form-value > .form-option-image { margin-right: 0.2857em; }
+.form-control.is-phone > .form-input { padding-right: 0.5em; padding-left: 0.75em; }
+
 /* Form Native — the browser's own control, kept under ours: it holds the
    value, sends it and takes the keyboard. */
 .form-native { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -50,12 +63,18 @@
 /* Form Panel — the box that opens: the list of a select, the calendar. */
 .form-panel { position: fixed; z-index: 99998; flex-direction: column; margin: 0; padding: 0.375em; border: 1px solid var(--_colors-semantic---border--subtle); border-radius: var(--_radius---12); background-color: var(--_colors-semantic---form--panel); color: var(--_colors-semantic---text--primary); box-shadow: 0 1.25em 3em -0.75em #12171c4d; opacity: 0; transform: translate(0, -0.375em); transition: opacity 160ms ease, transform 160ms ease; }
 .form-panel.is-open { opacity: 1; transform: translate(0, 0); }
+/* Wide: a list under a narrow field (the country codes). */
+.form-panel.is-wide { min-width: 19em; }
 .form-panel.is-calendar { width: 20em; padding: 1em; }
 .form-list { overflow: auto; max-height: 18em; margin: 0; overscroll-behavior: contain; }
 .form-option { display: flex; align-items: center; justify-content: space-between; grid-column-gap: 0.75em; grid-row-gap: 0.75em; padding: 0.625em 0.75em; border-radius: var(--_radius---8); font-size: var(--_typography-role---size--body-small); line-height: 1.35; font-weight: var(--_typography-scale---weight--regular); letter-spacing: 0em; text-align: left; cursor: pointer; }
 .form-option.is-active { background-color: var(--_colors-semantic---form--hover); }
 .form-option.is-selected { font-weight: var(--_typography-scale---weight--semibold); }
 .form-option.is-disabled { opacity: 0.45; cursor: not-allowed; }
+/* A small round picture in front of an option (a flag), and in the closed field. */
+.form-option-image { display: block; flex: none; width: 1.2857em; height: 1.2857em; }
+.form-value > .form-option-image { display: inline-block; margin-right: 0.4286em; vertical-align: -0.2857em; }
+.form-option-image + .form-option-text { flex: 1; }
 .form-option-mark { display: flex; opacity: 0; }
 .form-option-mark.is-selected { opacity: 1; }
 .form-group { padding: 0.75em 0.9em 0.25em; color: var(--_colors-semantic---text--secondary); }

@@ -14,7 +14,10 @@ export function initFaq() {
     };
     // As in the prototype, the first answer starts open. In Webflow no item
     // carries Is Open in its markup, so the script opens it.
-    if (items.length && !items.some((it) => it.classList.contains('is-open'))) set(items[0], true);
+    // data-faq="closed", or the Start Closed switch (data-faq-closed="true",
+    // any case: Webflow publishes "false" when off), keeps them all shut.
+    const closed = root.dataset.faq === 'closed' || /^true$/i.test(root.dataset.faqClosed?.trim() ?? '');
+    if (!closed && items.length && !items.some((it) => it.classList.contains('is-open'))) set(items[0], true);
     items.forEach((it) => it.querySelector('[data-faq-toggle]')?.addEventListener('click', () => {
       const on = !it.classList.contains('is-open');
       items.forEach((o) => set(o, o === it ? on : false));

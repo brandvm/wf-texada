@@ -25,7 +25,11 @@ export function initCalc() {
     const label = root.querySelector<HTMLElement>('[data-calc-label]')?.textContent?.trim() || 'Each year';
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     const num = (i: HTMLInputElement) => { const v = parseFloat(i.value.replace(/[^\d.]/g, '')); return Number.isFinite(v) ? v : 0; };
-    const money = (v: number) => `$${Math.round(v).toLocaleString('en-US')}`;
+    // The sum keeps the look of the number typed in [data-calc-total]: with a
+    // "$" it is money ($156,250), without one a plain count (Financial's
+    // billing hours, 1,800, with "hrs/yr" beside it).
+    const cur = /^\s*\$/.test(total.textContent ?? '') ? '$' : '';
+    const money = (v: number) => `${cur}${Math.round(v).toLocaleString('en-US')}`;
     const sum = () => fields.reduce((a, [i, k]) => a * num(i) * k, 1);
     let shown = sum();
     let frame = 0, quiet = 0;

@@ -7,6 +7,9 @@
 // with it Webflow's plain message) and shows the designed [data-form-done]
 // instead, with the focus on it. A failed send keeps Webflow's .w-form-fail
 // under the form, so the visitor can try again.
+// The message may also sit inside .w-form-done, where an editor sees it in the
+// form's Success state: Webflow then shows it itself, and it only gets the
+// focus.
 // Prototype (no .w-form, nothing sends there): a form that passes its checks
 // is hidden and the message shown, as the Form Block would do.
 export function initFormSend() {
@@ -16,7 +19,7 @@ export function initFormSend() {
     const done = scope?.querySelector<HTMLElement>('[data-form-done]');
     if (!done) return;
     const show = () => {
-      (block ?? form).style.display = 'none';
+      if (!done.closest('.w-form-done')) (block ?? form).style.display = 'none';
       done.style.display = 'flex';
       done.focus();
     };

@@ -1,0 +1,53 @@
+<!-- Card Carousel, variant Slides: Up and running fast. The same component
+     as Why now, one slide at a time: a slot of Carousel Slides (a screenshot
+     frame and a card). Every slide but the one shown is inert. No progress
+     bar (the variant hides it). data-carousel-slides marks the look for the
+     script (a custom attribute the variant's instances carry). -->
+<section class="section card-carousel" id="onboard" data-component="Card Carousel" data-carousel>
+  <div class="s-wrapper">
+    <div class="carousel-w">
+      <div class="carousel-head">
+        <div class="section-head" data-component="Section Head"><div class="section-head-text"><div class="section-head-title"><h2 class="d2" data-prop="Title">Get your team up and running fast</h2></div><div class="section-head-intro"><p class="body-l" data-prop="Text">Onboarding new hires, rolling out a new process or learning a new feature, Texada Ascend guides your team through the work, and our implementation team is with you from setup to go-live.</p></div></div></div>
+        <div class="carousel-controls" data-carousel-controls>
+          <button class="button carousel-button" type="button" data-carousel-pause aria-pressed="false" aria-label="Pause automatic scrolling"><div class="icon-button-box w-variant-dfb6235f-76ea-8fb6-7df7-17486e2c7d7c"><div class="carousel-pause-icon"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-pause" aria-hidden="true">&nbsp;</i></div></div><div class="carousel-play-icon"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-play" aria-hidden="true">&nbsp;</i></div></div></div></button>
+          <button class="button carousel-button" type="button" data-carousel-prev aria-label="Previous feature" data-prop="Back Label"><div class="icon-button-box w-variant-dfb6235f-76ea-8fb6-7df7-17486e2c7d7c"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-caret-left" aria-hidden="true">&nbsp;</i></div></div></button>
+          <div class="carousel-count" aria-live="polite" data-carousel-count><div class="body-s is-semibold"><span data-carousel-first>1</span><span data-carousel-range hidden>–<span data-carousel-last>1</span></span> <span data-prop="Count Word">of</span> <span data-carousel-total>4</span></div></div>
+          <button class="button carousel-button" type="button" data-carousel-next aria-label="Next feature" data-prop="Next Label"><div class="icon-button-box w-variant-dfb6235f-76ea-8fb6-7df7-17486e2c7d7c"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-caret-right" aria-hidden="true">&nbsp;</i></div></div></button>
+        </div>
+      </div>
+      <div class="carousel-body">
+      <div class="carousel-track is-slides" role="region" aria-roledescription="carousel" aria-label="Getting started features" tabindex="0" data-carousel-track data-carousel-slides data-carousel-auto="5000" data-prop="Carousel Label">
+        <div class="carousel-slide" data-carousel-item data-component="Carousel Slide">
+          <div class="carousel-shot"><img class="carousel-shot-image" src="/images/ascend/ascend-screen-journey-2.webp" alt="A journey step open beside the screen it links to" width="1920" height="912" loading="lazy" data-prop="Image"></div>
+          <div class="carousel-slide-card">
+            <div class="carousel-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-path" aria-hidden="true" data-prop="Icon">&nbsp;</i></div></div>
+            <div class="carousel-card-text"><div class="tag"><div class="label-text" data-prop="Tag">Journeys</div></div><h3 class="d4" data-prop="Title">Walk through every step of the job</h3><div class="carousel-card-note"><p class="body-m" data-prop="Text">Pick a job, like booking a rental or closing out a work order, and press Begin Journey. Each step opens the right screen, with the guide pinned beside the work.</p></div></div>
+          </div>
+        </div>
+        <div class="carousel-slide" data-carousel-item data-component="Carousel Slide">
+          <div class="carousel-shot"><img class="carousel-shot-image" src="/images/ascend/ascend-screen-help.webp" alt="A rental record with the Help panel open" width="1920" height="948" loading="lazy" data-prop="Image"></div>
+          <div class="carousel-slide-card">
+            <div class="carousel-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-graduation-cap" aria-hidden="true" data-prop="Icon">&nbsp;</i></div></div>
+            <div class="carousel-card-text"><div class="tag"><div class="label-text" data-prop="Tag">In-app help</div></div><h3 class="d4" data-prop="Title">A guide for every page, open beside the work</h3><div class="carousel-card-note"><p class="body-m" data-prop="Text">Every screen has its own guide, so new staff learn a screen while they’re using it and everyone does the job the same way.</p></div></div>
+          </div>
+        </div>
+        <div class="carousel-slide" data-carousel-item data-component="Carousel Slide">
+          <div class="carousel-shot"><img class="carousel-shot-image" src="/images/ascend/ascend-screen-assistant.webp" alt="A rental record with the AI Assistant open beside it" width="1920" height="948" loading="lazy" data-prop="Image"></div>
+          <div class="carousel-slide-card">
+            <div class="carousel-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-magnifying-glass" aria-hidden="true" data-prop="Icon">&nbsp;</i></div></div>
+            <div class="carousel-card-text"><div class="tag"><div class="label-text" data-prop="Tag">AI Assistant</div></div><h3 class="d4" data-prop="Title">Ask about the page you’re on</h3><div class="carousel-card-note"><p class="body-m" data-prop="Text">The Assistant answers from that page’s guide and shows where the answer came from, whether it’s someone’s first week or a new feature.</p></div></div>
+          </div>
+        </div>
+        <div class="carousel-slide" data-carousel-item data-component="Carousel Slide">
+          <div class="carousel-shot"><img class="carousel-shot-image" src="/images/ascend/ascend-screen-inventory.webp" alt="A rental asset record with the quick access menu" width="1920" height="948" loading="lazy" data-prop="Image"></div>
+          <div class="carousel-slide-card">
+            <div class="carousel-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-lightning" aria-hidden="true" data-prop="Icon">&nbsp;</i></div></div>
+            <div class="carousel-card-text"><div class="tag"><div class="label-text" data-prop="Tag">Quick access</div></div><h3 class="d4" data-prop="Title">Your most-used screens, one click away</h3><div class="carousel-card-note"><p class="body-m" data-prop="Text">Star a page to pin it to your menu, or press / to search for anything else. If your team can use a phone, they can use Texada Ascend.</p></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-bar is-slides" aria-hidden="true"><div class="carousel-bar-fill" data-carousel-bar></div></div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,71 @@
+<!-- Modernization without compromise (live #lifecycle, first section of chapter 02, id platform): Stage Ring with live's five stages of Unit 4417. Each stage: Label, Sub-label, Caption and a Reservation Card (Unit 4417, the stage's record status, one Card Row with the stage's title) without its Convert button. Left out: Follow the unit around / Previous (the ring's own Next and nodes step through it) and the chips row (Function search, In-app documentation available, Web and mobile, Native multi-entity financials, Field Sales Tracker for outside reps): Stage Chips pick a stage by order, live's are a plain list. Tabs with one panel and no tab row: tabs.ts leaves it alone (fewer than two tabs). The panel's own intro (Title, Text) is left out and the Tabs Section Head carries the live h2 and text: in Webflow the panel needs its intro switched off (no such switch yet, see report). -->
+<section class="section" id="platform" data-component="Tabs">
+  <div class="s-wrapper">
+    <div class="tabs-w">
+      <div class="section-head is-center" data-component="Section Head"><div class="section-head-text"><div class="section-head-title"><h2 class="d2" data-prop="Title">Modernization without compromise</h2></div></div></div>
+      <div class="tab-panels">
+        <div class="tab-panel team-panel is-active" data-component="Stage Ring">
+                <div class="team-demo">
+                  <div class="stage-ring" data-stage-ring>
+                    <div class="ring-loop">
+                      <svg class="ring-svg" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="none" stroke="#f4f5f7" stroke-width="14"/><circle cx="200" cy="200" r="150" fill="none" stroke="#fccb30" stroke-width="14" stroke-linecap="round" stroke-dasharray="942.48" stroke-dashoffset="942.48" transform="rotate(-90 200 200)" data-ring-progress/><circle cx="200" cy="50" r="8" fill="#272f36" stroke="#ffffff" stroke-width="3" data-ring-dot/></svg>
+                      <div class="ring-center"><div class="body-xs team-muted" data-prop="Center Label">Unit 4417</div><div class="d4" data-ring-state aria-live="polite">Rental</div><button class="ring-next" type="button" data-ring-next><span class="body-s" data-prop="Next Label">Next</span><span class="icon w-variant-d345939b-019f-e2df-81ad-4ea069bff178"><i class="icon-glyph ph ph-caret-right" aria-hidden="true">&nbsp;</i></span></button></div>
+                    </div>
+
+                    <div class="ring-stage" data-ring-stage data-component="Ring Stage">
+                      <button class="ring-node is-active" type="button" aria-current="step" data-ring-node><div class="ring-node-mark"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-storefront" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="ring-node-text"><div class="body-xs is-bold" data-prop="Label">Available</div><div class="body-xs ring-node-sub" data-ring-sub data-prop="Sub-label">Rental</div></div></button>
+                      <div class="ring-panel is-active" data-ring-panel>
+                        <p class="body-l" data-prop="Caption">Live availability across every branch, so the counter can quote and book it on the spot.</p>
+                        <div class="stage-card" data-component="Reservation Card">
+                          <div class="stage-card-head"><div class="body-xs is-semibold" data-prop="Title">Unit 4417</div><div class="stage-pill is-ok"><div class="body-xs is-bold" data-prop="Status">Available to rent</div></div></div>
+                          <div class="stage-row" data-component="Card Row"><div class="stage-row-icon"><div class="icon w-variant-5d98fcb5-a6a5-151f-a201-b059ea992cef"><i class="icon-glyph ph ph-storefront" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="stage-row-text"><div class="body-m is-bold" data-prop="Title">Ready to rent, at every branch</div><div class="body-xs team-muted" data-prop="Text">Rental</div></div></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="ring-stage" data-ring-stage data-component="Ring Stage">
+                      <button class="ring-node" type="button" data-ring-node><div class="ring-node-mark"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-calendar-check" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="ring-node-text"><div class="body-xs is-bold" data-prop="Label">Reserve &amp; contract</div><div class="body-xs ring-node-sub" data-ring-sub data-prop="Sub-label">Rental</div></div></button>
+                      <div class="ring-panel" data-ring-panel inert>
+                        <p class="body-l" data-prop="Caption">A reservation becomes a contract in minutes, priced from live rates.</p>
+                        <div class="stage-card" data-component="Reservation Card">
+                          <div class="stage-card-head"><div class="body-xs is-semibold" data-prop="Title">Unit 4417</div><div class="stage-pill is-ok"><div class="body-xs is-bold" data-prop="Status">Reserved, contract created</div></div></div>
+                          <div class="stage-row" data-component="Card Row"><div class="stage-row-icon"><div class="icon w-variant-5d98fcb5-a6a5-151f-a201-b059ea992cef"><i class="icon-glyph ph ph-calendar-check" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="stage-row-text"><div class="body-m is-bold" data-prop="Title">Booked in minutes</div><div class="body-xs team-muted" data-prop="Text">Rental</div></div></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="ring-stage" data-ring-stage data-component="Ring Stage">
+                      <button class="ring-node" type="button" data-ring-node><div class="ring-node-mark"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-truck" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="ring-node-text"><div class="body-xs is-bold" data-prop="Label">Out on rent</div><div class="body-xs ring-node-sub" data-ring-sub data-prop="Sub-label">Mobile + billing</div></div></button>
+                      <div class="ring-panel" data-ring-panel inert>
+                        <p class="body-l" data-prop="Caption">Delivery is closed out on mobile at the job site. While the unit is out, cycle billing invoices it every month.</p>
+                        <div class="stage-card" data-component="Reservation Card">
+                          <div class="stage-card-head"><div class="body-xs is-semibold" data-prop="Title">Unit 4417</div><div class="stage-pill is-ok"><div class="body-xs is-bold" data-prop="Status">On rent, cycle billing</div></div></div>
+                          <div class="stage-row" data-component="Card Row"><div class="stage-row-icon"><div class="icon w-variant-5d98fcb5-a6a5-151f-a201-b059ea992cef"><i class="icon-glyph ph ph-truck" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="stage-row-text"><div class="body-m is-bold" data-prop="Title">Delivered, and billed while it’s out</div><div class="body-xs team-muted" data-prop="Text">Mobile + billing</div></div></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="ring-stage" data-ring-stage data-component="Ring Stage">
+                      <button class="ring-node" type="button" data-ring-node><div class="ring-node-mark"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-camera" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="ring-node-text"><div class="body-xs is-bold" data-prop="Label">Check out &amp; check in</div><div class="body-xs ring-node-sub" data-ring-sub data-prop="Sub-label">AI Damage Detection</div></div></button>
+                      <div class="ring-panel" data-ring-panel inert>
+                        <p class="body-l" data-prop="Caption">At check-out and check-in, AI Damage Detection reviews the photos, so damage is caught while the unit is still in the yard.</p>
+                        <div class="stage-card" data-component="Reservation Card">
+                          <div class="stage-card-head"><div class="body-xs is-semibold" data-prop="Title">Unit 4417</div><div class="stage-pill is-ok"><div class="body-xs is-bold" data-prop="Status">Checked in, photos reviewed</div></div></div>
+                          <div class="stage-row" data-component="Card Row"><div class="stage-row-icon"><div class="icon w-variant-5d98fcb5-a6a5-151f-a201-b059ea992cef"><i class="icon-glyph ph ph-camera" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="stage-row-text"><div class="body-m is-bold" data-prop="Title">Damage caught at the gate</div><div class="body-xs team-muted" data-prop="Text">AI Damage Detection</div></div></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="ring-stage" data-ring-stage data-component="Ring Stage">
+                      <button class="ring-node" type="button" data-ring-node><div class="ring-node-mark"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-wrench" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="ring-node-text"><div class="body-xs is-bold" data-prop="Label">Inspect &amp; repair</div><div class="body-xs ring-node-sub" data-ring-sub data-prop="Sub-label">Service</div></div></button>
+                      <div class="ring-panel" data-ring-panel inert>
+                        <p class="body-l" data-prop="Caption">Inspected on mobile. If it needs work, a work order opens and Service Tech Assistant writes the note. If it passes, it goes straight back to available. The sooner that happens, the sooner it earns again.</p>
+                        <div class="stage-card" data-component="Reservation Card">
+                          <div class="stage-card-head"><div class="body-xs is-semibold" data-prop="Title">Unit 4417</div><div class="stage-pill is-ok"><div class="body-xs is-bold" data-prop="Status">Inspected, rent-ready</div></div></div>
+                          <div class="stage-row" data-component="Card Row"><div class="stage-row-icon"><div class="icon w-variant-5d98fcb5-a6a5-151f-a201-b059ea992cef"><i class="icon-glyph ph ph-wrench" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="stage-row-text"><div class="body-m is-bold" data-prop="Title">Back to rent-ready, fast</div><div class="body-xs team-muted" data-prop="Text">Service</div></div></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

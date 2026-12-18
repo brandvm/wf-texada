@@ -1,0 +1,318 @@
+<!-- sg:start section=page-sections | name=Insight Demo | class=.insight-demo | note=Turn your data into action: a Section Head; a dark demo card that types a suggested question, draws its chart, opens the rows behind the highlighted bar and then the record (insight-demo.ts, autoplay until the visitor takes over); and a dark card with an Icon List (variant Tile). Each Insight Question holds its own chart (a slot of Insight Bars), rows (a slot of Insight Rows) and record (Insight Record). -->
+<section class="section is-alt" id="insight" data-component="Insight Demo">
+  <div class="s-wrapper">
+    <div class="insight">
+      <div class="section-head" data-component="Section Head"><div class="section-head-text"><div class="section-head-title"><h2 class="d2" data-prop="Title">Turn your data into action with Texada Insight &amp; Action</h2></div><div class="section-head-intro"><p class="body-l" data-prop="Text">Ask questions from built-in dashboards and get clear answers on how your business is performing, with a next step your team can act on. No data analyst required.</p></div></div></div>
+      <div class="insight-grid">
+        <div class="insight-demo" data-insight>
+          <ol class="insight-steps" aria-label="How it works">
+            <li class="insight-step is-active" data-insight-step><div class="insight-step-number body-xs is-bold">1</div><div class="body-xs is-semibold" data-prop="Step 1">Ask</div></li>
+            <li class="insight-step" data-insight-step><div class="insight-step-number body-xs is-bold">2</div><div class="body-xs is-semibold" data-prop="Step 2">See the answer</div></li>
+            <li class="insight-step" data-insight-step><div class="insight-step-number body-xs is-bold">3</div><div class="body-xs is-semibold" data-prop="Step 3">Identify the source</div></li>
+            <li class="insight-step" data-insight-step><div class="insight-step-number body-xs is-bold">4</div><div class="body-xs is-semibold" data-prop="Step 4">Open the record</div></li>
+          </ol>
+          <div class="insight-ask"><div class="insight-ask-icon"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-magnifying-glass" aria-hidden="true">&nbsp;</i></div></div><div class="insight-ask-text body-m is-semibold"><div data-prop="Ask Placeholder" data-insight-ask>Ask a question about your business…</div><div class="insight-caret" data-insight-caret></div></div></div>
+          <div class="insight-questions" role="group" aria-label="Suggested questions">
+            <div class="insight-questions-label body-xs" data-prop="Suggestions Label">Try a suggested question:</div>
+            <!-- Slot: Insight Questions. Each is a chip and, after it, its
+                 answer (display: contents, so the chips wrap in one row and
+                 the open answer takes the whole width under them). The
+                 slot-contents divs stand for Webflow's slot wrappers
+                 (Slot Contents, display: contents). -->
+            <div class="slot-contents">
+              <div class="insight-question" data-component="Insight Question" data-insight-question>
+                <button class="insight-chip body-xs" type="button" aria-pressed="false" data-insight-chip><div data-prop="Question">Why is scissor lift utilization down this month?</div></button>
+                <div class="insight-answer" data-insight-answer>
+                  <div class="insight-chart-title body-m is-bold" data-prop="Chart Title">Scissor lift time utilization by branch</div>
+                  <div class="insight-legend" data-prop="Show Legend"><div class="insight-legend-item"><div class="insight-swatch is-previous"></div><div class="body-xs" data-prop="Previous Label" data-insight-legend>Last month</div></div><div class="insight-legend-item"><div class="insight-swatch"></div><div class="body-xs" data-prop="Current Label" data-insight-legend>This month</div></div></div>
+                  <div class="insight-bars"><div class="slot-contents">
+                    <button class="insight-bar" type="button" data-component="Insight Bar" data-insight-bar>
+                      <div class="insight-bar-cols"><div class="insight-col" data-prop="Show Previous" data-insight-col><div class="insight-col-value body-xs" data-prop="Previous Value" data-insight-value>70%</div><div class="insight-col-fill is-previous" data-insight-fill></div></div><div class="insight-col" data-insight-col><div class="insight-col-value body-xs is-bold" data-prop="Value" data-insight-value>71%</div><div class="insight-col-fill" data-insight-fill data-insight-current></div></div></div>
+                      <div class="insight-bar-label body-xs" data-prop="Label" data-insight-label>North</div>
+                    </button>
+                    <button class="insight-bar" type="button" data-component="Insight Bar" data-insight-bar>
+                      <div class="insight-bar-cols"><div class="insight-col" data-prop="Show Previous" data-insight-col><div class="insight-col-value body-xs" data-prop="Previous Value" data-insight-value>66%</div><div class="insight-col-fill is-previous" data-insight-fill></div></div><div class="insight-col" data-insight-col><div class="insight-col-value body-xs is-bold" data-prop="Value" data-insight-value>64%</div><div class="insight-col-fill" data-insight-fill data-insight-current></div></div></div>
+                      <div class="insight-bar-label body-xs" data-prop="Label" data-insight-label>Central</div>
+                    </button>
+                    <button class="insight-bar" type="button" data-component="Insight Bar" data-insight-bar>
+                      <div class="insight-bar-cols"><div class="insight-col" data-prop="Show Previous" data-insight-col><div class="insight-col-value body-xs" data-prop="Previous Value" data-insight-value>68%</div><div class="insight-col-fill is-previous" data-insight-fill></div></div><div class="insight-col" data-insight-col><div class="insight-col-value body-xs is-bold" data-prop="Value" data-insight-value>42%</div><div class="insight-col-fill" data-insight-fill data-insight-current></div></div></div>
+                      <div class="insight-bar-label body-xs" data-prop="Label" data-insight-label>South</div><div class="insight-bar-mark" data-prop="Highlight" data-insight-hot></div>
+                    </button>
+                    <button class="insight-bar" type="button" data-component="Insight Bar" data-insight-bar>
+                      <div class="insight-bar-cols"><div class="insight-col" data-prop="Show Previous" data-insight-col><div class="insight-col-value body-xs" data-prop="Previous Value" data-insight-value>65%</div><div class="insight-col-fill is-previous" data-insight-fill></div></div><div class="insight-col" data-insight-col><div class="insight-col-value body-xs is-bold" data-prop="Value" data-insight-value>66%</div><div class="insight-col-fill" data-insight-fill data-insight-current></div></div></div>
+                      <div class="insight-bar-label body-xs" data-prop="Label" data-insight-label>East</div>
+                    </button>
+                  </div></div>
+                  <div class="insight-note"><div class="insight-note-icon"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-lightbulb" aria-hidden="true">&nbsp;</i></div></div><div class="insight-note-text body-s w-richtext" data-prop="Answer"><p>Utilization dropped at <strong>South</strong>: 42% this month, down from 68%. Click South to see why.</p></div></div>
+                  <div class="insight-rows" data-insight-rows>
+                    <div class="insight-rows-title body-s is-bold" data-prop="Rows Title">South: scissor lifts that weren’t on rent this month</div>
+                    <div class="insight-table-w">
+                      <div class="insight-table" role="table" aria-label="South: scissor lifts that weren’t on rent this month">
+                        <div class="insight-tr is-head" role="row"><div class="insight-th body-xs is-semibold" role="columnheader" data-prop="Column 1" data-insight-head>Unit</div><div class="insight-th body-xs is-semibold" role="columnheader" data-prop="Column 2" data-insight-head>Why it wasn’t on rent</div><div class="insight-th body-xs is-semibold" role="columnheader" data-prop="Column 3" data-insight-head>Days off rent</div><div class="insight-th" role="columnheader"></div></div>
+                      <div class="insight-tr" role="row" data-component="Insight Row" data-insight-row><div class="insight-td body-xs is-semibold" role="cell" data-prop="Cell 1" data-insight-cell>SL-1042</div><div class="insight-td body-xs" role="cell" data-prop="Cell 2" data-insight-cell>Waiting on safety inspection</div><div class="insight-td body-xs" role="cell" data-prop="Cell 3" data-insight-cell>9</div><div class="insight-td is-action" role="cell"><button class="insight-open body-xs is-bold" type="button" data-insight-open><div data-prop="Open Label">Open</div></button></div></div>
+                      <div class="insight-tr" role="row" data-component="Insight Row" data-insight-row><div class="insight-td body-xs is-semibold" role="cell" data-prop="Cell 1" data-insight-cell>SL-1057</div><div class="insight-td body-xs" role="cell" data-prop="Cell 2" data-insight-cell>In the shop for repair</div><div class="insight-td body-xs" role="cell" data-prop="Cell 3" data-insight-cell>6</div><div class="insight-td is-action" role="cell"><button class="insight-open body-xs is-bold" type="button" data-insight-open><div data-prop="Open Label">Open</div></button></div><div class="insight-row-status is-warning" data-prop="Record Status" data-insight-row-status>In the shop for repair</div></div>
+                      <div class="insight-tr" role="row" data-component="Insight Row" data-insight-row><div class="insight-td body-xs is-semibold" role="cell" data-prop="Cell 1" data-insight-cell>SL-1061</div><div class="insight-td body-xs" role="cell" data-prop="Cell 2" data-insight-cell>Inspected, but never moved to rent-ready</div><div class="insight-td body-xs" role="cell" data-prop="Cell 3" data-insight-cell>12</div><div class="insight-td is-action" role="cell"><button class="insight-open body-xs is-bold" type="button" data-insight-open><div data-prop="Open Label">Open</div></button></div><div class="insight-row-status is-warning" data-prop="Record Status" data-insight-row-status>Inspected, but never moved to rent-ready</div></div>
+                      </div>
+                    </div>
+                    <div class="insight-cause"><div class="insight-cause-icon"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-lightning" aria-hidden="true">&nbsp;</i></div></div><div class="insight-cause-text body-s is-semibold w-richtext" data-prop="Next Step"><p>Most of the lost days were units stuck between return and rent-ready.</p></div></div>
+                    <div class="insight-action" data-insight-action><button class="button" type="button" data-component="C | Button"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-prop="CSV Label">Download CSV</div></div></div></div></button><div class="insight-msg" data-prop="CSV Message" data-insight-msg>Downloads these rows as a CSV file</div></div>
+                  </div>
+                <div class="insight-record-w" data-insight-record>
+                  <div class="insight-scrim" data-insight-close></div>
+                  <div class="insight-record" role="group" aria-label="Rental unit SL-1042" data-component="Insight Record" data-insight-record-card>
+                    <div class="insight-record-tabs">
+                      <div class="insight-record-tab body-xs is-semibold" data-prop="App Tab">Texada Insight &amp; Action</div>
+                      <div class="insight-record-tab is-active body-xs is-semibold"><div class="insight-record-dot"></div><div data-insight-record-tab>SL-1042</div></div>
+                      <div class="insight-record-close"><button class="button" type="button" aria-label="Close the record" data-insight-close data-component="C | Icon Button"><div class="icon-button-box w-variant-dfb6235f-76ea-8fb6-7df7-17486e2c7d7c"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-x" aria-hidden="true">&nbsp;</i></div></div></button></div>
+                    </div>
+                    <div class="insight-record-body">
+                      <div class="insight-record-head">
+                        <div class="insight-record-title"><div class="insight-record-kind body-xs is-bold" data-prop="Kind">Rental unit</div><div class="d5" data-prop="Record ID" data-insight-record-id>SL-1042</div><div class="insight-record-sub body-xs" data-prop="Subtitle">19 ft electric scissor lift · South branch</div></div>
+                        <div class="insight-status body-xs is-bold is-warning" data-prop="Status" data-insight-record-status>Waiting on inspection</div>
+                      </div>
+                      <div class="insight-fields" role="list">
+                        <div class="insight-field" role="listitem" data-component="Record Field" data-insight-field><div class="insight-field-label body-xs" data-prop="Label" data-insight-field-label>Returned</div><div class="body-s is-semibold" data-prop="Value" data-insight-field-value>Nov 21</div></div>
+                        <div class="insight-field" role="listitem" data-component="Record Field" data-insight-field><div class="insight-field-label body-xs" data-prop="Label" data-insight-field-label>Days off rent</div><div class="body-s is-semibold" data-prop="Value" data-insight-field-value>9</div></div>
+                        <div class="insight-field" role="listitem" data-component="Record Field" data-insight-field><div class="insight-field-label body-xs" data-prop="Label" data-insight-field-label>Last renter</div><div class="body-s is-semibold" data-prop="Value" data-insight-field-value>Mesa Paving</div></div>
+                        <div class="insight-field" role="listitem" data-component="Record Field" data-insight-field><div class="insight-field-label body-xs" data-prop="Label" data-insight-field-label>Hours</div><div class="body-s is-semibold" data-prop="Value" data-insight-field-value>1,412</div></div>
+                      </div>
+                      <div class="insight-record-note body-xs" data-prop="Note" data-insight-extra>Returned with no damage. Safety inspection not yet scheduled.</div>
+                      <div class="insight-record-actions">
+                        <div class="insight-action" data-insight-action><button class="button" type="button" data-insight-primary data-component="C | Button"><div class="button-color"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-prop="Action">Schedule inspection</div></div></div></div></button><div class="insight-msg" data-prop="Action Message" data-insight-msg>Opens the inspection schedule for SL-1042</div></div>
+                        <button class="button" type="button" data-insight-close data-component="C | Button"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-prop="Back Label">Back to results</div></div></div></div></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                </div>
+              </div>
+              <div class="insight-question" data-component="Insight Question" data-insight-question>
+                <button class="insight-chip body-xs" type="button" aria-pressed="false" data-insight-chip><div data-prop="Question">Which customers are more than 60 days overdue?</div></button>
+                <div class="insight-answer" data-insight-answer>
+                  <div class="insight-chart-title body-m is-bold" data-prop="Chart Title">Overdue more than 60 days, by customer</div>
+                  <div class="insight-bars"><div class="slot-contents">
+                    <button class="insight-bar" type="button" data-component="Insight Bar" data-insight-bar>
+                      <div class="insight-bar-cols"><div class="insight-col" data-insight-col><div class="insight-col-value body-xs is-bold" data-prop="Value" data-insight-value>$48K</div><div class="insight-col-fill" data-insight-fill data-insight-current></div></div></div>
+                      <div class="insight-bar-label body-xs" data-prop="Label" data-insight-label>Riverside Builders</div><div class="insight-bar-mark" data-prop="Highlight" data-insight-hot></div>
+                    </button>
+                    <button class="insight-bar" type="button" data-component="Insight Bar" data-insight-bar>
+                      <div class="insight-bar-cols"><div class="insight-col" data-insight-col><div class="insight-col-value body-xs is-bold" data-prop="Value" data-insight-value>$31K</div><div class="insight-col-fill" data-insight-fill data-insight-current></div></div></div>
+                      <div class="insight-bar-label body-xs" data-prop="Label" data-insight-label>Mesa Paving</div>
+                    </button>
+                    <button class="insight-bar" type="button" data-component="Insight Bar" data-insight-bar>
+                      <div class="insight-bar-cols"><div class="insight-col" data-insight-col><div class="insight-col-value body-xs is-bold" data-prop="Value" data-insight-value>$22K</div><div class="insight-col-fill" data-insight-fill data-insight-current></div></div></div>
+                      <div class="insight-bar-label body-xs" data-prop="Label" data-insight-label>Hwy 10 Contractors</div>
+                    </button>
+                    <button class="insight-bar" type="button" data-component="Insight Bar" data-insight-bar>
+                      <div class="insight-bar-cols"><div class="insight-col" data-insight-col><div class="insight-col-value body-xs is-bold" data-prop="Value" data-insight-value>$12K</div><div class="insight-col-fill" data-insight-fill data-insight-current></div></div></div>
+                      <div class="insight-bar-label body-xs" data-prop="Label" data-insight-label>Northline Electric</div>
+                    </button>
+                  </div></div>
+                  <div class="insight-note"><div class="insight-note-icon"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-lightbulb" aria-hidden="true">&nbsp;</i></div></div><div class="insight-note-text body-s w-richtext" data-prop="Answer"><p><strong>Riverside Builders</strong> owes the most: $48K over 60 days. Click it to see which invoices.</p></div></div>
+                  <div class="insight-rows" data-insight-rows>
+                    <div class="insight-rows-title body-s is-bold" data-prop="Rows Title">Riverside Builders: invoices more than 60 days overdue</div>
+                    <div class="insight-table-w">
+                      <div class="insight-table" role="table" aria-label="Riverside Builders: invoices more than 60 days overdue">
+                        <div class="insight-tr is-head" role="row"><div class="insight-th body-xs is-semibold" role="columnheader" data-prop="Column 1" data-insight-head>Invoice</div><div class="insight-th body-xs is-semibold" role="columnheader" data-prop="Column 2" data-insight-head>Days overdue</div><div class="insight-th body-xs is-semibold" role="columnheader" data-prop="Column 3" data-insight-head>Amount</div><div class="insight-th" role="columnheader"></div></div>
+                      <div class="insight-tr" role="row" data-component="Insight Row" data-insight-row><div class="insight-td body-xs is-semibold" role="cell" data-prop="Cell 1" data-insight-cell>INV-88213</div><div class="insight-td body-xs" role="cell" data-prop="Cell 2" data-insight-cell>74</div><div class="insight-td body-xs" role="cell" data-prop="Cell 3" data-insight-cell>$21,400</div><div class="insight-td is-action" role="cell"><button class="insight-open body-xs is-bold" type="button" data-insight-open><div data-prop="Open Label">Open</div></button></div></div>
+                      <div class="insight-tr" role="row" data-component="Insight Row" data-insight-row><div class="insight-td body-xs is-semibold" role="cell" data-prop="Cell 1" data-insight-cell>INV-88390</div><div class="insight-td body-xs" role="cell" data-prop="Cell 2" data-insight-cell>68</div><div class="insight-td body-xs" role="cell" data-prop="Cell 3" data-insight-cell>$15,900</div><div class="insight-td is-action" role="cell"><button class="insight-open body-xs is-bold" type="button" data-insight-open><div data-prop="Open Label">Open</div></button></div><div class="insight-row-status is-error" data-prop="Record Status" data-insight-row-status>68 days overdue</div></div>
+                      <div class="insight-tr" role="row" data-component="Insight Row" data-insight-row><div class="insight-td body-xs is-semibold" role="cell" data-prop="Cell 1" data-insight-cell>INV-88544</div><div class="insight-td body-xs" role="cell" data-prop="Cell 2" data-insight-cell>61</div><div class="insight-td body-xs" role="cell" data-prop="Cell 3" data-insight-cell>$10,700</div><div class="insight-td is-action" role="cell"><button class="insight-open body-xs is-bold" type="button" data-insight-open><div data-prop="Open Label">Open</div></button></div><div class="insight-row-status is-error" data-prop="Record Status" data-insight-row-status>61 days overdue</div></div>
+                      </div>
+                    </div>
+                    <div class="insight-cause"><div class="insight-cause-icon"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-lightning" aria-hidden="true">&nbsp;</i></div></div><div class="insight-cause-text body-s is-semibold w-richtext" data-prop="Next Step"><p>Three invoices make up the full $48K.</p></div></div>
+                    <div class="insight-action" data-insight-action><button class="button" type="button" data-component="C | Button"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-prop="CSV Label">Download CSV</div></div></div></div></button><div class="insight-msg" data-prop="CSV Message" data-insight-msg>Downloads these rows as a CSV file</div></div>
+                  </div>
+                <div class="insight-record-w" data-insight-record>
+                  <div class="insight-scrim" data-insight-close></div>
+                  <div class="insight-record" role="group" aria-label="Invoice INV-88213" data-component="Insight Record" data-insight-record-card>
+                    <div class="insight-record-tabs">
+                      <div class="insight-record-tab body-xs is-semibold" data-prop="App Tab">Texada Insight &amp; Action</div>
+                      <div class="insight-record-tab is-active body-xs is-semibold"><div class="insight-record-dot"></div><div data-insight-record-tab>INV-88213</div></div>
+                      <div class="insight-record-close"><button class="button" type="button" aria-label="Close the record" data-insight-close data-component="C | Icon Button"><div class="icon-button-box w-variant-dfb6235f-76ea-8fb6-7df7-17486e2c7d7c"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-x" aria-hidden="true">&nbsp;</i></div></div></button></div>
+                    </div>
+                    <div class="insight-record-body">
+                      <div class="insight-record-head">
+                        <div class="insight-record-title"><div class="insight-record-kind body-xs is-bold" data-prop="Kind">Invoice</div><div class="d5" data-prop="Record ID" data-insight-record-id>INV-88213</div><div class="insight-record-sub body-xs" data-prop="Subtitle">Riverside Builders · Contract CON-20931</div></div>
+                        <div class="insight-status body-xs is-bold is-error" data-prop="Status" data-insight-record-status>74 days overdue</div>
+                      </div>
+                      <div class="insight-fields" role="list">
+                        <div class="insight-field" role="listitem" data-component="Record Field" data-insight-field><div class="insight-field-label body-xs" data-prop="Label" data-insight-field-label>Invoice date</div><div class="body-s is-semibold" data-prop="Value" data-insight-field-value>Sep 20</div></div>
+                        <div class="insight-field" role="listitem" data-component="Record Field" data-insight-field><div class="insight-field-label body-xs" data-prop="Label" data-insight-field-label>Terms</div><div class="body-s is-semibold" data-prop="Value" data-insight-field-value>Net 30</div></div>
+                        <div class="insight-field" role="listitem" data-component="Record Field" data-insight-field><div class="insight-field-label body-xs" data-prop="Label" data-insight-field-label>Due</div><div class="body-s is-semibold" data-prop="Value" data-insight-field-value>Oct 20</div></div>
+                        <div class="insight-field" role="listitem" data-component="Record Field" data-insight-field><div class="insight-field-label body-xs" data-prop="Label" data-insight-field-label>Branch</div><div class="body-s is-semibold" data-prop="Value" data-insight-field-value>North</div></div>
+                      </div>
+                      <div class="insight-lines" data-prop="Show Lines" data-insight-extra>
+                        <div class="insight-line" data-component="Record Line"><div class="body-xs" data-prop="Item">Telehandler 10K · 4 weeks</div><div class="insight-line-amount body-xs is-semibold" data-prop="Amount">$12,800</div></div>
+                        <div class="insight-line" data-component="Record Line"><div class="body-xs" data-prop="Item">19 ft scissor lift · 4 weeks</div><div class="insight-line-amount body-xs is-semibold" data-prop="Amount">$5,200</div></div>
+                        <div class="insight-line" data-component="Record Line"><div class="body-xs" data-prop="Item">Delivery and pickup</div><div class="insight-line-amount body-xs is-semibold" data-prop="Amount">$1,850</div></div>
+                        <div class="insight-line" data-component="Record Line"><div class="body-xs" data-prop="Item">Damage: hydraulic hose (photos on file)</div><div class="insight-line-amount body-xs is-semibold" data-prop="Amount">$1,550</div></div>
+                        <div class="insight-line is-total"><div class="body-s is-bold" data-prop="Total Label">Balance due</div><div class="insight-total body-s is-bold is-error" data-prop="Total">$21,400</div></div>
+                      </div>
+                      <div class="insight-record-actions">
+                        <div class="insight-action" data-insight-action><button class="button" type="button" data-insight-primary data-component="C | Button"><div class="button-color"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-prop="Action">Send payment reminder</div></div></div></div></button><div class="insight-msg" data-prop="Action Message" data-insight-msg>Sends a payment reminder to Riverside Builders</div></div>
+                        <button class="button" type="button" data-insight-close data-component="C | Button"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-prop="Back Label">Back to results</div></div></div></div></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                </div>
+              </div>
+              <div class="insight-question" data-component="Insight Question" data-insight-question>
+                <button class="insight-chip body-xs" type="button" aria-pressed="false" data-insight-chip><div data-prop="Question">Which branch has scissor lifts free next week?</div></button>
+                <div class="insight-answer" data-insight-answer>
+                  <div class="insight-chart-title body-m is-bold" data-prop="Chart Title">Scissor lifts free next week, by branch</div>
+                  <div class="insight-bars"><div class="slot-contents">
+                    <button class="insight-bar" type="button" data-component="Insight Bar" data-insight-bar>
+                      <div class="insight-bar-cols"><div class="insight-col" data-insight-col><div class="insight-col-value body-xs is-bold" data-prop="Value" data-insight-value>3</div><div class="insight-col-fill" data-insight-fill data-insight-current></div></div></div>
+                      <div class="insight-bar-label body-xs" data-prop="Label" data-insight-label>North</div>
+                    </button>
+                    <button class="insight-bar" type="button" data-component="Insight Bar" data-insight-bar>
+                      <div class="insight-bar-cols"><div class="insight-col" data-insight-col><div class="insight-col-value body-xs is-bold" data-prop="Value" data-insight-value>7</div><div class="insight-col-fill" data-insight-fill data-insight-current></div></div></div>
+                      <div class="insight-bar-label body-xs" data-prop="Label" data-insight-label>Central</div>
+                    </button>
+                    <button class="insight-bar" type="button" data-component="Insight Bar" data-insight-bar>
+                      <div class="insight-bar-cols"><div class="insight-col" data-insight-col><div class="insight-col-value body-xs is-bold" data-prop="Value" data-insight-value>12</div><div class="insight-col-fill" data-insight-fill data-insight-current></div></div></div>
+                      <div class="insight-bar-label body-xs" data-prop="Label" data-insight-label>South</div><div class="insight-bar-mark" data-prop="Highlight" data-insight-hot></div>
+                    </button>
+                    <button class="insight-bar" type="button" data-component="Insight Bar" data-insight-bar>
+                      <div class="insight-bar-cols"><div class="insight-col" data-insight-col><div class="insight-col-value body-xs is-bold" data-prop="Value" data-insight-value>2</div><div class="insight-col-fill" data-insight-fill data-insight-current></div></div></div>
+                      <div class="insight-bar-label body-xs" data-prop="Label" data-insight-label>East</div>
+                    </button>
+                  </div></div>
+                  <div class="insight-note"><div class="insight-note-icon"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-lightbulb" aria-hidden="true">&nbsp;</i></div></div><div class="insight-note-text body-s w-richtext" data-prop="Answer"><p><strong>South</strong> has the most: 12 scissor lifts free next week. Click it to see which units.</p></div></div>
+                  <div class="insight-rows" data-insight-rows>
+                    <div class="insight-rows-title body-s is-bold" data-prop="Rows Title">South: scissor lifts free next week (first 3 of 12)</div>
+                    <div class="insight-table-w">
+                      <div class="insight-table" role="table" aria-label="South: scissor lifts free next week (first 3 of 12)">
+                        <div class="insight-tr is-head" role="row"><div class="insight-th body-xs is-semibold" role="columnheader" data-prop="Column 1" data-insight-head>Unit</div><div class="insight-th body-xs is-semibold" role="columnheader" data-prop="Column 2" data-insight-head>Free from</div><div class="insight-th body-xs is-semibold" role="columnheader" data-prop="Column 3" data-insight-head>Open quotes</div><div class="insight-th" role="columnheader"></div></div>
+                      <div class="insight-tr" role="row" data-component="Insight Row" data-insight-row><div class="insight-td body-xs is-semibold" role="cell" data-prop="Cell 1" data-insight-cell>SL-1061</div><div class="insight-td body-xs" role="cell" data-prop="Cell 2" data-insight-cell>Monday</div><div class="insight-td body-xs" role="cell" data-prop="Cell 3" data-insight-cell>None</div><div class="insight-td is-action" role="cell"><button class="insight-open body-xs is-bold" type="button" data-insight-open><div data-prop="Open Label">Open</div></button></div></div>
+                      <div class="insight-tr" role="row" data-component="Insight Row" data-insight-row><div class="insight-td body-xs is-semibold" role="cell" data-prop="Cell 1" data-insight-cell>SL-1066</div><div class="insight-td body-xs" role="cell" data-prop="Cell 2" data-insight-cell>Monday</div><div class="insight-td body-xs" role="cell" data-prop="Cell 3" data-insight-cell>1</div><div class="insight-td is-action" role="cell"><button class="insight-open body-xs is-bold" type="button" data-insight-open><div data-prop="Open Label">Open</div></button></div><div class="insight-row-status is-warning" data-prop="Record Status" data-insight-row-status>Monday</div></div>
+                      <div class="insight-tr" role="row" data-component="Insight Row" data-insight-row><div class="insight-td body-xs is-semibold" role="cell" data-prop="Cell 1" data-insight-cell>SL-1070</div><div class="insight-td body-xs" role="cell" data-prop="Cell 2" data-insight-cell>Tuesday</div><div class="insight-td body-xs" role="cell" data-prop="Cell 3" data-insight-cell>None</div><div class="insight-td is-action" role="cell"><button class="insight-open body-xs is-bold" type="button" data-insight-open><div data-prop="Open Label">Open</div></button></div><div class="insight-row-status is-warning" data-prop="Record Status" data-insight-row-status>Tuesday</div></div>
+                      </div>
+                    </div>
+                    <div class="insight-cause"><div class="insight-cause-icon"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-lightning" aria-hidden="true">&nbsp;</i></div></div><div class="insight-cause-text body-s is-semibold w-richtext" data-prop="Next Step"><p>Transfer one to East, which only has 2.</p></div></div>
+                    <div class="insight-action" data-insight-action><button class="button" type="button" data-component="C | Button"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-prop="CSV Label">Download CSV</div></div></div></div></button><div class="insight-msg" data-prop="CSV Message" data-insight-msg>Downloads these rows as a CSV file</div></div>
+                  </div>
+                <div class="insight-record-w" data-insight-record>
+                  <div class="insight-scrim" data-insight-close></div>
+                  <div class="insight-record" role="group" aria-label="Rental unit SL-1061" data-component="Insight Record" data-insight-record-card>
+                    <div class="insight-record-tabs">
+                      <div class="insight-record-tab body-xs is-semibold" data-prop="App Tab">Texada Insight &amp; Action</div>
+                      <div class="insight-record-tab is-active body-xs is-semibold"><div class="insight-record-dot"></div><div data-insight-record-tab>SL-1061</div></div>
+                      <div class="insight-record-close"><button class="button" type="button" aria-label="Close the record" data-insight-close data-component="C | Icon Button"><div class="icon-button-box w-variant-dfb6235f-76ea-8fb6-7df7-17486e2c7d7c"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-x" aria-hidden="true">&nbsp;</i></div></div></button></div>
+                    </div>
+                    <div class="insight-record-body">
+                      <div class="insight-record-head">
+                        <div class="insight-record-title"><div class="insight-record-kind body-xs is-bold" data-prop="Kind">Rental unit</div><div class="d5" data-prop="Record ID" data-insight-record-id>SL-1061</div><div class="insight-record-sub body-xs" data-prop="Subtitle">19 ft electric scissor lift · South branch</div></div>
+                        <div class="insight-status body-xs is-bold is-success" data-prop="Status" data-insight-record-status>Available Monday</div>
+                      </div>
+                      <div class="insight-fields" role="list">
+                        <div class="insight-field" role="listitem" data-component="Record Field" data-insight-field><div class="insight-field-label body-xs" data-prop="Label" data-insight-field-label>Inspection</div><div class="body-s is-semibold" data-prop="Value" data-insight-field-value>Passed Nov 28</div></div>
+                        <div class="insight-field" role="listitem" data-component="Record Field" data-insight-field><div class="insight-field-label body-xs" data-prop="Label" data-insight-field-label>Open quotes</div><div class="body-s is-semibold" data-prop="Value" data-insight-field-value>None</div></div>
+                        <div class="insight-field" role="listitem" data-component="Record Field" data-insight-field><div class="insight-field-label body-xs" data-prop="Label" data-insight-field-label>Hours</div><div class="body-s is-semibold" data-prop="Value" data-insight-field-value>1,284</div></div>
+                        <div class="insight-field" role="listitem" data-component="Record Field" data-insight-field><div class="insight-field-label body-xs" data-prop="Label" data-insight-field-label>East has free</div><div class="body-s is-semibold" data-prop="Value" data-insight-field-value>2</div></div>
+                      </div>
+                      <div class="insight-record-note body-xs" data-prop="Note" data-insight-extra>Rent-ready. East is short on scissor lifts next week.</div>
+                      <div class="insight-record-actions">
+                        <div class="insight-action" data-insight-action><button class="button" type="button" data-insight-primary data-component="C | Button"><div class="button-color"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-prop="Action">Transfer to East</div></div></div></div></button><div class="insight-msg" data-prop="Action Message" data-insight-msg>Starts a transfer of SL-1061 to East</div></div>
+                        <button class="button" type="button" data-insight-close data-component="C | Button"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-prop="Back Label">Back to results</div></div></div></div></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                </div>
+              </div>
+              <div class="insight-question" data-component="Insight Question" data-insight-question>
+                <button class="insight-chip body-xs" type="button" aria-pressed="false" data-insight-chip><div data-prop="Question">Where can we get six telehandlers by Thursday?</div></button>
+                <div class="insight-answer" data-insight-answer>
+                  <div class="insight-chart-title body-m is-bold" data-prop="Chart Title">Telehandlers free by Thursday, by branch</div>
+                  <div class="insight-bars"><div class="slot-contents">
+                    <button class="insight-bar" type="button" data-component="Insight Bar" data-insight-bar>
+                      <div class="insight-bar-cols"><div class="insight-col" data-insight-col><div class="insight-col-value body-xs is-bold" data-prop="Value" data-insight-value>2</div><div class="insight-col-fill" data-insight-fill data-insight-current></div></div></div>
+                      <div class="insight-bar-label body-xs" data-prop="Label" data-insight-label>North</div>
+                    </button>
+                    <button class="insight-bar" type="button" data-component="Insight Bar" data-insight-bar>
+                      <div class="insight-bar-cols"><div class="insight-col" data-insight-col><div class="insight-col-value body-xs is-bold" data-prop="Value" data-insight-value>1</div><div class="insight-col-fill" data-insight-fill data-insight-current></div></div></div>
+                      <div class="insight-bar-label body-xs" data-prop="Label" data-insight-label>Central</div>
+                    </button>
+                    <button class="insight-bar" type="button" data-component="Insight Bar" data-insight-bar>
+                      <div class="insight-bar-cols"><div class="insight-col" data-insight-col><div class="insight-col-value body-xs is-bold" data-prop="Value" data-insight-value>2</div><div class="insight-col-fill" data-insight-fill data-insight-current></div></div></div>
+                      <div class="insight-bar-label body-xs" data-prop="Label" data-insight-label>South</div><div class="insight-bar-mark" data-prop="Highlight" data-insight-hot></div>
+                    </button>
+                    <button class="insight-bar" type="button" data-component="Insight Bar" data-insight-bar>
+                      <div class="insight-bar-cols"><div class="insight-col" data-insight-col><div class="insight-col-value body-xs is-bold" data-prop="Value" data-insight-value>0</div><div class="insight-col-fill" data-insight-fill data-insight-current></div></div></div>
+                      <div class="insight-bar-label body-xs" data-prop="Label" data-insight-label>East</div>
+                    </button>
+                  </div></div>
+                  <div class="insight-note"><div class="insight-note-icon"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-lightbulb" aria-hidden="true">&nbsp;</i></div></div><div class="insight-note-text body-s w-richtext" data-prop="Answer"><p>You have <strong>5</strong> free by Thursday across North, Central and South, one short of six. Click South to see the units to move.</p></div></div>
+                  <div class="insight-rows" data-insight-rows>
+                    <div class="insight-rows-title body-s is-bold" data-prop="Rows Title">Telehandlers free by Thursday (3 of 5 shown)</div>
+                    <div class="insight-table-w">
+                      <div class="insight-table" role="table" aria-label="Telehandlers free by Thursday (3 of 5 shown)">
+                        <div class="insight-tr is-head" role="row"><div class="insight-th body-xs is-semibold" role="columnheader" data-prop="Column 1" data-insight-head>Unit</div><div class="insight-th body-xs is-semibold" role="columnheader" data-prop="Column 2" data-insight-head>Branch</div><div class="insight-th body-xs is-semibold" role="columnheader" data-prop="Column 3" data-insight-head>Free from</div><div class="insight-th" role="columnheader"></div></div>
+                      <div class="insight-tr" role="row" data-component="Insight Row" data-insight-row><div class="insight-td body-xs is-semibold" role="cell" data-prop="Cell 1" data-insight-cell>TH-2214</div><div class="insight-td body-xs" role="cell" data-prop="Cell 2" data-insight-cell>South</div><div class="insight-td body-xs" role="cell" data-prop="Cell 3" data-insight-cell>Tuesday</div><div class="insight-td is-action" role="cell"><button class="insight-open body-xs is-bold" type="button" data-insight-open><div data-prop="Open Label">Open</div></button></div></div>
+                      <div class="insight-tr" role="row" data-component="Insight Row" data-insight-row><div class="insight-td body-xs is-semibold" role="cell" data-prop="Cell 1" data-insight-cell>TH-2219</div><div class="insight-td body-xs" role="cell" data-prop="Cell 2" data-insight-cell>South</div><div class="insight-td body-xs" role="cell" data-prop="Cell 3" data-insight-cell>Wednesday</div><div class="insight-td is-action" role="cell"><button class="insight-open body-xs is-bold" type="button" data-insight-open><div data-prop="Open Label">Open</div></button></div></div>
+                      <div class="insight-tr" role="row" data-component="Insight Row" data-insight-row><div class="insight-td body-xs is-semibold" role="cell" data-prop="Cell 1" data-insight-cell>TH-2231</div><div class="insight-td body-xs" role="cell" data-prop="Cell 2" data-insight-cell>Central</div><div class="insight-td body-xs" role="cell" data-prop="Cell 3" data-insight-cell>Monday</div><div class="insight-td is-action" role="cell"><button class="insight-open body-xs is-bold" type="button" data-insight-open><div data-prop="Open Label">Open</div></button></div></div>
+                      </div>
+                    </div>
+                    <div class="insight-cause"><div class="insight-cause-icon"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-lightning" aria-hidden="true">&nbsp;</i></div></div><div class="insight-cause-text body-s is-semibold w-richtext" data-prop="Next Step"><p><strong>Next step:</strong> book these units, transfer them to North, and re-rent one telehandler to fill the order.</p></div></div>
+                    <div class="insight-action" data-insight-action><button class="button" type="button" data-component="C | Button"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-prop="CSV Label">Download CSV</div></div></div></div></button><div class="insight-msg" data-prop="CSV Message" data-insight-msg>Downloads these rows as a CSV file</div></div>
+                  </div>
+                  <div class="insight-same-record" data-prop="Every Row Opens This Record" data-insight-same></div>
+                <div class="insight-record-w" data-insight-record>
+                  <div class="insight-scrim" data-insight-close></div>
+                  <div class="insight-record" role="group" aria-label="Reservation RES-1187" data-component="Insight Record" data-insight-record-card>
+                    <div class="insight-record-tabs">
+                      <div class="insight-record-tab body-xs is-semibold" data-prop="App Tab">Texada Insight &amp; Action</div>
+                      <div class="insight-record-tab is-active body-xs is-semibold"><div class="insight-record-dot"></div><div data-insight-record-tab>RES-1187</div></div>
+                      <div class="insight-record-close"><button class="button" type="button" aria-label="Close the record" data-insight-close data-component="C | Icon Button"><div class="icon-button-box w-variant-dfb6235f-76ea-8fb6-7df7-17486e2c7d7c"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-x" aria-hidden="true">&nbsp;</i></div></div></button></div>
+                    </div>
+                    <div class="insight-record-body">
+                      <div class="insight-record-head">
+                        <div class="insight-record-title"><div class="insight-record-kind body-xs is-bold" data-prop="Kind">Reservation</div><div class="d5" data-prop="Record ID" data-insight-record-id>RES-1187</div><div class="insight-record-sub body-xs" data-prop="Subtitle">Mesa Paving · New job site, Hwy 10</div></div>
+                        <div class="insight-status body-xs is-bold is-warning" data-prop="Status" data-insight-record-status>Ready to confirm</div>
+                      </div>
+                      <div class="insight-fields" role="list">
+                        <div class="insight-field" role="listitem" data-component="Record Field" data-insight-field><div class="insight-field-label body-xs" data-prop="Label" data-insight-field-label>Units</div><div class="body-s is-semibold" data-prop="Value" data-insight-field-value>6 telehandlers</div></div>
+                        <div class="insight-field" role="listitem" data-component="Record Field" data-insight-field><div class="insight-field-label body-xs" data-prop="Label" data-insight-field-label>Needed by</div><div class="body-s is-semibold" data-prop="Value" data-insight-field-value>Thursday</div></div>
+                        <div class="insight-field" role="listitem" data-component="Record Field" data-insight-field><div class="insight-field-label body-xs" data-prop="Label" data-insight-field-label>Deliver to</div><div class="body-s is-semibold" data-prop="Value" data-insight-field-value>Hwy 10 site</div></div>
+                        <div class="insight-field" role="listitem" data-component="Record Field" data-insight-field><div class="insight-field-label body-xs" data-prop="Label" data-insight-field-label>Branch</div><div class="body-s is-semibold" data-prop="Value" data-insight-field-value>North</div></div>
+                      </div>
+                      <div class="insight-lines" data-prop="Show Lines" data-insight-extra>
+                        <div class="insight-line" data-component="Record Line"><div class="body-xs" data-prop="Item">Telehandler 10K × 2 · North</div><div class="insight-line-amount body-xs is-semibold" data-prop="Amount">On hand</div></div>
+                        <div class="insight-line" data-component="Record Line"><div class="body-xs" data-prop="Item">Telehandler 10K × 2 · South</div><div class="insight-line-amount body-xs is-semibold" data-prop="Amount">Transfer Tue</div></div>
+                        <div class="insight-line" data-component="Record Line"><div class="body-xs" data-prop="Item">Telehandler 10K × 1 · Central</div><div class="insight-line-amount body-xs is-semibold" data-prop="Amount">Transfer Mon</div></div>
+                        <div class="insight-line" data-component="Record Line"><div class="body-xs" data-prop="Item">Telehandler 10K × 1 · Re-rent partner</div><div class="insight-line-amount body-xs is-semibold" data-prop="Amount">Re-rent</div></div>
+                        <div class="insight-line is-total"><div class="body-s is-bold" data-prop="Total Label">Units booked</div><div class="insight-total body-s is-bold is-success" data-prop="Total">6 of 6</div></div>
+                      </div>
+                      <div class="insight-record-actions">
+                        <div class="insight-action" data-insight-action><button class="button" type="button" data-insight-primary data-component="C | Button"><div class="button-color"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-prop="Action">Confirm reservation</div></div></div></div></button><div class="insight-msg" data-prop="Action Message" data-insight-msg>Confirms the reservation for all six telehandlers</div></div>
+                        <button class="button" type="button" data-insight-close data-component="C | Button"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-prop="Back Label">Back to results</div></div></div></div></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="insight-hint body-xs" data-prop="Other Bar Hint" data-insight-hint>In the live product, every bar opens its rows. This demo shows the highlighted one.</p>
+          <p class="insight-foot body-xs" data-prop="Footnote">Illustrative example.</p>
+          <div class="insight-toast body-s is-bold" role="status" data-insight-toast></div>
+        </div>
+        <div class="insight-side">
+          <div class="insight-side-label body-s is-bold" data-prop="List Label">What it does</div>
+          <div class="icon-list is-tiles" role="list">
+            <div class="icon-list-item is-tile" role="listitem" data-component="Icon List Item"><div class="icon-list-icon is-tile"><div class="icon"><i class="icon-glyph ph ph-chart-bar" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="icon-list-text is-tile"><h3 class="d5" data-prop="Title">Dashboards for every department</h3><p class="body-m" data-prop="Text">Ready on day one. No blank pages.</p></div></div>
+            <div class="icon-list-item is-tile" role="listitem" data-component="Icon List Item"><div class="icon-list-icon is-tile"><div class="icon"><i class="icon-glyph ph ph-magnifying-glass" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="icon-list-text is-tile"><h3 class="d5" data-prop="Title">Ask data in plain English</h3><p class="body-m" data-prop="Text">Type a question, get a chart.</p></div></div>
+            <div class="icon-list-item is-tile" role="listitem" data-component="Icon List Item"><div class="icon-list-icon is-tile"><div class="icon"><i class="icon-glyph ph ph-link" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="icon-list-text is-tile"><h3 class="d5" data-prop="Title">One click to the record</h3><p class="body-m" data-prop="Text">From any chart to the rows and the record behind them.</p></div></div>
+            <div class="icon-list-item is-tile" role="listitem" data-component="Icon List Item"><div class="icon-list-icon is-tile"><div class="icon"><i class="icon-glyph ph ph-stack-simple" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="icon-list-text is-tile"><h3 class="d5" data-prop="Title">Live data across the business</h3><p class="body-m" data-prop="Text">Rental, service, stock, purchasing and finance together.</p></div></div>
+            <div class="icon-list-item is-tile" role="listitem" data-component="Icon List Item"><div class="icon-list-icon is-tile"><div class="icon"><i class="icon-glyph ph ph-shield-check" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="icon-list-text is-tile"><h3 class="d5" data-prop="Title">Each user sees what they should</h3><p class="body-m" data-prop="Text">Follows your platform roles and branch permissions.</p></div></div>
+            <div class="icon-list-item is-tile" role="listitem" data-component="Icon List Item"><div class="icon-list-icon is-tile"><div class="icon"><i class="icon-glyph ph ph-lightning" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="icon-list-text is-tile"><h3 class="d5" data-prop="Title">Your own KPIs</h3><p class="body-m" data-prop="Text">Save answers as widgets and share dashboards.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- sg:end -->

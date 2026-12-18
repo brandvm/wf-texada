@@ -1,0 +1,131 @@
+<!-- Counter Story: 7 AM at the rental counter. A Section Head with Replay,
+     two Counter Panels side by side (With Texada Ascend: variant Dark;
+     Without it: base, Light), then a More Banner, variant Dark. The story
+     plays once when the panels come into view and again on Replay
+     (counter-story.ts), with the live page's times and words.
+     Every word is here: each Story Step carries its seconds after the start
+     clock (data-at), its time label and text, and hidden Story Effects (what
+     the step changes: a branch's tag and tone, its look, its units, the
+     re-rent line, the truck). Without the script, and on the Designer canvas,
+     the whole story shows. In Webflow components:
+       Counter Story   Title, Text, Replay Label, slot Panels, slot Banner
+       Counter Panel   Label, Clock Label, Start Time, slot Branches, Show Road,
+                       Show Re-rent, Re-rent Text, slot Steps, Outcome Time,
+                       Outcome, Outcome At, slot Outcome Effects; variant Dark
+       Counter Branch  Key (a, b, c), Units, Name, Note, Tag, Tone
+       Story Step      At (seconds), Time, Text (rich), slot Effects
+       Story Effect    Branch, Tag text, Tone, Look, Units, Re-rent, Delay -->
+<section class="section counter-story" id="branches" data-component="Counter Story" data-story>
+  <div class="s-wrapper">
+    <div class="counter-w">
+      <div class="counter-head">
+        <div class="section-head" data-component="Section Head"><div class="section-head-text"><div class="section-head-title"><h2 class="d2" data-prop="Title">7 AM at the rental counter</h2></div><div class="section-head-intro"><p class="body-l" data-prop="Text">A contractor needs six telehandlers at a new job site by Thursday, and your counter only has two. When every branch can see every unit, you book the whole order instead of losing it to the yard down the street. Watch the same call play out both ways.</p></div></div></div>
+        <button class="button" type="button" data-story-replay><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div class="button-icon"><div class="icon"><i class="icon-glyph ph ph-arrow-counter-clockwise" aria-hidden="true">&nbsp;</i></div></div><div data-prop="Replay Label">Replay</div></div></div></div></button>
+      </div>
+      <div class="counter-panels" data-story-panels>
+        <article class="counter-panel is-dark" aria-label="With Texada Ascend" data-story-panel data-component="Counter Panel">
+          <div class="counter-panel-head">
+            <div class="counter-label is-dark"><div class="body-s is-bold" data-prop="Label">With Texada Ascend</div></div>
+            <div class="counter-clock"><div class="counter-clock-label"><div class="body-xs" data-prop="Clock Label">Clock</div></div><div class="counter-time is-dark" data-story-clock data-prop="Start Time">7:00 AM</div></div>
+          </div>
+          <ul class="counter-branches" role="list">
+            <li class="counter-branch" data-story-branch="a" data-units="2" data-component="Counter Branch">
+              <div class="counter-branch-name"><div class="body-s is-semibold" data-prop="Name">Branch A</div></div>
+              <div class="counter-branch-note"><div class="body-xs" data-prop="Note">Your counter</div></div>
+              <div class="counter-tag" data-story-tag data-tone="amber"><div class="body-xs is-bold" data-story-tag-text data-prop="Tag">2 on hand</div></div>
+              <div class="counter-yard" aria-hidden="true"><div class="counter-slot is-unit" data-story-slot></div><div class="counter-slot is-unit" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div></div>
+            </li>
+            <li class="counter-branch" data-story-branch="b" data-units="1" data-component="Counter Branch">
+              <div class="counter-branch-name"><div class="body-s is-semibold" data-prop="Name">Branch B</div></div>
+              <div class="counter-branch-note"><div class="body-xs" data-prop="Note">Across town</div></div>
+              <div class="counter-tag" data-story-tag data-tone="grey"><div class="body-xs is-bold" data-story-tag-text data-prop="Tag">1 idle</div></div>
+              <div class="counter-yard" aria-hidden="true"><div class="counter-slot is-unit" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div></div>
+            </li>
+            <li class="counter-branch" data-story-branch="c" data-units="2" data-component="Counter Branch">
+              <div class="counter-branch-name"><div class="body-s is-semibold" data-prop="Name">Branch C</div></div>
+              <div class="counter-branch-note"><div class="body-xs" data-prop="Note">Two branches over</div></div>
+              <div class="counter-tag" data-story-tag data-tone="grey"><div class="body-xs is-bold" data-story-tag-text data-prop="Tag">2 idle</div></div>
+              <div class="counter-yard" aria-hidden="true"><div class="counter-slot is-unit" data-story-slot></div><div class="counter-slot is-unit" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div></div>
+            </li>
+          </ul>
+          <div class="counter-road is-dark" aria-hidden="true"><div class="counter-road-fill"></div><div class="counter-truck"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph-fill ph-truck" aria-hidden="true">&nbsp;</i></div></div></div>
+          <div class="counter-rerent" data-story-rerent><div class="icon"><i class="icon-glyph ph ph-arrow-right" aria-hidden="true">&nbsp;</i></div><p class="body-xs" data-prop="Re-rent Text">Re-rent option flagged: <strong>1 telehandler</strong> from a partner</p></div>
+          <ol class="counter-log" role="list" aria-live="polite">
+            <li class="counter-step" data-story-step data-at="20" data-component="Story Step">
+              <div class="counter-step-time"><div class="body-s is-bold" data-prop="Time">7:00</div></div>
+              <div class="counter-step-text"><div class="body-s" data-prop="Text"><strong>See it.</strong> Texada Insight &amp; Action shows telehandlers at every branch: 2 here, 1 at Branch B and 2 at Branch C.</div></div>
+              <div class="counter-fx" aria-hidden="true"><span data-branch="a b c" data-look="lit" data-story-fx></span><span data-branch="b" data-tone="amber" data-story-fx>1 available</span><span data-branch="c" data-tone="amber" data-story-fx>2 available</span></div>
+            </li>
+            <li class="counter-step" data-story-step data-at="60" data-component="Story Step">
+              <div class="counter-step-time"><div class="body-s is-bold" data-prop="Time">7:01</div></div>
+              <div class="counter-step-text"><div class="body-s" data-prop="Text"><strong>Fill the gap.</strong> It flags a re-rent option from a partner for the sixth unit.</div></div>
+              <div class="counter-fx" aria-hidden="true"><span data-rerent="show" data-story-fx></span></div>
+            </li>
+            <li class="counter-step" data-story-step data-at="180" data-component="Story Step">
+              <div class="counter-step-time"><div class="body-s is-bold" data-prop="Time">7:03</div></div>
+              <div class="counter-step-text"><div class="body-s" data-prop="Text"><strong>Book it.</strong> The counter books all six and schedules the transfers to Branch A.</div></div>
+              <div class="counter-fx" aria-hidden="true"><span data-panel="moving" data-story-fx></span><span data-branch="b c" data-tone="green" data-story-fx>Booked</span><span data-branch="a" data-tone="green" data-story-fx>6 of 6 booked</span><span data-rerent="booked" data-story-fx></span><span data-branch="b c" data-units="0" data-delay="1300" data-story-fx></span><span data-branch="a" data-units="5" data-rerent-slot data-delay="1300" data-story-fx></span></div>
+            </li>
+          </ol>
+          <div class="counter-outcome is-dark" data-story-outcome data-at="240">
+            <p class="body-m is-bold" data-prop="Outcome"><span class="counter-outcome-time" data-prop="Outcome Time">7:04 AM</span> Booked in minutes. All six telehandlers on site by Thursday.</p>
+            
+          </div>
+        </article>
+        <article class="counter-panel" aria-label="Without Texada Ascend" data-story-panel data-component="Counter Panel">
+          <div class="counter-panel-head">
+            <div class="counter-label"><div class="body-s is-bold" data-prop="Label">Without it</div></div>
+            <div class="counter-clock"><div class="counter-clock-label"><div class="body-xs" data-prop="Clock Label">Clock</div></div><div class="counter-time" data-story-clock data-prop="Start Time">7:00 AM</div></div>
+          </div>
+          <ul class="counter-branches" role="list">
+            <li class="counter-branch" data-story-branch="a" data-units="2" data-component="Counter Branch">
+              <div class="counter-branch-name"><div class="body-s is-semibold" data-prop="Name">Branch A</div></div>
+              <div class="counter-branch-note"><div class="body-xs" data-prop="Note">Your counter</div></div>
+              <div class="counter-tag" data-story-tag data-tone="amber"><div class="body-xs is-bold" data-story-tag-text data-prop="Tag">2 on hand</div></div>
+              <div class="counter-yard" aria-hidden="true"><div class="counter-slot is-unit" data-story-slot></div><div class="counter-slot is-unit" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div></div>
+            </li>
+            <li class="counter-branch" data-story-branch="b" data-units="1" data-component="Counter Branch">
+              <div class="counter-branch-name"><div class="body-s is-semibold" data-prop="Name">Branch B</div></div>
+              <div class="counter-branch-note"><div class="body-xs" data-prop="Note">Across town</div></div>
+              <div class="counter-tag" data-story-tag data-tone="grey"><div class="body-xs is-bold" data-story-tag-text data-prop="Tag">1 idle</div></div>
+              <div class="counter-yard" aria-hidden="true"><div class="counter-slot is-unit" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div></div>
+            </li>
+            <li class="counter-branch" data-story-branch="c" data-units="2" data-component="Counter Branch">
+              <div class="counter-branch-name"><div class="body-s is-semibold" data-prop="Name">Branch C</div></div>
+              <div class="counter-branch-note"><div class="body-xs" data-prop="Note">Two branches over</div></div>
+              <div class="counter-tag" data-story-tag data-tone="grey"><div class="body-xs is-bold" data-story-tag-text data-prop="Tag">2 idle</div></div>
+              <div class="counter-yard" aria-hidden="true"><div class="counter-slot is-unit" data-story-slot></div><div class="counter-slot is-unit" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div></div>
+            </li>
+          </ul>
+          <div class="counter-road" aria-hidden="true"></div>
+          <ol class="counter-log" role="list" aria-live="polite">
+            <li class="counter-step" data-story-step data-at="60" data-component="Story Step">
+              <div class="counter-step-time"><div class="body-s is-bold" data-prop="Time">7:01</div></div>
+              <div class="counter-step-text"><div class="body-s" data-prop="Text">The counter checks its own yard: 2 telehandlers. It can’t see the other branches.</div></div>
+              <div class="counter-fx" aria-hidden="true"><span data-branch="a" data-tone="red" data-story-fx>2 of 6</span></div>
+            </li>
+            <li class="counter-step" data-story-step data-at="900" data-component="Story Step">
+              <div class="counter-step-time"><div class="body-s is-bold" data-prop="Time">7:15</div></div>
+              <div class="counter-step-text"><div class="body-s" data-prop="Text">Staff call Branch B. On hold, then: one, maybe.</div></div>
+              <div class="counter-fx" aria-hidden="true"><span data-branch="b" data-tone="grey" data-story-fx>Unconfirmed</span><span data-branch="b" data-look="lost" data-story-fx></span></div>
+            </li>
+            <li class="counter-step" data-story-step data-at="1800" data-component="Story Step">
+              <div class="counter-step-time"><div class="body-s is-bold" data-prop="Time">7:30</div></div>
+              <div class="counter-step-text"><div class="body-s" data-prop="Text">Staff try Branch C. Nobody picks up before the yard opens.</div></div>
+              <div class="counter-fx" aria-hidden="true"><span data-branch="c" data-look="lost" data-story-fx></span></div>
+            </li>
+          </ol>
+          <div class="counter-outcome" data-story-outcome data-at="2460">
+            <p class="body-m is-bold" data-prop="Outcome"><span class="counter-outcome-time" data-prop="Outcome Time">7:41 AM</span> The contractor takes all six to a competitor. Five telehandlers sit idle across your branches.</p>
+            <div class="counter-fx" aria-hidden="true"><span data-branch="b c" data-look="missed" data-story-fx></span></div>
+          </div>
+        </article>
+      </div>
+      <div class="more-banner is-dark" data-component="More Banner">
+        <div class="more-banner-dots is-dark" aria-hidden="true"></div>
+        <div class="more-banner-copy is-dark"><h3 class="d3" data-prop="Title">See every unit, at every branch, in one place</h3><p class="body-m" data-prop="Text">Get a walkthrough built around how your business runs, and see how many rentals you could be filling today.</p></div>
+        <div class="more-banner-actions"><a class="button" href="#demo" data-prop="Button 1 Link"><div class="button-color"><div class="button-size"><div class="button-content"><div data-prop="Button 1 Label">Book a 20-minute demo</div></div></div></div></a></div>
+      </div>
+    </div>
+  </div>
+</section>

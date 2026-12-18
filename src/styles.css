@@ -134,7 +134,7 @@ body {
 *::before,
 *::after {
   box-sizing: border-box;
-  text-decoration-skip-ink: auto;
+  text-decoration-skip-ink: none; /* solid underlines, asked for on 2026-12-14 */
   text-decoration-thickness: 8%;
   text-underline-offset: -8%;
   text-underline-position: from-font;
@@ -266,8 +266,9 @@ svg {
   margin-bottom: 0;
 }
 
-.w-richtext ul,
-.w-richtext ol {
+/* :where(), so a list indent set in the Designer (Rich Text, Card Text) wins. */
+:where(.w-richtext) ul,
+:where(.w-richtext) ol {
   padding-left: 1.25em; /* restore the indent §02 stripped */
 }
 
@@ -312,6 +313,21 @@ html.is-loading {
   overflow: hidden;
 }
 
+/* repo-css: js-state — page-loader.ts: the page behind Home's loading
+   screen (Page Loader) does not scroll while it shows. */
+html.is-loader-open {
+  overflow: hidden;
+}
+
+/* repo-css: canvas-preview — the Designer runs no script, so the Page
+   Loader would cover all of Home on the canvas. There it stands as a block
+   at the top of the page, to be seen and edited. */
+html.wf-design-mode .page-loader {
+  position: relative;
+  z-index: auto;
+  height: 40em;
+}
+
 /* repo-css: js-state — nav.ts: the page behind an open menu does not
    scroll (Lenis is stopped too). */
 html.is-nav-locked {
@@ -329,6 +345,15 @@ html.is-nav-locked {
 .nav-bar.is-full.w-variant-11ff0967-7f5b-985c-418f-09179e498ccd,
 .nav-bar.is-full.w-variant-3b390b47-1e44-e48d-2f55-c92ffbffeac2 {
   max-width: 85em;
+}
+
+/* repo-css: js-state — nav.ts adds Is Strip Hidden when scrolling down. In
+   G | Nav W's Logo Only Dark variant (w-variant-a1fa8948…, campaign pages)
+   there is no strip, so, as the Academy nav, the whole bar hides; Webflow's
+   Is Strip Hidden moves it only by the strip's height. The Designer can't
+   style a variant together with a class a script adds. */
+.section.nav-head.is-strip-hidden.w-variant-a1fa8948-21ec-250d-9c16-b6f36af72500 {
+  transform: translate(0, -102%);
 }
 
 /* repo-css: js-state — tour.ts: the page behind the open Tour Popup does
@@ -533,6 +558,40 @@ html.is-pointer :focus-within {
 .feature-tab.is-active .feature-tab-track { opacity: 1; }
 .feature-tab.is-active .body-l { font-weight: 700; }
 
+/* repo-css: js-state — tabs.ts adds Is Active to the open Tab Panel. On the
+   page the panels share one grid cell and only the open one shows, with a
+   fade (its timing is on Tab Panel and Is Active in Webflow). The Designer
+   runs no script, so there the panels stand under each other, each one
+   visible and editable (canvas-preview: the gap between them). */
+html:not(.wf-design-mode) .tab-panel { grid-row-start: 1; opacity: 0; visibility: hidden; }
+html:not(.wf-design-mode) .tab-panel.is-active { opacity: 1; visibility: visible; }
+.wf-design-mode .tab-panels { row-gap: 1.5em; }
+/* Product Panel (Sales): the same as Tab Panel, one grid cell, the open one
+   shows. Its fade timing is on Product Panel and Is Active in Webflow. */
+html:not(.wf-design-mode) .product-panel { grid-row-start: 1; grid-column-start: 1; opacity: 0; visibility: hidden; }
+html:not(.wf-design-mode) .product-panel.is-active { opacity: 1; visibility: visible; }
+/* Pill Tab, look Segmented: the variant shows the dot; only the open tab
+   keeps it (tabs.ts moves Is Active). */
+.pill-tab:not(.is-active) .pill-tab-dot { display: none; }
+/* The open Segmented tab is dark with a blue glow on the left. tabs.ts adds
+   Is Active, and a variant can't style a combo, so the variant's class is read
+   here (Pill Tab › Segmented, w-variant-0c8baa36…). If the variant is ever
+   made again, its id changes: update this rule. */
+.pill-tab.is-active.w-variant-0c8baa36-2861-af0d-caf8-6d50cf31dcb4 { background-color: #12171c; background-image: linear-gradient(90deg, #12537f, #12171c 70%); color: #fff; }
+
+/* repo-css: js-state — product-stats.ts adds data-stats-ready once it runs
+   and Is Active to the number in view: the others dim and turn white. With
+   no script (and on the canvas) all three show lit. */
+[data-stats-ready] .product-stat:not(.is-active) { opacity: 0.24; }
+[data-stats-ready] .product-stat:not(.is-active) .product-stat-number { color: #fff; }
+
+/* repo-css: canvas-preview — steps.ts shows one Picture Point's picture at a
+   time above the row (Picture Point Visual › Is Active). The Designer runs no
+   script, so there each picture stands above its own point, as on tablets,
+   visible and editable. */
+.wf-design-mode .picture-points { padding-top: 0; }
+.wf-design-mode .picture-point-visual { position: relative; opacity: 1; visibility: visible; }
+
 /* repo-css: js-state — faq.ts opens an FAQ Item by height; the + turns into
    a –, and the question's foot space shrinks to Figma's 10px gap */
 [data-faq-panel] { grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 450ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 450ms; }
@@ -540,17 +599,72 @@ html.is-pointer :focus-within {
 .faq-item.is-open .faq-icon-bar.is-v { transform: rotate(180deg) scaleX(0); opacity: 0; }
 .faq-item.is-open .faq-toggle { padding-bottom: 0.625em; }
 
+/* repo-css: js-state — form-phone.ts adds the country code list (button,
+   flag, panel) in front of a phone field and sets Is Phone; none of it is in
+   Webflow's markup. Colours, border and text come from Webflow's Form Input
+   and Form Panel classes. */
+.form-control.is-phone { display: flex; column-gap: 0.375em; row-gap: 0.375em; }
+.form-control.is-phone > .form-input { flex: 1; min-width: 0; padding-right: 0.5em; padding-left: 0.75em; }
+.form-code { flex: none; width: auto; }
+.form-code .form-value { width: auto; text-overflow: clip; }
+.form-code > .form-icon.is-end { right: 0.375em; }
+/* Kept narrow so "Phone number" fits beside it at 1280 to 1440 */
+.form-input.is-code { width: 100%; padding-right: 1.9286em; padding-left: 0.5714em; }
+.form-code .form-value > .form-option-image { margin-right: 0.2857em; }
+.form-panel.is-wide { min-width: 19em; }
+.form-option-image { display: block; flex: none; width: 1.2857em; height: 1.2857em; }
+.form-value > .form-option-image { display: inline-block; margin-right: 0.4286em; vertical-align: -0.2857em; }
+.form-option-image + .form-option-text { flex: 1; }
+
+/* repo-css: js-state — demo-steps.ts adds Is Active to the open step of
+   Demo Booking (Book a Demo) and to the done block once the meeting is
+   booked. The Designer runs no script, so there every step stands under the
+   one before, each visible and editable (canvas-preview). */
+html:not(.wf-design-mode) .demo-step:not(.is-active),
+html:not(.wf-design-mode) .demo-done:not(.is-active) { display: none; }
+
 /* repo-css: js-state — tour.ts opens the Tour Popup: the card rises in and
    only the chosen tour's frame shows (the page lock is in §04) */
 .tour-popup-card { transform: translateY(1.5em) scale(0.98); transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 .tour-popup.is-open .tour-popup-card { transform: none; }
 [data-tour-frame]:not(.is-active) { display: none; }
 
+/* ---- Texada Academy lessons (src/modules/onboarding.ts) ---- */
+/* repo-css: js-state — lesson-setup.ts marks the panels, tabs.ts adds Is
+   Active. Until then only the first one shows. On the canvas, where no script
+   runs, all panels stand under each other so each can be edited. */
+html:not(.wf-design-mode) .lesson-panel[data-tab-panel]:not(.is-active),
+html:not(.wf-design-mode) .lesson-panels .lesson-panel:not(:first-child):not(.is-active) { display: none; }
+/* repo-css: js-state — picture-zoom.ts writes each large picture's shape and
+   size: it fits the window above the thumbnails and is never shown above its
+   own size. A single picture has no thumbnails. */
+.picture-popup-image { width: min(100%, calc((100svh - 11.5em) * var(--picture-ratio, 1.6)), var(--picture-width, 100%)); }
+.picture-popup-stage.is-single .picture-popup-image { width: min(100%, calc((100svh - 5.75em) * var(--picture-ratio, 1.6)), var(--picture-width, 100%)); }
+.picture-popup-controls.is-single { display: none; }
+/* repo-css: designer-cant — the last line of a Rich Text, and Safari's
+   scrollbar under the pictures. */
+.rich-text.is-lesson > :last-child { margin-bottom: 0; }
+.picture-slider-track::-webkit-scrollbar { display: none; }
+/* repo-css: designer-cant — ::-webkit-media-controls: Safari's own play sign
+   over a video it refused to start (autoplay-video.ts starts it on a tap). */
+video:not([controls])::-webkit-media-controls, video:not([controls])::-webkit-media-controls-panel,
+video:not([controls])::-webkit-media-controls-start-playback-button,
+video:not([controls])::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none !important; opacity: 0 !important; }
+
 /* ---- Home: the section modules (src/modules/*.ts) ----
    Rules from the prototype (prototype/src/css/new-classes-home.css, the
    repo-css blocks at its end), checked against the published Webflow CSS:
    only what Webflow does not have and the Designer cannot express. The
    modules find their parts by data-* attributes, so these do too. */
+
+/* repo-css: js-state — integration-roll.ts: once it runs, the Integration
+   Types stand on top of each other in the card's middle; it moves each one
+   (transform, opacity) and marks the middle one Is Active */
+[data-roll][data-rolling] [data-roll-item] { position: absolute; top: 50%; left: 50%; transition: transform 700ms cubic-bezier(0.65, 0, 0.35, 1), opacity 700ms cubic-bezier(0.65, 0, 0.35, 1), background-color 400ms ease, box-shadow 400ms ease; will-change: transform, opacity; }
+[data-roll][data-rolling] [data-roll-item][data-jumping] { transition: none; }
+[data-roll-item] .partner-type-tile, [data-roll-item] .partner-type-label { transition: background-color 400ms ease, color 400ms ease, font-weight 400ms ease; }
+[data-roll-item].is-active .partner-type-tile { background-color: #12537f; color: #ffffff; }
+[data-roll-item].is-active .partner-type-label { font-weight: 600; }
 
 /* repo-css: js-state — logo-strip.ts and logo-fit.ts set --logo-k on each
    logo from its shape and its Size field; the height follows it. */
@@ -599,19 +713,36 @@ html.is-pointer :focus-within {
   }
 }
 
+/* repo-css: js-state — ai-story.ts (/ai, "Why AI in Texada") sets is-intro
+   on the AI Story card, and is-waiting / is-unchecked on its points, while
+   its track goes by, from 992px up. Without them (no script, the Designer,
+   tablets and phones) the card is the finished picture its Webflow classes
+   draw: summary, tile and links lit, every point with its check. */
+.ai-story.is-intro .ai-story-intro { opacity: 1; transform: none; pointer-events: auto; }
+.ai-story.is-intro .ai-story-summary { opacity: 0; transform: translateY(1em); }
+.ai-story.is-intro .ai-story-tile { box-shadow: 0 0 0 0 #ffc72c00, 0 0 6em 2em #12537f80; transform: none; }
+.ai-story.is-intro .ai-story-link { background-color: #ffffff66; box-shadow: 0 0 0 0 #ffc72c00; }
+.ai-story-point.is-waiting { opacity: 0; transform: translateY(0.875em); }
+.ai-story-point.is-unchecked { padding-right: 1.125em; }
+.ai-story-point.is-unchecked .ai-story-point-check { width: 0; margin-left: -0.923em; transform: scale(0); overflow: hidden; }
+/* The Bottom point is centred by its variant's `translate`, which adds to
+   this `transform`, so no rule per place is needed. */
+
 /* Who we serve (teams.ts): its js-state rules are in the block above
    (with feature-tabs, faq and tour). */
 
 /* repo-css: js-state — industries.ts opens an Industry Card (Is Open): its
-   words show once it has opened, the + of the open card goes; below 768px
+   blur and words show once it has opened, the + of the open card goes; below 768px
    every card shows its words. */
 @media screen and (min-width: 768px) {
+  [data-industry] .industry-card-blur,
   [data-industry] .industry-card-body,
   [data-industry] .industry-quote {
     opacity: 0;
     visibility: hidden;
     transition: opacity 200ms ease, visibility 0s 200ms;
   }
+  [data-industry].is-open .industry-card-blur,
   [data-industry].is-open .industry-card-body,
   [data-industry].is-open .industry-quote {
     opacity: 1;
@@ -781,9 +912,37 @@ html.is-pointer :focus-within {
 /* repo-css: designer-cant — sibling combinator: Hero | Pill holds a link
    version (shown by its Is Link prop) and a plain version (Hero Pill Is
    Static). Webflow can bind visibility to a switch but not to its
-   opposite, so the plain one hides itself while the link one is there. */
-.hero-pill + .hero-pill.is-static {
+   opposite, so the plain one hides itself while the link one is there.
+   On the canvas a switched-off part stays in the page (.w-condition-invisible);
+   the published page leaves it out. Skip it, or the canvas hides both. */
+.hero-pill:not(.w-condition-invisible) + .hero-pill.is-static {
   display: none;
+}
+
+/* repo-css: designer-cant — sibling combinator: Page Hero holds a title
+   with a Rotating Word (shown by its Show Rotating Title prop) before the
+   plain title. Webflow can't bind visibility to a switch's opposite, so
+   the plain one hides itself while the rotating one is there (skipping a
+   switched-off one, which stays on the canvas). */
+[data-rotate-title]:not(.w-condition-invisible) + h1 {
+  display: none;
+}
+
+/* repo-css: canvas-preview — the Designer canvas runs no script, so no
+   word of a Rotating Word is Is Active there: show the first one, on the
+   canvas and on the page until rotate-word.ts marks the box ready. */
+.rotate-word:not([data-ready]) .rotate-word-item:first-child {
+  opacity: 1;
+  transform: none;
+}
+
+/* repo-css: designer-cant — @media (prefers-reduced-motion): the words of
+   a Rotating Word (rotate-word.ts) only fade, they don't slide. */
+@media (prefers-reduced-motion: reduce) {
+  .rotate-word-item,
+  .rotate-word-item.is-out {
+    transform: none;
+  }
 }
 
 /* ---- CMS hubs and templates (Blog, Resources, News, Case Studies,
@@ -803,7 +962,8 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
 .post-more-link:hover .body-s,
 .webinar-more-item:hover .webinar-more-link .body-s {
   text-decoration: underline;
-  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 }
 .legacy-resource-card:hover .legacy-resource-card-img { transform: scale(1.04); }
 
@@ -842,6 +1002,388 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
 .rt-table tr:first-child td { background-color: var(--_colors-semantic---background--surface-alt); }
 .rich-text li:has(> ul:only-child) { padding-left: 0; list-style: none; }
 .rich-text li:has(> ul:only-child) > ul { margin: 0; padding-left: 0; }
+
+/* repo-css: designer-cant — a list inside a list item and two lists in a
+   row, in Card Text (Tab Panel, Text Feature Row; Template 2's live
+   lists): the Designer nests one tag in a class, not a tag in a tag or a
+   sibling (a paragraph after a list: Contact's calendar text).
+   Card Text › li (the check icon) stays in Webflow; inner items
+   swap it for a small dot in the text's colour. Card Text › ol is in
+   Webflow; its items are numbered, so they drop the check icon. */
+.card-text ol li { padding-left: 0.35em; background-image: none; }
+.card-text ul + p, .card-text ol + p { margin-top: 1em; }
+.card-text ul + ul { margin-top: 0.6em; }
+.card-text li > ul { margin-top: 0.6em; }
+.card-text li li {
+  position: relative;
+  margin-bottom: 0.4em;
+  padding-left: 1.25em;
+  background-image: none;
+}
+.card-text li li::before {
+  content: "";
+  position: absolute;
+  top: 0.6em;
+  left: 0.35em;
+  width: 0.35em;
+  height: 0.35em;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* repo-css: designer-cant — Text Feature Row's Picture Left, Dark variant
+   (w-variant-08d5bafb…, the dark band of the campaign pages): list items
+   white with a yellow check. A variant styles a class, not the tag nested
+   in it (Card Text › li), so the items can't change in Webflow. The file
+   is the Webflow asset check-yellow.svg. */
+.card-text.w-variant-08d5bafb-9cf0-4485-fa4c-f36f26362ab4 li {
+  color: #fff;
+  background-image: url("https://cdn.prod.website-files.com/6b1192ef5bc0cdce619539b5/6b22f7a7d94b58128edeee4c_check-yellow.svg");
+}
+
+/* repo-css: js-state — About, Timeline (timeline.ts adds Is Active to the
+   year of the step on screen). The step and the year's border are Is Active
+   combos in Webflow; the dot inside the year is a descendant, which a combo
+   can't style. */
+.timeline-year.is-active .timeline-year-dot {
+  display: block;
+}
+
+/* repo-css: js-state — About, Leadership (leaders.ts): the open person
+   (Is Active) shows their card and a yellow line under their name; Full bio
+   adds Is Bio Open; a person whose Photo field is empty gets Is No Photo,
+   a dark card with the name on it. The classes go on the CMS item
+   (Leader), and each rule styles a part inside it. Literal colours, not
+   Webflow variable names (AGENTS.md CSS policy 4): #fccb30 is Brand/Yellow,
+   #12537f the brand blue. */
+.leader.is-active .leader-row {
+  border-bottom: 2px solid #fccb30;
+  padding-bottom: calc(1.5em - 1px);
+}
+.leader.is-active .leader-panel {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 400ms ease, visibility 0s;
+}
+.leader.is-bio-open .leader-full {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 300ms ease, visibility 0s;
+}
+.leader.is-no-photo .leader-panel {
+  background-image: none;
+}
+.leader.is-no-photo .leader-shade {
+  background-image: radial-gradient(circle at 30% 100%, #12537f66, #12171c00 70%);
+}
+.leader.is-no-photo .leader-bio-name {
+  display: block;
+}
+
+/* ---- /platform/ (Texada Ascend): the section modules
+   (card-carousel.ts, counter-story.ts, stage-ring.ts, work-order.ts,
+   route-map.ts, module-orbit.ts, insight-demo.ts) ----
+   Everything else is in Webflow. Colours are written out: the dark 7 AM
+   panel is the Counter Panel's Dark variant, so its rules name that
+   variant's class (w-variant-16514757-a1af-4e93-2bef-53cea0231037): if the variant is ever made again,
+   its id changes, so update it here. */
+
+/* repo-css: designer-cant — ::-webkit-scrollbar (Safari, older Chrome) */
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+/* repo-css: js-state — card-carousel.ts disables back/next at the ends, sets
+   aria-pressed on pause, and hides pause when nothing plays by itself */
+.button.carousel-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+.button.carousel-button[hidden] {
+  display: none;
+}
+.carousel-button[aria-pressed="true"] .carousel-pause-icon {
+  display: none;
+}
+.carousel-button[aria-pressed="true"] .carousel-play-icon {
+  display: flex;
+}
+
+/* repo-css: js-state — counter-story.ts sets each tag's tone (data-tone),
+   moves the truck, books the re-rent and hides steps until their time.
+   The bold words sit inside text properties, where no class can reach. */
+.counter-tag[data-tone="amber"] {
+  background-color: #fccb3038;
+  color: #b45309;
+}
+.counter-tag[data-tone="green"] {
+  background-color: #1a7f4b29;
+  color: #1a7f4b;
+}
+.counter-tag[data-tone="red"] {
+  background-color: #c6282824;
+  color: #c62828;
+}
+.counter-panel.w-variant-16514757-a1af-4e93-2bef-53cea0231037 .counter-tag[data-tone="amber"] {
+  color: #fbbf24;
+}
+.counter-panel.w-variant-16514757-a1af-4e93-2bef-53cea0231037 .counter-tag[data-tone="green"] {
+  background-color: #4ade8029;
+  color: #4ade80;
+}
+.counter-panel.w-variant-16514757-a1af-4e93-2bef-53cea0231037 .counter-tag[data-tone="red"] {
+  background-color: #f8717124;
+  color: #f87171;
+}
+.counter-panel.is-moving .counter-road-fill {
+  width: 100%;
+}
+.counter-panel.is-moving .counter-truck {
+  right: 100%;
+  opacity: 1;
+  transform: translate(100%, -50%) scaleX(-1);
+}
+.counter-rerent strong {
+  color: #12537f;
+}
+.counter-panel.w-variant-16514757-a1af-4e93-2bef-53cea0231037 .counter-rerent strong {
+  color: #fccb30;
+}
+.counter-rerent.is-booked strong {
+  color: #1a7f4b;
+}
+.counter-panel.w-variant-16514757-a1af-4e93-2bef-53cea0231037 .counter-rerent.is-booked strong {
+  color: #4ade80;
+}
+.counter-step-text strong {
+  font-weight: 700;
+}
+.counter-step[hidden],
+.counter-outcome[hidden],
+.counter-rerent[hidden] {
+  display: none;
+}
+
+/* repo-css: designer-cant — the Venn picture's notes and the Insight
+   answers are Rich Text properties; their bold words can't take a class */
+.insight-note-text strong {
+  color: #fccb30;
+}
+/* repo-css: designer-cant — a bar's hover brightens its own columns (a
+   descendant of a hovered parent, with :not()) */
+.insight-bar:hover .insight-col-fill:not(.is-hot) {
+  filter: brightness(1.15);
+}
+
+/* repo-css: designer-cant — the orbit's lines are an SVG (stroke, @keyframes);
+   the hub's icon is an Icon instance, sized from its parent */
+.orbit-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.orbit-ring {
+  fill: none;
+  stroke: #ffffff1a;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 7;
+}
+.orbit-line {
+  stroke: #ffffff24;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 8;
+  animation: orbit-flow 2.4s linear infinite;
+  transition: stroke 250ms ease;
+}
+.orbit-line.is-active {
+  stroke: #fccb30;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 8;
+  animation-duration: 0.9s;
+  filter: drop-shadow(0 0 6px #fccb3099);
+}
+@keyframes orbit-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.orbit-node-button:hover .orbit-node-icon:not(.is-active) {
+  border-color: #fccb3099;
+  transform: scale(1.06);
+}
+@media screen and (max-width: 767px) {
+  .orbit-lines {
+    display: none;
+  }
+}
+
+/* repo-css: js-state — the team panels: the open and finished ring stages,
+   a scheduled alert, finished work order steps, syncing, the feature just
+   touched and the live voice wave (stage-ring.ts, work-order.ts,
+   route-map.ts); @keyframes and :nth-child are designer-cant */
+.ring-node.is-done .ring-node-mark {
+  box-shadow: 0 0 0 0.25em #fccb30;
+}
+.ring-node.is-active .ring-node-mark {
+  background-color: #fccb30;
+  box-shadow: 0 0 0 0.25em #fccb30, 0 0.625em 1.5em #00000026;
+}
+.service-alert.is-done .button-color {
+  border-color: #fccb30;
+  background-color: #fccb30;
+  cursor: default;
+}
+.wo-step.is-done .wo-step-mark {
+  border-color: #1a7f4b;
+  background-color: #1a7f4b;
+  color: #ffffff;
+}
+.wo-sync.is-busy .wo-sync-dot {
+  animation: team-blink 800ms steps(1) infinite;
+}
+@keyframes team-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.team-feature.is-active .team-feature-icon {
+  background-color: #fccb30;
+}
+.route-wave.is-live .route-wave-bar {
+  animation: team-wave 900ms ease-in-out infinite;
+}
+.route-wave.is-live .route-wave-bar:nth-child(2n) {
+  animation-delay: -300ms;
+}
+.route-wave.is-live .route-wave-bar:nth-child(3n) {
+  animation-delay: -550ms;
+}
+@keyframes team-wave {
+  0%,
+  100% {
+    height: 0.375em;
+  }
+  50% {
+    height: 1.375em;
+  }
+}
+@keyframes team-in {
+  from {
+    opacity: 0;
+    transform: translate(0, 1em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media screen and (max-width: 991px) {
+  .ring-panel.is-active {
+    animation: team-in 450ms ease;
+  }
+}
+
+/* repo-css: designer-cant — @media (prefers-reduced-motion) */
+@media (prefers-reduced-motion: reduce) {
+  .insight-step,
+  .insight-chip,
+  .insight-toast,
+  .insight-tr,
+  .orbit-node-icon,
+  .orbit-node-name,
+  .ring-panel,
+  .team-toast {
+    transition: none;
+  }
+  .ring-panel,
+  .ring-panel.is-active,
+  .team-toast {
+    transform: none;
+    animation: none;
+  }
+  .orbit-line,
+  .wo-sync.is-busy .wo-sync-dot,
+  .route-wave.is-live .route-wave-bar {
+    animation: none;
+  }
+}
+
+/* Scroll Story: Feature Rows with its Scroll Story switch on (scroll-story.ts).
+   On desktop the rows' copy scrolls on the left and one card stays pinned on
+   the right; the Is Active row's drawing shows in it, the other rows' copy
+   dims. Below 992px, and on the Designer canvas, the rows stand as they are.
+   repo-css: designer-cant — a grid across the nested Feature Row roots
+   (display: contents), drawings stacked in one sticky cell; js-state — Is Active. */
+@media screen and (min-width: 992px) {
+  html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 35em;
+    grid-template-rows: auto;
+    grid-auto-rows: auto;
+    grid-column-gap: 2.5em;
+    grid-row-gap: 0;
+  }
+  html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) .feature-row {
+    display: contents;
+  }
+  /* Anything else in the list (the More Banner, in Webflow inside the Rows slot) goes full width under the rows. */
+  html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) > :not(.feature-row, .slot-contents, .feature-tabs),
+  html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) > .slot-contents > :not(.feature-row) {
+    grid-column: 1 / -1;
+    margin-top: 1.5em;
+  }
+  html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) .feature-row-copy {
+    grid-column: 1;
+    justify-content: center;
+    min-height: 75svh;
+    padding-top: 2.5em;
+    padding-bottom: 2.5em;
+    opacity: 0.18;
+    transition: opacity 500ms ease;
+  }
+  html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) .feature-visual {
+    grid-column: 2;
+    grid-row: 1 / span var(--story-rows, 3);
+    align-self: start;
+    position: sticky;
+    top: max(calc(var(--nav-bottom, 6em) + 1.5em), calc(50svh - 17.5em + var(--nav-bottom, 6em) / 2));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 600ms ease;
+  }
+  html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) .feature-row.is-active .feature-row-copy,
+  html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) .feature-row.is-active .feature-visual {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-story] .feature-row-copy,
+  [data-scroll-story] .feature-visual {
+    transition: none;
+  }
+}
+
+/* Book a Demo, step 4: our own calendar or HubSpot's (demo-booking.ts).
+   With Use Our Calendar on and a booking address, the HubSpot frame waits
+   hidden; the step gets Is Fallback if
+   the booking service doesn't answer. The Designer canvas shows both.
+   repo-css: designer-cant — a selector on a property's published value;
+   js-state — Is Fallback. */
+html:not(.wf-design-mode) [data-own-calendar="true" i]:not([data-booking-endpoint=""]):not(.is-fallback) [data-meeting-frame] {
+  display: none;
+}
+/* Our calendar block is hidden by its class (Demo Booking Time) until the
+   script adds Is Shown; the canvas shows it so it can be edited.
+   repo-css: canvas-preview */
+.wf-design-mode .demo-booking-time {
+  display: flex;
+}
 
 /* ============================================================
    06. UTILITIES
@@ -1040,6 +1582,32 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
   }
 }
 
+/* repo-css: designer-cant — prefers-reduced-motion: About's timeline steps
+   and leader cards change at once, without the fade. */
+@media (prefers-reduced-motion: reduce) {
+  .timeline-step,
+  .timeline-step.is-active,
+  .leader-panel,
+  .leader.is-active .leader-panel,
+  .leader-full,
+  .leader.is-bio-open .leader-full {
+    transition: none;
+  }
+}
+
+/* repo-css: designer-cant — prefers-reduced-motion: the AI Story's steps
+   change at once, without the fade. */
+@media (prefers-reduced-motion: reduce) {
+  .ai-story-intro,
+  .ai-story-summary,
+  .ai-story-point,
+  .ai-story-point-check,
+  .ai-story-link,
+  .ai-story-tile {
+    transition: none;
+  }
+}
+
 /* repo-css: designer-cant — prefers-reduced-motion: the yard does not
    stick; its track is as tall as the finished picture (yard.ts does not
    run). */
@@ -1078,16 +1646,20 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
   display: none !important;
 }
 
-/* repo-css: canvas-preview — Home's loading screen and first hero photo in the Designer.
-   The canvas runs no scripts: the loader (fixed, opacity 1, removed by script on the
-   live site) would cover the page, and Hero Photo (opacity 0 until hero.ts adds
-   is-active) would never show. Webflow has no "canvas only" state, so these two
-   rules stand in. html:not([data-wf-domain]) is the canvas; published pages
-   always carry data-wf-domain. */
+/* repo-css: canvas-preview — Home's loading screen and first hero photo in the
+   Designer (2026-12-18). The canvas runs no scripts. The Page Loader (fixed,
+   opacity 1, removed by page-loader.ts on the live site) stayed on the canvas
+   and the owner did not want it there, so it is hidden here; this replaces the
+   "stands as a block" rule in §02. Hero Photo is opacity 0 until hero.ts adds
+   is-active, so the first scene shows its photo and card. Webflow has no
+   "canvas only" state. Published pages always carry data-wf-domain. */
+html.wf-design-mode .page-loader,
 html:not([data-wf-domain]) .page-loader {
   display: none !important;
 }
 
+html.wf-design-mode .hero-scenes .hero-scene:first-child .hero-photo,
+html.wf-design-mode .hero-scenes .hero-scene:first-child .hero-card-w,
 html:not([data-wf-domain]) .hero-scenes .hero-scene:first-child .hero-photo,
 html:not([data-wf-domain]) .hero-scenes .hero-scene:first-child .hero-card-w {
   opacity: 1 !important;
@@ -1099,4 +1671,12 @@ html:not([data-wf-domain]) .hero-scenes .hero-scene:first-child .hero-card-w {
   visibility: visible !important;
   opacity: 1 !important;
   transform: none !important;
+}
+
+/* Testimonials on the canvas: quotes.ts opens the first quote, and the canvas
+   runs no scripts, so without this the section is an empty dark box there. */
+.wf-design-mode .quotes-bg-item:first-child,
+.wf-design-mode .quote-item:first-child {
+  visibility: visible;
+  opacity: 1;
 }

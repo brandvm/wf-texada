@@ -1,0 +1,219 @@
+/* Insight Demo (/platform/ #insight, "Turn your data into action with
+   Texada Insight & Action"): a Section Head, then a dark demo card and a
+   dark card with an Icon List. insight-demo.ts plays the demo: it types a
+   question, draws its chart, opens the rows behind the highlighted bar and
+   then the record, until the visitor takes over. In Webflow components:
+   Insight Demo (Section Head props, Step 1–4, Ask Placeholder, Suggestions
+   Label, a slot of Insight Questions, Other Bar Hint, Footnote, List Label,
+   a slot of Icon List Items), Insight Question (Question, Chart Title,
+   Show Legend with Previous and Current Label, a slot of Insight Bars,
+   Answer, Rows Title, Column 1–3, a slot of Insight Rows, Next Step, CSV
+   Label and Message, Every Row Opens This Record, and its Insight Record),
+   Insight Bar (Label, Value, Show Previous, Previous Value, Highlight),
+   Insight Row (Cell 1–3, Open Label, Record Status), Insight Record (App
+   Tab, Kind, Record ID, Subtitle, Status with a Tone variant, a slot of
+   Record Fields, Show Lines with a slot of Record Lines and the Total,
+   Note, Action, Action Message, Back Label). Sizes are the live page's at
+   1440, in em of 16px. */
+
+/* The section: the head, then the two cards. */
+.insight { display: flex; flex-direction: column; grid-row-gap: 3.5em; width: 100%; }
+.insight-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-rows: auto; grid-column-gap: 1.375em; grid-row-gap: 1.375em; align-items: start; width: 100%; }
+
+/* The two dark cards. In Webflow both classes take the Is Dark colour mode
+   (the variables below are that mode's values); the white parts inside
+   (rows, record) take the base mode back. */
+.insight-demo, .insight-side {
+  --_colors-semantic---text--primary: var(--_colors---brand--white);
+  --_colors-semantic---text--secondary: var(--_colors---paper-tint--paper-64);
+  --_colors-semantic---button--secondary-background: var(--_colors---alpha--white-10);
+  --_colors-semantic---button--secondary-text: var(--_colors---brand--white);
+  --_colors-semantic---button--secondary-border: var(--_colors---alpha--white-20);
+  --_colors-semantic---button--secondary-background-hover: var(--_colors---alpha--white-20);
+  --_colors-semantic---form--focus: var(--_colors---brand--yellow);
+  padding: 1.625em; border: 1px solid var(--_colors---alpha--white-10); border-radius: 1.625em; background-color: var(--_colors---neutral--dark-bg); background-image: linear-gradient(180deg, var(--_colors---neutral--dark-raised), var(--_colors---neutral--dark-bg)); box-shadow: inset 0 1px 0 var(--_colors---alpha--white-10), 0 1.875em 3.75em -1.25em #12171c73; color: var(--_colors---brand--white);
+}
+.insight-demo { position: relative; background-image: radial-gradient(35em 17.5em at 100% 0%, #12537f99, #12537f00 70%), linear-gradient(180deg, var(--_colors---neutral--dark-raised), var(--_colors---neutral--dark-bg)); }
+
+/* Steps: 1 Ask … 4 Open the record. Above the record when it opens. */
+.insight-steps { position: relative; z-index: 4; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 0.375em; grid-row-gap: 0.375em; margin: 0 0 1em; padding: 0; list-style-type: none; }
+.insight-step { display: flex; align-items: center; grid-column-gap: 0.5em; padding: 0.5em 0.625em; border-radius: 0.625em; background-color: var(--_colors---alpha--white-10); color: var(--_colors---paper-tint--paper-48); transition: background-color 300ms ease, color 300ms ease; }
+.insight-step-number { display: flex; flex: none; justify-content: center; align-items: center; width: 1.6em; height: 1.6em; border: 1.5px solid currentColor; border-radius: var(--_radius---pill); }
+/* js-state: insight-demo.ts marks the step the demo is at, and those before it. */
+.insight-step.is-done { color: var(--_colors---paper-tint--paper-64); }
+.insight-step.is-active { background-color: var(--_colors---brand--yellow); color: var(--_colors---brand--ink); }
+
+/* The ask field: the question is typed in, with a caret while it types. */
+.insight-ask { display: flex; align-items: center; grid-column-gap: 0.75em; min-height: 3.375em; padding: 0.875em 1.125em; border-radius: var(--_radius---16); background-color: var(--_colors---brand--white); color: var(--_colors---brand--ink); }
+.insight-ask-icon { display: flex; flex: none; color: var(--_colors---neutral--gray); }
+.insight-ask-text { display: flex; align-items: center; min-width: 0; }
+.insight-caret { display: none; flex: none; width: 2px; height: 1.1em; margin-left: 2px; background-color: var(--_colors---brand--blue); }
+/* js-state: shown while insight-demo.ts types. */
+.insight-caret.is-active { display: block; }
+
+/* Suggested questions: the label, the chips in one wrapping row, and the
+   open question's answer under them. Each Insight Question is
+   display: contents, so its chip and answer are items of this row. */
+.insight-questions { display: flex; flex-wrap: wrap; align-items: center; grid-column-gap: 0.5em; grid-row-gap: 0.5em; margin-top: 0.875em; }
+.insight-questions-label { flex: 1 1 100%; color: var(--_colors---paper-tint--paper-64); }
+.insight-question { display: contents; }
+.insight-chip { padding: 0.5em 0.875em; border: 1px solid var(--_colors---alpha--white-20); border-radius: var(--_radius---pill); background-color: #ffffff00; color: var(--_colors---brand--white); text-align: left; cursor: pointer; transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease; }
+.insight-chip:hover { border-color: var(--_colors---paper-tint--paper-48); }
+.insight-chip:focus-visible { outline: 2px solid var(--_colors---brand--yellow); outline-offset: 2px; }
+/* js-state: the question on show. */
+.insight-chip.is-active { border-color: var(--_colors---brand--yellow); background-color: var(--_colors---brand--yellow); color: var(--_colors---brand--ink); }
+
+/* The answer: chart title, legend, bars, the answer in words. */
+.insight-answer { display: none; flex: 1 1 100%; order: 1; width: 100%; margin-top: 1.125em; }
+/* js-state: the open question's answer; is-waiting keeps its room while the question is typed. */
+.insight-answer.is-active { display: block; }
+.insight-answer.is-waiting { visibility: hidden; }
+.insight-chart-title { margin-bottom: 0.875em; }
+.insight-legend { display: flex; flex-wrap: wrap; grid-column-gap: 1em; grid-row-gap: 0.25em; margin: -0.375em 0 0.625em; color: var(--_colors---paper-tint--paper-64); }
+.insight-legend-item { display: flex; align-items: center; grid-column-gap: 0.375em; }
+.insight-swatch { flex: none; width: 0.625em; height: 0.625em; border-radius: 0.1875em; background-color: var(--_colors---paper-tint--paper-64); }
+.insight-swatch.is-previous { background-color: var(--_colors---alpha--white-20); }
+.insight-bars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 12.5em; grid-column-gap: 0.75em; grid-row-gap: 0.75em; align-items: end; }
+.insight-bar { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; padding: 0; border-style: none; border-radius: var(--_radius---8); background-color: #ffffff00; color: var(--_colors---brand--white); text-align: center; cursor: pointer; }
+.insight-bar:focus-visible { outline: 2px solid var(--_colors---brand--yellow); outline-offset: 2px; }
+.insight-bar-cols { display: flex; flex: 1 1 0; justify-content: center; align-items: flex-end; grid-column-gap: 0.25em; width: 100%; min-height: 0; }
+.insight-col { display: flex; flex: 0 1 2.875em; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+.insight-col-value { margin-bottom: 0.375em; white-space: nowrap; }
+.insight-col-fill { width: 100%; height: 50%; border-radius: 0.5em 0.5em 0.1875em 0.1875em; background-color: var(--_colors---paper-tint--paper-64); transition: filter 200ms ease; }
+.insight-col-fill.is-previous { background-color: var(--_colors---alpha--white-20); }
+.insight-bar-label { margin-top: 0.5em; color: var(--_colors---paper-tint--paper-64); line-height: 1.3; }
+.insight-bar-mark { display: none; }
+/* js-state: insight-demo.ts lights the bar whose Insight Bar has Highlight on. */
+.insight-col-fill.is-hot { background-color: var(--_colors---brand--yellow); box-shadow: 0 0 0 3px #fccb304d; }
+.insight-bar-label.is-hot { color: var(--_colors---brand--yellow); font-weight: var(--_typography-scale---weight--bold); }
+
+/* The answer in words: an icon and a yellow tint, no edge on one side. */
+.insight-note { display: flex; align-items: flex-start; grid-column-gap: 0.625em; margin-top: 1em; padding: 0.625em 0.75em; border-radius: var(--_radius---8); background-color: #fccb301f; }
+.insight-note-icon { display: flex; flex: none; margin-top: 0.125em; color: var(--_colors---brand--yellow); }
+/* Rich text: in Webflow, All Paragraphs and All Bold inside these classes (nested styles on a Rich Text). */
+.insight-note-text p, .insight-cause-text p { margin: 0; }
+.insight-note-text strong { color: var(--_colors---brand--yellow); }
+
+/* The rows behind the highlighted bar: a white box with a table. */
+.insight-rows {
+  --_colors-semantic---text--primary: var(--_colors---brand--ink);
+  --_colors-semantic---button--secondary-background: var(--_colors---brand--white);
+  --_colors-semantic---button--secondary-text: var(--_colors---brand--ink);
+  --_colors-semantic---button--secondary-border: var(--_colors---alpha--blue-20);
+  --_colors-semantic---button--secondary-background-hover: var(--_colors---tint--blue-tint);
+  --_colors-semantic---form--focus: var(--_colors---brand--blue);
+  display: none; margin-top: 1em; padding: 0.875em; border-radius: var(--_radius---16); background-color: var(--_colors---brand--white); color: var(--_colors---brand--ink);
+}
+/* js-state: shown once the highlighted bar is opened. */
+.insight-rows.is-active { display: block; }
+.insight-rows-title { margin-bottom: 0.5em; }
+.insight-table-w { width: 100%; }
+.insight-table { display: flex; flex-direction: column; width: 100%; }
+.insight-tr { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr) minmax(0, 1fr) 4.5em; grid-template-rows: auto; grid-column-gap: 0; grid-row-gap: 0; align-items: center; border-bottom: 1px solid var(--_colors---neutral--surface); transition: background-color 300ms ease; }
+.insight-tr.is-head { border-bottom-color: var(--_colors---neutral--border); }
+.insight-th { padding: 0.375em 0.5em; color: var(--_colors---neutral--gray); }
+.insight-td { padding: 0.5em; }
+.insight-td.is-action { display: flex; justify-content: flex-end; }
+.insight-open { padding: 0.3125em 0.75em; border-style: none; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--ink); color: var(--_colors---brand--white); cursor: pointer; transition: background-color 200ms ease; }
+.insight-open:hover { background-color: var(--_colors---brand--blue); }
+.insight-open:focus-visible { outline: 2px solid var(--_colors---brand--blue); outline-offset: 2px; }
+.insight-row-status { display: none; }
+/* js-state: the row whose record the demo opens. */
+.insight-tr.is-active { background-color: var(--_colors---tint--yellow-tint); }
+.insight-cause { display: flex; align-items: flex-start; grid-column-gap: 0.5em; margin-top: 0.625em; padding: 0.5em 0.625em; border-radius: var(--_radius---8); background-color: var(--_colors---tint--yellow-tint); color: var(--_colors---brand--ink); }
+.insight-cause-icon { display: flex; flex: none; margin-top: 0.125em; color: var(--_colors---status--warning); }
+.insight-action { display: flex; margin-top: 0.625em; }
+.insight-record-actions .insight-action { margin-top: 0; }
+.insight-msg { display: none; }
+
+.insight-same-record { display: none; }
+.insight-hint { display: none; margin-top: 0.875em; color: var(--_colors---paper-tint--paper-64); }
+/* js-state: shown when another bar than the highlighted one is clicked. */
+.insight-hint.is-active { display: block; }
+.insight-foot { margin-top: 0.875em; color: var(--_colors---paper-tint--paper-64); font-style: italic; }
+
+/* The toast: what a demo button would do, for 2.6 s. */
+.insight-toast { position: fixed; bottom: 1.75em; left: 50%; z-index: 200; max-width: calc(100vw - 2.5em); padding: 0.875em 1.25em; border-radius: 0.625em; background-color: var(--_colors---brand--white); box-shadow: 0 1.25em 2.5em #00000066; color: var(--_colors---brand--ink); opacity: 0; pointer-events: none; transform: translate(-50%, 1.25em); transition: opacity 300ms ease, transform 300ms ease; }
+/* js-state: shown by insight-demo.ts. */
+.insight-toast.is-active { opacity: 1; transform: translate(-50%, 0); }
+
+/* The record: a white window over the demo card, the steps left in view. */
+.insight-record-w { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 3; display: none; align-items: center; padding: 6em 1.375em 1.375em; border-radius: 1.625em; }
+/* js-state: the record that is open. */
+.insight-record-w.is-active { display: flex; }
+.insight-scrim { position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: 1.625em; background-color: #05080b8c; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.insight-record {
+  --_colors-semantic---text--primary: var(--_colors---brand--ink);
+  --_colors-semantic---background--surface: var(--_colors---neutral--surface);
+  --_colors-semantic---border--subtle: var(--_colors---neutral--border);
+  --_colors-semantic---button--secondary-background: var(--_colors---brand--white);
+  --_colors-semantic---button--secondary-text: var(--_colors---brand--ink);
+  --_colors-semantic---button--secondary-border: var(--_colors---alpha--blue-20);
+  --_colors-semantic---button--secondary-background-hover: var(--_colors---tint--blue-tint);
+  --_colors-semantic---form--focus: var(--_colors---brand--blue);
+  position: relative; z-index: 1; width: 100%; margin-bottom: 8%; overflow: hidden; border-radius: var(--_radius---16); background-color: var(--_colors---brand--white); box-shadow: 0 0 0 1px var(--_colors---paper-tint--paper-12), 0 1.875em 4.375em #00000099; color: var(--_colors---brand--ink);
+}
+.insight-record-tabs { display: flex; align-items: flex-end; grid-column-gap: 0.25em; padding: 0.5em 0.625em 0; background-color: var(--_colors---neutral--border); }
+.insight-record-tab { display: flex; align-items: center; grid-column-gap: 0.4375em; padding: 0.4375em 0.875em; border-radius: 0.5625em 0.5625em 0 0; color: var(--_colors---neutral--gray); white-space: nowrap; }
+.insight-record-tab.is-active { background-color: var(--_colors---brand--white); color: var(--_colors---brand--ink); }
+.insight-record-dot { flex: none; width: 0.4375em; height: 0.4375em; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--yellow); }
+.insight-record-close { align-self: center; margin-left: auto; padding-bottom: 0.25em; font-size: 0.625em; }
+.insight-record-body { padding: 1em 1.125em 1.125em; }
+.insight-record-head { display: flex; justify-content: space-between; align-items: flex-start; grid-column-gap: 0.75em; padding-bottom: 0.75em; border-bottom: 1px solid var(--_colors---neutral--border); }
+.insight-record-title { display: flex; flex-direction: column; grid-row-gap: 0.125em; }
+.insight-record-kind { color: var(--_colors---brand--blue); }
+.insight-record-sub { color: var(--_colors---neutral--gray); }
+.insight-status { flex: none; padding: 0.3125em 0.625em; border-radius: var(--_radius---pill); white-space: nowrap; }
+.insight-status.is-warning { background-color: var(--_colors---tint--yellow-tint); color: var(--_colors---status--warning); }
+.insight-status.is-error { background-color: #c628281a; color: var(--_colors---state--red); }
+.insight-status.is-success { background-color: #1a7f4b1a; color: var(--_colors---status--success); }
+.insight-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 0.625em; grid-row-gap: 0.625em; margin: 0.75em 0; }
+.insight-field { display: flex; flex-direction: column; grid-row-gap: 0.125em; }
+.insight-field-label { color: var(--_colors---neutral--gray); }
+.insight-lines { display: flex; flex-direction: column; margin-bottom: 0.25em; }
+.insight-line { display: flex; justify-content: space-between; align-items: center; grid-column-gap: 1em; padding: 0.4375em 0; border-bottom: 1px solid var(--_colors---neutral--surface); }
+.insight-line-amount { flex: none; font-variant-numeric: tabular-nums; }
+.insight-line.is-total { padding-top: 0.625em; border-bottom-style: none; }
+.insight-total { font-variant-numeric: tabular-nums; }
+.insight-total.is-error { color: var(--_colors---state--red); }
+.insight-total.is-success { color: var(--_colors---status--success); }
+.insight-total.is-warning { color: var(--_colors---status--warning); }
+.insight-record-note { padding: 0.5625em 0.75em; border-radius: 0.625em; background-color: var(--_colors---neutral--surface); }
+.insight-record-actions { display: flex; flex-wrap: wrap; grid-column-gap: 0.5em; grid-row-gap: 0.5em; margin-top: 0.75em; }
+
+/* What it does: the Icon List, variant Tiles (one column, each point a
+   tile), with Icon List Items variant Tile (yellow icon box, white title,
+   the text 82% size, as live's 15.5 and 14px). */
+.insight-side-label { margin-bottom: 0.875em; color: var(--_colors---brand--yellow); }
+.icon-list.is-tiles { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-column-gap: 0.625em; grid-row-gap: 0.625em; }
+.icon-list-item.is-tile { grid-column-gap: 0.875em; padding: 0.875em 1em; border: 1px solid var(--_colors---alpha--white-10); border-radius: 0.875em; background-color: #ffffff0d; transition: background-color 200ms ease, border-color 200ms ease; }
+.icon-list-item.is-tile:hover { border-color: #fccb3059; background-color: var(--_colors---alpha--white-10); }
+.icon-list-icon.is-tile { width: 2.375em; height: 2.375em; border-radius: 0.625em; background-color: var(--_colors---brand--yellow); color: var(--_colors---brand--ink); }
+.icon-list-text.is-tile { grid-row-gap: 0.125em; padding-top: 0; color: var(--_colors---paper-tint--paper-64); font-size: 0.82em; }
+.icon-list-text.is-tile .d5 { color: var(--_colors---brand--white); } /* as .icon-list-text .d5 in new-classes-campaign.css */
+
+@media screen and (max-width: 991px) {
+  .insight { grid-row-gap: 3em; }
+  .insight-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-column-gap: 1.375em; grid-row-gap: 1.375em; }
+  .icon-list.is-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 0.625em; grid-row-gap: 0.625em; }
+}
+@media screen and (max-width: 767px) {
+  .insight-demo, .insight-side { padding: 1.125em; border-radius: 1.375em; }
+  .insight-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 0.375em; grid-row-gap: 0.375em; }
+  .insight-ask { padding: 0.75em 0.875em; }
+  .insight-bars { grid-template-rows: 11.25em; grid-column-gap: 0.375em; grid-row-gap: 0.375em; }
+  .insight-tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 0.9fr) 4em; grid-template-rows: auto; }
+  .insight-th, .insight-td { padding-right: 0.3125em; padding-left: 0.3125em; }
+  .insight-record-w { padding: 8em 0.625em 0.625em; border-radius: 1.375em; }
+  .insight-scrim { border-radius: 1.375em; }
+  .insight-record-body { padding: 0.875em; }
+  .insight-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
+  .icon-list.is-tiles { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+}
+
+/* repo-css: designer-cant — a parent's hover styling a child. */
+.insight-bar:hover .insight-col-fill:not(.is-hot) { filter: brightness(1.15); }
+
+@media (prefers-reduced-motion: reduce) {
+  .insight-step, .insight-chip, .insight-toast, .insight-tr { transition: none; }
+}

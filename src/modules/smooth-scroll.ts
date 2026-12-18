@@ -8,6 +8,10 @@
 //   - autoRaf is Lenis's own frame loop. It stops when nothing moves, so a
 //     still page costs nothing. Don't write one here: after a pause the first
 //     frame counts the whole pause as time passed, and the page jumps.
+//   - Lenis watches <html> for a new page height, but webflow.css gives <html>
+//     height: 100%, so it never changes size. Body does: watch it too, or the
+//     page stops short once lazy images have made it longer. Only the
+//     dimensions: lenis.resize() would also end a scroll that is under way.
 // Read the instance with getLenis() (lenis-instance.ts): it is null when off,
 // and the same object in index.js and style-guide.js.
 import Lenis from 'lenis';
@@ -21,5 +25,6 @@ export function initSmoothScroll(): Lenis | null {
   if (document.documentElement.classList.contains('wf-design-mode') || document.querySelector('.w-editor')) return null;
   const lenis = new Lenis({ lerp: 0.2, wheelMultiplier: 1, allowNestedScroll: true, autoRaf: true });
   setLenis(lenis);
+  new ResizeObserver(() => lenis.dimensions.resize()).observe(document.body);
   return lenis;
 }

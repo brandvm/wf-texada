@@ -1,0 +1,145 @@
+/* Campaign pages (Template 4: ads and referrals): /referral-program-template-rental
+   and its five siblings. New parts only, approved by the owner on 2026-12-15;
+   the rest are Templates 1 and 2's and Rental's classes as they are. */
+
+/* A. Page Hero, Form: the Product Form card where the picture usually is,
+   and an optional "Proudly referred by:" with the partner's logo under the
+   text. Stacks below 992px, where two columns get too narrow for the form. */
+.hero-split.is-form { align-items: center; }
+.hero-split.is-form > .hero-copy { flex: 0 1 30em; min-width: 0; }
+.hero-form-w { flex: 0 1 36em; min-width: 0; }
+.hero-referral { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 0.75em; }
+.hero-referral-label { font-style: italic; opacity: 0.8; }
+.hero-referral-logo { display: block; width: 12.5em; max-width: 100%; height: auto; border-radius: 0.375em; }
+@media screen and (max-width: 991px) {
+  .hero-split.is-form { flex-direction: column; align-items: flex-start; }
+  .hero-split.is-form > .hero-copy { flex: none; width: 100%; }
+  .hero-form-w { flex: none; width: 100%; max-width: 36em; }
+}
+
+/* B. Product Form: an optional title inside the card, and the variant
+   No Department, where Company Name takes the whole row. In Webflow the
+   variant hides Form Field Is Department and sets Form Row Is Company to
+   one column. */
+.post-form-title { margin-bottom: 1em; color: var(--_colors-semantic---text--primary); }
+.form-field.is-department.is-hidden { display: none; }
+.form-row.is-company.is-one { grid-template-columns: minmax(0, 1fr); }
+.hero-form-w > .post-form { padding: 2em; }
+@media screen and (max-width: 767px) {
+  .hero-form-w > .post-form { padding: 1.5em 1.25em; }
+}
+
+/* C. Text Feature Row, Tour Picture: the picture is a button that opens the
+   Tour Popup at the row's tour (Tour ID). Book a Demo: the row's optional
+   button (Feature Row Actions, as on Template 1's rows). */
+.feature-visual-tour { display: block; width: 88%; padding: 0; border-style: none; border-radius: 0.625em; background-color: #ffffff00; box-shadow: 0 0.75em 2em #12171c26; overflow: hidden; cursor: pointer; transition: transform 300ms ease, box-shadow 300ms ease; }
+.feature-visual-tour:hover { transform: translateY(-0.25em); box-shadow: 0 1.25em 2.5em #12171c33; }
+.feature-visual-tour:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 4px; }
+.feature-visual-tour-img { display: block; width: 100%; height: auto; }
+/* A tall tour (a phone app, 9:16): narrower, so its picture keeps the row's height. */
+.feature-visual-tour.is-portrait { width: 42%; }
+
+/* D. Calculator, Three Fields: the live Rental ROI Calculator in our
+   Calculator's look (Home, Rental). The yearly gain is the big number, the
+   other three results a line of figures under it, and the three money fields
+   a row of the site's Number fields, label over field. It counts when
+   Calculate ROI is pressed (roi-calc.ts); pressed with a field empty, the
+   note shows the live "Please fill in all required fields." In Webflow a
+   variant of Calculator: every label, the button and the note are
+   properties. On phones each figure is its label over its number. */
+.calc-figures { display: flex; flex-wrap: wrap; justify-content: center; grid-column-gap: 1.5em; grid-row-gap: 0.5em; margin-top: 0.75em; }
+.calc-figure { display: flex; align-items: baseline; grid-column-gap: 0.375em; color: var(--_colors---paper-tint--paper-64); }
+.calc-figure-value { color: var(--_colors-semantic---text--primary); white-space: nowrap; }
+.calc-inputs.is-three { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; grid-column-gap: 1.25em; grid-row-gap: 1em; width: 100%; }
+.calc-input.is-stacked { flex-direction: column; align-items: stretch; grid-row-gap: 0.5em; }
+.calc-field.is-full { width: 100%; }
+.calc-foot.is-tight { margin-top: 1em; }
+.calc-note.is-wait { color: var(--_colors---brand--yellow); }
+@media screen and (max-width: 767px) {
+  .calc-inputs.is-three { grid-template-columns: minmax(0, 1fr); }
+  .calc-figures { flex-direction: column; align-items: center; grid-row-gap: 0.875em; }
+  .calc-figure { flex-direction: column; align-items: center; grid-row-gap: 0.125em; text-align: center; }
+}
+/* The gain can run to 13 or more characters ($1,100,000.00): on phones the
+   big number follows the screen's width so it never runs off it. */
+@media screen and (max-width: 479px) {
+  .d0.is-fit { font-size: 10.5vw; }
+}
+
+/* E. Tour Popup with several tours, in its Picture look (full screen, no
+   card, as the onboarding lessons): only the opened tour's frame shows
+   (tour.ts adds Is Active; repo CSS, js-state, in Webflow). A tour tool's
+   frame is 16:9, as the live Storylane tours (1920 by 1080), as large as the
+   screen allows under the close button. */
+.tour-popup-frame { display: none; }
+.tour-popup-frame.is-active { display: flex; flex: 1; justify-content: center; align-items: center; min-height: 0; }
+.tour-popup-embed { position: relative; width: min(100%, (100svh - 6em) * 16 / 9); aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0.5em; background-color: #0b0f12; }
+.tour-popup-embed.is-portrait { width: min(100%, (100svh - 6em) * 9 / 16); aspect-ratio: 9 / 16; }
+.tour-popup-iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-style: none; }
+
+/* F. Campaign Nav: the navbar with the logo only (partials/nav-logo.html).
+   It has no strip above it, so, as the Academy Nav, the whole bar hides when
+   scrolling down and comes back when scrolling up. The pill keeps its height
+   without the buttons. */
+.section.nav-head.is-logo-only.is-strip-hidden { transform: translate(0, -102%); }
+.section.nav-head.is-logo-only .nav-bar { min-height: 3.75em; }
+
+/* G. Rotating Word: a word in a heading that swaps through a short list
+   (Drive Real Sales / Service / Rental Results), in brand yellow. The words
+   stack in one cell, so the line keeps the widest word's width; each new word
+   slides down into place (rotate-word.ts adds Is Active and Is Out). Every
+   word stays in the page, so a screen reader reads them all. With reduced
+   motion they swap without moving. */
+.rotate-word { display: inline-grid; vertical-align: bottom; overflow: clip; overflow-clip-margin: 0.1em; color: var(--_colors---brand--yellow); }
+.rotate-word-item { grid-row-start: 1; grid-row-end: 2; grid-column-start: 1; grid-column-end: 2; opacity: 0; transform: translate(0, -100%); transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 400ms ease; }
+.rotate-word-item.is-active { opacity: 1; transform: none; }
+.rotate-word-item.is-out { opacity: 0; transform: translate(0, 100%); }
+@media (prefers-reduced-motion: reduce) {
+  .rotate-word-item, .rotate-word-item.is-out { transform: none; }
+}
+
+/* H. Testimonials with a title: an optional Section Head above the card
+   (Show Title), and each quote's Topic, a CMS field shown when set, in the
+   site's label style on the dark card. */
+.quotes-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 3em; width: 100%; }
+.quote-topic { color: var(--_colors---brand--yellow); }
+
+/* Campaign pages G2 and Discover (Template 5): /discover-texada and its three
+   siblings. New parts approved by the owner on 2026-12-16. */
+
+/* I. Page Hero with Form, Show Picture: a product picture under the text
+   (the live pages' product line-up). Show Department uses Product Form's own
+   Department field (B above), shown. */
+.hero-form-picture { display: block; width: 100%; max-width: 34em; height: auto; margin-top: 2.5em; }
+@media screen and (max-width: 991px) {
+  .hero-form-picture { margin-top: 1.5em; }
+}
+
+/* J. Icon List: three columns of points, each a yellow icon beside a title
+   and an optional line of text, with no boxes. Two columns on tablets, one on
+   phones. In Webflow: Icon List (section, a slot of Icon List Items) and
+   Icon List Item (Icon, Title, Show Text, Text). */
+.icon-list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; grid-column-gap: 2.5em; grid-row-gap: 2.5em; width: 100%; }
+.icon-list-item { display: flex; align-items: flex-start; grid-column-gap: 1em; }
+.icon-list-icon { flex: none; display: flex; justify-content: center; align-items: center; width: 2.75em; height: 2.75em; border-radius: 0.5em; background-color: var(--_colors---neutral--dark-bg); color: var(--_colors---brand--yellow); font-size: 1em; }
+.icon-list-icon .icon { font-size: 1.375em; }
+.icon-list-text { display: flex; flex-direction: column; grid-row-gap: 0.5em; padding-top: 0.5em; color: var(--_colors---neutral--gray); }
+.icon-list-text .d5 { color: var(--_colors---brand--ink); }
+.section.icon-list-section { padding-top: 0; }
+@media screen and (max-width: 991px) {
+  .icon-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-column-gap: 2em; grid-row-gap: 2em; }
+}
+@media screen and (max-width: 767px) {
+  .icon-list { grid-template-columns: minmax(0, 1fr); grid-row-gap: 1.5em; }
+}
+
+/* K. Feature Rows, Dark: the rows on the dark band, for a picture drawn in
+   white lines (Scale Your Business). White titles, light text, and the list's
+   check marks in yellow. In Webflow a variant of Feature Rows that sets these
+   on Feature Row Text, Card Text and its list items. */
+.feature-rows-dark .feature-row-text { color: var(--_colors---brand--white); }
+.feature-rows-dark .card-text { color: var(--_colors---paper-tint--paper-64); }
+.feature-rows-dark .card-text li { color: var(--_colors---brand--white); background-image: url("/images/campaign-g2/check-yellow.svg"); }
+.feature-rows-dark .feature-visual { border-color: transparent; background-color: transparent; background-image: none; }
+/* The tag above a Text Feature Row's title stays as wide as its word. */
+.feature-row-text > .tag { align-self: flex-start; }

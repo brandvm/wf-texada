@@ -1,5 +1,5 @@
 {
- "version": "2026-12-10",
+ "version": "2026-12-16",
  "pages": [
   {
    "id": "/",
@@ -58,18 +58,32 @@
    "question": ""
   },
   {
+   "id": "/solutions/insight-action/",
+   "url": "/solutions/insight-action/",
+   "title": "Insight & Action (Analytics)",
+   "type": "Page",
+   "decision": "New page",
+   "outcome": "New designed by us: a new design and build (sitemap sheet, NEW REDESIGN). New URL, not live yet (Texada, Decision 1). /analytics/ and 1 older URL redirect here.",
+   "to": "/solutions/insight-action/",
+   "hidden": false,
+   "source": "Sitemap sheet",
+   "live": "Not found (404)",
+   "note": "",
+   "question": ""
+  },
+  {
    "id": "/analytics/",
    "url": "/analytics/",
    "title": "Analytics",
    "type": "Page",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL. Shown in the menu as Insight & Action, coming soon. 1 old URL redirects here.",
-   "to": "/analytics/",
+   "decision": "Redirect",
+   "outcome": "Redirects to /solutions/insight-action/.",
+   "to": "/solutions/insight-action/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": "Decision 1: Can these 3 pages keep their current URLs? Texada answered: The old URLs should be redirected to the new URLs that are created when we build the new pages. As long as it doesn't tank the SEO, I'm picturing the new URLs as: texadasoftware.com/solutions/service-management texadasoftware.com/solutions/financial-management texadasoftware.com/solutions/insight-action Not applied yet: the sitemap tabs still keep today's URLs."
+   "question": ""
   },
   {
    "id": "/blog/",
@@ -119,9 +133,9 @@
    "title": "CAT | Texada campaign",
    "type": "Page",
    "decision": "Keep as is",
-   "outcome": "Moves as it is, same URL. The main CAT Dealers page for now; the other CAT pages redirect here (Texada, Decision 2).",
+   "outcome": "Moves as it is, same URL. The main CAT Dealers page for now; the other CAT pages redirect here (Texada, Decision 2). Hidden from Google today; the sheet suggests making it visible.",
    "to": "/cat-texada/",
-   "hidden": false,
+   "hidden": true,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
@@ -146,8 +160,8 @@
    "url": "/construction-equipment-fleet-management-software/",
    "title": "Construction equipment fleet management software",
    "type": "Page",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL. Moves as is. Texada builds the new Construction page internally after launch. 1 old URL redirects here.",
+   "decision": "Keep",
+   "outcome": "New designed by us: a new design and build (sitemap sheet, NEW REDESIGN). Texada builds the new Construction page internally after launch. 1 old URL redirects here.",
    "to": "/construction-equipment-fleet-management-software/",
    "hidden": false,
    "source": "Sitemap sheet",
@@ -161,8 +175,8 @@
    "title": "Construction equipment maintenance software",
    "type": "Page",
    "decision": "Redirect",
-   "outcome": "Redirects to /service-management/.",
-   "to": "/service-management/",
+   "outcome": "Redirects to /solutions/service-management/.",
+   "to": "/solutions/service-management/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
@@ -282,13 +296,27 @@
    "question": ""
   },
   {
+   "id": "/solutions/ecommerce/",
+   "url": "/solutions/ecommerce/",
+   "title": "eCommerce and Customer Portal",
+   "type": "Page",
+   "decision": "New page",
+   "outcome": "Redesigned: one of the 10 pages we design and build. New URL, not live yet. /ecommerce/ and 1 older URL redirect here.",
+   "to": "/solutions/ecommerce/",
+   "hidden": false,
+   "source": "Sitemap sheet",
+   "live": "Redirects to /service-rental-financials-onboarding/tools/ecommerce/",
+   "note": "Today WordPress sends this new URL to an onboarding page. Check that it opens the new page after launch.",
+   "question": ""
+  },
+  {
    "id": "/ecommerce/",
    "url": "/ecommerce/",
    "title": "eCommerce",
    "type": "Page",
-   "decision": "Keep",
-   "outcome": "Redesigned: one of the 10 pages we design and build. 1 old URL redirects here.",
-   "to": "/ecommerce/",
+   "decision": "Redirect",
+   "outcome": "Redirects to /solutions/ecommerce/.",
+   "to": "/solutions/ecommerce/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
@@ -306,7 +334,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
-   "note": "",
+   "note": "Not part of the Solutions CMS, has its own URL (sitemap sheet).",
    "question": ""
   },
   {
@@ -314,8 +342,8 @@
    "url": "/equipment-dealership-software/",
    "title": "Equipment dealership software",
    "type": "Page",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL. Copy from /construction-equipment-dealer-software/ moves here word for word. 9 old URLs redirect here.",
+   "decision": "Keep",
+   "outcome": "New designed by us: a new design and build (sitemap sheet, NEW REDESIGN). 9 old URLs redirect here.",
    "to": "/equipment-dealership-software/",
    "hidden": false,
    "source": "Sitemap sheet",
@@ -398,8 +426,8 @@
    "url": "/equipment-rental-software-rental-management/",
    "title": "Equipment rental software",
    "type": "Page",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL. Current copy carried forward. 14 old URLs redirect here.",
+   "decision": "Keep",
+   "outcome": "New designed by us: a new design and build (sitemap sheet, NEW REDESIGN). 14 old URLs redirect here.",
    "to": "/equipment-rental-software-rental-management/",
    "hidden": false,
    "source": "Sitemap sheet",
@@ -446,7 +474,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
-   "note": "",
+   "note": "Not part of the Solutions CMS, has its own URL (sitemap sheet).",
    "question": ""
   },
   {
@@ -562,18 +590,32 @@
    "question": ""
   },
   {
+   "id": "/solutions/financial-management/",
+   "url": "/solutions/financial-management/",
+   "title": "Financial Management",
+   "type": "Page",
+   "decision": "New page",
+   "outcome": "Redesigned: one of the 10 pages we design and build. New URL, not live yet (Texada, Decision 1). /payments/ and 2 older URLs redirect here.",
+   "to": "/solutions/financial-management/",
+   "hidden": false,
+   "source": "Sitemap sheet",
+   "live": "Not found (404)",
+   "note": "",
+   "question": ""
+  },
+  {
    "id": "/payments/",
    "url": "/payments/",
    "title": "Texada Pay",
    "type": "Page",
-   "decision": "Keep",
-   "outcome": "Redesigned: one of the 10 pages we design and build. 2 old URLs redirect here.",
-   "to": "/payments/",
+   "decision": "Redirect",
+   "outcome": "Redirects to /solutions/financial-management/.",
+   "to": "/solutions/financial-management/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": "Decision 1: Can these 3 pages keep their current URLs? Texada answered: The old URLs should be redirected to the new URLs that are created when we build the new pages. As long as it doesn't tank the SEO, I'm picturing the new URLs as: texadasoftware.com/solutions/service-management texadasoftware.com/solutions/financial-management texadasoftware.com/solutions/insight-action Not applied yet: the sitemap tabs still keep today's URLs."
+   "question": ""
   },
   {
    "id": "/rental-experience/",
@@ -716,18 +758,32 @@
    "question": ""
   },
   {
+   "id": "/solutions/service-management/",
+   "url": "/solutions/service-management/",
+   "title": "Service & Parts Management",
+   "type": "Page",
+   "decision": "New page",
+   "outcome": "Redesigned: one of the 10 pages we design and build. New URL, not live yet (Texada, Decision 1). /service-management/, /solutions/service/ and 13 older URLs redirect here.",
+   "to": "/solutions/service-management/",
+   "hidden": false,
+   "source": "Sitemap sheet",
+   "live": "Redirects to /service-management/",
+   "note": "Remove today's redirect back to /service-management/ first. Otherwise the two pages redirect to each other.",
+   "question": ""
+  },
+  {
    "id": "/service-management/",
    "url": "/service-management/",
    "title": "Service management",
    "type": "Page",
-   "decision": "Keep",
-   "outcome": "Redesigned: one of the 10 pages we design and build. /solutions/service/ also maps to this page. 13 old URLs redirect here.",
-   "to": "/service-management/",
+   "decision": "Redirect",
+   "outcome": "Redirects to /solutions/service-management/.",
+   "to": "/solutions/service-management/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": "Decision 1: Can these 3 pages keep their current URLs? Texada answered: The old URLs should be redirected to the new URLs that are created when we build the new pages. As long as it doesn't tank the SEO, I'm picturing the new URLs as: texadasoftware.com/solutions/service-management texadasoftware.com/solutions/financial-management texadasoftware.com/solutions/insight-action Not applied yet: the sitemap tabs still keep today's URLs."
+   "question": ""
   },
   {
    "id": "/servicelink-field-service-mobile-apps-software-lp/",
@@ -805,13 +861,13 @@
    "title": "Solutions: Service",
    "type": "Page",
    "decision": "Redirect",
-   "outcome": "Redirects to /service-management/.",
-   "to": "/service-management/",
+   "outcome": "Redirects to /solutions/service-management/.",
+   "to": "/solutions/service-management/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": "Decision 1: Can these 3 pages keep their current URLs? Texada answered: The old URLs should be redirected to the new URLs that are created when we build the new pages. As long as it doesn't tank the SEO, I'm picturing the new URLs as: texadasoftware.com/solutions/service-management texadasoftware.com/solutions/financial-management texadasoftware.com/solutions/insight-action Not applied yet: the sitemap tabs still keep today's URLs."
+   "question": ""
   },
   {
    "id": "/spe/",
@@ -926,6 +982,20 @@
    "question": ""
   },
   {
+   "id": "/thank-you/",
+   "url": "/thank-you/",
+   "title": "Thank You!",
+   "type": "Page",
+   "decision": "Keep as is",
+   "outcome": "Moves to the new site as it is, same URL.",
+   "to": "/thank-you/",
+   "hidden": true,
+   "source": "Live site (not in the Sitemap sheet)",
+   "live": "Live",
+   "note": "Not in the Sitemap sheet. The thank-you page HubSpot opens after the demo form on the six comparison pages (Texada vs …). Hidden from Google on the live site. Build as is (project owner, 2026-12-15).",
+   "question": ""
+  },
+  {
    "id": "/thank-you-general/",
    "url": "/thank-you-general/",
    "title": "Thank You General",
@@ -1015,8 +1085,8 @@
    "title": "Texada WorkFlow",
    "type": "Page",
    "decision": "Redirect",
-   "outcome": "Redirects to /service-management/.",
-   "to": "/service-management/",
+   "outcome": "Redirects to /solutions/service-management/.",
+   "to": "/solutions/service-management/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Not found (404)",
@@ -1267,8 +1337,8 @@
    "title": "Field service management 2",
    "type": "Landing page",
    "decision": "Redirect",
-   "outcome": "Redirects to /service-management/.",
-   "to": "/service-management/",
+   "outcome": "Redirects to /solutions/service-management/.",
+   "to": "/solutions/service-management/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
@@ -1281,8 +1351,8 @@
    "title": "Field service mobile apps",
    "type": "Landing page",
    "decision": "Redirect",
-   "outcome": "Redirects to /service-management/.",
-   "to": "/service-management/",
+   "outcome": "Redirects to /solutions/service-management/.",
+   "to": "/solutions/service-management/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
@@ -1295,8 +1365,8 @@
    "title": "Fleet maintenance",
    "type": "Landing page",
    "decision": "Redirect",
-   "outcome": "Redirects to /service-management/.",
-   "to": "/service-management/",
+   "outcome": "Redirects to /solutions/service-management/.",
+   "to": "/solutions/service-management/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
@@ -1407,8 +1477,8 @@
    "title": "Texada Fleet Maintenance Software LP",
    "type": "Landing page",
    "decision": "Redirect",
-   "outcome": "Redirects to /service-management/.",
-   "to": "/service-management/",
+   "outcome": "Redirects to /solutions/service-management/.",
+   "to": "/solutions/service-management/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
@@ -1435,8 +1505,8 @@
    "title": "Texada Work Order Software LP",
    "type": "Landing page",
    "decision": "Redirect",
-   "outcome": "Redirects to /service-management/.",
-   "to": "/service-management/",
+   "outcome": "Redirects to /solutions/service-management/.",
+   "to": "/solutions/service-management/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
@@ -1463,8 +1533,8 @@
    "title": "Work order",
    "type": "Landing page",
    "decision": "Redirect",
-   "outcome": "Redirects to /service-management/.",
-   "to": "/service-management/",
+   "outcome": "Redirects to /solutions/service-management/.",
+   "to": "/solutions/service-management/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
@@ -1925,8 +1995,8 @@
    "title": "Inventory",
    "type": "Old URL",
    "decision": "Redirect",
-   "outcome": "Redirects to /service-management/.",
-   "to": "/service-management/",
+   "outcome": "Redirects to /solutions/service-management/.",
+   "to": "/solutions/service-management/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /service-management/",
@@ -2051,8 +2121,8 @@
    "title": "Texada servicelink flex",
    "type": "Old URL",
    "decision": "Redirect",
-   "outcome": "Redirects to /service-management/.",
-   "to": "/service-management/",
+   "outcome": "Redirects to /solutions/service-management/.",
+   "to": "/solutions/service-management/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /service-management/",
@@ -2162,42 +2232,42 @@
    "url": "/blog/5-ways-paperwork-delaying-billing-solve/",
    "title": "Going Paperless for Enhanced Field Service Operations and Maximum Paperwork Effi",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/5-ways-paperwork-delaying-billing-solve/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/9-issues-paperwork-is-causing-in-your-service-department/",
    "url": "/blog/9-issues-paperwork-is-causing-in-your-service-department/",
    "title": "9 Issues Paperwork is Causing in Your Service Department",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/9-issues-paperwork-is-causing-in-your-service-department/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/a-rapid-rise-rapid-equipment-rentals/",
    "url": "/blog/a-rapid-rise-rapid-equipment-rentals/",
    "title": "A rapid rise – Rapid Equipment Rentals",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/a-rapid-rise-rapid-equipment-rentals/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/achieve-superior-results-with-equipment-service-management-software/",
@@ -2246,14 +2316,14 @@
    "url": "/blog/ar-woms-field-service-training/",
    "title": "Ways for Mastering and Supercharging Field Service Training",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/ar-woms-field-service-training/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/ara2023-podcast/",
@@ -2274,14 +2344,14 @@
    "url": "/blog/artificial-intelligence-enhances-customer-experience/",
    "title": "The Power of AI-Driven Optimization in Field Service Management",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/artificial-intelligence-enhances-customer-experience/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/artificial-intelligence-sales-service-teams/",
@@ -2554,14 +2624,14 @@
    "url": "/blog/educated-fleet/",
    "title": "Maximize Efficiency with Rental Fleet Management Software",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/educated-fleet/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/eight-features/",
@@ -2736,14 +2806,14 @@
    "url": "/blog/find-and-keep-great-technicians/",
    "title": "Recruitment Challenges in Heavy Equipment Manufacturing Industry",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/find-and-keep-great-technicians/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/five-reasons-to-choose-an-integrated-payment-solution/",
@@ -2792,14 +2862,14 @@
    "url": "/blog/future-of-field-service/",
    "title": "AR: The Future of Field Service",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/future-of-field-service/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/gateway-rental-ecommerce-admin-update/",
@@ -2820,14 +2890,14 @@
    "url": "/blog/global-landing-hub-announcement/",
    "title": "Your New Home for Texada Products",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/global-landing-hub-announcement/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/grow-service-revenue-with-smarter-equipment-management/",
@@ -2890,14 +2960,14 @@
    "url": "/blog/hempwicks-enchanted-items-shop/",
    "title": "Hempwick’s Enchanted Items Shop: A Lord of the Rentals Story",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/hempwicks-enchanted-items-shop/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/how-dealers-use-crm-to-solve-challenges-and-fuel-growth/",
@@ -2946,14 +3016,14 @@
    "url": "/blog/introducing-contracts-2-0/",
    "title": "Introducing Contracts 2.0",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/introducing-contracts-2-0/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
-   "note": "Duplicate Article (sitemap sheet).",
-   "question": ""
+   "note": "Same article at two URLs. The sheet drops both.",
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/introducing-document-designer-full-control-over-your-templates-right-inside-texada/",
@@ -2988,14 +3058,14 @@
    "url": "/blog/know-your-fleet-status/",
    "title": "Post-Return Maintenance in Fleet Management: Why It Matters",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/know-your-fleet-status/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/master-ai-essential-principles-for-your-heavy-equipment-business/",
@@ -3170,14 +3240,14 @@
    "url": "/blog/question-dispatchers-can-ask-to-better-manage-truck-rolls/",
    "title": "Advanced Service Call Management: Maximize Efficiency",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/question-dispatchers-can-ask-to-better-manage-truck-rolls/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/reasons-good-technicians-quit/",
@@ -3226,14 +3296,14 @@
    "url": "/blog/rer-interview-with-kj-park/",
    "title": "RER asks Texada about online rentals, customer support, FleetLogic, and more",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/rer-interview-with-kj-park/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/saas-benefits/",
@@ -3254,14 +3324,14 @@
    "url": "/blog/sales-operations-team-communication/",
    "title": "Streamline Operations and Sales with Equipment Rental Software",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/sales-operations-team-communication/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/see-whats-important-in-one-glance/",
@@ -3296,14 +3366,14 @@
    "url": "/blog/should-you-consider-self-service-portals-for-your-rental-customers/",
    "title": "Transform Your Equipment Rental Business With Self-Service Portals",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/should-you-consider-self-service-portals-for-your-rental-customers/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/simplify-your-payments/",
@@ -3408,14 +3478,14 @@
    "url": "/blog/support-during-wildfires/",
    "title": "We’re Here to Support You During the Wildfires",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/support-during-wildfires/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/taking-care-of-our-kids-education-during-covid/",
@@ -3492,14 +3562,14 @@
    "url": "/blog/texada-introduces-purchase-order-approval-process/",
    "title": "Texada introduces purchase order approval process",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/texada-introduces-purchase-order-approval-process/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/texada-pay-streamline-your-payment-processing/",
@@ -3604,28 +3674,28 @@
    "url": "/blog/the-sooner-you-track-these-3-service-department-kpis-the-better/",
    "title": "The Sooner You Track These 3 Service Department KPIs The Better",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/the-sooner-you-track-these-3-service-department-kpis-the-better/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/three-tips-to-supercharge-productivity-while-working-from-home/",
    "url": "/blog/three-tips-to-supercharge-productivity-while-working-from-home/",
    "title": "Three tips to supercharge productivity while working from home",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/three-tips-to-supercharge-productivity-while-working-from-home/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/top-5-rental-product-groups-that-support-essential-workers/",
@@ -3674,28 +3744,28 @@
    "url": "/blog/unlocking-the-full-potential-of-your-software-by-busting-the-10-myth/",
    "title": "Unlocking The Full Potential Of Your Software By Busting The 10% Myth",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/unlocking-the-full-potential-of-your-software-by-busting-the-10-myth/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/update-on-support-improvements/",
    "url": "/blog/update-on-support-improvements/",
    "title": "Update on Support Improvements",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/update-on-support-improvements/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/what-does-implementation-look-like-at-texada/",
@@ -3716,14 +3786,14 @@
    "url": "/blog/what-everybody-ought-to-know-about-aerial-work-platform-inspections/",
    "title": "The Importance of Regular Equipment Inspections",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/what-everybody-ought-to-know-about-aerial-work-platform-inspections/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/what-is-erp-for-equipment-rental/",
@@ -3814,28 +3884,28 @@
    "url": "/blog/why-most-small-rental-operations-need-to-update-their-websites/",
    "title": "Why Equipment Rental Businesses Must Modernize Their Web Presence?",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/why-most-small-rental-operations-need-to-update-their-websites/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/why-workflows-work/",
    "url": "/blog/why-workflows-work/",
    "title": "Why Workflows Work",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/why-workflows-work/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/why-you-need-powerful-heavy-equipment-dealer-management-software/",
@@ -3870,28 +3940,28 @@
    "url": "/uncategorized/equipped-qa-handle/",
    "title": "Equipped qa handle",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/uncategorized/equipped-qa-handle/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
-   "note": "Does not match blog structure/ Close to Webinar Pages (sitemap sheet).",
-   "question": "Open decision (client): a webinar registration page, not a blog post. Left out of the CMS import (Webinars) until the client decides what happens to it. Its only description on the live site is \"[Placeholder]\"."
+   "note": "A webinar registration page, not a blog post.",
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/uncategorized/five-stops-to-eight-field-sales-playbook/",
    "url": "/uncategorized/five-stops-to-eight-field-sales-playbook/",
    "title": "Five stops to eight field sales playbook",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/uncategorized/five-stops-to-eight-field-sales-playbook/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
-   "note": "Does not match blog structure/ Close to Webinar Pages (sitemap sheet).",
-   "question": "Open decision (client): a webinar registration page, not a blog post. Left out of the CMS import (Webinars) until the client decides what happens to it."
+   "note": "A webinar registration page, not a blog post.",
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/news/bmts-announce-partnership-equipment-dealer-service-management-platform/",
@@ -3912,14 +3982,14 @@
    "url": "/news/cooper-equipment-rentals-launches-texada-pay/",
    "title": "Cooper equipment rentals launches texada pay",
    "type": "News post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/news/cooper-equipment-rentals-launches-texada-pay/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/news/customertrax-acquisition/",
@@ -3996,14 +4066,14 @@
    "url": "/news/partner-program/",
    "title": "Partner program",
    "type": "News post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/news/partner-program/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/news/soc2-iso27001-security-compliance-release/",
@@ -4038,14 +4108,14 @@
    "url": "/news/texada-adds-key-executives/",
    "title": "Texada adds key executives",
    "type": "News post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/news/texada-adds-key-executives/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/news/texada-announces-ceo-matt-harris/",
@@ -4108,14 +4178,14 @@
    "url": "/news/texada-software-announces-partnership-with-home-hardware/",
    "title": "Texada software announces partnership with home hardware",
    "type": "News post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/news/texada-software-announces-partnership-with-home-hardware/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/news/texada-software-builds-on-customertrax-acquisition-introducing-its-equipment-business-management-saas-solution-to-john-deere-and-other-equipment-dealers/",
@@ -4136,28 +4206,28 @@
    "url": "/news/texada-software-launches-rentallogic-software-for-any-rental-business/",
    "title": "Texada software launches rentallogic software for any rental business",
    "type": "News post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/news/texada-software-launches-rentallogic-software-for-any-rental-business/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/news/texada-software-launches-texada-pay/",
    "url": "/news/texada-software-launches-texada-pay/",
    "title": "Texada software launches texada pay",
    "type": "News post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/news/texada-software-launches-texada-pay/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/news/texada-software-triples-payment-processing-volume/",
@@ -4178,14 +4248,14 @@
    "url": "/news/texada-to-deploy-software-at-toromonts-hewitt-equipment-and-announces-rentallogic-and-vision-x/",
    "title": "Texada to deploy software at toromonts hewitt equipment and announces rentallogic and vision x",
    "type": "News post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/news/texada-to-deploy-software-at-toromonts-hewitt-equipment-and-announces-rentallogic-and-vision-x/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/news/texada-uptake-canada-merge/",
@@ -4248,14 +4318,14 @@
    "url": "/webinar/boost-your-teams-on-the-road-productivity-with-saleslink-flex-updates/",
    "title": "Boost your teams on the road productivity with saleslink flex updates",
    "type": "Webinar",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/webinar/boost-your-teams-on-the-road-productivity-with-saleslink-flex-updates/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/webinar/changing-realities-dealer-landscape-webinar/",
@@ -4290,42 +4360,42 @@
    "url": "/webinar/equipped24-webinar/",
    "title": "Equipped24 webinar",
    "type": "Webinar",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/webinar/equipped24-webinar/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/webinar/fireside-chat-transform-your-rental-business/",
    "url": "/webinar/fireside-chat-transform-your-rental-business/",
    "title": "Fireside chat transform your rental business",
    "type": "Webinar",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/webinar/fireside-chat-transform-your-rental-business/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/webinar/handle-kenect-integration-webinar/",
    "url": "/webinar/handle-kenect-integration-webinar/",
    "title": "Handle kenect integration webinar",
    "type": "Webinar",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/webinar/handle-kenect-integration-webinar/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/webinar/how-ai-is-impacting-the-rental-industry-today-tomorrow-and-beyond/",
@@ -4374,42 +4444,42 @@
    "url": "/webinar/minute-thieves-webinar/",
    "title": "Minute thieves webinar",
    "type": "Webinar",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/webinar/minute-thieves-webinar/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/webinar/optimize-payments-webinar/",
    "url": "/webinar/optimize-payments-webinar/",
    "title": "Optimize payments webinar",
    "type": "Webinar",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/webinar/optimize-payments-webinar/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/webinar/q1-product-showcase/",
    "url": "/webinar/q1-product-showcase/",
    "title": "Q1 product showcase",
    "type": "Webinar",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/webinar/q1-product-showcase/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/webinar/realistic-expectations-where-the-real-return-lies-in-crm/",
@@ -4458,28 +4528,28 @@
    "url": "/webinar/texada-analytics-webinar/",
    "title": "Texada analytics webinar",
    "type": "Webinar",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/webinar/texada-analytics-webinar/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/webinar/unplugged-ep1-true-cost-of-manual-processes/",
    "url": "/webinar/unplugged-ep1-true-cost-of-manual-processes/",
    "title": "Unplugged ep1 true cost of manual processes",
    "type": "Webinar",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/webinar/unplugged-ep1-true-cost-of-manual-processes/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
    "note": "",
-   "question": ""
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/case-studies/customer-stories-making-the-transition-from-on-premise-to-the-cloud/",
@@ -5416,7 +5486,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/know-your-fleet-status/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5430,7 +5500,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/find-and-keep-great-technicians/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5458,7 +5528,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/what-everybody-ought-to-know-about-aerial-work-platform-inspections/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5472,7 +5542,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/the-sooner-you-track-these-3-service-department-kpis-the-better/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5500,7 +5570,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/9-issues-paperwork-is-causing-in-your-service-department/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5514,7 +5584,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/5-ways-paperwork-delaying-billing-solve/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5542,7 +5612,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/artificial-intelligence-enhances-customer-experience/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5556,7 +5626,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/question-dispatchers-can-ask-to-better-manage-truck-rolls/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5570,7 +5640,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/future-of-field-service/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5584,7 +5654,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /news/texada-to-deploy-software-at-toromonts-hewitt-equipment-and-announces-rentallogic-and-vision-x/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5598,7 +5668,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/ar-woms-field-service-training/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5612,7 +5682,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /news/texada-software-launches-rentallogic-software-for-any-rental-business/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5626,7 +5696,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /news/texada-software-announces-partnership-with-home-hardware/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5640,7 +5710,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/sales-operations-team-communication/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5668,7 +5738,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/educated-fleet/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5682,7 +5752,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/unlocking-the-full-potential-of-your-software-by-busting-the-10-myth/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5696,7 +5766,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/why-most-small-rental-operations-need-to-update-their-websites/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5710,7 +5780,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/hempwicks-enchanted-items-shop/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5724,7 +5794,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/should-you-consider-self-service-portals-for-your-rental-customers/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5738,7 +5808,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /news/texada-software-launches-texada-pay/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5766,7 +5836,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/rer-interview-with-kj-park/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5794,7 +5864,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/a-rapid-rise-rapid-equipment-rentals/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5822,7 +5892,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/three-tips-to-supercharge-productivity-while-working-from-home/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -5920,7 +5990,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/texada-introduces-purchase-order-approval-process/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -6130,7 +6200,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/why-workflows-work/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -6186,7 +6256,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /news/texada-adds-key-executives/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -6270,7 +6340,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/introducing-contracts-2-0/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -6410,7 +6480,7 @@
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /blog/update-on-support-improvements/",
-   "note": "",
+   "note": "The post it goes to is not moving to the new site, so it needs a new target.",
    "question": ""
   },
   {
@@ -7846,14 +7916,14 @@
    "url": "/blog/introducing-contracts-2.0/",
    "title": "Introducing Contracts 2.0",
    "type": "Blog post",
-   "decision": "Keep as is",
-   "outcome": "Moves to the new site as it is, same URL.",
-   "to": "/blog/introducing-contracts-2.0/",
+   "decision": "Delete",
+   "outcome": "Not moved to the new site (sitemap sheet: do not migrate).",
+   "to": "",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Live",
-   "note": "Duplicate Article (sitemap sheet).",
-   "question": ""
+   "note": "Same article at two URLs. The sheet drops both.",
+   "question": "Where should this URL redirect? The sitemap sheet does not say."
   },
   {
    "id": "/blog/shared-data-value",
@@ -8435,8 +8505,8 @@
    "title": "Gateway",
    "type": "Old URL",
    "decision": "Redirect",
-   "outcome": "Redirects to /ecommerce/.",
-   "to": "/ecommerce/",
+   "outcome": "Redirects to /solutions/ecommerce/.",
+   "to": "/solutions/ecommerce/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /ecommerce/",
@@ -9569,8 +9639,8 @@
    "title": "Texada analytics",
    "type": "Old URL",
    "decision": "Redirect",
-   "outcome": "Redirects to /analytics/.",
-   "to": "/analytics/",
+   "outcome": "Redirects to /solutions/insight-action/.",
+   "to": "/solutions/insight-action/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /analytics/",
@@ -9625,8 +9695,8 @@
    "title": "Texada pay",
    "type": "Old URL",
    "decision": "Redirect",
-   "outcome": "Redirects to /payments/.",
-   "to": "/payments/",
+   "outcome": "Redirects to /solutions/financial-management/.",
+   "to": "/solutions/financial-management/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /payments/",
@@ -9639,8 +9709,8 @@
    "title": "Texada pay",
    "type": "Old URL",
    "decision": "Redirect",
-   "outcome": "Redirects to /payments/.",
-   "to": "/payments/",
+   "outcome": "Redirects to /solutions/financial-management/.",
+   "to": "/solutions/financial-management/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /payments/",
@@ -9653,8 +9723,8 @@
    "title": "Texada servicelink",
    "type": "Old URL",
    "decision": "Redirect",
-   "outcome": "Redirects to /service-management/.",
-   "to": "/service-management/",
+   "outcome": "Redirects to /solutions/service-management/.",
+   "to": "/solutions/service-management/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Redirects to /service-management/",
@@ -9863,8 +9933,8 @@
    "title": "Workflow",
    "type": "Old URL",
    "decision": "Redirect",
-   "outcome": "Redirects to /service-management/.",
-   "to": "/service-management/",
+   "outcome": "Redirects to /solutions/service-management/.",
+   "to": "/solutions/service-management/",
    "hidden": false,
    "source": "Sitemap sheet",
    "live": "Not checked",

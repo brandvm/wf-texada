@@ -7,3 +7,7 @@
    here instead. Each block carries the tag it will have in styles.css:
 
    / * repo-css: third-party — Lenis * /  */
+
+/* repo-css: js-state — page-loader.ts: the page behind Home's loading
+   screen does not scroll while it shows. */
+html.is-loader-open { overflow: hidden; }

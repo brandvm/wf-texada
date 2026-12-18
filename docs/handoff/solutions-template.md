@@ -11,7 +11,7 @@ Sources:
 - Prototype: `prototype/solutions/rental/index.html` (approved), its CSS in
   `prototype/src/css/new-classes-solutions.css` and the shared sheets.
 - The component spec is in `HANDOFF.md` › Components.
-- Pages and URLs: `site/src/data/pages.json`, which follows the Search Plan
+- Pages and URLs: `site/src/data/pages.json`, which follows the Website Sitemap sheet
   (PROJECT-RULES §6). Figma decides no URL.
 
 ## 1. Pages on this template
@@ -25,13 +25,16 @@ Integrations & APIs page in the same layout (`2037:2921`).
 | Page | URL (pages.json) | Title in pages.json | Status in pages.json | Figma frame | Notes |
 | --- | --- | --- | --- | --- | --- |
 | Rental Management | `/solutions/rental/` | Solutions: Rental | Keep, same URL. "Becomes Solutions > Rental Management." Source: Excel | `2106:366` (template), `2005:2799` | Built in this pass. Two landing pages redirect to it. |
-| Service & Parts Management | **Not decided.** Two candidates: `/service-management/` and `/solutions/service/` | Service management; Solutions: Service | Both Keep, both "Becomes Service & Parts". Source: Search Plan | `2035:2848` | Open question in pages.json: which one is kept, and which redirects? Eight more rows redirect to Service & Parts with "URL not set". |
-| Financial Management | `/payments/` | Texada Pay | Keep, same URL. "Becomes Financial Management." Source: Search Plan | `2035:4014` | |
+| Service & Parts Management | `/solutions/service-management/` | Service & Parts Management | New URL (Texada, 2026-12-14). `/service-management/` and `/solutions/service/` redirect here. | `2035:2848` (design `2259:6719`) | Built in Webflow and on staging 2026-12-16 (see §3, 2026-12-16). |
+| Financial Management | `/solutions/financial-management/` | Financial Management | New URL (Texada, 2026-12-14). `/payments/` redirects here. | `2035:4014` | Content provided. |
 | Sales Management (Field Sales Tracker & CRM) | `/equipment-rental-sales-app/` | Field Sales Tracker | Keep, same URL. "Becomes Solutions > Sales Management." Source: Excel | `2036:2881` | `/solutions/sales/` merges into it. `/equipment-dealer-crm/` stays, and the Sales page links to it. |
-| eCommerce and Customer Portal | `/ecommerce/` | eCommerce | Keep, same URL, "as eCommerce and Customer Portal". Source: Excel | `2036:4146` | |
-| Analytics / Insight & Action | `/analytics/` | Analytics | Keep, same URL. "Becomes Insight & Action." Source: Search Plan | none | Figma says Insight & Action is not shown until it ships. The menu shows it as "coming soon" with no link. Owner to say whether it uses this template. |
+| eCommerce and Customer Portal | `/solutions/ecommerce/` | eCommerce and Customer Portal | New URL (sitemap sheet, 2026-12-14). `/ecommerce/` redirects here. | `2036:4146` | Content not provided yet. |
+| Analytics / Insight & Action | `/solutions/insight-action/` | Insight & Action (Analytics) | New URL (Texada, 2026-12-14). `/analytics/` redirects here. | none | Today's Analytics content in this template, coming soon. Marked as a potential redesign. |
 | AI | `/ai/` | AI in Texada | New page at this URL. Source: Excel | none on this template | Figma lists AI among the products, but `/ai/` is its own overview page. Not counted here until the owner says so. |
-| Integrations & APIs | **No URL in pages.json** | — | — | `2037:2921` | In the Solutions menu and footer with `#`. The plan gives no URL. Not invented here. |
+| Integrations & APIs | `/erp-integrations/` | — | Same URL. Not part of the Solutions CMS (sitemap sheet). | `2037:2921` | Content not provided yet. |
+
+The sheet speaks of a "Solutions CMS". Not decided yet: whether these pages,
+Rental included, become CMS items. Rental is a static page today.
 
 Main keywords, from Figma's note (Ahrefs, Nov 11, 2026), for reference only:
 Rental Management none (the homepage owns the general rental terms);
@@ -184,9 +187,45 @@ Not published yet. Changes since commit `a43ae69`:
 - **AI Feature Card**: new variant Full Drawing; Wide Drawing retuned. AI Features: three cards on Rental (r6, r7, r8).
 - **Feature List**: new prop Show Photo and a slot Scenes. **Feature List Scene** (new, Section Parts, 6ad4f2b4-2085-04c6-67dc-52a924a6a453; Photo, Show Drawing, Drawing, Drawing Description): one per item, same order; `teams.ts` shows the open item's scene. A list with scenes has Show Photo and Show Drawing off. Repo CSS (`:has()`) shows the first scene before the script runs. Rental: both lists, four scenes each, new copy and buttons.
 - Classes: Feature Rows gap, Feature Row Copy padding, phone Feature Tabs scroll, AI Features three columns (one from 991), Feature List Scene (+ Is Active), Feature List Drawing › Is Full, Hero Glass, Hero Glass Img, Tab Panel Actions.
-- Published to staging 2026-12-10 with the owner's OK; checks with the local bundle: wf:a11y no violations (1440, 390), wf:overflow nothing past the edge at 13 widths, wf:anchors the five steps land (1440, 390), one H1. Scenes switch on click, first scene shows at load, hero card 366px at 1440 and hidden on phones, calculator $410,625, no console errors. `teams.ts` fixed (GOTCHAS 2026-12-10): Feature Lists now 505px as in the prototype. wf:pass: 820 and 667 within 2px; at 1440 three gaps left: the AI card 3 link (AM, 23px), the Testimonials quote (AL), and line breaks: the prototype's P14 in `proposed.css` (balance on headings, pretty on body text). P14 set in Webflow 2026-12-11 with the owner's OK, through the style API (`text-wrap-style` is taken and kept): balance on the h1 to h6 tag styles and D0 to D6, pretty on the p, li and blockquote tag styles and Body L, M, S and Xs. Webflow has no figcaption tag style, so captions keep the default. Site-wide; not published yet.
+- Published to staging 2026-12-10 with the owner's OK; checks with the local bundle: wf:a11y no violations (1440, 390), wf:overflow nothing past the edge at 13 widths, wf:anchors the five steps land (1440, 390), one H1. Scenes switch on click, first scene shows at load, hero card 366px at 1440 and hidden on phones, calculator $410,625, no console errors. `teams.ts` fixed (GOTCHAS 2026-12-10): Feature Lists now 505px as in the prototype. wf:pass: 820 and 667 within 2px; at 1440 three gaps left: the AI card 3 link (AM, 23px), the Testimonials quote (AL), and line breaks: the prototype's P14 in `proposed.css` (balance on headings, pretty on body text). P14 set in Webflow 2026-12-11 with the owner's OK, through the style API (`text-wrap-style` is taken and kept): balance on the h1 to h6 tag styles and D0 to D6, pretty on the p, li and blockquote tag styles and Body L, M, S and Xs. Webflow has no figcaption tag style, so captions keep the default. Site-wide; published to staging and checked 2026-12-11: no lone last word on Rental or Home.
 - Final check 2026-12-11 (wf:pass 1440, 991, 767, 390): 991 and 767 match the prototype; at 1440 and 390 the page was 8 and 36px short because lazy drawings had no reserved height (Webflow drops img width and height). Set `aspect-ratio: auto W / H` from the prototype's sizes on Feature Card, Feature List, Tab Panel, Ai Feature and Feature Visual Drawing, Hero Glass Img, Quote Mark and Footer Logo Image (the image's own ratio wins once loaded). Other frame differences are animated drawings caught at different moments. After that publish, the Testimonials quote was still 12% larger with a grey left bar: Webflow's default blockquote and figcaption styles; Quote Text and Quote Who now reset them (GOTCHAS).
 - Dark nav (2026-12-11, owner): nav.ts picks the nav look from the first `[data-hero]`, and Page Hero had none, so Rental got the light pill. Page Hero's root now carries `data-hero` in Webflow (all its pages are dark heroes), and Rental's prototype hero too. The prototype's About and ERP Integrations heroes still lack it.
 - Inline links (AM): FAQ Item › Answer and AI Feature Card › Text are Rich Text props since 2026-12-11 (classes Body M + Is Rich). The three linked sentences are in the text; their links wait for targets (AJ, AN) and are added in the Designer.
 - Hero pill: fixed 2026-12-11 with the owner's OK. Hero | Pill was rebuilt (component d2fd6aef-cc12-16f2-5e68-b9731750bfc2) with an Is Link switch: on, a link with an arrow; off, plain text with no arrow. Page Hero and Hero pass it on as Pill Is Link (default on, so Home and the other pages are unchanged). Rental has it off. The plain look hides itself next to the link through `.hero-pill + .hero-pill.is-static` in `src/styles.css`, so push before publishing.
 - Open: MANUAL-TODO AL (Testimonials), AM (links inside text), AN (`#` links).
+
+### 2026-12-16 · Service & Parts Management built (`/solutions/service-management/`)
+
+Static page like Rental, from Figma `2259:6719` and the prototype
+`prototype/solutions/service-management/` (approved 2026-12-16). Published
+to staging 2026-12-16 with the owner's OK. Shared components got additions
+only; every default keeps the other pages as they were.
+
+- **Tab Panel**: new prop Show Play Icon (group Button, default off). It
+  turns on the nested C | Button's Icon Before, set to `ph-fill ph-play`.
+  Service: all five "Take the tour" buttons.
+- **Feature Row**: new variant "Full Drawing, Media Right" (the drawing
+  fills the photo box: left 0, top 0, width 100%). Service: rows 1 and 3.
+- **AI Feature Card**: new variant "Full Drawing, Centred" (the drawing
+  fills the width and sits in the middle: top 50%, translateY(-50%)).
+  Service: Service Tech Assistant.
+- **AI Features**: new variant "Two Cards" (two columns, one from 991);
+  the base variant is now named "Three Cards".
+- **Shop Hours Calculator** (new, Sections, 2978da20-fb39-4552-e80c-585c2aa85bd9):
+  a copy of Utilization Calculator with the shop scenario: technicians
+  (slider, scale 250 days ÷ 60 min) × labor rate × minutes saved per day.
+  Defaults 10 × $125 × 30 min = $156,250. Its note still has a
+  placeholder for the source of the minutes saved (to confirm with Product).
+- Page: Feature Rows with three steps, Feature Cards "In the shop", Tabs
+  "Field service app" (five panels), AI Features with two cards, two
+  Feature Lists (Parts management, Fleet maintenance) with four scenes
+  each, Testimonials, FAQ (8, with FAQPage schema), Resources, CTA.
+- Testimonials picks its quotes with the Show On field (`show-on` equals
+  `#home`, Home's four). Two items are named Achille Ettore, so a filter
+  by name shows him twice, and the component filter can't use the slug.
+- Open: the three Resources cards still show Rental's picks; links inside
+  FAQ answers 6 and 7, the AI damage card and the first fleet item are
+  plain text for now. At launch the redirects point to this page, as the
+  Sitemap sheet says: `/service-management/`, `/solutions/service/` and the
+  13 older URLs all go to `/solutions/service-management/`.
+

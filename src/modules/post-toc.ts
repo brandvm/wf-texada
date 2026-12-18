@@ -6,6 +6,11 @@
 //
 // Markup: nav[data-toc="<selector of the Rich Text>"] holding
 // [data-toc-list]; [data-share="copy"] and [data-share-note].
+//
+// A click glides the heading to just under the nav (glide.ts). The browser's
+// own jump aims once, before the nav changes height on the way, so it stopped
+// short and the entry above was marked.
+import { glideTo } from './glide';
 
 const slugify = (t: string) => t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 
@@ -30,6 +35,18 @@ export function initPostToc() {
       a.className = 'post-toc-link';
       a.href = `#${id}`;
       a.textContent = h.textContent!.trim();
+      a.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // a new tab
+        e.preventDefault();
+        e.stopPropagation(); // webflow.js scrolls to in-page links by itself
+        history.replaceState(history.state, '', a.hash); // Back leaves the page, not the anchor
+        // Tab goes on from the heading, as after a normal jump; a heading is
+        // no control, so it shows no ring.
+        h.tabIndex = -1;
+        h.style.outline = 'none';
+        h.focus({ preventScroll: true });
+        glideTo(h);
+      });
       li.append(a);
       list.append(li);
       return a;

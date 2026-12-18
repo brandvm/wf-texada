@@ -1,0 +1,70 @@
+/* Card Carousel (/platform/: Why now, Up and running fast). A Section Head
+   with the controls on its right (pause, back, the count, next), a track
+   that scrolls sideways and snaps, and a progress bar under it. Colours come
+   from the section's theme (semantic variables), so the same classes work on
+   dark and light. In Webflow a component: Title, Text, Carousel Label, Count
+   Word, Back Label, Next Label, slot Cards, and the variant:
+     Cards (base)   three cards a row (two at 991, one and a bit at 767), bar on
+     Slides         is-slides: one slide at a time, no bar
+   card-carousel.ts moves it. Sizes are the live page's at 1440, in em of 16px. */
+
+.carousel-w { display: flex; flex-direction: column; grid-row-gap: 3em; width: 100%; }
+.carousel-head { display: flex; justify-content: space-between; align-items: flex-end; grid-column-gap: 2.5em; grid-row-gap: 1.5em; width: 100%; }
+.carousel-controls { display: flex; flex: none; align-items: center; grid-column-gap: 0.625em; }
+.carousel-count { min-width: 4.5em; color: var(--_colors-semantic---text--secondary); text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.carousel-pause-icon { display: flex; }
+.carousel-play-icon { display: none; }
+.carousel-body { display: flex; flex-direction: column; grid-row-gap: 1.5em; width: 100%; }
+
+/* The track: one row of columns, as many as there are cards; a third of the
+   width each, less the gaps. Scroll snap and overscroll are custom properties
+   in the Style panel. The ring is inset, so the track's own clip can't cut it. */
+.carousel-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2.5em) / 3); grid-template-columns: none; grid-template-rows: auto; grid-column-gap: 1.25em; grid-row-gap: 0; width: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: var(--_radius---20); }
+.carousel-track:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: -2px; }
+.carousel-track.is-slides { grid-auto-columns: 100%; grid-column-gap: 2em; }
+/* repo-css: designer-cant — ::-webkit-scrollbar (Safari, older Chrome) */
+.carousel-track::-webkit-scrollbar { display: none; }
+
+/* Carousel Card: the Text Card's idea with a tag. In Webflow a component:
+   Icon (a Phosphor name), Tag, Title, Text. */
+.carousel-card { display: flex; flex-direction: column; grid-row-gap: 1.75em; min-width: 0; min-height: 16.25em; padding: 1.75em 1.625em 1.875em; border: 1px solid var(--_colors-semantic---border--subtle); border-radius: var(--_radius---20); background-color: var(--_colors-semantic---background--surface); scroll-snap-align: start; }
+.carousel-icon { display: flex; flex: none; justify-content: center; align-items: center; width: 3.25em; height: 3.25em; border-radius: var(--_radius---12); background-color: var(--_colors-semantic---background--info); color: var(--_colors-semantic---text--accent); }
+.carousel-card-text { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 0.625em; color: var(--_colors-semantic---text--primary); }
+.carousel-card-note { color: var(--_colors-semantic---text--secondary); }
+
+/* Carousel Slide: a screenshot in a frame, and a card beside it with its
+   text at the foot, on the page colour with a border. In Webflow a component: Image, Icon, Tag, Title, Text. */
+.carousel-slide { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto; grid-column-gap: 2em; grid-row-gap: 1.5em; align-items: stretch; min-width: 0; scroll-snap-align: start; }
+.carousel-shot { position: relative; align-self: center; aspect-ratio: 1920 / 948; overflow: hidden; border: 1px solid var(--_colors-semantic---border--subtle); border-radius: var(--_radius---20); background-color: var(--_colors---neutral--dark-bg); }
+.carousel-shot-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0% 0%; }
+.carousel-slide-card { display: flex; flex-direction: column; justify-content: flex-end; grid-row-gap: 1.75em; min-width: 0; padding: 1.75em; border: 1px solid var(--_colors-semantic---border--subtle); border-radius: var(--_radius---20); background-color: var(--_colors-semantic---background--page); }
+
+/* Progress: the yellow part is as wide as the cards in view and slides along. */
+.carousel-bar { width: 100%; height: 3px; overflow: hidden; border-radius: var(--_radius---pill); background-color: var(--_colors-semantic---border--subtle); }
+.carousel-bar.is-slides { display: none; }
+.carousel-bar-fill { width: 42.857%; height: 100%; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--yellow); transition: width 350ms ease, transform 350ms ease; }
+
+/* repo-css: js-state — card-carousel.ts disables back/next at the ends, sets
+   aria-pressed on pause, and hides pause when nothing plays by itself. */
+.button.carousel-button:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+.button.carousel-button[hidden] { display: none; }
+.carousel-button[aria-pressed="true"] .carousel-pause-icon { display: none; }
+.carousel-button[aria-pressed="true"] .carousel-play-icon { display: flex; }
+
+@media screen and (max-width: 991px) {
+  .carousel-track { grid-auto-columns: calc((100% - 1.25em) / 2); }
+  .carousel-track.is-slides { grid-auto-columns: 100%; }
+  .carousel-slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; grid-column-gap: 0; grid-row-gap: 1.25em; }
+  .carousel-slide-card { justify-content: flex-start; }
+}
+@media screen and (max-width: 767px) {
+  .carousel-w { grid-row-gap: 2em; }
+  .carousel-head { flex-direction: column; align-items: flex-start; }
+  .carousel-track { grid-auto-columns: 86%; grid-column-gap: 0.875em; }
+  .carousel-track.is-slides { grid-auto-columns: 100%; grid-column-gap: 1.25em; }
+  .carousel-card { min-height: 0; }
+}
+@media screen and (max-width: 479px) {
+  .carousel-card { padding: 1.5em; }
+  .carousel-slide-card { padding: 1.5em; grid-row-gap: 1.25em; }
+}

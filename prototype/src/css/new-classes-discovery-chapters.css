@@ -1,0 +1,28 @@
+/* Chapter Links (/ascend-discovery/, under the opening): a slim white strip
+   of links to the page's five chapters, each a number and a label. From
+   992px it sticks just under the nav (top: --nav-bottom, written by nav.ts
+   every frame while the nav moves; GOTCHAS "Sticky parts under a nav that
+   changes height"). Below 992px it stays in the flow and its row scrolls
+   sideways. The chapter in view is Chapter Link › Is Active (js-state,
+   chapter-links.ts). Every value except the two repo rules is a Webflow
+   class style. */
+
+.chapter-links { position: relative; z-index: 90; display: block; width: 100%; border-bottom: 1px solid var(--_colors---neutral--border); background-color: var(--_colors---brand--white); color: var(--_colors---brand--ink); }
+/* The row scrolls, with room inside for the focus ring (rule 7: never cut off). */
+.chapter-links-scroll { width: 100%; overflow-x: auto; scroll-padding: 0.75em; scrollbar-width: none; }
+.chapter-links-list { display: flex; justify-content: center; grid-column-gap: 0.25em; width: max-content; min-width: 100%; margin: 0 auto; padding: 0.5em var(--_layout---section--padding-h); }
+.chapter-link { display: flex; flex: none; align-items: center; grid-column-gap: 0.5em; padding: 0.5em 0.875em; border-radius: var(--_radius---pill); color: var(--_colors---neutral--gray); text-decoration: none; transition: color 250ms ease, background-color 250ms ease; }
+.chapter-link:hover { color: var(--_colors---brand--ink); }
+.chapter-link.is-active { background-color: var(--_colors---neutral--surface); color: var(--_colors---brand--ink); }
+.chapter-link-number { color: var(--_colors---brand--blue); }
+.chapter-link:focus-visible { outline: 2px solid var(--_colors---brand--blue); outline-offset: 2px; }
+
+/* repo-css: js-state — sticky with a top that reads --nav-bottom, which
+   nav.ts writes (as [data-feature-tabs] in src/styles.css). From 992px only. */
+@media screen and (min-width: 992px) {
+  [data-chapter-links] { position: sticky; top: var(--nav-bottom, 0px); }
+}
+
+@media screen and (max-width: 991px) {
+  .chapter-links-list { justify-content: flex-start; }
+}

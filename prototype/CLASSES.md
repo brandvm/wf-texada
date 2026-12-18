@@ -55,6 +55,9 @@ Designer styles it (otherwise it lives in repo CSS).
 - **Leader Linkedin** (`.leader-linkedin`)
 - **Leader Panel** (`.leader-panel`)
 - **Leader Photo** (`.leader-photo`)
+- **Leader Photo Is Blur 1** (`.leader-photo.is-blur-1`) · combo
+- **Leader Photo Is Blur 2** (`.leader-photo.is-blur-2`) · combo
+- **Leader Photo Is Blur 3** (`.leader-photo.is-blur-3`) · combo
 - **Leader Shade** (`.leader-shade`)
 - **Leader Bio** (`.leader-bio`)
 - **Leader Bio Name** (`.leader-bio-name`)
@@ -64,6 +67,111 @@ Designer styles it (otherwise it lives in repo CSS).
 - **Careers Drawing** (`.careers-drawing`)
 - **Careers Copy** (`.careers-copy`)
 - **Careers Text** (`.careers-text`)
+
+## new-classes-blog.css
+
+- **Section Hero Is Banner** (`.section.hero.is-banner`) · combo
+- **Hero Shade Is Even** (`.hero-shade.is-even`) · combo
+- **Hero Banner Copy** (`.hero-banner-copy`)
+- **Hero Banner Title** (`.hero-banner-title`)
+- **Hero Banner Logo** (`.hero-banner-logo`)
+- **Hero Banner Bar** (`.hero-banner-bar`)
+- **Hero Banner Name** (`.hero-banner-name`)
+- **Section Blog List Section** (`.section.blog-list-section`) · combo
+- **Blog List W** (`.blog-list-w`)
+- **Blog Filters** (`.blog-filters`)
+- **Blog Filter Group** (`.blog-filter-group`)
+- **Blog Filter Is Search** (`.blog-filter.is-search`) · combo
+- **Blog Applied** (`.blog-applied`)
+- **Blog Applied Is Active** (`.blog-applied.is-active`) · combo
+- **Blog Applied Label** (`.blog-applied-label`)
+- **Blog Applied List** (`.blog-applied-list`)
+- **List Applied Chip** (`.list-applied-chip`)
+- **Blog Reset** (`.blog-reset`)
+- **Blog List Wrap** (`.blog-list-wrap`)
+- **Blog List** (`.blog-list`)
+- **Legacy Resource Card** (`.legacy-resource-card`)
+- **Legacy Resource Card Media** (`.legacy-resource-card-media`)
+- **Legacy Resource Card Img** (`.legacy-resource-card-img`)
+- **Legacy Resource Card Tag** (`.legacy-resource-card-tag`)
+- **Legacy Resource Card Body** (`.legacy-resource-card-body`)
+- **Related Current** (`.related-current`)
+- **Blog Card Fields** (`.blog-card-fields`)
+- **Blog Empty** (`.blog-empty`)
+- **Blog Empty Icon** (`.blog-empty-icon`)
+- **Blog Pagination** (`.blog-pagination`)
+- **Blog Pages** (`.blog-pages`)
+- **Blog Page** (`.blog-page`)
+- **Blog Page Step** (`.blog-page-step`)
+- **Blog Page Step Is List Pagination Disabled** (`.blog-page-step.is-list-pagination-disabled`) · combo
+- **Blog Page Dots** (`.blog-page-dots`)
+- **Section Post Head** (`.section.post-head`) · combo
+- **Post Head W** (`.post-head-w`)
+- **Post Title** (`.post-title`)
+- **Post Meta** (`.post-meta`)
+- **Post Cover** (`.post-cover`)
+- **Section Post Body Section** (`.section.post-body-section`) · combo
+- **Post Layout** (`.post-layout`)
+- **Post Aside** (`.post-aside`)
+- **Post Toc** (`.post-toc`)
+- **Post Form** (`.post-form`)
+- **Post Share** (`.post-share`)
+- **Post Aside Label** (`.post-aside-label`)
+- **Post Toc List** (`.post-toc-list`)
+- **Post Toc List Is More** (`.post-toc-list.is-more`) · combo
+- **Post Back** (`.post-back`)
+- **Post Form Done** (`.post-form-done`)
+- **Post Form Fail** (`.post-form-fail`)
+- **Post Toc Link** (`.post-toc-link`)
+- **Post Toc Link Is Current** (`.post-toc-link.is-current`) · combo
+- **Post Toc Is Empty** (`.post-toc.is-empty`) · combo
+- **Post Share Links** (`.post-share-links`)
+- **Post Share Link** (`.post-share-link`)
+- **Post Share Note** (`.post-share-note`)
+- **Rich Text** (`.rich-text`)
+- **Related Posts W** (`.related-posts-w`)
+
+## new-classes-comparison.css
+
+- **Section Hero Is Drawing Is Wide** (`.section.hero.is-drawing.is-wide`) · combo
+- **Hero Drawing W Is Wide** (`.hero-drawing-w.is-wide`) · combo
+- **Text Cards W** (`.text-cards-w`)
+- **Badge Cards Is Two** (`.badge-cards.is-two`) · combo
+- **Card Text** (`.card-text`)
+- **Quick Links** (`.quick-links`)
+- **Section Compare Panel** (`.section.compare-panel`) · combo
+- **Compare Table** (`.compare-table`)
+- **Compare Table Is Marks** (`.compare-table.is-marks`) · combo
+- **Compare Row** (`.compare-row`)
+- **Compare Row Is Head** (`.compare-row.is-head`) · combo
+- **Compare Row Is Marks** (`.compare-row.is-marks`) · combo
+- **Compare Cell** (`.compare-cell`)
+- **Compare Cell Is Head** (`.compare-cell.is-head`) · combo
+- **Compare Cell Is Texada** (`.compare-cell.is-texada`) · combo
+- **Compare Cell Is Head Texada** (`.compare-cell.is-head-texada`) · combo
+- **Compare Name** (`.compare-name`)
+- **Compare Name Is Inline** (`.compare-name.is-inline`) · combo
+- **Compare Mark** (`.compare-mark`)
+- **Compare Mark Icon** (`.compare-mark-icon`)
+- **Compare Mark Icon Is Yes** (`.compare-mark-icon.is-yes`) · combo
+- **Compare Cell Label** (`.compare-cell-label`)
+- **Feature Row Is Top** (`.feature-row.is-top`) · combo
+- **Feature Accordion** (`.feature-accordion`)
+- **FAQ Item Is Small** (`.faq-item.is-small`) · combo
+- **FAQ Toggle Is Small** (`.faq-toggle.is-small`) · combo
+- **FAQ Panel Inner Is Small** (`.faq-panel-inner.is-small`) · combo
+- **Feature Visual Is Plain** (`.feature-visual.is-plain`) · combo
+- **Feature Visual Cutout** (`.feature-visual-cutout`)
+- **Form Section** (`.form-section`)
+- **Form Section Copy** (`.form-section-copy`)
+- **Form Section Card** (`.form-section-card`)
+- **Is Form Text** (`.body-m.is-regular.is-rich.is-form-text`): Form Section's Text, a Rich Text property; one blank line between paragraphs
+- **Anchor Offset** (`.anchor-offset`)
+- **Hero Split Is Wide** (`.hero-split.is-wide`) · combo
+- **Badge Cards Is Three** (`.badge-cards.is-three`) · combo
+- **Compare Row Is Head Is Marks** (`.compare-row.is-head.is-marks`) · combo
+- **Compare Cell Is Name** (`.compare-cell.is-name`) · combo
+- **Badge Card** (`.badge-card`)
 
 ## new-classes-demo.css
 
@@ -161,6 +269,12 @@ the box around one field: holds the field and its icon.
 - **Form Input Is Error** (`.form-input.is-error`) · combo
 - **Form Value** (`.form-value`)
 - **Form Value Is Filled** (`.form-value.is-filled`) · combo
+### Form Control Is Phone
+a country code list in front of a phone number
+
+- **Form Control Is Phone** (`.form-control.is-phone`) · combo
+- **Form Code** (`.form-code`)
+- **Form Input Is Code** (`.form-input.is-code`) · combo
 ### Form Native
 the browser's own control, kept under ours: it holds the
 
@@ -178,12 +292,14 @@ the box that opens: the list of a select, the calendar.
 
 - **Form Panel** (`.form-panel`)
 - **Form Panel Is Open** (`.form-panel.is-open`) · combo
+- **Form Panel Is Wide** (`.form-panel.is-wide`) · combo
 - **Form Panel Is Calendar** (`.form-panel.is-calendar`) · combo
 - **Form List** (`.form-list`)
 - **Form Option** (`.form-option`)
 - **Form Option Is Active** (`.form-option.is-active`) · combo
 - **Form Option Is Selected** (`.form-option.is-selected`) · combo
 - **Form Option Is Disabled** (`.form-option.is-disabled`) · combo
+- **Form Option Image** (`.form-option-image`)
 - **Form Option Mark** (`.form-option-mark`)
 - **Form Option Mark Is Selected** (`.form-option-mark.is-selected`) · combo
 - **Form Group** (`.form-group`)
@@ -279,13 +395,24 @@ holds the scenes. A Hero Scene has no box of its own
 - **Hero Scene** (`.hero-scene`) · JS state
 - **Hero Photo** (`.hero-photo`) · JS state
 - **Hero Photo Is Active** (`.hero-photo.is-active`) · JS state
+- **Hero Photo Is Right Wide** (`.hero-photo.is-right-wide`) · JS state
+- **Hero Photo Is Center Left** (`.hero-photo.is-center-left`) · JS state
+- **Hero Photo Is Center** (`.hero-photo.is-center`) · JS state
+- **Hero Photo Is Right** (`.hero-photo.is-right`) · JS state
 - **Hero Card W** (`.hero-card-w`) · JS state
 - **Hero Card W Is Active** (`.hero-card-w.is-active`) · JS state
 - **Hero Card** (`.hero-card`) · JS state
 - **Hero Card W Is Right Low** (`.hero-card-w.is-right-low`) · JS state
 - **Hero Card W Is Right High** (`.hero-card-w.is-right-high`) · JS state
 - **Hero Card W Is Left** (`.hero-card-w.is-left`) · JS state
+- **Hero Card W Is Center Left** (`.hero-card-w.is-center-left`) · JS state
+- **Hero Card W Is Center Left Is Active** (`.hero-card-w.is-center-left.is-active`) · JS state
 - **Hero Card W Is Center** (`.hero-card-w.is-center`) · JS state
+- **Hero Card W Is Center Is Active** (`.hero-card-w.is-center.is-active`) · JS state
+- **Hero Card W Is Right** (`.hero-card-w.is-right`) · JS state
+- **Hero Card W Is Right Is Active** (`.hero-card-w.is-right.is-active`) · JS state
+- **Hero Card W Is Right Wide** (`.hero-card-w.is-right-wide`) · JS state
+- **Hero Card W Is Right Wide Is Active** (`.hero-card-w.is-right-wide.is-active`) · JS state
 ### Hero Tab
 shows a scene. On the scene that is on it pauses and plays.
 
@@ -349,13 +476,17 @@ the challenges beside their cards (Figma 726:14124). The
 - **Challenge Card Photo** (`.challenge-card-photo`) · JS state
 - **Challenge Card Drawing** (`.challenge-card-drawing`) · JS state
 - **Challenge Quote** (`.challenge-quote`) · JS state
+- **Challenge Quote Is Left** (`.challenge-quote.is-left`) · JS state
+- **Challenge Quote Is Bottom Left** (`.challenge-quote.is-bottom-left`) · JS state
+- **Challenge Quote Is Top Left** (`.challenge-quote.is-top-left`) · combo
+- **Challenge Quote Is Narrow** (`.challenge-quote.is-narrow`) · combo
 - **Challenge Quote Photo** (`.challenge-quote-photo`) · JS state
 - **Challenge Quote Text** (`.challenge-quote-text`) · JS state
 - **Challenge Quote By** (`.challenge-quote-by`) · JS state
 - **Challenge Card Caption** (`.challenge-card-caption`) · JS state
 - **Challenge List W** (`.challenge-list-w`) · JS state
 ### Yard
-One connected platform (Figma Yard story v3 · 02–07, Content
+Reservation to return, connected (Figma 737:7570, the owner's
 
 - **Yard Track** (`.yard-track`)
 - **Section Yard** (`.section.yard`) · combo
@@ -363,31 +494,32 @@ One connected platform (Figma Yard story v3 · 02–07, Content
 - **Yard Photo** (`.yard-photo`)
 - **Yard Tint** (`.yard-tint`)
 - **Yard Shade** (`.yard-shade`)
-- **Yard Cycle** (`.yard-cycle`)
-- **Yard Loop** (`.yard-loop`)
-- **Yard Arc** (`.yard-arc`)
-- **Yard Runner Dot** (`.yard-runner-dot`)
-- **Yard Runner Glow** (`.yard-runner-glow`)
-- **Yard Hub** (`.yard-hub`)
-- **Yard Hub Ring** (`.yard-hub-ring`)
-- **Yard Hub Ring Is Inner** (`.yard-hub-ring.is-inner`) · combo
-- **Yard Hub Mark** (`.yard-hub-mark`)
-- **Yard Hub Logo** (`.yard-hub-logo`)
-- **Yard Hub Ai** (`.yard-hub-ai`)
-- **Yard Hub Spark** (`.yard-hub-spark`)
-- **Yard Chip** (`.yard-chip`)
-- **Yard Chip Is Reservation** (`.yard-chip.is-reservation`) · combo
-- **Yard Chip Is Return** (`.yard-chip.is-return`) · combo
-- **Yard Chip Is Quote** (`.yard-chip.is-quote`) · combo
-- **Yard Chip Is Cash** (`.yard-chip.is-cash`) · combo
-- **Yard Chip Is Work Order** (`.yard-chip.is-work-order`) · combo
-- **Yard Chip Is Invoice** (`.yard-chip.is-invoice`) · combo
-- **Yard Chip Check** (`.yard-chip-check`)
-- **Yard Chip Icon** (`.yard-chip-icon`)
+- **Yard Scan** (`.yard-scan`)
+- **Yard Route** (`.yard-route`)
+- **Yard Pin** (`.yard-pin`)
+- **Yard Pin Is A** (`.yard-pin.is-a`) · combo
+- **Yard Pin Is B** (`.yard-pin.is-b`) · combo
+- **Yard Pin Dot** (`.yard-pin-dot`)
+- **Yard Pin Dot Is Ai** (`.yard-pin-dot.is-ai`) · combo
+- **Yard Pin Dots** (`.yard-pin-dots`)
+- **Yard Card** (`.yard-card`)
+- **Yard Card Is A** (`.yard-card.is-a`) · combo
+- **Yard Card Is B** (`.yard-card.is-b`) · combo
+- **Yard Card State** (`.yard-card-state`)
+- **Yard Card State Is Earlier** (`.yard-card-state.is-earlier`) · combo
+- **Yard Time Is Earlier** (`.yard-time.is-earlier`) · combo
+- **Yard Pin Dot Is Earlier** (`.yard-pin-dot.is-earlier`) · combo
+- **Yard Card Top** (`.yard-card-top`)
+- **Yard Badge** (`.yard-badge`)
+- **Yard Badge Is Ai** (`.yard-badge.is-ai`) · combo
+- **Yard Badge Dot** (`.yard-badge-dot`)
+- **Yard Card Line** (`.yard-card-line`)
+- **Yard Captions** (`.yard-captions`)
+- **Yard Times** (`.yard-times`)
+- **Yard Time** (`.yard-time`)
 - **Yard Copy** (`.yard-copy`)
 - **Yard Title** (`.yard-title`)
 - **Yard Headline** (`.yard-headline`)
-- **Yard Phrase** (`.yard-phrase`)
 - **Yard Line** (`.yard-line`)
 ### Solutions
 the solutions as a bento of cards (Figma 726:14226). Each
@@ -490,6 +622,7 @@ What's new at Texada (Figma 726:14917): on the light grey
 - **Resources List** (`.resources-list`)
 - **Resource Card** (`.resource-card`)
 - **Resource Card Img** (`.resource-card-img`)
+- **Resource Card Img Is Right** (`.resource-card-img.is-right`) · combo
 - **Resource Card Shade** (`.resource-card-shade`)
 - **Resource Card Foot** (`.resource-card-foot`)
 - **Tag Is Light** (`.tag.is-light`) · combo
@@ -502,6 +635,10 @@ Software for equipment rental companies and dealers (Figma 726:14957, copy 867:4
 - **Industry Card** (`.industry-card`)
 - **Industry Card Is Open** (`.industry-card.is-open`) · combo
 - **Industry Card Img** (`.industry-card-img`)
+- **Industry Card Blur** (`.industry-card-blur`)
+- **Industry Card Img Is Blur 1** (`.industry-card-img.is-blur-1`) · combo
+- **Industry Card Img Is Blur 2** (`.industry-card-img.is-blur-2`) · combo
+- **Industry Card Img Is Blur 3** (`.industry-card-img.is-blur-3`) · combo
 - **Industry Card Shade** (`.industry-card-shade`)
 - **Industry Card Body** (`.industry-card-body`)
 - **Industry Card Text** (`.industry-card-text`)
@@ -545,6 +682,10 @@ Connect Texada to the tools you already use (Figma
 - **Quotes Bg Item** (`.quotes-bg-item`)
 - **Quotes Bg Item Is Active** (`.quotes-bg-item.is-active`) · combo
 - **Quotes Bg** (`.quotes-bg`)
+- **Quotes Bg Is Blur 1** (`.quotes-bg.is-blur-1`) · combo
+- **Quotes Bg Is Blur 2** (`.quotes-bg.is-blur-2`) · combo
+- **Quotes Bg Is Blur 3** (`.quotes-bg.is-blur-3`) · combo
+- **Quotes Bg Is Blur 4** (`.quotes-bg.is-blur-4`) · combo
 - **Quotes Shade** (`.quotes-shade`)
 - **Quotes Picks** (`.quotes-picks`)
 - **Quote Pick** (`.quote-pick`)
@@ -646,6 +787,25 @@ the dark card at the end of every page (Figma: 24px from the
 - **Badge Cards** (`.badge-cards`)
 - **Badge Card** (`.badge-card`)
 - **Badge Icon** (`.badge-icon`)
+
+## new-classes-legal.css
+
+### Legal Title
+Post Head without its back link, so the title gets more room
+
+- **Section Post Head Is Legal** (`.section.post-head.is-legal`) · combo
+### Legal Title Center
+the look for a page that is only a choice of buttons
+
+- **Section Post Head Is Center** (`.section.post-head.is-center`) · combo
+- **Post Head W Is Center** (`.post-head-w.is-center`) · combo
+- **Hero Actions Is Center** (`.hero-actions.is-center`) · combo
+### Legal Text
+the contents list stays on tablets and phones, above the text
+
+- **Post Aside Is Legal** (`.post-aside.is-legal`) · combo
+- **Post Toc Is Legal** (`.post-toc.is-legal`) · combo
+- **Rich Text Is No Contents** (`.rich-text.is-no-contents`) · combo
 
 ## new-classes-nav.css
 
@@ -767,6 +927,176 @@ the frame around a menu on the design system's Menus page
 - **Menu Preview** (`.menu-preview`)
 - **Menu Preview Screen** (`.menu-preview-screen`)
 
+## new-classes-onboarding.css
+
+### Academy Nav
+the site's navbar (new-classes-nav.css) with the Academy logo,
+
+- **Section Nav Head Is Academy** (`.section.nav-head.is-academy`) · combo
+- **Nav Logo Is Academy** (`.nav-logo.is-academy`) · combo
+- **Academy Menu Name** (`.academy-menu-name`)
+- **Academy Menu Columns** (`.academy-menu-columns`)
+- **Academy Menu List** (`.academy-menu-list`)
+- **Academy Menu List Is Split** (`.academy-menu-list.is-split`) · combo
+- **Academy Menu Group** (`.academy-menu-group`)
+- **Academy Menu Link** (`.academy-menu-link`)
+- **Academy Menu Link Is Sub** (`.academy-menu-link.is-sub`) · combo
+- **Academy Logo** (`.academy-logo`)
+- **Academy Logo Is Large** (`.academy-logo.is-large`) · combo
+### Lesson
+the frame of every lesson page: title, tabs, panel, Back and Next.
+
+- **Section Lesson** (`.section.lesson`) · combo
+- **Lesson W** (`.lesson-w`)
+- **Lesson Intro** (`.lesson-intro`)
+- **Lesson Tabs** (`.lesson-tabs`)
+- **Pill Tabs Is Lesson** (`.pill-tabs.is-lesson`) · combo
+- **Pill Tab Is Lesson** (`.pill-tab.is-lesson`) · combo
+- **Lesson Panels** (`.lesson-panels`)
+### Lesson Panel
+two columns: text, and its video, pictures or list.
+
+- **Lesson Panel** (`.lesson-panel`)
+- **Lesson Panel Is One** (`.lesson-panel.is-one`) · combo
+- **Lesson Column** (`.lesson-column`)
+- **Rich Text Is Lesson** (`.rich-text.is-lesson`) · combo
+- **Lesson Links** (`.lesson-links`)
+- **Lesson Icon List** (`.lesson-icon-list`)
+- **Lesson Icon Item** (`.lesson-icon-item`)
+- **Lesson Icon** (`.lesson-icon`)
+- **Lesson Picture** (`.lesson-picture`)
+- **Lesson Picture Is Zoom** (`.lesson-picture.is-zoom`) · combo
+- **Lesson Picture Image** (`.lesson-picture-image`)
+- **Lesson Picture Icon** (`.lesson-picture-icon`)
+### Picture Slider
+pictures side by side; arrows, dots or a swipe.
+
+- **Picture Slider** (`.picture-slider`)
+- **Picture Slider Track** (`.picture-slider-track`)
+- **Picture Slide** (`.picture-slide`)
+- **Picture Slider Controls** (`.picture-slider-controls`)
+- **Picture Slider Arrow** (`.picture-slider-arrow`)
+- **Picture Slider Arrow Is Video Toggle** (`.picture-slider-arrow.is-video-toggle`) · combo
+- **Picture Slider Dots** (`.picture-slider-dots`)
+- **Picture Slider Dot** (`.picture-slider-dot`)
+- **Picture Slider Dot Is Active** (`.picture-slider-dot.is-active`) · combo
+### Picture Popup
+the Tour Popup without its box: the picture has the whole
+
+- **Tour Popup Is Picture** (`.tour-popup.is-picture`) · combo
+- **Tour Popup Backdrop Is Picture** (`.tour-popup-backdrop.is-picture`) · combo
+- **Tour Popup Card Is Picture** (`.tour-popup-card.is-picture`) · combo
+- **Picture Popup Stage** (`.picture-popup-stage`)
+- **Picture Popup Image** (`.picture-popup-image`)
+- **Picture Popup Image Is Active** (`.picture-popup-image.is-active`) · combo
+- **Picture Popup Controls** (`.picture-popup-controls`)
+- **Picture Popup Thumbs** (`.picture-popup-thumbs`)
+- **Picture Popup Thumb** (`.picture-popup-thumb`)
+- **Picture Popup Thumb Is Active** (`.picture-popup-thumb.is-active`) · combo
+- **Picture Popup Thumb Image** (`.picture-popup-thumb-image`)
+### Back and Next
+under the panel. Alone, Next stays on the right.
+
+- **Lesson Nav** (`.lesson-nav`)
+- **Lesson Nav Next** (`.lesson-nav-next`)
+### Team Card
+photo, name, role.
+
+- **Team Groups** (`.team-groups`)
+- **Team Group** (`.team-group`)
+- **Team Grid** (`.team-grid`)
+- **Team Card** (`.team-card`)
+- **Team Card Photo** (`.team-card-photo`)
+- **Team Card Text** (`.team-card-text`)
+- **FAQ Item Is Small Is Dark** (`.faq-item.is-small.is-dark`) · combo
+- **FAQ Toggle Is Small Is Dark** (`.faq-toggle.is-small.is-dark`) · combo
+- **FAQ Icon Is Dark** (`.faq-icon.is-dark`) · combo
+- **FAQ Panel Inner Is Small Is Dark** (`.faq-panel-inner.is-small.is-dark`) · combo
+### Academy Footer
+the footer card with the course's lesson list.
+
+- **Lesson Directory** (`.lesson-directory`)
+- **Footer Columns Is Lessons** (`.footer-columns.is-lessons`) · combo
+- **Footer Column Is Split** (`.footer-column.is-split`) · combo
+- **Lesson Group** (`.lesson-group`)
+- **Footer Link Is Sub** (`.footer-link.is-sub`) · combo
+- **Footer Credit** (`.footer-credit`)
+- **Footer Badges** (`.footer-badges`)
+- **Footer Badge** (`.footer-badge`)
+### Start page
+the hero's copy and the welcome.
+
+- **Hero Photo Is Video** (`.hero-photo.is-video`) · combo
+- **Section Hero Thank Hero Academy Hero** (`.section.hero.thank-hero.academy-hero`) · combo
+- **Start Ready** (`.start-ready`)
+- **Start Ready Mark** (`.start-ready-mark`)
+- **Start Welcome** (`.start-welcome`)
+- **Start Copy** (`.start-copy`)
+- **Start Title** (`.start-title`)
+- **Start Title Name** (`.start-title-name`)
+- **Start Title Accent** (`.start-title-accent`)
+- **Start Card** (`.start-card`)
+- **Academy Menu Label** (`.academy-menu-label`)
+- **Academy Menu Column** (`.academy-menu-column`)
+- **Footer Column Is Middle** (`.footer-column.is-middle`) · combo
+- **Picture Popup Controls Is Single** (`.picture-popup-controls.is-single`) · combo
+
+## new-classes-resources.css
+
+- **Legacy Resource Card Body** (`.legacy-resource-card-body`)
+- **Legacy Resource Card Meta** (`.legacy-resource-card-meta`)
+- **Legacy Resource Card Text** (`.legacy-resource-card-text`)
+- **Legacy Resource Card More** (`.legacy-resource-card-more`)
+- **Legacy Resource Card Media Is Video** (`.legacy-resource-card-media.is-video`) · combo
+- **Section Hero Is Hub** (`.section.hero.is-hub`) · combo
+- **Hero Banner Name** (`.hero-banner-name`)
+- **Hero Banner Logo** (`.hero-banner-logo`)
+- **Hero Banner Bar** (`.hero-banner-bar`)
+- **List Source** (`.list-source`)
+- **List More** (`.list-more`)
+- **Post More List** (`.post-more-list`)
+- **Post More Link** (`.post-more-link`)
+- **Post More Date** (`.post-more-date`)
+- **Post Extra** (`.post-extra`)
+- **Section Webinar List Section** (`.section.webinar-list-section`) · combo
+- **Webinar List W** (`.webinar-list-w`)
+- **Webinar List** (`.webinar-list`)
+- **Section Webinar Head** (`.section.webinar-head`) · combo
+- **Webinar Head W** (`.webinar-head-w`)
+- **Webinar Title** (`.webinar-title`)
+- **Webinar Media** (`.webinar-media`)
+- **Webinar Video** (`.webinar-video`)
+- **Webinar Cover** (`.webinar-cover`)
+- **Webinar Summary** (`.webinar-summary`)
+- **Section Webinar Follow** (`.section.webinar-follow`) · combo
+- **Webinar Follow W** (`.webinar-follow-w`)
+- **Webinar More** (`.webinar-more`)
+- **Webinar More List** (`.webinar-more-list`)
+- **Webinar More Item** (`.webinar-more-item`)
+- **Webinar More Text** (`.webinar-more-text`)
+- **Webinar More Link** (`.webinar-more-link`)
+- **Section Gated Head** (`.section.gated-head`) · combo
+- **Section Infographic Head** (`.section.infographic-head`) · combo
+- **Gated W** (`.gated-w`)
+- **Gated Title** (`.gated-title`)
+- **Gated Layout** (`.gated-layout`)
+- **Gated Preview** (`.gated-preview`)
+- **Gated Copy** (`.gated-copy`)
+- **Infographic Layout** (`.infographic-layout`)
+- **Infographic Copy** (`.infographic-copy`)
+- **Infographic Text** (`.infographic-text`)
+- **Infographic View** (`.infographic-view`)
+- **Infographic Frame** (`.infographic-frame`)
+- **Infographic Poster** (`.infographic-poster`)
+- **Section Hero Thank Hero** (`.section.hero.thank-hero`) · combo
+- **Thank Hero Copy** (`.thank-hero-copy`)
+- **Affiliation List Is Center** (`.affiliation-list.is-center`) · combo
+- **Affiliation Logo Box Is Large** (`.affiliation-logo-box.is-large`) · combo
+- **Affiliation Logo Is Large** (`.affiliation-logo.is-large`) · combo
+- **Affiliation Is Third** (`.affiliation.is-third`) · combo
+- **Hero Banner Title** (`.hero-banner-title`)
+- **Blog Filter Group** (`.blog-filter-group`)
+
 ## new-classes-sections.css
 
 ### Section Head
@@ -796,6 +1126,7 @@ the container at 1360px instead of 1200 (Container /
 ### Feature Rows
 a product's modules (Figma 867:1913): a strip of tabs, one
 
+- **Feature Rows W** (`.feature-rows-w`)
 - **Feature Rows** (`.feature-rows`)
 - **Feature Tabs** (`.feature-tabs`)
 - **Feature Tab** (`.feature-tab`)
@@ -818,6 +1149,7 @@ one module: tag, title, text and two buttons beside a photo
 - **Feature Visual Drawing** (`.feature-visual-drawing`)
 - **Feature Visual Drawing Is Tour** (`.feature-visual-drawing.is-tour`) · combo
 - **Feature Visual Drawing Is Store** (`.feature-visual-drawing.is-store`) · combo
+- **Feature Visual Drawing Is Feature Row** (`.feature-visual-drawing.is-feature-row`) · combo (smaller at 991 and below)
 ### Feature Cards
 counter operations (Figma 867:2163): a centred Section
 
@@ -850,9 +1182,11 @@ a title and text beside a photo with a drawing on it. The
 - **Tab Panel** (`.tab-panel`)
 - **Tab Panel Is Active** (`.tab-panel.is-active`) · combo
 - **Tab Panel Copy** (`.tab-panel-copy`)
+- **Tab Panel Actions** (`.tab-panel-actions`)
 - **Tab Panel Visual** (`.tab-panel-visual`)
 - **Tab Panel Photo** (`.tab-panel-photo`)
 - **Tab Panel Drawing** (`.tab-panel-drawing`)
+- **Tab Panel Drawing Is Full** (`.tab-panel-drawing.is-full`) · combo
 - **Tab Panel Drawing Is Help** (`.tab-panel-drawing.is-help`) · combo
 - **Tab Panel Drawing Is Card** (`.tab-panel-drawing.is-card`) · combo
 ### AI Features
@@ -866,9 +1200,11 @@ a photo with a drawing, then the icon, title, chip
 - **Ai Feature Media** (`.ai-feature-media`)
 - **Ai Feature Photo** (`.ai-feature-photo`)
 - **Ai Feature Drawing** (`.ai-feature-drawing`)
+- **Ai Feature Drawing Is Full** (`.ai-feature-drawing.is-full`) · combo
 - **Ai Feature Drawing Is Damage** (`.ai-feature-drawing.is-damage`) · combo
 - **Ai Feature Drawing Is Voice** (`.ai-feature-drawing.is-voice`) · combo
 - **Ai Feature Body** (`.ai-feature-body`)
+- **Ai Feature Actions** (`.ai-feature-actions`)
 - **Ai Feature Text** (`.ai-feature-text`)
 ### Feature List
 a Section Head and a list of Feature Items beside a photo
@@ -878,8 +1214,14 @@ a Section Head and a list of Feature Items beside a photo
 - **Feature List Copy** (`.feature-list-copy`)
 - **Feature List** (`.feature-list`)
 - **Feature List Visual** (`.feature-list-visual`)
+### Feature List Scene
+one photo and drawing per item; the open item's shows
+
+- **Feature List Scene** (`.feature-list-scene`)
+- **Feature List Scene Is Active** (`.feature-list-scene.is-active`) · combo
 - **Feature List Photo** (`.feature-list-photo`)
 - **Feature List Drawing** (`.feature-list-drawing`)
+- **Feature List Drawing Is Full** (`.feature-list-drawing.is-full`) · combo
 - **Feature List Drawing Is Calendar** (`.feature-list-drawing.is-calendar`) · combo
 - **Feature List Drawing Is Window** (`.feature-list-drawing.is-window`) · combo
 ### Feature Item
@@ -927,6 +1269,15 @@ the product tour, over the page (Figma 867:3263). Its frames
 - **Tour Popup Close** (`.tour-popup-close`)
 - **Tour Popup Image** (`.tour-popup-image`)
 - **Is Tour Open** (`.is-tour-open`)
+### Text Link
+a link inside running text (FAQ answers, AI card text).
+
+- **Text Link** (`.text-link`)
+### Hero Card
+a product card on the hero photo (Figma 2279:5444: 316 × 228
+
+- **Hero Glass** (`.hero-glass`)
+- **Hero Glass Img** (`.hero-glass-img`)
 
 ## new-classes.css
 

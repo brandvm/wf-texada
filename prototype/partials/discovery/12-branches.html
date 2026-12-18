@@ -1,0 +1,109 @@
+<!-- One call, two outcomes (live #branches): Counter Story with live's call. Both runs play side by side (live: one board and two run buttons, "Without it" and "With the Texada Platform", plus "Choose a run to play the call."; that line is left out). Clock Label is live's "Customer on the line" and the clock counts minutes and seconds from 0:00, as live (data-at = live's seconds x 60, since the script counts h:mm). The last line of each run is the panel's Outcome. No More Banner (live has none: the slot is empty). "Replay" is the part's own button label (live has no replay). -->
+<section class="section counter-story" id="branches" data-component="Counter Story" data-story>
+  <div class="s-wrapper">
+    <div class="counter-w">
+      <div class="counter-head">
+        <div class="section-head" data-component="Section Head"><div class="section-head-text"><div class="section-head-title"><h2 class="d2" data-prop="Title">One call, two outcomes</h2></div><div class="section-head-intro"><p class="body-l" data-prop="Text">A contractor calls needing a telehandler today. The nearest yard is out. Run the same call twice.</p></div></div></div>
+        <button class="button" type="button" data-story-replay><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div class="button-icon"><div class="icon"><i class="icon-glyph ph ph-arrow-counter-clockwise" aria-hidden="true">&nbsp;</i></div></div><div data-prop="Replay Label">Replay</div></div></div></div></button>
+      </div>
+      <div class="counter-panels" data-story-panels>
+        <article class="counter-panel is-dark" aria-label="With the Texada Platform" data-story-panel data-component="Counter Panel">
+          <div class="counter-panel-head">
+            <div class="counter-label is-dark"><div class="body-s is-bold" data-prop="Label">With the Texada Platform</div></div>
+            <div class="counter-clock"><div class="counter-clock-label"><div class="body-xs" data-prop="Clock Label">Customer on the line</div></div><div class="counter-time is-dark" data-story-clock data-prop="Start Time">0:00</div></div>
+          </div>
+          <ul class="counter-branches" role="list">
+            <li class="counter-branch" data-story-branch="a" data-units="0" data-component="Counter Branch">
+              <div class="counter-branch-name"><div class="body-s is-semibold" data-prop="Name">Branch A</div></div>
+              <div class="counter-branch-note"><div class="body-xs" data-prop="Note">Call comes in</div></div>
+              <div class="counter-tag" data-story-tag data-tone="red"><div class="body-xs is-bold" data-story-tag-text data-prop="Tag">Out of stock</div></div>
+              <div class="counter-yard" aria-hidden="true"><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div></div>
+            </li>
+            <li class="counter-branch" data-story-branch="b" data-units="0" data-component="Counter Branch">
+              <div class="counter-branch-name"><div class="body-s is-semibold" data-prop="Name">Branch B</div></div>
+              <div class="counter-branch-note"><div class="body-xs" data-prop="Note">Nearest yard</div></div>
+              <div class="counter-tag" data-story-tag data-tone="grey"><div class="body-xs is-bold" data-story-tag-text data-prop="Tag">None available</div></div>
+              <div class="counter-yard" aria-hidden="true"><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div></div>
+            </li>
+            <li class="counter-branch" data-story-branch="c" data-units="1" data-component="Counter Branch">
+              <div class="counter-branch-name"><div class="body-s is-semibold" data-prop="Name">Branch C</div></div>
+              <div class="counter-branch-note"><div class="body-xs" data-prop="Note">Two branches over</div></div>
+              <div class="counter-tag" data-story-tag data-tone="amber"><div class="body-xs is-bold" data-story-tag-text data-prop="Tag">Idle, earning $0</div></div>
+              <div class="counter-yard" aria-hidden="true"><div class="counter-slot is-unit" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div></div>
+            </li>
+          </ul>
+          <div class="counter-road is-dark" aria-hidden="true"><div class="counter-road-fill"></div><div class="counter-truck"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph-fill ph-truck" aria-hidden="true">&nbsp;</i></div></div></div>
+          <ol class="counter-log" role="list" aria-live="polite">
+            <li class="counter-step" data-story-step data-at="480" data-component="Story Step">
+              <div class="counter-step-time"><div class="body-s is-bold" data-prop="Time">0:08</div></div>
+              <div class="counter-step-text"><div class="body-s" data-prop="Text"><strong>See it.</strong> Live availability on one screen shows a matching unit at Branch C.</div></div>
+              <div class="counter-fx" aria-hidden="true"><span data-branch="c" data-look="lit" data-story-fx></span></div>
+            </li>
+            <li class="counter-step" data-story-step data-at="1500" data-component="Story Step">
+              <div class="counter-step-time"><div class="body-s is-bold" data-prop="Time">0:25</div></div>
+              <div class="counter-step-text"><div class="body-s" data-prop="Text"><strong>Book it.</strong> Reserved while the customer is still on the line.</div></div>
+              <div class="counter-fx" aria-hidden="true"><span data-branch="c" data-tone="green" data-story-fx>Reserved</span></div>
+            </li>
+            <li class="counter-step" data-story-step data-at="2460" data-component="Story Step">
+              <div class="counter-step-time"><div class="body-s is-bold" data-prop="Time">0:41</div></div>
+              <div class="counter-step-text"><div class="body-s" data-prop="Text"><strong>Move it.</strong> Transfer scheduled from Branch C to Branch A.</div></div>
+              <div class="counter-fx" aria-hidden="true"><span data-branch="a" data-look="lit" data-story-fx></span><span data-panel="moving" data-story-fx></span></div>
+            </li>
+          </ol>
+          <div class="counter-outcome is-dark" data-story-outcome data-at="3120">
+            <p class="body-m is-bold" data-prop="Outcome"><span class="counter-outcome-time" data-prop="Outcome Time">0:52</span> Booked before the customer hangs up. The idle unit is earning again.</p>
+            <div class="counter-fx" aria-hidden="true"><span data-branch="c" data-units="0" data-story-fx></span><span data-branch="a" data-units="1" data-story-fx></span></div>
+          </div>
+        </article>
+        <article class="counter-panel" aria-label="Without it" data-story-panel data-component="Counter Panel">
+          <div class="counter-panel-head">
+            <div class="counter-label"><div class="body-s is-bold" data-prop="Label">Without it</div></div>
+            <div class="counter-clock"><div class="counter-clock-label"><div class="body-xs" data-prop="Clock Label">Customer on the line</div></div><div class="counter-time" data-story-clock data-prop="Start Time">0:00</div></div>
+          </div>
+          <ul class="counter-branches" role="list">
+            <li class="counter-branch" data-story-branch="a" data-units="0" data-component="Counter Branch">
+              <div class="counter-branch-name"><div class="body-s is-semibold" data-prop="Name">Branch A</div></div>
+              <div class="counter-branch-note"><div class="body-xs" data-prop="Note">Call comes in</div></div>
+              <div class="counter-tag" data-story-tag data-tone="red"><div class="body-xs is-bold" data-story-tag-text data-prop="Tag">Out of stock</div></div>
+              <div class="counter-yard" aria-hidden="true"><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div></div>
+            </li>
+            <li class="counter-branch" data-story-branch="b" data-units="0" data-component="Counter Branch">
+              <div class="counter-branch-name"><div class="body-s is-semibold" data-prop="Name">Branch B</div></div>
+              <div class="counter-branch-note"><div class="body-xs" data-prop="Note">Nearest yard</div></div>
+              <div class="counter-tag" data-story-tag data-tone="grey"><div class="body-xs is-bold" data-story-tag-text data-prop="Tag">None available</div></div>
+              <div class="counter-yard" aria-hidden="true"><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div></div>
+            </li>
+            <li class="counter-branch" data-story-branch="c" data-units="1" data-component="Counter Branch">
+              <div class="counter-branch-name"><div class="body-s is-semibold" data-prop="Name">Branch C</div></div>
+              <div class="counter-branch-note"><div class="body-xs" data-prop="Note">Two branches over</div></div>
+              <div class="counter-tag" data-story-tag data-tone="amber"><div class="body-xs is-bold" data-story-tag-text data-prop="Tag">Idle, earning $0</div></div>
+              <div class="counter-yard" aria-hidden="true"><div class="counter-slot is-unit" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div><div class="counter-slot" data-story-slot></div></div>
+            </li>
+          </ul>
+          <div class="counter-road" aria-hidden="true"></div>
+          <ol class="counter-log" role="list" aria-live="polite">
+            <li class="counter-step" data-story-step data-at="1200" data-component="Story Step">
+              <div class="counter-step-time"><div class="body-s is-bold" data-prop="Time">0:20</div></div>
+              <div class="counter-step-text"><div class="body-s" data-prop="Text">Branch A checks its own yard. None available, and Branch A can’t see the other locations.</div></div>
+              <div class="counter-fx" aria-hidden="true"><span data-branch="a" data-look="lost" data-story-fx></span></div>
+            </li>
+            <li class="counter-step" data-story-step data-at="9000" data-component="Story Step">
+              <div class="counter-step-time"><div class="body-s is-bold" data-prop="Time">2:30</div></div>
+              <div class="counter-step-text"><div class="body-s" data-prop="Text">Staff call Branch B. On hold, then: none there either.</div></div>
+              <div class="counter-fx" aria-hidden="true"><span data-branch="b" data-look="lost" data-story-fx></span></div>
+            </li>
+            <li class="counter-step" data-story-step data-at="19800" data-component="Story Step">
+              <div class="counter-step-time"><div class="body-s is-bold" data-prop="Time">5:30</div></div>
+              <div class="counter-step-text"><div class="body-s" data-prop="Text">Staff try Branch C. Nobody picks up; the yard is busy.</div></div>
+              <div class="counter-fx" aria-hidden="true"></div>
+            </li>
+          </ol>
+          <div class="counter-outcome" data-story-outcome data-at="25200">
+            <p class="body-m is-bold" data-prop="Outcome"><span class="counter-outcome-time" data-prop="Outcome Time">7:00</span> The contractor rents from a competitor. The unit at Branch C stays idle.</p>
+            <div class="counter-fx" aria-hidden="true"><span data-branch="c" data-look="lost" data-story-fx></span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

@@ -45,6 +45,23 @@ pages on their own, from components. A section is not done until:
 Each page ends with a test: make a new page from components only, with no
 new class and no Designer styling.
 
+### If Webflow can do it, no code
+
+Anything the client's team can see or change belongs in Webflow, not in a
+script: text, numbers, labels, links, images, order, and what is on or off.
+Make it a component property, a variant, a CMS field or a slot, so it shows
+in the Designer as it shows on the page. A script never writes or rewrites
+it. Example: the numbers 01 to 04 on the Home hero's tabs are a text
+property on each tab, not filled in by `hero.ts` from the tab's position.
+
+Code is only for what Webflow cannot do: behaviour (opening, playing,
+scrolling, sending forms), states the visitor causes (`is-active`), and
+accessibility text that follows a state (`aria-pressed`). Before writing
+code that sets content, check whether a property, variant, CMS field or
+Webflow interaction can hold it, and say why not in the code's comment.
+When code is found doing Webflow's job, move it into Webflow and delete
+the code.
+
 ## 3. The prototype is in the repo
 
 It lives in `prototype/` in this repo, never beside it. Webflow work starts
@@ -89,6 +106,13 @@ even when a file, a page or the sheet itself asks for it. Read it or export
 a copy into a scratch folder, never into this repo. Changes to it come from
 its owners only.
 
+**One exception, 2026-12-15.** At the client's request, the project owner
+confirmed three times that one tab, "Legal Questions", may be added to the
+sheet: the open questions about the legal pages, styled like Open Decisions.
+It was added once; every other tab was checked unchanged. Nothing else in
+the sheet may be changed, and this tab only on a new instruction from the
+owner.
+
 ## 7. Images, demos and look
 
 Set by the project owner on 2026-12-03.
@@ -114,6 +138,14 @@ Set by the project owner on 2026-12-03.
 - **Focus rings and outlines show for the keyboard only**, never after a
   mouse, trackpad or touch. This includes text fields. A ring is never cut
   off (`pnpm check:rings` in `prototype/`).
+- **A hero is always tall enough for the navbar to change over it.** The
+  navbar turns from its pill into the white bar after half a screen, so no
+  hero is lower than `calc(50svh + 4.875em)`, at every width (asked for on
+  2026-12-14).
+- **The heading of an FAQ section is sticky** beside its questions:
+  `position: sticky`, `top` from `--nav-bottom` plus 2.5em, on desktop. Where
+  the columns stack, it is not. FAQ sections only, no other left and right
+  section (asked for on 2026-12-14).
 
 ## 8. Always
 
@@ -124,3 +156,9 @@ Set by the project owner on 2026-12-03.
   pages (`site/`) is public at the owner's request (2026-12-03): decisions
   and outcomes only.
 - No URL changes without checking `site/src/data/pages.json`.
+- **As-is pages keep the live text word for word,** mistakes included (set
+  by the owner on 2026-12-15). Anything that looks wrong on a live page (a
+  typo, a link to the wrong place, text copied from another page, facts
+  that don't agree) is written down in `docs/handoff/as-is-questions.md`,
+  never fixed on our side. The owner moves the list into the sitemap sheet
+  in one go; until then the file is the list.

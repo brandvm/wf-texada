@@ -3,6 +3,15 @@
 import fs from 'node:fs';
 import home2209 from './home-2209.mjs';
 import rental2279 from './rental-2279.mjs';
+import service2259 from './service-2259.mjs';
+import financial2758 from './financial-2758.mjs';
+import ecommerce2758 from './ecommerce-2758.mjs';
+import rental2970 from './rental-2970.mjs';
+import financial2970 from './financial-2970.mjs';
+import ecommerce2970 from './ecommerce-2970.mjs';
+import service2970 from './service-2970.mjs';
+import integrations2106 from './integrations-2106.mjs';
+import ascendPlatform from './ascend-platform.mjs';
 import { Drawing, INK, GREY, BLUE, YEL, GREEN, AMBER, LINE, TINT, CREAM, textWidth } from './lib.mjs';
 
 const list = [];
@@ -67,12 +76,14 @@ const inventory = (d, x, y, k, at) => d.at(x, y, d.card(0, 0, 328, 231, 8, { s: 
   + d.r(95, 192, 138, 28, '#cdd5e1', { rx: 5 }) + d.t(164, 199.7, 'View In/Out Calendar', 10, 600, '#fff', { a: 'm' }), k);
 make('h4-inventory', 'Home', 'Inventory in and out', '726:14164', 380, 280, { T: 6, alt: 'Inventory: 14 products coming in, 8 going out' }, (d) => d.add(inventory(d, 26, 18, 1, 0.3)));
 
-make('h5-compare', 'Home', 'Check-out against check-in', '726:14168', 424, 376, { T: 7.5, alt: 'Check-out and check-in photos side by side, new damage boxed' }, (d) => d.add(d.at(24, 18, d.card(0, 0, 376, 321, 10, { s: LINE, sw: 1.6, sh: [12.5, 37, 0.1] })
+// The return inspection card (check-out against check-in), at x, y and scale k.
+const compare = (d, x, y, k) => d.at(x, y, d.card(0, 0, 376, 321, 10, { s: LINE, sw: 1.6, sh: [12.5, 37, 0.1] })
   + d.a('up', 0.3, 0.6, d.img('excavator.webp', 23.5, 80, 158.2, 122.2, 9.4) + d.t(23.5, 211.6, 'Check-out', 17.2, 500, GREY)) + d.a('up', 0.6, 0.6, d.img('excavator.webp', 194.3, 80, 158.2, 122.2, 9.4) + d.t(194.3, 211.6, 'Check-in', 17.2, 500, GREY))
   + scan(d, 272.6, 127, 53.3, 40.7, 2.2, { sw: 3, rx: 4.7, photo: [194.3, 80, 158.2, 122.2] })
   + d.a('right', 2.6, 0.6, d.r(23.5, 23.5, 278.7, 37.7, CREAM, { rx: 19 }) + d.t(69.2, 30.4, 'New damage flagged', 19.4, 600)) + d.draw(3, 0.4, 'M44.1 42.5l3 3l6.1-6.2', { st: { s: BLUE, sw: 2.7 } })
   + d.r(23.5, 251.4, 133.2, 42.9, INK, { rx: 9.4 }) + d.t(37.6, 262.4, 'Bill damage', 17, 600, '#fff') + d.r(166.1, 251.4, 190.3, 42.9, '#fff', { rx: 9.4, s: LINE, sw: 1.6 }) + d.t(181.8, 262.4, 'Create work order', 17, 600)
-  + d.only(3.9, 4.35, d.r(23.5, 251.4, 133.2, 42.9, '#fff', { rx: 9.4, 'fill-opacity': 0.25 })))));
+  + d.only(3.9, 4.35, d.r(23.5, 251.4, 133.2, 42.9, '#fff', { rx: 9.4, 'fill-opacity': 0.25 })), k);
+make('h5-compare', 'Home', 'Check-out against check-in', '726:14168', 424, 376, { T: 7.5, alt: 'Check-out and check-in photos side by side, new damage boxed' }, (d) => d.add(compare(d, 24, 18)));
 
 make('h6-menu', 'Home', 'Reservations menu', '726:14189', 412, 352, { T: 7, alt: 'Reservations and contracts menu' }, (d) => {
   const rows = [['Reservations', 'RSRH01'], ['Create Reservation', 'RSRH01'], ['Log Reservation Deposit Reminder Calls', 'RSRH36'], ['Contracts', 'RSCH01B'], ['Create Contract', 'RSCH01B'], ['Rental Returns', 'RSCD04'], ['Add Deposits', 'RSCH15'], ['Consolidate Contracts', 'RSCH42']];
@@ -137,6 +148,10 @@ const store = (d, h, file, at) => {
 // The whole window, so its shadow is complete. The card in Webflow crops the bottom.
 make('h11-storefront', 'Home', 'Online storefront', '726:14302', 306, 246, { pad: [28, 36, 60, 24], T: 8, alt: 'An online storefront where a telehandler is reserved' }, (d) => d.add(d.at(56, 0, store(d, 246, 'tele-228.webp', 0.4)),
   d.a('pop', 2, 0.5, d.loop('float', 4, d.card(0, 50, 119, 27, 8, { sh: [6, 18, 0.16] }) + d.t(10, 56, '24/7', 12, 700, BLUE) + d.t(44, 57, 'Rent online', 11, 500), { by: 4 }))));
+
+// Rental's online rentals banner (Page 14, 2758:6732): the same storefront, the
+// size Figma gives it (400 wide), with the banner's crane photo.
+make('r25-storefront-banner', 'Rental', 'Online storefront, banner', '2758:6732', 464, 450, { T: 8, alt: 'An online storefront: a telehandler available Monday 14 to Friday 18, reserved online' }, (d) => d.add(d.at(44, 25, store(d, 239, 'crane-760.webp', 0.4), 1.5)));
 
 make('h12-financial', 'Home', 'Paid against invoiced', '726:14347', 326, 140, { T: 6.5, alt: 'Bars for paid and invoiced amounts in April' }, (d) => {
   const bars = [[229.5, 254.2], [205.6, 283], [265.4, 265.4], [229.5, 254.2], [242.2, 281.6], [204.9, 281.6], [223.2, 223.2], [244.3, 254.2], [223.2, 244.3]];
@@ -327,7 +342,20 @@ make('s11-contracts', 'Solutions', 'Contracts window', '699:13082', 600, 350, { 
 
 
 // Rental Management, Figma 2279 (2026-12-10): the cards on the field, AI, fleet and billing photos.
-rental2279(make, { scan, inventory });
+export const rentalParts = rental2279(make, { scan, inventory });
+
+// Service & Parts Management, Figma 2259:6719 (2026-12-16).
+const serviceParts = service2259(make, { scan, inventory, compare, ...rentalParts });
+
+// Financial Management, Figma 2758:12219 (2026-12-16).
+const financialParts = financial2758(make, { ...rentalParts, ...serviceParts });
+ecommerce2758(make, { ...rentalParts, ...serviceParts });
+
+// Page 14 rebuild, Figma 2970 (2026-12-17).
+rental2970(make, { scan, inventory, ...rentalParts, ...serviceParts });
+financial2970(make, { ...rentalParts, ...serviceParts, ...financialParts });
+ecommerce2970(make, { ...rentalParts, ...serviceParts });
+service2970(make, { ...rentalParts, ...serviceParts });
 
 /* ------------------------------------------------ Hero cards */
 const hero = (d, s) => d.add(d.at(36, 26, d.card(0, 0, 320, 260, 18, { sh: [20, 50, 0.1] }) + s));
@@ -412,6 +440,10 @@ make('i7-custom', 'Integrations', 'Custom connector flow', '2106:6438', 330, 300
   const line = (y, at) => d.a('growY', at, 0.4, d.p(`M${cx} ${y + 2}V${y + 26}`, { s: YEL, sw: 2, 'stroke-dasharray': '3 4', 'stroke-linecap': 'butt' }), { org: 'top' });
   const cw = textWidth('Custom connector', 13, 600) + 24;
   d.add(box(56, 'Your system', (x, y) => d.r(x, y, 28, 28, '#f4f5f7', { rx: 8 }), 0.3), line(108, 0.9), d.a('pop', 1.3, 0.5, d.r(cx - cw / 2, 136, cw, 28, YEL, { rx: 14 }) + d.t(cx, 142, 'Custom connector', 13, 600, INK, { a: 'm' })), line(164, 1.8), box(192, 'Texada', (x, y) => d.r(x, y, 28, 28, '#12171c', { rx: 8 }) + d.mark(x + 8, y + 6, 15.88), 2.2)); });
+
+// Integrations & APIs, Figma 2106:6156 (2026-12-17).
+integrations2106(make);
+ascendPlatform(make);
 
 /* ------------------------------------------------ Request a Demo */
 make('d1-progress', 'Request a Demo', 'Step progress bar', '786:8684', 570, 30, { T: 9, alt: 'Step 1 of 4' }, (d) => { const N = ['STEP 1 OF 4 · INTERESTS', 'STEP 2 OF 4 · YOUR BUSINESS', 'STEP 3 OF 4 · YOUR DETAILS', 'STEP 4 OF 4 · PICK A TIME'];

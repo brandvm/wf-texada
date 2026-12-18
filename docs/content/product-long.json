@@ -1,0 +1,1439 @@
+{
+ "note": "Template 3, long product pages: the live text word for word (built by the session notes' product-long-build.mjs from the saved live pages).",
+ "pages": [
+  {
+   "path": "/crm-core/",
+   "slug": "crm-core",
+   "seoTitle": "CRM Core - Texada Software | Equipment Growth Platform",
+   "description": "The CRM Platform Built for Equipment Dealers Forget generic software. Our CRM is designed to get you up and running fast, without sacrificing what makes your business unique. TOUR THE PLATFORM Speak with an Expert Why Your Team Will Love It Fast to LearnAn intuitive interface means your team can jump in with minimal training",
+   "noindex": false,
+   "hero": {
+    "title": "The CRM Platform Built for Equipment Dealers",
+    "text": "Forget generic software. Our CRM is designed to get you up and running fast, without sacrificing what makes your business unique.",
+    "photo": "/images/comparison/hero-bg.webp",
+    "picture": "/images/product-long/crm-core/hero-devices.webp",
+    "pictureAlt": "Texada Equipment CRM on a phone, a laptop and a desktop screen",
+    "button": {
+     "label": "Speak with an Expert",
+     "href": "/request-demo/"
+    },
+    "button2": {
+     "label": "TOUR THE PLATFORM",
+     "tour": "crm-platform"
+    }
+   },
+   "tours": [
+    {
+     "id": "crm-platform",
+     "url": "https://app.storylane.io/demo/qcxsrotxryie?embed=inline",
+     "title": "Equipment CRM platform tour"
+    },
+    {
+     "id": "sales-assistant",
+     "url": "https://app.storylane.io/demo/enzitsfjjfm7?embed=inline",
+     "title": "AI Sales Assistant tour",
+     "tall": true
+    }
+   ],
+   "sections": [
+    {
+     "type": "logos",
+     "label": "Brands That Trust Texada",
+     "logos": [
+      "united-rentals",
+      "holt-cat",
+      "william-adams-cat",
+      "cooper",
+      "robertson-rent-all",
+      "blanchard-cat",
+      "milton-cat",
+      "milton-rents",
+      "arnold",
+      "wc-tractor"
+     ]
+    },
+    {
+     "type": "rows",
+     "tinted": true,
+     "rows": [
+      {
+       "tag": "FREE INFORMATION KIT",
+       "title": "Texada's Equipment CRM",
+       "html": "<p>Learn how Equipment CRM can help you grow your business.</p>",
+       "button": {
+        "label": "Download",
+        "href": "https://4914482.hs-sites.com/hubfs/Equipment%20CRM%20Core%20One-Pager.pdf",
+        "newTab": true
+       },
+       "picture": "/images/product-long/crm-core/info-kit.webp",
+       "w": 2560,
+       "h": 960,
+       "alt": "",
+       "media": "right",
+       "note": "Live: a HubSpot CTA picture (FREE INFORMATION KIT … Download) linking to this PDF through HubSpot's click tracking."
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Why Your Team Will Love It",
+     "columns": 3,
+     "cards": [
+      {
+       "title": "Fast to Learn",
+       "html": "<p>An intuitive interface means your team can jump in with minimal training and start seeing results right away.</p>"
+      },
+      {
+       "title": "Fits Their Workflow",
+       "html": "<p>Whether they’re in the office or on-site, Equipment CRM works the way your reps already do, with mobile and desktop access.</p>"
+      },
+      {
+       "title": "Proven to Stick",
+       "html": "<p>High adoption rates across dealerships mean cleaner data, better collaboration, and long-term value</p>"
+      }
+     ]
+    },
+    {
+     "type": "tabs",
+     "title": "The Purpose-Built Difference",
+     "textOnly": true,
+     "tabs": [
+      {
+       "label": "Get Machine-Level Insights",
+       "title": "Machine-Level Customer Insights",
+       "html": "<p>Go beyond contacts: see what machines a customer owns, view meter readings, configurations, warranties, and recalls, even if the customer bought elsewhere.</p><p>Target high-value opportunities and equip reps with timely conversations that drive more deals and revenue.</p>"
+      },
+      {
+       "label": "Cover All Accounts",
+       "title": "Pipeline + Account Coverage Visibility",
+       "html": "<p>See your pipeline, and Planned Annual Rate (PAR score), to see how often accounts are engaged to expose true coverage.</p><p>This helps you win more deals, strengthen account management, and ensures that your reps are engaging with top accounts at the right cadence.</p>"
+      },
+      {
+       "label": "Sell Proactively",
+       "title": "See Upcoming Construction Projects",
+       "html": "<p>With Equipment CRM’s integration with DODGE Data and UCC, your team can view upcoming projects in their territory, enabling them to proactively reach out with tailored offers.</p><p>Not only does this mean more deals, but being able to predict customer needs gives your team the first-mover advantage and builds loyalty with your customer base.</p>"
+      }
+     ]
+    },
+    {
+     "type": "rows",
+     "title": "WHY EQUIPMENT CRM IS THE PERFECT FIT",
+     "rows": [
+      {
+       "title": "Get Growing Fast",
+       "html": "<p><strong>Most CRMs slow you down with endless configuration.</strong></p><p>Our CRM works with your sales processes, machine data, and ERP from the start for fast onboarding, high adoption, and results you can see in weeks.</p><ul><li><strong>Go live in weeks</strong>, not quarters</li><li><strong>No complex setup</strong> or custom builds</li><li><strong>Familiar terminology</strong> and workflows</li></ul>",
+       "picture": "/images/product-long/crm-core/row-get-growing.webp",
+       "photo": true,
+       "w": 1080,
+       "h": 1080,
+       "alt": "",
+       "media": "left"
+      },
+      {
+       "title": "Accelerate Every Deal",
+       "html": "<p>From the field to the front office, Texada CRM brings your people together in one streamlined system. Reps stay focused on deals. Leaders get the visibility to drive strategy.</p><ul><li><strong>Voice-powered</strong> activity logging</li><li><strong>Mobile-first</strong> account views</li><li><strong>Real-time collaboration</strong> across teams</li></ul>",
+       "picture": "/images/product-long/crm-core/row-accelerate.webp",
+       "photo": true,
+       "w": 1080,
+       "h": 1080,
+       "alt": "",
+       "media": "right"
+      },
+      {
+       "title": "Build Relationships That Last",
+       "html": "<p>Your customers aren’t just records in a database; they’re partners in your growth. Texada CRM gives your sales team the tools and insight to deliver a better experience at every stage of the relationship.</p><ul><li><strong>See every interaction</strong>, purchase, and service history in one place</li><li><strong>Anticipate needs</strong> before customers have to ask</li><li><strong>Strengthen trust</strong> by providing timely, relevant solutions</li></ul>",
+       "picture": "/images/product-long/crm-core/row-relationships.webp",
+       "photo": true,
+       "w": 1500,
+       "h": 1500,
+       "alt": "This image shows two men discussing about Texada software in a tab",
+       "media": "left"
+      }
+     ]
+    },
+    {
+     "type": "intro",
+     "dark": true,
+     "title": "See the Impact",
+     "html": "<p>Hear how Equipment CRM helped Ohio Cat fuel growth and encouraged them to work smarter, not harder.</p>",
+     "video": {
+      "youtube": "sEuAqr55YYk",
+      "title": "Texada's Impact at Ohio CAT"
+     }
+    },
+    {
+     "type": "rows",
+     "title": "INNOVATION THAT DRIVES GROWTH",
+     "rows": [
+      {
+       "title": "Tap, Talk, and Move On with AI Sales Assistant",
+       "html": "<p><strong>Step 1: </strong>Tap the mic in Texada’s CRM app. No extra software, no integrations needed.</p><p><strong>Step 2: Speak naturally; “I just had a half hour call with Bobby from Apple con where we talked about their financing situation”</strong></p><p><strong>Step 3: We log everything to the right contact, machine, and opportunity. Instantly.</strong></p><p><strong>Bonus: Built-in follow-up prompts and deal tracking help reps close faster.</strong></p>",
+       "button": {
+        "label": "Get a Demo",
+        "href": "/request-demo/"
+       },
+       "tour": {
+        "id": "sales-assistant",
+        "picture": "/images/campaign/tour-sales-assistant.webp",
+        "w": 608,
+        "h": 1080,
+        "label": "Watch the Tour",
+        "tall": true
+       },
+       "media": "left"
+      },
+      {
+       "title": "Uncover More Opportunities",
+       "html": "<p>Our CRM’s <strong>Around Me</strong> feature helps sales reps uncover nearby accounts, prospects, and leads in real time.</p><p>Instead of relying solely on planned visits, reps can see who’s just around the corner, turning travel time into selling time.</p><p>By maximizing every trip, <strong>Around Me</strong> boosts productivity, strengthens relationships, and helps close more deals.</p>",
+       "button": {
+        "label": "Get a Demo",
+        "href": "/request-demo/"
+       },
+       "picture": "/images/product-long/crm-core/row-around-me.webp",
+       "photo": true,
+       "w": 1080,
+       "h": 1080,
+       "alt": "",
+       "media": "right"
+      }
+     ]
+    },
+    {
+     "type": "quote",
+     "who": "Tim Brakefield"
+    },
+    {
+     "type": "awards",
+     "title": "Trusted Leaders in Equipment Dealership Software",
+     "order": [
+      "iso",
+      "capterra",
+      "software-advice",
+      "g2",
+      "crozdesk",
+      "soc"
+     ]
+    },
+    {
+     "type": "form",
+     "title": "Get a Purpose-Built CRM Without the Wait",
+     "text": "Texada CRM makes it easier than ever to modernize your dealership’s sales process. Whether you’re just getting started with CRM or replacing something that no longer fits, this is your next step.",
+     "form": "5334e577-b799-4136-b2d8-9c1d474c83d0",
+     "department": true
+    }
+   ]
+  },
+  {
+   "path": "/cat-texada/",
+   "slug": "cat-texada",
+   "seoTitle": "CAT | Texada - Texada Software | Equipment Growth Platform",
+   "description": "Texada specialized tools, flexible integrations, and trusted partnerships help you grow now and prepare for the future.",
+   "noindex": true,
+   "hero": {
+    "title": "Grow Now. Prepare For The Future.",
+    "text": "Texada helps you do both, with specialized tools, flexible integrations, and trusted partnerships.",
+    "photo": "/images/product-long/cat-texada/hero.webp",
+    "darken": true,
+    "button": {
+     "label": "Explore Your Options",
+     "href": "#explore"
+    },
+    "h1Note": "Live: the big line is an H2 and the line under it is the H1. Ours: the big line is the H1."
+   },
+   "tours": [],
+   "sections": [
+    {
+     "type": "logos",
+     "label": "Built by Industry Veterans. Trusted by CAT Leaders.",
+     "logos": [
+      "holt-cat",
+      "william-adams-cat",
+      "blanchard-cat",
+      "milton-cat",
+      "milton-rents"
+     ]
+    },
+    {
+     "type": "rows",
+     "rows": [
+      {
+       "title": "Your ERP Journey, De-Risked.",
+       "html": "<p>ERP migrations are complex and resource-heavy. Texada helps you keep critical operations moving forward.</p><p>As a <strong>Microsoft ISV Success Partner</strong>, Texada integrates directly with Dynamics 365, delivering seamless workflows for quoting, CRM, and service. With many CAT dealers already live. </p><p>With Texada, you reduce risk, avoid disruption, and stay ahead of the curve.</p>",
+       "picture": "/images/product-long/cat-texada/row-erp.webp",
+       "w": 1522,
+       "h": 1146,
+       "alt": "",
+       "media": "right"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "dark": true,
+     "title": "Power in the Platform",
+     "columns": 2,
+     "icons": [
+      "ph-database",
+      "ph-wrench",
+      "ph-file",
+      "ph-handshake"
+     ],
+     "cards": [
+      {
+       "title": "CRM",
+       "html": "<p>AI features embedded in your existing workflows.</p>"
+      },
+      {
+       "title": "Service",
+       "html": "<p>AI features embedded in your existing workflows.</p>"
+      },
+      {
+       "title": "Quoting",
+       "html": "<p>AI features embedded in your existing workflows.</p>"
+      },
+      {
+       "title": "Rental",
+       "html": "<p>AI features embedded in your existing workflows.</p>"
+      }
+     ]
+    },
+    {
+     "type": "rows",
+     "tinted": true,
+     "rows": [
+      {
+       "title": "One Growth Platform. Total Flexibility.",
+       "html": "<p>TexadaOne gives you access to a unified suite of solutions, without locking you into a one-size-fits all model. </p>",
+       "button": {
+        "label": "Contact Sales",
+        "href": "/request-demo/"
+       },
+       "picture": "/images/product-long/cat-texada/texadaone.webp",
+       "w": 1630,
+       "h": 480,
+       "alt": "TexadaOne",
+       "media": "right",
+       "logo": true
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "id": "explore",
+     "title": "Dealer Focused Innovation",
+     "html": "<p><strong>We invest where it matters most: your front lines.</strong></p><p>We’ve developed <strong>Texada Intelligence</strong>, our AI engine for smarter tools. Our <strong>Service Agreement Quoter</strong> helps you build CVAs in minutes. And with <strong>Marketing Integrator</strong>, your marketing pipeline stays connected.</p><p>This isn’t innovation for buzzwords—it’s innovation that drives results.</p>",
+     "columns": 3,
+     "icons": [
+      "ph-file-text",
+      "ph-arrows-split",
+      "ph-sparkle"
+     ],
+     "cards": [
+      {
+       "title": "SAQ",
+       "html": "<p>Close CVAs faster and grow your service revenue pipeline.</p>",
+       "button": {
+        "label": "Learn More",
+        "href": "/service-agreement-quoting/"
+       }
+      },
+      {
+       "title": "Marketing Integrator",
+       "html": "<p>Unite your sales and marketing teams under one source of truth.</p>",
+       "button": {
+        "label": "Learn More",
+        "href": "/marketing-integrator/"
+       }
+      },
+      {
+       "title": "Model Agnostic",
+       "html": "<p>Texada Intelligence. Always the best AI for the job that adapts with a changing market.</p>",
+       "button": {
+        "label": "Learn More",
+        "href": "/texada-intelligence"
+       }
+      }
+     ]
+    },
+    {
+     "type": "intro",
+     "dark": true,
+     "noYellow": true,
+     "title": "The Best of Both Worlds.",
+     "html": "<p><strong>We Don't Compete With Your ERP. We enhance it..</strong></p>",
+     "picture": {
+      "src": "/images/product-long/cat-texada/best-of-both.webp",
+      "w": 960,
+      "h": 540,
+      "alt": ""
+     },
+     "after": "<p>Whether your’e adopting Dynamics or evaluating options, we work alongside your chosen tech stack, not against it.</p>",
+     "note": "Live: a dark band, centred: the heading, the two lines (the second over a yellow brush stroke), the picture, then the sentence."
+    },
+    {
+     "type": "rows",
+     "eyebrow": true,
+     "title": "ACCELERATION",
+     "rows": [
+      {
+       "title": "Marketing Integrator",
+       "html": "<p><strong>Unlock full-funnel visibility and accelerate revenue from your CRM.</strong></p><p><strong>Why it matters:</strong> Sales and marketing teams often operate in silos, leading to lost leads, poor pipeline visibility, and missed opportunities.</p><p><strong>What it does:</strong> Syncs Texada CRM with HubSpot and Salesforce to create a real-time, shared pipeline.</p><p><strong>Real-world value:</strong> Turns siloed processes into full-funnel visibility, without a heavy lift.</p>",
+       "button": {
+        "label": "Get a Demo",
+        "href": "/request-demo/"
+       },
+       "picture": "/images/product-long/cat-texada/row-marketing-integrator.webp",
+       "w": 1000,
+       "h": 1000,
+       "alt": "",
+       "media": "right"
+      }
+     ]
+    },
+    {
+     "type": "rows",
+     "eyebrow": true,
+     "title": "SCALE",
+     "rows": [
+      {
+       "title": "Service Agreement Quoter",
+       "html": "<p><strong>Turn service agreements from a backlog into a revenue driver.</strong></p><p><strong>Why it matters:</strong> Manual CVA creation wastes time, delays deals, and risks errors.</p><p><strong>What it does:</strong> Auto-builds CVAs using real-time customer, asset, and service data.</p><p><strong>Real-world value:</strong> Cuts turnaround from days to minutes, boosting service revenue and rep productivity.</p>",
+       "button": {
+        "label": "Get a Demo",
+        "href": "/request-demo/"
+       },
+       "picture": "/images/product-long/cat-texada/row-saq.webp",
+       "w": 1000,
+       "h": 1000,
+       "alt": "",
+       "media": "left"
+      }
+     ]
+    },
+    {
+     "type": "quote",
+     "who": "Tim Brakefield"
+    },
+    {
+     "type": "awards",
+     "title": "Trusted Leaders in Equipment Dealership Software & Equipment Rental Software",
+     "order": [
+      "soc",
+      "iso",
+      "capterra",
+      "software-advice",
+      "g2",
+      "crozdesk"
+     ]
+    },
+    {
+     "type": "rows",
+     "id": "GIFS",
+     "title": "Transform work with Texada Intelligence",
+     "rows": [
+      {
+       "title": "One Click.",
+       "html": "<p>Gain immediate time savings in a familiar interface, while keeping humans in the loop.</p>",
+       "button": {
+        "label": "Contact Sales",
+        "href": "/request-demo/"
+       },
+       "picture": "/images/product-long/cat-texada/row-one-click.webp",
+       "w": 1200,
+       "h": 675,
+       "alt": "",
+       "media": "right"
+      }
+     ]
+    },
+    {
+     "type": "rows",
+     "title": "Post faster. Work smarter. Rent more.",
+     "rows": [
+      {
+       "title": "Auto Draft.",
+       "html": "<p>Instantly generate product descriptions using information present in Gateway.</p>",
+       "button": {
+        "label": "Contact Sales",
+        "href": "/request-demo/"
+       },
+       "picture": "/images/product-long/cat-texada/row-auto-draft.webp",
+       "w": 1188,
+       "h": 747,
+       "alt": "",
+       "media": "left"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "title": "Curious to see what your team could achieve with Texada?",
+     "text": "Let Us show you in 10 minutes.",
+     "form": "a8cd5496-982e-470f-a05d-03907f7289e0",
+     "department": false
+    }
+   ]
+  },
+  {
+   "path": "/equipment-dealer-crm/",
+   "slug": "equipment-dealer-crm",
+   "seoTitle": "Equipment Dealer CRM | Your Dealership's Growth Partner",
+   "description": "Purpose-built Equipment Dealer CRM Software to help your team find prospects, close deals faster & streamline operations in one platform.",
+   "noindex": false,
+   "hero": {
+    "tag": "EQUIPMENT CRM",
+    "title": "A Modern Dealer CRM for Equipment Businesses",
+    "photo": "live: EQUIPMENT-CRM-HERO-5-png.webp",
+    "picture": "live: equipment-crm-mobile-3-768x877-1.png",
+    "button": {
+     "label": "Speak with an Expert",
+     "href": "/request-demo/"
+    },
+    "h1Note": "Live: the H1 is the tag \"EQUIPMENT CRM\" and the title is an H2. Ours: the title is the H1 (as-is question)."
+   },
+   "tours": [],
+   "sections": [
+    {
+     "type": "intro",
+     "html": "<p>Texada’s <strong>Equipment Dealer CRM</strong> gives you everything you need to find, track, and close deals in heavy equipment, whether you’re in the office or out in the field, streamlining your processes.</p><p>View every customer touchpoint in one place, automate follow-ups, and connect to your existing ERP, OEM data, and other tools you already use. Use the mobile app to access leads and machines nearby with our Around Me feature, update info on the go, and get more done, faster.</p>"
+    },
+    {
+     "type": "tabs",
+     "title": "Why Equipment Dealers Choose Texada CRM",
+     "tabs": [
+      {
+       "label": "Full Visibility",
+       "title": "Get the Full Picture of Every Customer",
+       "html": "<p><strong>What You Get: </strong>Clear, centralized visibility into every customer’s journey.</p><p><strong>Why It Matters: </strong>Build stronger relationships, personalize every interaction, and close more deals by knowing exactly who you’re selling to and what they need.</p><p><strong>How It Works</strong></p><ul><li>See real-time lead activity, emails, and transactions</li><li>Track purchase history, parts usage, and service spend</li><li>Access contracts, warranties, equipment health, and more, all in one place</li></ul>",
+       "picture": "https://texadasoftware.com/wp-content/uploads/2025/06/equipment-dealer-crm.webp",
+       "alt": "construction worker using equipment dealer crm"
+      },
+      {
+       "label": "On-the-Go Efficiency",
+       "title": "Work On the Go, No Time Wasted",
+       "html": "<p><strong>What You Get: </strong>On-the-go access to customers, machines, and insights, anytime, anywhere.</p><p><strong>Why It Matters: </strong>Stay productive in the field, log activity, access data, and manage your territory without slowing down.</p><p><strong>How It Works</strong></p><ul><li>Use “Around Me” to find customers and machines nearby</li><li>Log activity fast with voice-to-text</li><li>Instantly access fleet details to guide the next conversation</li></ul>",
+       "picture": "https://texadasoftware.com/wp-content/uploads/2024/07/on-the-go-effiiciency.png",
+       "alt": "Equipment dealer crm"
+      },
+      {
+       "label": "Agile Sales Operations",
+       "title": "Help Your Sales Team Win More Deals",
+       "html": "<p><strong>What You Get: </strong>The tools to sell smarter, coach better, and hit revenue targets.</p><p><strong>Why It Matters: </strong>Make your <a href=\"/solutions/sales/\" target=\"_blank\">sales team</a> more efficient and effective, every call, every visit, every quote.</p><p><strong>How It Works</strong></p><ul><li>Access customer revenue and fleet data instantly</li><li>Track wins, spot what’s working, and avoid losses with performance insights.</li><li>Plan and manage territories remotely with access to real-time insights</li></ul>",
+       "picture": "https://texadasoftware.com/wp-content/uploads/2024/07/agile-sales.png",
+       "alt": "Equipment dealer software"
+      },
+      {
+       "label": "Customer-Focus",
+       "title": "Put the Customer at the Center of Your Dealership",
+       "html": "<p><strong>What You Get</strong>: Make every customer feel like your top priority.<br><strong>Why It Matters: </strong>Turn customer data into action, improve experiences, uncover opportunities, and grow loyalty.</p><p><strong>How It Works</strong></p><ul><li>View service history, open issues, and work orders</li><li>Group accounts for big-picture insight across locations and divisions</li><li>Spot construction projects in your territory and match them to your offerings</li><li>Send surveys, track feedback, and tailor outreach to customer preferences</li></ul>",
+       "picture": "https://texadasoftware.com/wp-content/uploads/2024/07/customer-centric.png",
+       "alt": "Equipment dealer crm"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "How Texada’s Equipment Dealer CRM Boosts Sales Performance",
+     "columns": 2,
+     "cards": [
+      {
+       "title": "Activity Tracking",
+       "html": "<p><strong>Log every customer touchpoint</strong> to ensure consistent follow-up and understand what drives sales.</p>"
+      },
+      {
+       "title": "Territory Planning",
+       "html": "<p><strong>Create data-driven sales plans</strong> based on past results. Launch targeted marketing and sales campaigns and hit and optimize your goals.</p>"
+      },
+      {
+       "title": "Sales Management",
+       "html": "<p><strong>Organize your pipeline</strong> in customizable views. Quote faster and track every opportunity with our CRM software tailored for equipment dealerships.</p>"
+      },
+      {
+       "title": "Account Management",
+       "html": "<p><strong>Focus on key customers</strong> with tailored account plans that improve retention and drive revenue.</p>"
+      }
+     ],
+     "note": "Live: the heading is an H3 and the card titles H5s."
+    },
+    {
+     "type": "rows",
+     "rows": [
+      {
+       "tag": "INTUITIVE WORKFLOW",
+       "title": "Make Customer Experience Your Advantage",
+       "html": "<p><strong>What You Get: </strong>Faster response times, less manual work, and a smoother sales process from start to finish.</p><p><strong>Why It Matters: </strong>Speed and consistency set you apart. Stay organized, eliminate delays, and make every customer interaction count.</p><p><strong>How It Works</strong></p><ul><li>Quickly find key customer, job, or equipment info</li><li>Share real-time updates with your team</li><li>Automate follow-ups and recurring sales tasks</li></ul>",
+       "picture": "live: Set-Your-Dealership-Apart.png",
+       "media": "right"
+      },
+      {
+       "tag": "SCALABLE SOFTWARE",
+       "title": "A Platform That Grows As You Grow",
+       "html": "<p><strong>What You Get: </strong>A flexible CRM that adapts to your team, your data, and your dealership’s growth, no matter the size.</p><p><strong>Why It Matters: </strong>As your dealership expands, your tools should keep pace. Texada CRM scales with you, keeping teams aligned and data connected.</p><p><strong>How It Works</strong></p><ul><li>Access data securely from any device, anywhere</li><li>Share insights and workflows across teams and locations</li><li>Get expert support and training to unlock long-term value</li></ul>",
+       "picture": "live: Frame-62-1.jpg",
+       "media": "left"
+      }
+     ]
+    },
+    {
+     "type": "logos",
+     "label": "Customers That Trust Texada",
+     "logos": [
+      "united-rentals",
+      "holt-cat",
+      "william-adams-cat",
+      "cooper",
+      "blanchard-cat",
+      "milton-cat",
+      "milton-rents",
+      "arnold",
+      "wc-tractor"
+     ],
+     "note": "Live: one picture of all the logos (Logo-Panel_MARCH2024.png). Ours: the Logo Strip with the Customer Logos."
+    },
+    {
+     "type": "form",
+     "title": "Ready to transform your business?",
+     "text": "Book time with one of our software experts",
+     "form": "0b910931-f76f-41b9-a507-d60b774477ad",
+     "department": true
+    },
+    {
+     "type": "faq",
+     "title": "FAQ",
+     "items": [
+      {
+       "title": "Can Texada’s Equipment Dealer Software solution integrate with other software systems?",
+       "text": "<p>Yes, our Equipment Dealer CRM solution offers extensive integration capabilities (including Microsoft AX and CDK), enabling access to a wide range of tools and resources that enhance your business operations through efficient customer data management.</p>"
+      },
+      {
+       "title": "Does Texada’s Equipment Management Software suite offer rental management capabilities?",
+       "text": "<p>In addition to equipment dealer software, Texada’s suite of Equipment Business Management software solutions includes Texada’s modern <a href=\"/equipment-rental-software-rental-management/\" target=\"_blank\">rental management solution</a>. It is our mission to equip your business with an <a href=\"/construction-equipment-dealer-software/\" target=\"_blank\">equipment dealer software</a> that empowers you to effectively manage your sales, <a href=\"/service-management/\" target=\"_blank\">service,</a> and rental operations within a unified platform.</p>"
+      },
+      {
+       "title": "Can your equipment dealer software solution be configured to suit specific dealership needs?",
+       "text": "<p>Yes, our CRM for equipment dealers is highly configurable to meet the unique requirements of your dealership.</p>"
+      },
+      {
+       "title": "Does Texada’s equipment dealer software offer reporting and analytics capabilities?",
+       "text": "<p>Equipment CRM provides out-of-the-box reporting capabilities, creating valuable insights into performance and customer interactions. Additionally, integrating equipment dealer software with other Texada products further expands the available analytics tools available.</p>"
+      },
+      {
+       "title": "Does Equipment Dealer CRM integrate with my current ERP?",
+       "text": "<p>Yes, Texada’s Equipment Dealer CRM is compatible with many industry leading ERPs.</p>"
+      }
+     ]
+    },
+    {
+     "type": "resources",
+     "title": "Resources",
+     "cards": [
+      {
+       "type": "CUSTOMER VIDEO",
+       "title": "Texada's Impact at Ohio CAT",
+       "href": "https://www.youtube.com/watch?v=sEuAqr55YYk"
+      },
+      {
+       "type": "INFOGRAPHIC",
+       "title": "Unmask the Minute Thieves at Your Dealership",
+       "href": "/infographics/unmask-the-minute-thieves-at-your-dealership/"
+      },
+      {
+       "type": "WEBINAR",
+       "title": "Realistic Expectations & Where the Real Return Lies in CRM",
+       "href": "/webinar/realistic-expectations-where-the-real-return-lies-in-crm/"
+      },
+      {
+       "type": "EBOOK",
+       "title": "Dealer Digest 2024 - Digitization",
+       "href": "/ebooks/dealer-digest-2024/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "/dealer-growth-platform-solution/",
+   "slug": "dealer-growth-platform-solution",
+   "seoTitle": "Dealer Growth Platform: Product Page - Texada Software | Equipment Growth Platform",
+   "description": "unify your shop, yard, and back office Dealer Growth Platform Eliminate administrative drag and take operational control by unifying Service, Rental, and Financials to scale your business without increasing overhead. Book a demo See ROI DRIVE GROWTH The Three Pillars of Dealer Growth Scale Your Service Capacity Accelerate job completion to transform your shop into",
+   "noindex": false,
+   "hero": {
+    "tag": "unify your shop, yard, and back office",
+    "title": "Dealer Growth Platform",
+    "text": "Eliminate administrative drag and take operational control by unifying Service, Rental, and Financials to scale your business without increasing overhead.",
+    "photo": "live: Deliver_the_experience_LP_Hero_bg.webp",
+    "picture": "https://texadasoftware.com/wp-content/uploads/2026/01/Pure-Rental-1-scaled.webp",
+    "pictureAlt": "Texada Rental Platform",
+    "button": {
+     "label": "Book a demo",
+     "href": "/request-demo/"
+    },
+    "button2": {
+     "label": "See ROI",
+     "href": "#ROI"
+    },
+    "h1Note": "Live: no H1 at all (\"Dealer Growth Platform\" is an H2). Ours: the title is the H1 (as-is question)."
+   },
+   "tours": [
+    {
+     "id": "technician",
+     "url": "https://app.storylane.io/share/ckn7c5vqcnqe?embed=inline",
+     "title": "Technician app tour",
+     "tall": true,
+     "picture": "https://texadasoftware.com/wp-content/uploads/2026/05/Technician-GIF.gif"
+    },
+    {
+     "id": "parts",
+     "url": "https://app.storylane.io/share/xjsekp696w41?embed=inline",
+     "title": "Parts tour",
+     "tall": true,
+     "picture": "https://texadasoftware.com/wp-content/uploads/2026/05/download-1.gif"
+    }
+   ],
+   "sections": [
+    {
+     "type": "cards",
+     "tag": "DRIVE GROWTH",
+     "title": "The Three Pillars of Dealer Growth",
+     "columns": 3,
+     "icons": [
+      "ph-wrench",
+      "ph-calendar-check",
+      "ph-truck"
+     ],
+     "cards": [
+      {
+       "title": "Scale Your Service Capacity",
+       "html": "<p>Accelerate job completion to transform your shop into a growth engine.</p>"
+      },
+      {
+       "title": "Stay Ahead of Customer Needs",
+       "html": "<p>Prevent breakdowns and drive revenue with preventive maintenance and automated scheduling.</p>"
+      },
+      {
+       "title": "Drive High-Velocity Rental",
+       "html": "<p>Get more equipment back on rent faster by bridging the gap between the yard and the bay.</p>"
+      }
+     ],
+     "note": "Live icons are Font Awesome; ours are Phosphor icons."
+    },
+    {
+     "type": "logos",
+     "label": "Trusted by industry leaders",
+     "logos": [
+      "united-rentals",
+      "holt-cat",
+      "william-adams-cat",
+      "cooper",
+      "blanchard-cat",
+      "milton-cat",
+      "milton-rents",
+      "arnold",
+      "wc-tractor"
+     ]
+    },
+    {
+     "type": "rows",
+     "rows": [
+      {
+       "tag": "High-Velocity Service Management",
+       "title": "Eliminate Revenue Leakage & Increase Shop Capacity",
+       "html": "<p>Service is your primary profit engine.</p><p>The Dealer Growth Platform gives your techs a professional, mobile-native toolkit to ensure every billable minute and part is captured.</p><h3>The Texada Difference</h3>",
+       "points": [
+        {
+         "title": "Mobile-Native Time Tracking",
+         "text": "<p>Technicians log labor hours while on the job to increase the recovery of billable time and eliminate the paperwork gap.</p>"
+        },
+        {
+         "title": "Offline-Ready Workflows",
+         "text": "<p>Keep work moving in remote areas with tools that work without a connection and sync automatically when technicians return to the shop.</p>"
+        },
+        {
+         "title": "Segment-Level Reporting",
+         "text": "<p>Track efficiency across specific jobs and segments to identify where your shop can take on more volume and increase throughput.</p>"
+        }
+       ],
+       "button": {
+        "label": "See ROI",
+        "href": "#ROI"
+       },
+       "media": "left",
+       "tour": {
+        "id": "technician",
+        "label": "Watch the Tour",
+        "tall": true
+       }
+      },
+      {
+       "tag": "Automated Parts and Revenue Recovery",
+       "title": "Turn Your Parts Department into a Reliable Revenue Driver",
+       "html": "<p>Protect your revenue by recording all parts and shop supplies with parts management integrated directly into service workflows.</p><h3>The Texada Difference</h3>",
+       "points": [
+        {
+         "title": "Point-of-Work Consumption",
+         "text": "<p>Technicians select parts directly against a work order as they use them. This automatically syncs to the invoice, ensuring every bolt and supply is billed to the customer.</p>"
+        },
+        {
+         "title": "Real-Time Inventory Sync",
+         "text": "<p>Automated updates remove the need for manual back-office reconciliation and keep your stock levels accurate across all locations.</p>"
+        },
+        {
+         "title": "Automated Invoice Population",
+         "text": "<p>Parts usage flows directly to the final invoice to ensure total cost recovery and eliminate manual data entry errors.</p>"
+        }
+       ],
+       "button": {
+        "label": "Speak to an Expert",
+        "href": "/request-demo/"
+       },
+       "media": "right",
+       "tour": {
+        "id": "parts",
+        "label": "Watch the Tour",
+        "tall": true
+       }
+      },
+      {
+       "tag": "Connected Rental Operations",
+       "title": "Maximize Asset Velocity by Bridging the Yard and the Shop.",
+       "html": "<p>Remove the silos between your rental desk and your service team.</p><p>By connecting these departments, you move equipment back to the ready-line faster.</p><h3>The Texada Difference</h3>",
+       "points": [
+        {
+         "title": "Inspection-to-Repair Loop",
+         "text": "<p>Trigger service work orders instantly from a rental return inspection. This unified workflow eliminates the dead time where machines sit idle in the yard.</p>"
+        },
+        {
+         "title": "Real-Time Fleet Status",
+         "text": "<p>Your rental desk gains immediate visibility into machine health and repair status. This ensures your fleet is always revenue-ready and ready for the next contract.</p>"
+        },
+        {
+         "title": "Prioritized Maintenance",
+         "text": "<p>Use real-time data to prioritize repairs based on rental demand, ensuring your most profitable assets stay in the field.</p>"
+        }
+       ],
+       "button": {
+        "label": "Talk to Sales",
+        "href": "/request-demo/"
+       },
+       "media": "left",
+       "picture": "https://texadasoftware.com/wp-content/uploads/2026/03/Mobile-Workflow-1.webp",
+       "alt": "Texada mobile app work orders and inspections screenshots"
+      }
+     ]
+    },
+    {
+     "type": "calc",
+     "variant": "Service",
+     "id": "ROI",
+     "title": "Service ROI Calculator",
+     "text": "Discover the time savings and revenue gains your service team could unlock with Texada",
+     "fields": [
+      "Technician Hourly Wage ($):",
+      "Technician Hourly Sell Rate ($):",
+      "Number of Technicians:"
+     ],
+     "placeholders": [
+      "Enter hourly wage",
+      "Enter hourly sell rate",
+      "Enter number of technicians"
+     ],
+     "button": "Calculate ROI",
+     "error": "Please fill in all fields.",
+     "note": "<em>On average, Texada saves <strong>20 minutes per technician per day</strong>.</em>",
+     "resultsTitle": "Your ROI Results",
+     "big": "Annual Additional Revenue Opportunity:",
+     "results": [
+      "Monthly Hours Saved:",
+      "Monthly Wage Cost Savings:",
+      "Monthly Additional Service Revenue Opportunity:",
+      "Annual Wage Cost Savings:"
+     ],
+     "liveNote": "Live: an HTML widget with an H1 \"Service ROI Calculator\" (a second H1 on the page in the widget). Ours: an H2."
+    },
+    {
+     "type": "rows",
+     "rows": [
+      {
+       "tag": "Proactive Customer Service",
+       "title": "Fix Breakdowns Before They Happen",
+       "html": "<p>Build lasting loyalty and reliable service revenue by proactively tracking the lifecycle and preventive maintenance schedules of your customers’ fleet.</p><h3>The Texada Difference</h3>",
+       "points": [
+        {
+         "title": "Lifecycle Asset Tracking",
+         "text": "<p>Monitor the complete service history of every asset to identify repair needs before they become failures. This proactive approach builds trust and secures your position as a primary service partner.</p>"
+        },
+        {
+         "title": "Automated PM Scheduling",
+         "text": "<p>Use automated alerts to schedule preventative maintenance based on real-time usage. This keeps your shop bays full and ensures your customers’ fleet stays operational and productive.</p>"
+        },
+        {
+         "title": "Customer Self-Service Portal",
+         "text": "<p>Provide customers with direct access to their machine history and upcoming service requirements. Professional transparency improves the customer experience and drives repeat business.</p>"
+        }
+       ],
+       "button": {
+        "label": "Speak to an Expert",
+        "href": "/request-demo/"
+       },
+       "media": "right",
+       "picture": "https://texadasoftware.com/wp-content/uploads/2026/05/Features-4.webp",
+       "alt": "Laptop screen displaying a fleet asset management app with a list of customer-owned assets and a dark left navigation panel."
+      },
+      {
+       "tag": "Financial Intelligence for Strategic Scaling",
+       "title": "Make Strategic Moves with High-Fidelity Operational Data",
+       "html": "<p>Integrated financials are the backbone of the platform.</p><p>We pair real-time operational data with your general ledger to give you a 360-degree view of your dealership’s health.</p><h3>The Texada Difference</h3>",
+       "points": [
+        {
+         "title": "Integrated Financial Reporting",
+         "text": "<p>Pair maintenance costs with rental utilization to identify the exact ROI of every machine in your fleet.</p>"
+        },
+        {
+         "title": "Multi-Location Clarity",
+         "text": "<p>View performance and profitability across all locations in a single system without exporting data to external spreadsheets.</p>"
+        },
+        {
+         "title": "Strategic Command Center",
+         "text": "<p>Gain the clarity needed to know exactly when to scale your fleet or expand into new locations with confidence.</p>"
+        }
+       ],
+       "button": {
+        "label": "Talk to Sales",
+        "href": "/request-demo/"
+       },
+       "media": "left",
+       "picture": "https://texadasoftware.com/wp-content/uploads/2026/05/Product-Images-For-Website-Q4-2024-14.webp",
+       "alt": "Monitor displaying a dashboard titled 'Accounts Receivable' with charts, maps, and a left navigation menu"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "title": "Ready to see the platform purpose-built for your growth?",
+     "text": "",
+     "form": "0b910931-f76f-41b9-a507-d60b774477ad",
+     "department": true
+    }
+   ]
+  },
+  {
+   "path": "/ai-damage-detection/",
+   "slug": "ai-damage-detection",
+   "seoTitle": "AI Damage Detection - Texada Software | Equipment Growth Platform",
+   "description": "Texada AI Damage Detection: Protect rental revenue, turn heavy equipment faster, and ensure total customer transparency.",
+   "noindex": false,
+   "hero": {
+    "tag": "AI-POWERED INSPECTIONS",
+    "title": "Level-Up Your Damage Detection.",
+    "text": "Don’t leave damage detection up to chance. Identify more equipment damage with AI-powered mobile inspections.",
+    "photo": "live: Deliver_the_experience_LP_Hero_bg.webp",
+    "picture": "https://texadasoftware.com/wp-content/uploads/elementor/thumbs/4-rjmu6lym064qvkgbmzb5t21c487g1vtaykuhvi1rls.webp",
+    "button": {
+     "label": "Book Time with Sales",
+     "href": "#Form"
+    },
+    "button2": {
+     "label": "TRY FOR YOURSELF",
+     "tour": "damage"
+    }
+   },
+   "tours": [
+    {
+     "id": "damage",
+     "url": "https://app.storylane.io/share/wy8pmmih3meh?embed=inline",
+     "title": "AI Damage Detection tour",
+     "tall": true,
+     "picture": "https://texadasoftware.com/wp-content/uploads/2026/03/Damage-Detection-gif.gif"
+    }
+   ],
+   "sections": [
+    {
+     "type": "rows",
+     "rows": [
+      {
+       "title": "The Opportunity You’re Missing",
+       "html": "<p>An estimated <strong>2-3% of all equipment returns involve damage</strong> that goes unbilled. With an average <strong>repair cost of $1,000</strong> per incident, manual inspections are draining your bottom line.</p><p>The largest rental companies in the world are already using AI Damage Detection to process thousands of reports a day and <strong>identify millions in damage annually.</strong></p><p>With this success, we’re thrilled to finally bring this feature to teams using Texada’s mobile ecosystem.</p>",
+       "button": {
+        "label": "Estimate Your Revenue Impact",
+        "href": "#ROI"
+       },
+       "picture": "https://texadasoftware.com/wp-content/uploads/elementor/thumbs/Detected-1-rjn3fn61g012dupbyfpkqilp1wq698xmexwq3u991c.webp",
+       "media": "right"
+      },
+      {
+       "title": "Try Before You Buy",
+       "html": "<p>We’re so sure that your team will see an immediate impact with AI Damage Detection that, upon activation, customers will get their first <strong>100 inspection reports absolutely free.</strong></p><p>No commitment. Just ROI.</p>",
+       "button": {
+        "label": "Stay in the loop",
+        "href": "#Form"
+       },
+       "picture": "https://texadasoftware.com/wp-content/uploads/elementor/thumbs/Lift-1-rjn3gvcgd7pjjix5sgt1hpgcz0ofb0t090kjnufqww.webp",
+       "media": "left"
+      }
+     ],
+     "note": "Live: the row titles are H3s."
+    },
+    {
+     "type": "rows",
+     "id": "Demo",
+     "title": "Damage Detection Made Easy",
+     "text": "See how it works for yourself with this interactive demo.",
+     "rows": [],
+     "tour": {
+      "id": "damage",
+      "label": "Watch the Tour",
+      "tall": true
+     },
+     "note": "Live: a heading, a line of text and the tour picture centred under it. Build: Intro Text with the tour picture (as the CRM Core hero tour), or a Text Feature Row."
+    },
+    {
+     "type": "cards",
+     "tag": "Benefits",
+     "title": "Smarter Inspections for Modern Teams",
+     "columns": 3,
+     "icons": [
+      "ph-eye",
+      "ph-receipt",
+      "ph-device-mobile"
+     ],
+     "cards": [
+      {
+       "title": "Spot What Humans Miss",
+       "html": "<p>AI Damage Detection quickly identifies damage, analyzing return photos to the checkout state in seconds.</p>"
+      },
+      {
+       "title": "Bring Your Receipts",
+       "html": "<p>Link detected damage directly to work orders and customer invoices to ensure you get paid for customer caused damage, and the customer is billed fairly.</p>"
+      },
+      {
+       "title": "Easy to Use from Anywhere",
+       "html": "<p>Stage assets, handle check outs and returns, and perform damage detection all from your mobile device.</p>"
+      }
+     ],
+     "note": "Live icons are small pictures; ours are Phosphor icons."
+    },
+    {
+     "type": "logos",
+     "label": "Brands That Trust Texada",
+     "logos": [
+      "united-rentals",
+      "holt-cat",
+      "william-adams-cat",
+      "cooper",
+      "blanchard-cat",
+      "milton-cat",
+      "milton-rents",
+      "arnold",
+      "wc-tractor"
+     ]
+    },
+    {
+     "type": "calc",
+     "variant": "Damage Detection",
+     "id": "ROI",
+     "title": "AI Damage Detection ROI Calculator",
+     "text": "Discover the additional damage revenue your rental operation could recover with Texada.",
+     "fields": [
+      "Rental Returns Processed per Month:"
+     ],
+     "placeholders": [
+      "Enter number of returns"
+     ],
+     "button": "Calculate ROI",
+     "error": "Please enter a valid number of rental returns per month.",
+     "note": "Industry benchmarks indicate that <strong>2–3%</strong> of equipment returns involve damage that goes unbilled. This calculator assumes <strong>2.5%</strong> and an average of <strong>$1,000</strong> in unbilled damage per incident.",
+     "resultsTitle": "Your ROI Results",
+     "big": "Estimated Additional Damage Revenue per Year:",
+     "results": [
+      "Estimated Missed Damage Incidents per Month:",
+      "Estimated Additional Damage Revenue per Month:"
+     ]
+    },
+    {
+     "type": "awards",
+     "title": "Trusted leaders in equipment dealership software & equipment rental software",
+     "order": [
+      "iso",
+      "capterra",
+      "software-advice",
+      "g2",
+      "crozdesk",
+      "soc"
+     ],
+     "note": "Live: one picture of the award logos (Logos.webp). Ours: Thank You Awards."
+    },
+    {
+     "type": "form",
+     "title": "Ready to get started?",
+     "text": "Book time with our team to get up and running with your 100 free reports.",
+     "form": "baca93f1-49a8-4a81-85a3-fc3396f1a337",
+     "department": true,
+     "id": "Form"
+    },
+    {
+     "type": "faq",
+     "title": "FAQs",
+     "items": [
+      {
+       "title": "How does Texada AI Damage Detection identify equipment damage?",
+       "text": "<p>AI Damage Detection is a proprietary tool that analyzes “before” photos taken at check-out (or during a previous inspection) and “after” photos taken at check-in.</p><p>Within three minutes, the images are analyzed to identify new damage and automatically highlights these findings with clear visual bounding boxes.</p>"
+      },
+      {
+       "title": "Is this a generic image recognition tool, or is it built for heavy equipment?",
+       "text": "<p>Texada AI Damage Detection is purpose-built specifically for the heavy equipment industry.</p><p>Unlike generic AI tools, it is domain-tuned to understand the realities of rental yards and job sites, meaning it can distinguish between mud or scuffs and actual structural damage that requires repair or billing.</p>"
+      },
+      {
+       "title": "How accurate is the AI, and what happens if it is unsure about a finding?",
+       "text": "<p>The system is designed for high-confidence detection with a target false positive rate (FPR) of less than 2%.</p><p>To ensure accuracy and build trust, Texada utilizes a “human-in-the-loop” review process; any low-confidence findings are automatically routed to a human reviewer for validation before being flagged to your team.</p>"
+      },
+      {
+       "title": "Do my drivers and yard staff need to learn a new app to use this?",
+       "text": "<p>No. AI Damage Detection is an embedded feature within the Texada Service &amp; Rental mobile app that your team is already using.</p><p>Your team takes the same check in and check out photos as they do today, and the AI works in the background to send real-time push notifications if new damage is detected.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "/document-designer/",
+   "slug": "document-designer",
+   "seoTitle": "Document Designer: Landing Page - Texada Software | Equipment Growth Platform",
+   "description": "DOCUMENT DESIGNER Tailor Your Templates Built into Parts & Service Quoting (PSQ), Document Designer enables your team to create, edit, and manage their own quote, service ticket, and contract templates, in hours instead of weeks. BOOK A DEMO UPDATE TEMPLATES in hours, not weeks. NO LIMITS on line items or pages. 5 TEMPLATES included at",
+   "noindex": true,
+   "hero": {
+    "tag": "DOCUMENT DESIGNER",
+    "title": "Tailor Your Templates",
+    "text": "Built into Parts &amp; Service Quoting (PSQ), Document Designer enables your team to create, edit, and manage their own quote, service ticket, and contract templates, in hours instead of weeks.",
+    "photo": "live: Bobcat-and-Kubota-Hero-1.webp",
+    "picture": "https://texadasoftware.com/wp-content/uploads/elementor/thumbs/Doc-Designer-rv70v0bpthrck451awa78su6nsl9apq9zvxpqlaadc.webp",
+    "pictureAlt": "Monitor displaying a document designer app with a sample quote form titled WesTrac CAT and a form editor interface on screen.",
+    "button": {
+     "label": "BOOK A DEMO",
+     "href": "#Form"
+    }
+   },
+   "tours": [],
+   "sections": [
+    {
+     "type": "cards",
+     "columns": 3,
+     "cards": [
+      {
+       "title": "UPDATE TEMPLATES",
+       "html": "<p>in hours, not weeks.</p>"
+      },
+      {
+       "title": "NO LIMITS",
+       "html": "<p>on line items or pages.</p>"
+      },
+      {
+       "title": "5 TEMPLATES",
+       "html": "<p>included at no extra cost.</p>"
+      }
+     ],
+     "note": "Live: three stat boxes. Ours: Text Cards with the heading off."
+    },
+    {
+     "type": "rows",
+     "rows": [
+      {
+       "title": "Quote Template Software Built Into Your Workflow",
+       "html": "<p>Legacy print tools were built to output documents.</p><p>Document Designer is built for dealers who need to change them.</p><p>Give your admins full control over the templates behind every quote, service ticket, and contract. Give your reps the updated version the moment it’s saved, right inside PSQ.</p>",
+       "picture": "https://texadasoftware.com/wp-content/uploads/elementor/thumbs/Doc-Designer-2-rv70uzdvmnq28i6egdvkob2q2epw30mjnra89bbojk.webp",
+       "alt": "Laptop showing the Texada Document Designer dashboard with a left navigation pane and a list of templates in the main panel",
+       "media": "right"
+      }
+     ]
+    },
+    {
+     "type": "logos",
+     "label": "Brands That Trust Texada",
+     "logos": [
+      "united-rentals",
+      "holt-cat",
+      "william-adams-cat",
+      "cooper",
+      "blanchard-cat",
+      "milton-cat",
+      "milton-rents",
+      "arnold",
+      "wc-tractor"
+     ]
+    },
+    {
+     "type": "rows",
+     "title": "WHY DOCUMENT DESIGNER",
+     "line": true,
+     "rows": [
+      {
+       "title": "Update Templates Without a Support Ticket",
+       "html": "<p>Change terms, logos, and layouts in-house, so a simple edit takes hours instead of weeks.</p>",
+       "picture": "https://texadasoftware.com/wp-content/uploads/2026/10/Website-Images-2026.webp",
+       "alt": "Screenshot of Texada DocGen document designer UI showing a form-like quote/template on screen with teal header and left sidebar navigation.",
+       "media": "right"
+      },
+      {
+       "title": "Give Every Division Its Own Template",
+       "html": "<p>Build separate templates for each business unit, so Construction, Power Systems, and Earthmoving each get their own branding and terms. No more crowded multi-logo pages.</p>",
+       "picture": "https://texadasoftware.com/wp-content/uploads/2026/10/3.webp",
+       "alt": "Male mechanic in a blue cap and orange gloves repairing a large blue industrial machine in a workshop.",
+       "media": "left",
+       "photo": true
+      },
+      {
+       "title": "Quote at Any Size, Natively in PSQ",
+       "html": "<p>The old 2,855 line-item cap is gone. Even the largest machine and powertrain rebuild quotes stay in Texada, with no exports to outside tools.</p>",
+       "picture": "https://texadasoftware.com/wp-content/uploads/2026/10/2.webp",
+       "alt": "Woman in gray scrubs wearing a headset, typing on a laptop while reviewing printed documents at a desk.",
+       "media": "right",
+       "photo": true
+      }
+     ],
+     "note": "Live: \"WHY DOCUMENT DESIGNER\" is a small label with a line under it, and the row titles are H2s."
+    },
+    {
+     "type": "cards",
+     "title": "BUILT FOR YOUR BUSINESS",
+     "columns": 3,
+     "cards": [
+      {
+       "title": "Built for the Admin",
+       "html": "<p>Document Designer gives your admins an embedded editor to design, update, and manage templates on their own schedule.</p><h4>For Your Admins</h4>",
+       "points": [
+        {
+         "title": "Embedded Self-Service Editor",
+         "text": "<p>Design and update quote, service ticket, and contract templates in-house, with no Texada ticket.</p>"
+        },
+        {
+         "title": "Role-Based Control",
+         "text": "<p>Only authorized admins can change base templates, so terms and branding stay locked down.</p>"
+        },
+        {
+         "title": "Day-One Templates",
+         "text": "<p>Build and deploy your own templates from go-live instead of waiting in a support queue.</p>"
+        }
+       ]
+      },
+      {
+       "title": "Built for the Rep",
+       "html": "<p>Your reps don’t need to learn a template editor. They need the right template, every time.</p><h4>For Your PSRs and PSSRs</h4>",
+       "points": [
+        {
+         "title": "Instant Dropdown Access",
+         "text": "<p>New and updated templates appear in PSQ dropdowns the moment an admin saves them.</p>"
+        },
+        {
+         "title": "No Line-Item Limits",
+         "text": "<p>Build multi-thousand line rebuild quotes without exporting to outside tools.</p>"
+        },
+        {
+         "title": "Send-Ready PDFs",
+         "text": "<p>Generate a clean PDF that opens in any browser or viewer and goes to the customer as-is.</p>"
+        }
+       ]
+      },
+      {
+       "title": "Built for Leadership",
+       "html": "<p>One dealership. Many divisions.<br>No more compromises.</p><h4>For Your Division Leaders</h4>",
+       "points": [
+        {
+         "title": "Multi-Template Flexibility",
+         "text": "<p>Give each business unit its own layouts, terms, and warranties.</p>"
+        },
+        {
+         "title": "Brand and Legal Protection",
+         "text": "<p>Every quote carries approved legal language and brand standards, with no manual workarounds.</p>"
+        },
+        {
+         "title": "One Platform",
+         "text": "<p>Divisional flexibility, with all quoting still centralized in Texada.</p>"
+        }
+       ]
+      }
+     ],
+     "note": "New part D in use: Text Cards with Points. Live: three columns, each an H2, text, an H3 and an accordion."
+    },
+    {
+     "type": "cards",
+     "dark": true,
+     "title": "The Texada Difference",
+     "columns": 3,
+     "icons": [
+      "ph-puzzle-piece",
+      "ph-stack",
+      "ph-lifebuoy"
+     ],
+     "cards": [
+      {
+       "title": "Built Into PSQ",
+       "html": "<p>Document Designer lives inside the quoting workflow your reps already use.</p>"
+      },
+      {
+       "title": "One Tool, Not Many",
+       "html": "<p>A single native platform keeps your tech stack clean and replaces the workarounds.</p>"
+      },
+      {
+       "title": "Expert Help When You Want It",
+       "html": "<p>Texada can build, migrate, or customize complex templates through set service packages.</p>"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "title": "Ready to take control of your templates?",
+     "text": "",
+     "form": "4d847143-2fff-441b-99a4-b2ebf01caff4",
+     "department": true,
+     "id": "Form"
+    },
+    {
+     "type": "faq",
+     "title": "Document Designer FAQs",
+     "items": [
+      {
+       "title": "What is Document Designer?",
+       "text": "<p>Document Designer is quote template software built into Texada’s Parts &amp; Service Quoting (PSQ) application for Cat dealers. Admins create, edit, and manage quote, service ticket, and contract templates in-house, and reps generate PDFs from those approved templates without leaving PSQ.</p>"
+      },
+      {
+       "title": "Who can edit templates?",
+       "text": "<p>Only authorized dealership admins. Access is role-based: admins have full design authority, while PSRs and PSSRs pick from pre-approved templates in their PSQ dropdown. Reps never need to learn the editor.</p>"
+      },
+      {
+       "title": "Does Document Designer remove the line-item limit?",
+       "text": "<p>Yes. Legacy print tools capped quotes at 2,855 line items. Document Designer removes line-item and page limits, so even the largest machine and powertrain rebuild quotes stay in PSQ instead of moving to PandaDoc or Word.</p>"
+      },
+      {
+       "title": "How fast can we update a template?",
+       "text": "<p>In hours. Admins make the change themselves, and the updated template is available in PSQ dropdowns as soon as it’s saved. No support ticket, no waiting weeks.</p>"
+      },
+      {
+       "title": "Why does Document Designer output PDF only?",
+       "text": "<p>PDF output protects your pricing, terms, and branding from unauthorized edits after a quote leaves PSQ. It also opens in any browser or file viewer, so reps can send quotes to customers as-is.</p>"
+      },
+      {
+       "title": "How many templates are included?",
+       "text": "<p>Every dealership gets five templates at no extra cost. The allowance is shared across all Texada applications that use Document Designer, not counted per app. Additional template packs are available; your Strategic Account Manager can share details</p>"
+      },
+      {
+       "title": "Will rollout disrupt our current quoting?",
+       "text": "<p>No. Document Designer is enabled in your sandbox first for testing, and your current quoting tools stay available during a transition period.</p>"
+      },
+      {
+       "title": "Can Texada still build templates for us?",
+       "text": "<p>Yes. Texada Technical Services can build, migrate, or customize complex templates through set service packages. Your Strategic Account Manager can scope the work with you.</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "/saq-to-work-order/",
+   "slug": "saq-to-work-order",
+   "seoTitle": "SAQ to Work Order Campaign",
+   "description": "Close the execution gap. The SAQ to Work Order Module turns your quoting tool into a full CVA lifecycle platform.",
+   "noindex": true,
+   "hero": {
+    "tag": "CVA LIFECYCLE MANAGEMENT",
+    "title": "Simplified Service Agreements from Quote to Work Order",
+    "text": "Scale growth, not headcount. Turn SAQ into a full CVA lifecycle management tool and give your service coordinators the horsepower to move as fast as your sales team.",
+    "photo": "live: Deliver_the_experience_LP_Hero_bg.webp",
+    "picture": "https://texadasoftware.com/wp-content/uploads/2026/04/Product-Images-For-Website-Q4-2024-12-1080x1080.webp",
+    "button": {
+     "label": "Talk to Sales",
+     "href": "#Form"
+    }
+   },
+   "tours": [],
+   "sections": [
+    {
+     "type": "cards",
+     "tag": "Benefits",
+     "title": "Built for the Caterpillar Ecosystem",
+     "columns": 3,
+     "icons": [
+      "ph-flow-arrow",
+      "ph-users-three",
+      "ph-trend-up"
+     ],
+     "cards": [
+      {
+       "title": "Deep Integration",
+       "html": "<p>Identify when service events are due via EMT and inject quote details directly into execution tickets within Service CD.</p>"
+      },
+      {
+       "title": "CVA Lifecycle Management",
+       "html": "<p>Move beyond simple quoting and manage the “last mile” of the service lifecycle from a centralized, specialized platform.</p>"
+      },
+      {
+       "title": "Designed for Growth",
+       "html": "<p>Give your service team the horsepower they need to keep up with sales so you can hit your growth targets.</p>"
+      }
+     ]
+    },
+    {
+     "type": "logos",
+     "label": "Brands That Trust Texada",
+     "logos": [
+      "united-rentals",
+      "holt-cat",
+      "william-adams-cat",
+      "cooper",
+      "blanchard-cat",
+      "milton-cat",
+      "milton-rents",
+      "arnold",
+      "wc-tractor"
+     ]
+    },
+    {
+     "type": "rows",
+     "rows": [
+      {
+       "title": "Protect Service Revenue",
+       "html": "<p>Billing discrepancies and missed charges can cost a dealer between <strong>$500 and $2,000 per mistake</strong>.</p><p>By using SAQ as your “Source of Truth,” <a href=\"/blog/the-solution-to-simply-scale-your-service-business/\" target=\"_blank\">this module ensures that the front-office promise is realized on the shop floor.</a></p><p>With <strong>SAQ to Work Order</strong>, you can:</p><ul><li>Carry forward negotiated contract rates automatically.</li><li>Ensure billing accuracy by syncing your shop and front-office data.</li></ul>",
+       "button": {
+        "label": "Book a Demo",
+        "href": "/request-demo/"
+       },
+       "picture": "https://texadasoftware.com/wp-content/uploads/2026/04/Execute-as-Sold.webp",
+       "media": "right"
+      },
+      {
+       "title": "Scale Faster & Work Smarter",
+       "html": "<p>Stop the 20-minute manual grind.</p><p>With the SAQ to Work Order Module, <strong>you can deliver precise parts kits, labor pricing, and travel charges</strong> directly into downstream workflows <strong>with a single click.</strong></p><ul><li><strong>Manage more machines</strong> without adding back-office headcount.</li><li>Free your coordinators to <strong>focus on customers, not data entry.</strong></li></ul>",
+       "button": {
+        "label": "Book a Demo",
+        "href": "/request-demo/"
+       },
+       "picture": "https://texadasoftware.com/wp-content/uploads/2026/04/Admin-Debt.webp",
+       "media": "left"
+      }
+     ],
+     "note": "Live: the row titles are H3s."
+    },
+    {
+     "type": "awards",
+     "title": "Trusted leaders in equipment dealership software & equipment rental software",
+     "order": [
+      "iso",
+      "capterra",
+      "software-advice",
+      "g2",
+      "crozdesk",
+      "soc"
+     ],
+     "note": "Live: one picture of the award logos (Logos.webp). Ours: Thank You Awards."
+    },
+    {
+     "type": "form",
+     "title": "Ready to scale your CVA program?",
+     "text": "The SAQ to Work Order Module is the missing link in your service suite.Enter your email and your account manager will reach out to you about next steps!Note: this module requires an existing subscription to SAQ",
+     "form": "956aa040-0d82-4192-8695-3e225bb9868b",
+     "department": true,
+     "id": "Form",
+     "textHtml": "<p>The SAQ to Work Order Module is the missing link in your service suite.</p><p>Enter your email and your account manager will reach out to you about next steps!</p><p><em>Note: this module requires an existing subscription to <a href=\"/service-agreement-quoting/\" target=\"_blank\">SAQ</a></em></p>"
+    }
+   ]
+  }
+ ]
+}

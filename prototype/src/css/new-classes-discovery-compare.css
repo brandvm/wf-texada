@@ -1,0 +1,29 @@
+/* Comparison Table, variant Three Columns (approved 2026-12-17 for
+   /ascend-discovery/ #compare; off by default, so the compare pages don't
+   change): a row label, the other side, then Texada, all text. The same
+   Comparison Row in its variant Three Columns hides its icon and its Why It
+   Matters cell, and puts the Texada cell last (order), so the head's
+   Column 3 (Texada) and Column 4 (the other side) swap places the same way.
+   On a light section the table takes a border. On phones each row stands
+   as a card, as the four-column look does (new-classes-comparison.css).
+   Tab Panel, variant Table: the panel only holds the table (no padding,
+   border or fill), so the Tabs' pill tabs switch between two tables. */
+
+.tab-panel.is-table { display: block; padding: 0; border-style: none; border-radius: 0; background-color: #ffffff00; }
+
+.compare-table.is-three { max-width: 68.75em; margin-right: auto; margin-left: auto; border: 1px solid var(--_colors---neutral--border); }
+.compare-row.is-three { grid-template-columns: 0.75fr 1fr 1.25fr; grid-template-rows: auto; grid-column-gap: 0; grid-row-gap: 0; }
+.compare-row.is-three > .compare-cell { padding: 1.25em 1.5em; }
+.compare-row.is-three > .compare-cell.is-head, .compare-row.is-three > .compare-cell.is-head-texada { padding-top: 1.125em; padding-bottom: 1.125em; }
+.compare-row.is-three > .compare-cell.is-why { display: none; }
+.compare-row.is-three > .compare-cell.is-texada, .compare-row.is-three > .compare-cell.is-head-texada { order: 1; }
+.compare-row.is-three .badge-icon { display: none; }
+
+@media screen and (max-width: 991px) {
+  .compare-row.is-three { grid-template-columns: 0.7fr 1fr 1.1fr; }
+  .compare-row.is-three > .compare-cell { padding: 1em; }
+}
+@media screen and (max-width: 767px) {
+  .compare-row.is-three { grid-template-columns: minmax(0, 1fr); }
+  .compare-row.is-three > .compare-cell.is-name { padding-bottom: 0; }
+}

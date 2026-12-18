@@ -1,0 +1,190 @@
+      <!-- sg:start section=page-sections | name=Team Tabs | class=.tab-panel.team-panel | note=Built for every team (/platform/ #teams): the Tabs component on a dark section, with three panels of its own. Stage Ring (Rental teams): a ring of Ring Stages, each with its caption and a working demo card, and a row of Stage Chips that pick a stage. Offline Work Order (Service and field teams): a work order card that goes offline, takes a signature and syncs, beside Team Features that light for the step touched. Route Map (Sales teams): a route that optimizes itself 1.8 s after the panel opens, a voice note that turns into a follow-up, Team Features and a dark note. Scripts: tabs.ts, stage-ring.ts, work-order.ts, route-map.ts. -->
+      <section class="section is-dark" id="teams" data-component="Tabs">
+        <div class="s-wrapper">
+          <div class="tabs-w" data-tabs>
+            <div class="section-head is-center" data-component="Section Head">
+              <div class="section-head-text"><div class="section-head-title"><h2 class="d2" data-prop="Title">Built for every team</h2></div><div class="section-head-intro"><p class="body-l" data-prop="Text">One platform for the counter, the yard, the shop and the road. Try each one.</p></div></div>
+            </div>
+            <div class="pill-tabs-w"><div class="pill-tabs" role="tablist" aria-label="Teams"><button class="pill-tab is-active" type="button" role="tab" id="teams-tab-rental" aria-selected="true" aria-controls="teams-rental" tabindex="0" data-tab><div class="pill-tab-fill" data-tab-fill></div><div class="icon"><i class="icon-glyph ph-fill ph-storefront" aria-hidden="true">&nbsp;</i></div><div class="body-m is-semibold is-one-line" data-prop="Label">Rental teams</div></button><button class="pill-tab" type="button" role="tab" id="teams-tab-service" aria-selected="false" aria-controls="teams-service" tabindex="-1" data-tab><div class="pill-tab-fill" data-tab-fill></div><div class="icon"><i class="icon-glyph ph-fill ph-wrench" aria-hidden="true">&nbsp;</i></div><div class="body-m is-semibold is-one-line" data-prop="Label">Service and field teams</div></button><button class="pill-tab" type="button" role="tab" id="teams-tab-sales" aria-selected="false" aria-controls="teams-sales" tabindex="-1" data-tab><div class="pill-tab-fill" data-tab-fill></div><div class="icon"><i class="icon-glyph ph-fill ph-handshake" aria-hidden="true">&nbsp;</i></div><div class="body-m is-semibold is-one-line" data-prop="Label">Sales teams</div></button></div></div>
+            <div class="tab-panels">
+
+              <!-- Stage Ring: the Rental teams panel -->
+              <div class="tab-panel team-panel is-active" role="tabpanel" id="teams-rental" aria-labelledby="teams-tab-rental" data-tab-panel data-tab-hold data-component="Stage Ring">
+                <div class="team-panel-intro"><h3 class="d3" data-prop="Title">Book it before the customer hangs up.</h3><p class="body-l team-panel-text" data-prop="Text">Availability at every branch, full customer history and live pricing, from the first call to the final invoice. Tap each stage around the loop.</p></div>
+                <div class="team-demo">
+                  <div class="stage-ring" data-stage-ring>
+                    <div class="ring-loop">
+                      <svg class="ring-svg" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="none" stroke="#f4f5f7" stroke-width="14"/><circle cx="200" cy="200" r="150" fill="none" stroke="#fccb30" stroke-width="14" stroke-linecap="round" stroke-dasharray="942.48" stroke-dashoffset="942.48" transform="rotate(-90 200 200)" data-ring-progress/><circle cx="200" cy="50" r="8" fill="#272f36" stroke="#ffffff" stroke-width="3" data-ring-dot/></svg>
+                      <div class="ring-center"><div class="body-xs team-muted" data-prop="Center Label">Rental loop</div><div class="d4" data-ring-state aria-live="polite">Book it fast</div><button class="ring-next" type="button" data-ring-next><span class="body-s" data-prop="Next Label">Next stage</span><span class="icon w-variant-d345939b-019f-e2df-81ad-4ea069bff178"><i class="icon-glyph ph ph-caret-right" aria-hidden="true">&nbsp;</i></span></button></div>
+                    </div>
+
+                    <div class="ring-stage" data-ring-stage data-component="Ring Stage">
+                      <button class="ring-node is-active" type="button" aria-current="step" data-ring-node><div class="ring-node-mark"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-calendar-check" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="ring-node-text"><div class="body-xs is-bold" data-prop="Label">Reserve</div><div class="body-xs ring-node-sub" data-ring-sub data-prop="Sub-label">Book it fast</div></div></button>
+                      <div class="ring-panel is-active" data-ring-panel>
+                        <p class="body-l" data-prop="Caption">Reservations become contracts in minutes, so units are staged before pickup.</p>
+                        <div class="stage-card" data-component="Reservation Card">
+                          <div class="stage-card-head"><div class="body-xs is-semibold" data-prop="Title">Reservation RES-1042</div><div class="stage-pill" data-demo-status data-done="Contract created"><div class="body-xs is-bold" data-demo-status-text data-prop="Status">Reserved</div></div></div>
+                          <div class="stage-row" data-component="Card Row"><div class="stage-row-icon"><div class="icon w-variant-5d98fcb5-a6a5-151f-a201-b059ea992cef"><i class="icon-glyph ph ph-scissor-lift" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="stage-row-text"><div class="body-m is-bold" data-prop="Title">19 ft electric scissor lift</div><div class="body-xs team-muted" data-prop="Text">Pickup Tuesday 7:00 · Branch A</div></div></div>
+                          <div class="stage-row" data-component="Card Row"><div class="stage-row-icon"><div class="icon w-variant-5d98fcb5-a6a5-151f-a201-b059ea992cef"><i class="icon-glyph ph ph-users" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="stage-row-text"><div class="body-m is-bold" data-prop="Title">Customer history at a glance</div><div class="body-xs team-muted" data-prop="Text">14 rentals this year · on account · no open disputes</div></div></div>
+                          <div class="stage-card-actions"><button class="button" type="button" data-demo-convert><div class="button-color"><div class="button-size"><div class="button-content"><div data-prop="Button Label">Convert to contract</div></div></div></div></button></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ring-stage" data-ring-stage data-component="Ring Stage">
+                      <button class="ring-node" type="button" data-ring-node><div class="ring-node-mark"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-currency-circle-dollar" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="ring-node-text"><div class="body-xs is-bold" data-prop="Label">Contract</div><div class="body-xs ring-node-sub" data-ring-sub data-prop="Sub-label">Price it right</div></div></button>
+                      <div class="ring-panel" data-ring-panel inert>
+                        <p class="body-l" data-prop="Caption">Contracts fill in with real-time pricing and availability.</p>
+                        <div class="stage-card" data-component="Rates Card" data-rates>
+                          <div class="stage-card-head"><div class="body-xs is-semibold" data-prop="Title">Contract CON-20931</div><div class="stage-pill is-ok"><div class="body-xs is-bold" data-prop="Status">6 available</div></div></div>
+                          <div class="rate-options">
+                            <button class="rate-option" type="button" aria-pressed="false" data-rate data-component="Rate Option"><span class="body-s team-muted" data-prop="Label">Day</span><span class="d4" data-rate-price data-prop="Price">$185</span></button>
+                            <button class="rate-option is-active" type="button" aria-pressed="true" data-rate data-component="Rate Option"><span class="body-s team-muted" data-prop="Label">Week</span><span class="d4" data-rate-price data-prop="Price">$520</span></button>
+                            <button class="rate-option" type="button" aria-pressed="false" data-rate data-component="Rate Option"><span class="body-s team-muted" data-prop="Label">Month</span><span class="d4" data-rate-price data-prop="Price">$1,240</span></button>
+                          </div>
+                          <div class="rate-total"><div class="body-l" data-prop="Total Label">Rental total</div><div class="d3" data-rate-total aria-live="polite">$520</div></div>
+                          <div class="rate-special"><div class="rate-special-icon"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-users" aria-hidden="true">&nbsp;</i></div></div><div class="body-xs is-semibold" data-prop="Special">Special rates apply for certain customers.</div></div>
+                          <p class="body-xs stage-note" data-prop="Note">Rates pulled from live inventory. Illustrative pricing.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ring-stage" data-ring-stage data-component="Ring Stage">
+                      <button class="ring-node" type="button" data-ring-node><div class="ring-node-mark"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-truck" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="ring-node-text"><div class="body-xs is-bold" data-prop="Label">Dispatch</div><div class="body-xs ring-node-sub" data-ring-sub data-prop="Sub-label">Move it</div></div></button>
+                      <div class="ring-panel" data-ring-panel inert>
+                        <p class="body-l" data-prop="Caption">Drag-and-drop dispatching assigns pickups and deliveries in seconds.</p>
+                        <div class="stage-card" data-component="Dispatch Board" data-dispatch data-msg-pick="Now tap a truck." data-msg-assigned="Assigned to {lane}. Driver notified." data-msg-pool="Back in the unassigned queue.">
+                          <div class="dispatch-board">
+                            <div class="dispatch-lane is-pool" data-lane data-component="Dispatch Lane"><div class="dispatch-lane-head"><div class="body-xs is-bold" data-lane-name data-prop="Label">Unassigned</div></div><div class="dispatch-lane-tickets" data-lane-tickets>
+                              <div class="dispatch-ticket" role="button" tabindex="0" draggable="true" data-ticket data-component="Dispatch Ticket"><div class="body-xs dispatch-ticket-kind" data-prop="Kind">Delivery</div><div class="body-xs" data-prop="Text">Scissor lift → Mesa jobsite</div></div>
+                              <div class="dispatch-ticket" role="button" tabindex="0" draggable="true" data-ticket data-component="Dispatch Ticket"><div class="body-xs dispatch-ticket-kind" data-prop="Kind">Pickup</div><div class="body-xs" data-prop="Text">Telehandler ← Riverside</div></div>
+                              <div class="dispatch-ticket" role="button" tabindex="0" draggable="true" data-ticket data-component="Dispatch Ticket"><div class="body-xs dispatch-ticket-kind" data-prop="Kind">Delivery</div><div class="body-xs" data-prop="Text">Light tower → Hwy 10 site</div></div>
+                            </div></div>
+                            <div class="dispatch-lane" data-lane data-component="Dispatch Lane"><button class="dispatch-lane-head" type="button" data-lane-pick><span class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-truck" aria-hidden="true">&nbsp;</i></span><span class="body-xs is-bold" data-lane-name data-prop="Label">Truck 12 · Dave</span></button><div class="dispatch-lane-tickets" data-lane-tickets></div></div>
+                            <div class="dispatch-lane" data-lane data-component="Dispatch Lane"><button class="dispatch-lane-head" type="button" data-lane-pick><span class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-truck" aria-hidden="true">&nbsp;</i></span><span class="body-xs is-bold" data-lane-name data-prop="Label">Truck 7 · Priya</span></button><div class="dispatch-lane-tickets" data-lane-tickets></div></div>
+                          </div>
+                          <p class="body-xs stage-note" data-dispatch-note aria-live="polite" data-prop="Note">Drag a ticket onto a truck, or tap a ticket and then a truck.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ring-stage" data-ring-stage data-component="Ring Stage">
+                      <button class="ring-node" type="button" data-ring-node><div class="ring-node-mark"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-map-pin" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="ring-node-text"><div class="body-xs is-bold" data-prop="Label">Track</div><div class="body-xs ring-node-sub" data-ring-sub data-prop="Sub-label">See the fleet</div></div></button>
+                      <div class="ring-panel" data-ring-panel inert>
+                        <p class="body-l" data-prop="Caption">Live status, location, and visibility into missed bookings.</p>
+                        <div class="stage-card" data-component="Fleet Card">
+                          <div class="stage-card-head"><div class="body-xs is-semibold" data-prop="Title">Fleet right now</div><div class="stage-pill is-warn"><div class="body-xs is-bold" data-prop="Status">3 missed bookings this week</div></div></div>
+                          <div class="fleet-grid" role="img" aria-label="24 units: 16 on rent, 5 available, 3 in service">
+                            <div class="fleet-unit" data-component="Fleet Unit" title="Unit 4400"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4401"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4402"></div><div class="fleet-unit is-available" data-component="Fleet Unit" title="Unit 4403"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4404"></div><div class="fleet-unit is-service" data-component="Fleet Unit" title="Unit 4405"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4406"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4407"></div><div class="fleet-unit is-available" data-component="Fleet Unit" title="Unit 4408"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4409"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4410"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4411"></div>
+                            <div class="fleet-unit is-service" data-component="Fleet Unit" title="Unit 4412"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4413"></div><div class="fleet-unit is-available" data-component="Fleet Unit" title="Unit 4414"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4415"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4416"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4417"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4418"></div><div class="fleet-unit is-available" data-component="Fleet Unit" title="Unit 4419"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4420"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4421"></div><div class="fleet-unit is-service" data-component="Fleet Unit" title="Unit 4422"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4423"></div>
+                          </div>
+                          <div class="fleet-legend"><div class="fleet-legend-item"><div class="fleet-key"></div><div class="body-xs team-muted" data-prop="On Rent Label">On rent</div></div><div class="fleet-legend-item"><div class="fleet-key is-available"></div><div class="body-xs team-muted" data-prop="Available Label">Available</div></div><div class="fleet-legend-item"><div class="fleet-key is-service"></div><div class="body-xs team-muted" data-prop="In Service Label">In service</div></div></div>
+                          <p class="body-xs stage-note" data-prop="Note">Illustrative.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ring-stage" data-ring-stage data-component="Ring Stage">
+                      <button class="ring-node" type="button" data-ring-node><div class="ring-node-mark"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-wrench" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="ring-node-text"><div class="body-xs is-bold" data-prop="Label">Maintain</div><div class="body-xs ring-node-sub" data-ring-sub data-prop="Sub-label">Keep it rent ready</div></div></button>
+                      <div class="ring-panel" data-ring-panel inert>
+                        <p class="body-l" data-prop="Caption">Preventive maintenance scheduling and service alerts keep every unit rent ready.</p>
+                        <div class="stage-card" data-component="Service Alerts">
+                          <div class="stage-card-head"><div class="body-xs is-semibold" data-prop="Title">Service alerts</div></div>
+                          <div class="service-alert" data-alert data-component="Service Alert"><div class="stage-row-text"><div class="body-m is-bold" data-prop="Title">Unit 4417 · 250-hour service</div><div class="body-xs team-muted" data-prop="Text">Due in 12 engine hours</div></div><button class="button" type="button" data-alert-button data-done="Scheduled"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-alert-label data-prop="Button Label">Schedule</div></div></div></div></button></div>
+                          <div class="service-alert" data-alert data-component="Service Alert"><div class="stage-row-text"><div class="body-m is-bold" data-prop="Title">Unit 4433 · Annual inspection</div><div class="body-xs team-muted" data-prop="Text">Due in 6 days</div></div><button class="button" type="button" data-alert-button data-done="Scheduled"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-alert-label data-prop="Button Label">Schedule</div></div></div></div></button></div>
+                          <div class="service-alert" data-alert data-component="Service Alert"><div class="stage-row-text"><div class="body-m is-bold" data-prop="Title">Unit 4408 · Tire wear flagged</div><div class="body-xs team-muted" data-prop="Text">From last check-in</div></div><button class="button" type="button" data-alert-button data-done="Scheduled"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-alert-label data-prop="Button Label">Schedule</div></div></div></div></button></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="stage-chips" role="group" aria-label="What the counter gets at each stage">
+                      <div class="stage-chips-label"><div class="body-xs is-bold" data-prop="Chips Label">At the counter</div></div>
+                      <button class="stage-chip is-active" type="button" aria-pressed="true" data-ring-chip data-component="Stage Chip"><span class="body-xs" data-prop="Label">Customer history at a glance</span></button>
+                      <button class="stage-chip" type="button" aria-pressed="false" data-ring-chip data-component="Stage Chip"><span class="body-xs" data-prop="Label">Accurate quotes from live inventory</span></button>
+                      <button class="stage-chip" type="button" aria-pressed="false" data-ring-chip data-component="Stage Chip"><span class="body-xs" data-prop="Label">Drag-and-drop dispatch</span></button>
+                      <button class="stage-chip" type="button" aria-pressed="false" data-ring-chip data-component="Stage Chip"><span class="body-xs" data-prop="Label">Every unit, every branch, live</span></button>
+                      <button class="stage-chip" type="button" aria-pressed="false" data-ring-chip data-component="Stage Chip"><span class="body-xs" data-prop="Label">Service alerts keep units rent ready</span></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Offline Work Order: the Service and field teams panel -->
+              <div class="tab-panel team-panel" role="tabpanel" id="teams-service" aria-labelledby="teams-tab-service" inert data-tab-panel data-tab-hold data-component="Offline Work Order">
+                <div class="team-panel-intro"><h3 class="d3" data-prop="Title">Spend your time on the machine, not the keyboard.</h3><p class="body-l team-panel-text" data-prop="Text">Work the order. Flip to offline. Nothing gets lost.</p></div>
+                <div class="team-demo">
+                  <div class="work-order-w" data-work-order>
+                    <div class="work-order">
+                      <div class="work-order-bar">
+                        <div class="work-order-title"><div class="body-xs work-order-kicker" data-prop="Card Label">Work order</div><div class="d5" data-prop="Card Title">Telehandler service</div></div>
+                        <button class="net-toggle" type="button" aria-pressed="false" data-wo-net data-wo-key="offline" data-online="Online" data-offline="Offline"><span class="net-toggle-dot"></span><span class="body-xs is-bold" data-wo-net-label data-prop="Online Label">Online</span></button>
+                      </div>
+                      <div class="wo-steps">
+                        <button class="wo-step" type="button" aria-pressed="false" data-wo-step data-wo-key="inspection" data-component="Work Step"><span class="wo-step-mark"><i class="icon-glyph ph ph-check" aria-hidden="true">&nbsp;</i></span><span class="body-m" data-prop="Label">Inspection complete</span></button>
+                        <button class="wo-step" type="button" aria-pressed="false" data-wo-step data-wo-key="parts" data-component="Work Step"><span class="wo-step-mark"><i class="icon-glyph ph ph-check" aria-hidden="true">&nbsp;</i></span><span class="body-m" data-prop="Label">Parts issued</span></button>
+                        <button class="wo-step" type="button" aria-pressed="false" data-wo-step data-wo-key="photos" data-component="Work Step"><span class="wo-step-mark"><i class="icon-glyph ph ph-check" aria-hidden="true">&nbsp;</i></span><span class="body-m" data-prop="Label">Photos attached</span></button>
+                        <button class="wo-step" type="button" aria-pressed="false" data-wo-step data-wo-key="notes" data-component="Work Step"><span class="wo-step-mark"><i class="icon-glyph ph ph-check" aria-hidden="true">&nbsp;</i></span><span class="body-m" data-prop="Label">Notes dictated</span></button>
+                        <button class="wo-step" type="button" aria-pressed="false" data-wo-step data-wo-key="signature" data-component="Work Step"><span class="wo-step-mark"><i class="icon-glyph ph ph-check" aria-hidden="true">&nbsp;</i></span><span class="body-m" data-prop="Label">Customer signature</span></button>
+                      </div>
+                      <div class="wo-sign" data-wo-sign data-wo-key="signature">
+                        <canvas class="wo-sign-pad" width="560" height="160" aria-label="Signature pad" data-wo-pad></canvas>
+                        <div class="wo-sign-row"><div class="body-xs team-muted" data-prop="Sign Label">Sign here</div><button class="button" type="button" data-wo-clear><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-prop="Clear Label">Clear</div></div></div></div></button><button class="button" type="button" data-wo-confirm><div class="button-color"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-prop="Confirm Label">Confirm</div></div></div></div></button></div>
+                      </div>
+                      <div class="wo-sync" data-wo-sync data-online="Synced to the office" data-offline="Offline · working without Wi-Fi" data-pending-one="Saved on device · {n} change waiting to sync" data-pending-many="Saved on device · {n} changes waiting to sync" data-syncing-one="Syncing {n} change…" data-syncing-many="Syncing {n} changes…"><span class="wo-sync-dot"></span><span class="body-xs is-semibold" data-wo-sync-text data-prop="Synced Text">Synced to the office</span></div>
+                    </div>
+                    <div class="team-features">
+                      <div class="team-feature" data-wo-feature data-wo-key="offline" data-component="Team Feature"><div class="team-feature-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-wifi-high" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="team-feature-text"><h4 class="d6" data-prop="Title">Work anywhere, even offline</h4><p class="body-s team-muted" data-prop="Text">Customer records, work orders and delivery schedules without Wi-Fi; everything syncs when you reconnect.</p></div></div>
+                      <div class="team-feature" data-wo-feature data-wo-key="signature" data-component="Team Feature"><div class="team-feature-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-pen-nib" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="team-feature-text"><h4 class="d6" data-prop="Title">Digital signatures</h4><p class="body-s team-muted" data-prop="Text">Capture delivery and pickup confirmation on the spot.</p></div></div>
+                      <div class="team-feature" data-wo-feature data-wo-key="photos" data-component="Team Feature"><div class="team-feature-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-camera" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="team-feature-text"><h4 class="d6" data-prop="Title">Photo-verified condition</h4><p class="body-s team-muted" data-prop="Text">Attach photos to rental records as proof of delivery and condition.</p></div></div>
+                      <div class="team-feature" data-wo-feature data-wo-key="parts" data-component="Team Feature"><div class="team-feature-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-package" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="team-feature-text"><h4 class="d6" data-prop="Title">Parts and inspections in the field</h4><p class="body-s team-muted" data-prop="Text">Issue parts and complete inspections from the job site.</p></div></div>
+                      <div class="team-feature" data-wo-feature data-wo-key="notes" data-component="Team Feature"><div class="team-feature-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-microphone" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="team-feature-text"><h4 class="d6" data-prop="Title">Notes by voice</h4><p class="body-s team-muted" data-prop="Text">Service Tech Assistant turns spoken notes into clear, professional work order notes.</p></div></div>
+                    </div>
+                    <div class="team-toast" role="status" data-wo-toast data-synced="Synced to the office" data-signed="Signature captured"><div class="body-m is-bold" data-wo-toast-text></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Route Map: the Sales teams panel -->
+              <div class="tab-panel team-panel" role="tabpanel" id="teams-sales" aria-labelledby="teams-tab-sales" inert data-tab-panel data-tab-hold data-component="Route Map">
+                <div class="team-panel-intro"><h3 class="d3" data-prop="Title">Quote it, sell it and get it out the door.</h3><p class="body-l team-panel-text" data-prop="Text">Sell equipment and parts from the same customer record and live inventory your counter uses. On the road? Add Field Sales Tracker.</p></div>
+                <div class="team-demo">
+                  <div class="route-map-w" data-route-map data-start-x="40" data-start-y="250">
+                    <div class="route-card">
+                      <div class="route-map">
+                        <svg class="route-map-svg" viewBox="0 0 400 300" role="img" aria-label="Route map"><path d="M0 210 C 120 190 180 250 400 230 M60 0 C 90 120 70 200 120 300 M0 90 C 150 110 260 60 400 80 M260 0 C 240 120 300 200 280 300" fill="none" stroke="#ffffff" stroke-width="10"/><path d="" fill="none" stroke="#12537f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" data-route-line/><g data-route-pins></g><circle cx="40" cy="250" r="9" fill="#272f36"/></svg>
+                        <div class="route-start-label"><div class="body-xs is-bold" data-prop="Start Label">Branch</div></div>
+                      </div>
+                      <div class="route-head"><div class="route-head-text"><div class="body-xs team-muted" data-prop="List Label">Today’s route</div><div class="d5" data-route-sub data-text="{n} stops" data-text-optimized="{n} stops, optimized">4 stops</div></div><button class="button" type="button" data-route-optimize data-reset="Reset"><div class="button-color"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-route-optimize-label data-prop="Optimize Label">Optimize route</div></div></div></div></button></div>
+                      <ol class="route-stops" role="list">
+                        <li class="route-stop" data-route-stop data-x="330" data-y="60" data-component="Route Stop"><span class="route-stop-num" aria-hidden="true"><span class="body-xs is-bold" data-route-num>1</span></span><span class="route-stop-text"><span class="body-s is-bold" data-prop="Name">Riverside Builders</span><span class="body-xs team-muted" data-prop="Text">Key account · follow-up due</span></span></li>
+                        <li class="route-stop" data-route-stop data-x="120" data-y="150" data-component="Route Stop"><span class="route-stop-num" aria-hidden="true"><span class="body-xs is-bold" data-route-num>2</span></span><span class="route-stop-text"><span class="body-s is-bold" data-prop="Name">Mesa jobsite</span><span class="body-xs team-muted" data-prop="Text">Active jobsite · near a unit pickup</span></span></li>
+                        <li class="route-stop" data-route-stop data-x="360" data-y="250" data-component="Route Stop"><span class="route-stop-num" aria-hidden="true"><span class="body-xs is-bold" data-route-num>3</span></span><span class="route-stop-text"><span class="body-s is-bold" data-prop="Name">Hwy 10 project</span><span class="body-xs team-muted" data-prop="Text">New project · spotted in territory</span></span></li>
+                        <li class="route-stop" data-route-stop data-x="180" data-y="40" data-component="Route Stop"><span class="route-stop-num" aria-hidden="true"><span class="body-xs is-bold" data-route-num>4</span></span><span class="route-stop-text"><span class="body-s is-bold" data-prop="Name">North yard pickup</span><span class="body-xs team-muted" data-prop="Text">Equipment pickup · check next job</span></span></li>
+                      </ol>
+                      <div class="route-foot"><div class="body-xs is-bold" data-route-drive data-text="Drive time {h}h {mm}m">Drive time 2h 42m</div><div class="body-xs route-foot-note" data-prop="Note">Illustrative</div></div>
+                      <div class="route-voice">
+                        <button class="button" type="button" data-route-voice><div class="button-color"><div class="button-size"><div class="button-content"><div class="button-icon"><div class="icon"><i class="icon-glyph ph ph-microphone" aria-hidden="true">&nbsp;</i></div></div><div data-prop="Voice Label">Log a voice note</div></div></div></div></button>
+                        <div class="route-voice-out" data-route-voice-out aria-live="polite">
+                          <div class="route-said"><div class="route-wave" data-route-wave aria-hidden="true"><span class="route-wave-bar"></span><span class="route-wave-bar"></span><span class="route-wave-bar"></span><span class="route-wave-bar"></span><span class="route-wave-bar"></span></div><p class="body-s" data-route-said data-prop="Said">Talked to Dave at Mesa, they need two more telehandlers next week, call him Monday.</p></div>
+                          <div class="route-task" data-route-task><div class="route-task-icon"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-check" aria-hidden="true">&nbsp;</i></div></div><div class="stage-row-text"><div class="body-s is-bold" data-prop="Task Title">Follow-up logged: Mesa jobsite</div><div class="body-xs team-muted" data-prop="Task Text">2 telehandlers next week · call Dave · due Monday</div></div></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="route-side">
+                      <div class="team-features">
+                        <div class="team-feature" data-component="Team Feature"><div class="team-feature-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-path" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="team-feature-text"><h4 class="d6" data-prop="Title">Sell more, drive less</h4><p class="body-s team-muted" data-prop="Text">Route planning sequences the day’s stops around active jobsites and equipment pickups.</p></div></div>
+                        <div class="team-feature" data-component="Team Feature"><div class="team-feature-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-map-pin" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="team-feature-text"><h4 class="d6" data-prop="Title">See the whole territory</h4><p class="body-s team-muted" data-prop="Text">Maps active customer sites and pickups, not just addresses.</p></div></div>
+                        <div class="team-feature" data-component="Team Feature"><div class="team-feature-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-microphone" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="team-feature-text"><h4 class="d6" data-prop="Title">Voice notes become follow-ups</h4><p class="body-s team-muted" data-prop="Text">Reps talk instead of type, and notes turn into follow-up tasks automatically.</p></div></div>
+                        <div class="team-feature" data-component="Team Feature"><div class="team-feature-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-link" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="team-feature-text"><h4 class="d6" data-prop="Title">Connected to Texada Ascend</h4><p class="body-s team-muted" data-prop="Text">Field activity flows straight into the platform, so managers see it all without chasing anyone.</p></div></div>
+                      </div>
+                      <div class="team-note" data-prop="Note"><p class="body-m"><span class="team-note-title" data-prop="Note Title">Lightweight by design:</span> <span data-prop="Note Text">field-grade sales tools without the complexity.</span></p><a class="body-m team-note-link" href="/equipment-rental-sales-app/" data-prop="Note Link">How Field Sales Tracker and Texada Ascend work together</a></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- sg:end -->

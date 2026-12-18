@@ -1,0 +1,18 @@
+# Book a Demo booking service: the website's step 4 calendar asks this Worker
+# for free times and books one, through HubSpot's scheduler API. The HubSpot
+# key lives here as a secret, never in Webflow or the site's script.
+# Not deployed yet: see README.md.
+name = "texada-demo-booking"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# The HubSpot meeting link's slug: the part after meetings.hubspot.com/.
+MEETING_SLUG = "zubair-penang/thank-you-page-sdr-calendar-round-robin"
+# Sites that may call this service, comma separated.
+ALLOWED_ORIGINS = "https://wf-texada.webflow.io"
+# How many days ahead the calendar shows.
+DAYS_AHEAD = "45"
+
+# Secret, set with: npx wrangler secret put HUBSPOT_TOKEN
+#   HUBSPOT_TOKEN  the private app's access token (starts with pat-)

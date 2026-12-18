@@ -1,0 +1,39 @@
+<!-- Check-in happens in the yard. Scroll Scene (scroll-scene.ts, new-classes-discovery-scene.css). Words word
+     for word from live. Each Scene Step: Tag, Title, Text, Picture and its
+     switches (data-scene-tilt / -zoom / -low) and an optional highlight
+     (Left, Top, Width, Height in % of the picture).
+     Variant Caption Left; both steps are variant Phones (Picture: the front
+     phone, Phone Picture: the one behind). -->
+<section class="section is-dark scroll-scene is-caption-left" id="scene-damage" data-nav-theme="dark" data-component="Scroll Scene" data-scroll-scene>
+  <div class="s-wrapper">
+    <div class="scroll-scene-track" data-scroll-scene-track>
+      <div class="scroll-scene-sticky">
+        <div class="scroll-scene-steps">
+          <div class="slot-contents">
+              <div class="scene-step is-phones" data-component="Scene Step" data-scene-step data-scene-tilt="true" data-scene-zoom="false" data-scene-low="false">
+                <div class="scene-caption" data-prop="Show Caption" data-scene-caption>
+                  <div class="scene-caption-head"><div class="scene-tag" data-prop="Tag">AI Damage Detection</div><h2 class="scene-title d3" data-prop="Title">Check-in happens in the yard</h2></div>
+                  <p class="scene-text body-m" data-prop="Text">Your yard crew checks units in and out on a phone. The AI reviews each photo and adds damage to the invoice with photo proof, so it gets billed instead of absorbed.</p>
+                </div>
+                <div class="scene-frame" data-scene-frame>
+                  <div class="scene-screen"><img class="scene-picture" src="/images/ascend/ascend-damage-detection.webp" alt="Mobile check-in showing a Damage Detected photo with the damaged area boxed" width="349" height="695" loading="lazy" data-prop="Picture"></div>
+                  <div class="scene-phone" data-prop="Show Phone"><img class="scene-phone-picture" src="/images/ascend/ascend-notification.webp" alt="Check-in notifications: damage detected on returned units" width="348" height="654" loading="lazy" data-prop="Phone Picture"></div>
+                </div>
+              </div>
+              <div class="scene-step is-phones" data-component="Scene Step" data-scene-step data-scene-tilt="true" data-scene-zoom="true" data-scene-low="false">
+                <div class="scene-caption" data-prop="Show Caption" data-scene-caption>
+                  <div class="scene-caption-head"><div class="scene-tag" data-prop="Tag">AI Damage Detection</div><h2 class="scene-title d3" data-prop="Title">Find damage before it turns into downtime</h2></div>
+                  <p class="scene-text body-m" data-prop="Text">It finds 5% more damage than a manual walk-around, and fewer than 2% of its flags are false alarms.</p>
+                </div>
+                <div class="scene-frame" data-scene-frame>
+                  <div class="scene-screen"><img class="scene-picture" src="/images/ascend/ascend-damage-detection.webp" alt="Mobile check-in showing a Damage Detected photo with the damaged area boxed" width="349" height="695" loading="lazy" data-prop="Picture"></div>
+                  <div class="scene-phone" data-prop="Show Phone"><img class="scene-phone-picture" src="/images/ascend/ascend-notification.webp" alt="Check-in notifications: damage detected on returned units" width="348" height="654" loading="lazy" data-prop="Phone Picture"></div>
+                  <div class="scene-mark" data-prop="Show Highlight" data-scene-mark data-left="50.7" data-top="28.0" data-width="32.0" data-height="38.1"><div class="scene-mark-label" data-prop="Show Highlight Label"><div class="scene-note-icon"><div class="icon"><i class="icon-glyph ph ph-camera" aria-hidden="true">&nbsp;</i></div></div><div data-prop="Highlight Label">Damage flagged at check-in</div></div></div>
+                </div>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

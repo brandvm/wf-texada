@@ -1,0 +1,178 @@
+/* Customer onboarding (Texada Academy): the lesson pages and the three start
+   pages. Markup is written by scripts/gen-onboarding.mjs. Everything else on
+   these pages is an existing class. */
+
+/* Academy Nav — the site's navbar (new-classes-nav.css) with the Academy logo,
+   the course name and its lesson list; no strip above it, so the whole bar
+   hides when scrolling down and comes back when scrolling up. */
+.section.nav-head.is-academy.is-strip-hidden { transform: translate(0, -102%); }
+.nav-logo.is-academy { width: 8.125em; }
+.academy-menu-name { display: none; }
+.academy-menu-columns { display: grid; grid-template-columns: 1fr 2.1fr 1fr; grid-template-rows: auto; grid-column-gap: 2.5em; grid-row-gap: 0; width: 100%; max-width: var(--_layout---container--max-width); margin-right: auto; margin-left: auto; }
+.academy-menu-list { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 0.25em; width: 100%; }
+.academy-menu-list.is-split { display: block; columns: 2; column-gap: 2em; }
+.academy-menu-group { display: flex; flex-direction: column; align-items: flex-start; break-inside: avoid; }
+.academy-menu-list.is-split > .academy-menu-group { padding-bottom: 0.5em; }
+.academy-menu-link { margin-left: -0.625em; padding: 0.3125em 0.625em; border-radius: var(--_radius---8); color: var(--_colors---brand--ink); transition: background-color 200ms ease; }
+.academy-menu-link.is-sub { margin-left: 0.375em; color: var(--_colors---neutral--gray); }
+.academy-menu-link:hover { background-color: var(--_colors---tint--blue-tint); }
+.academy-menu-link:active { background-color: var(--_colors---neutral--border); }
+.academy-menu-link:focus-visible { outline: 2px solid var(--_colors---brand--blue); outline-offset: 1px; }
+.academy-menu-link.w--current { color: var(--_colors---brand--blue); }
+.academy-logo { display: block; }
+.academy-logo.is-large { width: 13.75em; height: auto; }
+
+/* Lesson — the frame of every lesson page: title, tabs, panel, Back and Next. */
+.section.lesson { justify-content: flex-start; min-height: 100lvh; padding-top: 8.5em; padding-bottom: 4.5em; }
+.lesson-w { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1.75em; width: 100%; }
+.lesson-intro { max-width: 48em; }
+.lesson-tabs { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1.75em; width: 100%; }
+/* Tabs, Lesson: they wrap instead of scrolling sideways, and nothing turns by
+   itself (no time fill in the tab, so tabs.ts leaves them alone). */
+.pill-tabs.is-lesson { flex-wrap: wrap; width: fit-content; max-width: 100%; grid-row-gap: 0.375em; border-radius: 1.625em; box-shadow: none; }
+.pill-tab.is-lesson { height: auto; min-height: 2.5em; padding-top: 0.5em; padding-bottom: 0.5em; border-radius: 1.25em; text-align: left; white-space: normal; }
+.lesson-panels { width: 100%; }
+
+/* Lesson Panel — two columns: text, and its video, pictures or list. */
+.lesson-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; align-items: start; grid-column-gap: 2.5em; grid-row-gap: 2em; width: 100%; padding: 2.5em; border: 1px solid var(--_colors---alpha--white-10); border-radius: var(--_radius---20); background-color: var(--_colors---neutral--dark-raised); }
+.lesson-panel.is-one { grid-template-columns: minmax(0, 1fr); }
+.lesson-column { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1.5em; width: 100%; }
+.rich-text.is-lesson { width: 100%; max-width: 48em; font-size: 1em; line-height: 1.6; }
+.lesson-links { display: flex; flex-wrap: wrap; align-items: center; grid-column-gap: 0.75em; grid-row-gap: 0.75em; width: 100%; }
+.lesson-icon-list { display: flex; flex-direction: column; grid-row-gap: 0.75em; margin: 0.5em 0; padding-left: 0; list-style-type: none; }
+.lesson-icon-item { display: flex; align-items: flex-start; grid-column-gap: 0.75em; }
+.lesson-icon { display: flex; padding-top: 0.125em; color: var(--_colors---brand--yellow); font-size: 1.25em; }
+.lesson-picture { position: relative; display: block; width: 100%; padding: 0; border-style: none; border-radius: var(--_radius---12); background-color: #ffffff00; text-align: center; }
+.lesson-picture.is-zoom { cursor: zoom-in; }
+.lesson-picture:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 3px; }
+.lesson-picture-image { display: block; width: auto; max-width: 100%; height: auto; margin-right: auto; margin-left: auto; border-radius: var(--_radius---12); }
+.lesson-picture-icon { position: absolute; right: 0.75em; bottom: 0.75em; display: flex; justify-content: center; align-items: center; width: 2.25em; height: 2.25em; border-radius: var(--_radius---8); background-color: var(--_colors---neutral--dark-bg); color: var(--_colors---brand--white); opacity: 0; transition: opacity 200ms ease; pointer-events: none; }
+.lesson-picture:hover .lesson-picture-icon, .lesson-picture:focus-visible .lesson-picture-icon { opacity: 1; }
+
+/* Picture Slider — pictures side by side; arrows, dots or a swipe. */
+.picture-slider { display: flex; flex-direction: column; grid-row-gap: 0.875em; width: 100%; }
+.picture-slider-track { position: relative; display: flex; align-items: center; width: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--_radius---12); }
+.picture-slide { flex: none; display: flex; flex-direction: column; grid-row-gap: 0.75em; width: 100%; scroll-snap-align: center; scroll-snap-stop: always; }
+.lesson-picture.is-slide:focus-visible { outline-offset: -3px; }
+.picture-slider-controls { display: flex; justify-content: center; align-items: center; grid-column-gap: 1em; }
+.picture-slider-arrow { flex: none; display: flex; justify-content: center; align-items: center; width: 2.5em; height: 2.5em; border: 1px solid var(--_colors---alpha--white-20); border-radius: var(--_radius---pill); background-color: #ffffff00; color: var(--_colors---brand--white); cursor: pointer; transition: background-color 200ms ease, opacity 200ms ease; }
+.picture-slider-arrow:hover { background-color: var(--_colors---alpha--white-10); }
+.picture-slider-arrow:active { transform: scale(0.94); }
+.picture-slider-arrow:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; }
+.picture-slider-arrow.is-video-toggle { position: absolute; right: 1.5em; bottom: 1.5em; z-index: 3; background-color: #12171c99; }
+.picture-slider-dots { display: flex; align-items: center; grid-column-gap: 0.5em; }
+.picture-slider-dot { width: 0.5em; height: 0.5em; border-radius: var(--_radius---pill); background-color: #ffffff59; transition: width 250ms ease, background-color 250ms ease; }
+.picture-slider-dot.is-active { width: 1.375em; background-color: var(--_colors---brand--yellow); }
+
+/* Picture Popup — the Tour Popup without its box: the picture has the whole
+   window, with thumbnails and arrows at the bottom when the tab has more. */
+.tour-popup.is-picture { padding: 0; }
+.tour-popup-backdrop.is-picture { background-color: #0b0f12f2; }
+.tour-popup-card.is-picture { display: flex; flex-direction: column; max-width: none; height: 100%; padding: 4.25em 1.5em 1.5em; overflow: hidden; border-style: none; border-radius: 0; background-color: #ffffff00; background-image: none; }
+.picture-popup-stage { flex: 1; display: grid; grid-template-columns: 1fr; grid-template-rows: 1fr; grid-column-gap: 0; grid-row-gap: 0; justify-items: center; align-items: center; touch-action: pinch-zoom; }
+.picture-popup-image { display: block; grid-area: 1 / 1 / 2 / 2; height: auto; border-radius: var(--_radius---8); opacity: 0; transition: opacity 250ms ease; }
+.picture-popup-image.is-active { opacity: 1; }
+.picture-popup-controls { display: flex; justify-content: center; align-items: center; grid-column-gap: 1em; margin-top: 1.25em; }
+.picture-popup-thumbs { display: flex; justify-content: center; align-items: center; grid-column-gap: 0.75em; min-width: 0; }
+.picture-popup-thumb { flex: 0 1 auto; width: 6.5em; min-width: 0; padding: 0; overflow: hidden; border: 2px solid #ffffff00; border-radius: var(--_radius---8); background-color: #ffffff00; opacity: 0.55; cursor: pointer; transition: opacity 200ms ease, border-color 200ms ease; }
+.picture-popup-thumb:hover { opacity: 1; }
+.picture-popup-thumb:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 2px; opacity: 1; }
+.picture-popup-thumb.is-active { border-color: var(--_colors---brand--yellow); opacity: 1; }
+.picture-popup-thumb-image { display: block; width: 100%; height: 3.875em; object-fit: cover; object-position: 50% 0%; }
+
+/* Back and Next — under the panel. Alone, Next stays on the right. */
+.lesson-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; grid-column-gap: 0.5em; grid-row-gap: 0.75em; width: 100%; }
+.lesson-nav-next { margin-left: auto; }
+
+/* Team Card — photo, name, role. */
+.team-groups { display: flex; flex-direction: column; grid-row-gap: 3em; width: 100%; }
+.team-group { display: flex; flex-direction: column; grid-row-gap: 1.5em; width: 100%; }
+.team-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: 1.25em; grid-row-gap: 2em; width: 100%; }
+.team-card { display: flex; flex-direction: column; grid-row-gap: 0.875em; }
+.team-card-photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--_radius---12); background-color: var(--_colors---alpha--white-10); }
+.team-card-text { display: flex; flex-direction: column; grid-row-gap: 0.25em; }
+
+/* FAQ Item, Small on dark (Small itself is in new-classes-comparison.css). */
+.faq-item.is-small.is-dark { border-color: var(--_colors---alpha--white-20); }
+.faq-toggle.is-small.is-dark { color: var(--_colors---brand--white); }
+.faq-toggle.is-small.is-dark:hover { color: var(--_colors---brand--yellow); }
+.faq-icon.is-dark { color: var(--_colors---brand--yellow); }
+.faq-panel-inner.is-small.is-dark { color: var(--_colors---brand--white); }
+
+/* Academy Footer — the footer card with the course's lesson list. */
+.lesson-directory { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 2em; width: 100%; }
+.footer-columns.is-lessons { display: grid; grid-template-columns: 1fr 2fr 1fr; grid-template-rows: auto; }
+.footer-column.is-split { display: block; width: 100%; columns: 2; column-gap: 2em; }
+.lesson-group { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 0.625em; break-inside: avoid; }
+.footer-column.is-split > .lesson-group { padding-bottom: 1.375em; }
+.footer-link.is-sub { margin-left: 1em; color: var(--_colors---paper-tint--paper-64); }
+.footer-link.is-sub:hover { color: var(--_colors---brand--yellow); }
+.footer-link.w--current, .footer-link.is-sub.w--current { color: var(--_colors---brand--yellow); }
+.footer-credit { display: flex; align-items: center; grid-column-gap: 0.5em; }
+.footer-badges { display: flex; align-items: center; grid-column-gap: 0.75em; }
+.footer-badge { display: block; width: auto; height: 2.75em; }
+
+/* Start page — the hero's copy and the welcome. */
+/* The video's own last 3 rows are white: 1% taller, the section cuts them off. */
+.hero-photo.is-video { height: 101%; }
+.section.hero.thank-hero.academy-hero { min-height: 100svh; padding-top: 7em; padding-bottom: 5em; }
+.start-ready { display: flex; flex-direction: column; align-items: center; grid-row-gap: 2em; margin-top: 1.5em; }
+.start-ready-mark { display: block; width: 4.5em; height: auto; }
+.start-welcome { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto; align-items: center; grid-column-gap: 5em; grid-row-gap: 3em; width: 100%; }
+.start-copy { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 1.5em; }
+.start-title { display: flex; flex-direction: column; grid-row-gap: 0.75em; font-size: inherit; line-height: inherit; letter-spacing: normal; }
+.start-title-name { color: var(--_colors---brand--yellow); font-weight: 700; }
+.start-title-accent { color: var(--_colors---brand--yellow); }
+.start-card { display: flex; flex-direction: column; align-items: center; justify-content: center; grid-row-gap: 2.5em; width: 100%; padding: 4em 2em; border: 1px solid var(--_colors---alpha--white-10); border-radius: var(--_radius---20); background-color: var(--_colors---neutral--dark-raised); }
+
+@media screen and (max-width: 991px) {
+  .academy-menu-name { display: block; padding: 1em 0; }
+  .academy-menu-label { display: none; }
+  .academy-menu-columns { grid-template-columns: 1fr; }
+  .academy-menu-column { border-top: 1px solid var(--_colors---neutral--border); }
+  .academy-menu-list { padding-bottom: 1em; }
+  .academy-menu-list.is-split { columns: 1; }
+  .academy-menu-link { margin-left: 0; }
+  .academy-menu-link.is-sub { margin-left: 1em; }
+  /* First and last list on the left, the long one beside both. */
+  .footer-columns.is-lessons { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; }
+  .footer-column.is-middle { grid-row: 1 / span 2; grid-column: 2; }
+  .footer-column.is-split { columns: 1; }
+  .section.lesson { padding-top: 7.5em; padding-bottom: 3.5em; }
+  .lesson-panel { grid-template-columns: minmax(0, 1fr); padding: 2em; }
+  .rich-text.is-lesson { max-width: none; }
+  .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .start-welcome { grid-template-columns: minmax(0, 1fr); }
+  .start-card { padding: 3em 1.5em; }
+}
+@media screen and (max-width: 767px) {
+  .tour-popup-card.is-picture { padding: 4em 0.75em 1.25em; }
+  .picture-popup-controls { grid-column-gap: 0.75em; }
+  .picture-popup-thumbs { grid-column-gap: 0.5em; }
+  .picture-popup-thumb-image { height: 2.75em; }
+  .footer-columns.is-lessons { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .footer-column.is-middle { grid-row: auto; grid-column: auto; }
+  .section.lesson { padding-bottom: 3em; }
+  .lesson-panel { padding: 1.25em; }
+  .pill-tabs.is-lesson { grid-column-gap: 0.25em; }
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section.hero.thank-hero.academy-hero { padding-top: 6em; padding-bottom: 3em; }
+}
+
+/* repo-css: js-state — the open tab's panel (tabs.ts adds Is Active). */
+.lesson-panel[data-tab-panel]:not(.is-active) { display: none; }
+/* repo-css: js-state — picture-zoom.ts: each large picture fits the window
+   above the thumbnails and is never shown above its own size; a single picture
+   has no thumbnails. */
+.picture-popup-image { width: min(100%, calc((100svh - 11.5em) * var(--picture-ratio, 1.6)), var(--picture-width, 100%)); }
+.picture-popup-stage.is-single .picture-popup-image { width: min(100%, calc((100svh - 5.75em) * var(--picture-ratio, 1.6)), var(--picture-width, 100%)); }
+.picture-popup-controls.is-single { display: none; }
+/* repo-css: designer-cant — ::-webkit-media-controls: Safari's own play sign
+   over a video it refused to start (autoplay-video.ts starts it on a tap). */
+video:not([controls])::-webkit-media-controls, video:not([controls])::-webkit-media-controls-panel,
+video:not([controls])::-webkit-media-controls-start-playback-button,
+video:not([controls])::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none !important; opacity: 0 !important; }
+/* repo-css: designer-cant — small pictures inside a line of text. */
+.rich-text.is-lesson p img, .rich-text.is-lesson li img { display: inline-block; vertical-align: middle; }
+.rich-text.is-lesson > :last-child { margin-bottom: 0; }
+.picture-slider-track::-webkit-scrollbar { display: none; }

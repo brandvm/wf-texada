@@ -1,0 +1,156 @@
+{
+ "iso": {
+  "file": "/images/onboarding/iso-27001.webp",
+  "w": 642,
+  "h": 697
+ },
+ "soc": {
+  "file": "/images/onboarding/soc-2.webp",
+  "w": 574,
+  "h": 684
+ },
+ "https://texadasoftware.com/wp-content/uploads/2025/06/unnamed-png.webp": {
+  "file": "/images/onboarding/unnamed.webp",
+  "w": 1510,
+  "h": 953,
+  "small": "/images/onboarding/unnamed-800.webp"
+ },
+ "https://texadasoftware.com/wp-content/uploads/2025/05/gear-icon-png.webp": {
+  "file": "/images/onboarding/gear-icon.webp",
+  "w": 41,
+  "h": 42
+ },
+ "https://texadasoftware.com/wp-content/uploads/2025/05/help-png.webp": {
+  "file": "/images/onboarding/help.webp",
+  "w": 50,
+  "h": 50
+ },
+ "https://texadasoftware.com/wp-content/uploads/2025/05/unnamed-3-png.webp": {
+  "file": "/images/onboarding/unnamed-3.webp",
+  "w": 1600,
+  "h": 844,
+  "small": "/images/onboarding/unnamed-3-800.webp"
+ },
+ "https://texadasoftware.com/wp-content/uploads/2025/05/unnamed-4-png.webp": {
+  "file": "/images/onboarding/unnamed-4.webp",
+  "w": 1600,
+  "h": 844,
+  "small": "/images/onboarding/unnamed-4-800.webp"
+ },
+ "https://texadasoftware.com/wp-content/uploads/2025/05/unnamed-5-png.webp": {
+  "file": "/images/onboarding/unnamed-5.webp",
+  "w": 1600,
+  "h": 844,
+  "small": "/images/onboarding/unnamed-5-800.webp"
+ },
+ "https://texadasoftware.com/wp-content/uploads/2025/05/unnamed-6-png.webp": {
+  "file": "/images/onboarding/unnamed-6.webp",
+  "w": 1600,
+  "h": 844,
+  "small": "/images/onboarding/unnamed-6-800.webp"
+ },
+ "https://texadasoftware.com/wp-content/uploads/2025/05/HeldupsExceptions-1-png.webp": {
+  "file": "/images/onboarding/heldupsexceptions-1.webp",
+  "w": 1600,
+  "h": 717,
+  "small": "/images/onboarding/heldupsexceptions-1-800.webp"
+ },
+ "https://texadasoftware.com/wp-content/uploads/2025/05/HeldupsExceptions-2-png.webp": {
+  "file": "/images/onboarding/heldupsexceptions-2.webp",
+  "w": 1600,
+  "h": 1005,
+  "small": "/images/onboarding/heldupsexceptions-2-800.webp"
+ },
+ "https://texadasoftware.com/wp-content/uploads/2025/05/Labor-Management-1-png.webp": {
+  "file": "/images/onboarding/labor-management-1.webp",
+  "w": 1600,
+  "h": 792,
+  "small": "/images/onboarding/labor-management-1-800.webp"
+ },
+ "https://texadasoftware.com/wp-content/uploads/2025/05/Labor-Management-2-png.webp": {
+  "file": "/images/onboarding/labor-management-2.webp",
+  "w": 1600,
+  "h": 805,
+  "small": "/images/onboarding/labor-management-2-800.webp"
+ },
+ "https://texadasoftware.com/wp-content/uploads/2025/05/stop.png": {
+  "file": "/images/onboarding/stop.webp",
+  "w": 35,
+  "h": 35
+ },
+ "https://texadasoftware.com/wp-content/uploads/2025/05/Warranty-Claims-1-png.webp": {
+  "file": "/images/onboarding/warranty-claims-1.webp",
+  "w": 1588,
+  "h": 778,
+  "small": "/images/onboarding/warranty-claims-1-800.webp"
+ },
+ "https://texadasoftware.com/wp-content/uploads/2025/05/Warranty-Claims-2-png.webp": {
+  "file": "/images/onboarding/warranty-claims-2.webp",
+  "w": 1600,
+  "h": 803,
+  "small": "/images/onboarding/warranty-claims-2-800.webp"
+ },
+ "https://texadasoftware.com/wp-content/uploads/2024/09/Bonnie.png": {
+  "file": "/images/onboarding/bonnie.webp",
+  "w": 300,
+  "h": 300
+ },
+ "https://texadasoftware.com/wp-content/uploads/2024/09/Stephen-1.png": {
+  "file": "/images/onboarding/stephen-1.webp",
+  "w": 300,
+  "h": 300
+ },
+ "https://texadasoftware.com/wp-content/uploads/2025/09/Adam-Hartshorn-Headshot-1-png.webp": {
+  "file": "/images/onboarding/adam-hartshorn-headshot-1.webp",
+  "w": 1024,
+  "h": 1024
+ },
+ "https://texadasoftware.com/wp-content/uploads/2026/07/Mary-Daul-Director-PMO-Color-Square-Updated-Framing-Gray-Background-3.webp": {
+  "file": "/images/onboarding/mary-daul-director-pmo-color-square-updated-framing-gray-background-3.webp",
+  "w": 1024,
+  "h": 1024
+ },
+ "https://texadasoftware.com/wp-content/uploads/2024/09/Peter.png": {
+  "file": "/images/onboarding/peter.webp",
+  "w": 300,
+  "h": 300
+ },
+ "https://texadasoftware.com/wp-content/uploads/2024/09/Fennell.png": {
+  "file": "/images/onboarding/fennell.webp",
+  "w": 300,
+  "h": 300
+ },
+ "https://texadasoftware.com/wp-content/uploads/2024/09/Ryan.png": {
+  "file": "/images/onboarding/ryan.webp",
+  "w": 300,
+  "h": 300
+ },
+ "https://texadasoftware.com/wp-content/uploads/2024/09/Barb.png": {
+  "file": "/images/onboarding/barb.webp",
+  "w": 300,
+  "h": 300
+ },
+ "https://texadasoftware.com/wp-content/uploads/2024/09/Paul-P.png": {
+  "file": "/images/onboarding/paul-p.webp",
+  "w": 300,
+  "h": 300
+ },
+ "https://texadasoftware.com/wp-content/uploads/2025/05/Communication-1-768x407.webp": {
+  "file": "/images/onboarding/communication-1.webp",
+  "w": 1525,
+  "h": 809,
+  "small": "/images/onboarding/communication-1-800.webp"
+ },
+ "https://texadasoftware.com/wp-content/uploads/2025/05/Communication-2-768x343.webp": {
+  "file": "/images/onboarding/communication-2.webp",
+  "w": 1600,
+  "h": 714,
+  "small": "/images/onboarding/communication-2-800.webp"
+ },
+ "https://texadasoftware.com/wp-content/uploads/2025/05/Communcation-3-768x444.webp": {
+  "file": "/images/onboarding/communcation-3.webp",
+  "w": 1479,
+  "h": 856,
+  "small": "/images/onboarding/communcation-3-800.webp"
+ }
+}

@@ -12,12 +12,23 @@ const pages = {
   menus: 'design/menus/index.html',
   start: 'start.html', // the start page on GitHub Pages (scripts/build-pages.mjs)
   solutionsRental: 'solutions/rental/index.html', // Solutions template, Rental Management
+  solutionsService: 'solutions/service-management/index.html', // Solutions template, Service & Parts Management (Figma 2259:6719)
+  salesApp: 'equipment-rental-sales-app/index.html', // Sales Management (Figma 2321:3481)
   requestDemo: 'request-demo/index.html', // Request a Demo (Figma 2103:8489)
   about: 'about/index.html', // About (Figma 2106:8644)
   'erp-integrations': 'erp-integrations/index.html', // Integrations & APIs (Figma 2106:6156), at its URL in the list of pages
+  ai: 'ai/index.html', // AI in Texada (/ai/, redesigned, Figma 2782:5844)
+  platform: 'platform/index.html', // Texada Ascend (/platform/, Keep as is): the live page's words, built from components
+  'ascend-discovery': 'ascend-discovery/index.html', // Ascend Storyteller (/ascend-discovery/, Keep as is, noindex): built from components
+  texadaVsPointOfRental: 'texada-vs-point-of-rental/index.html', // Comparison template, master page (docs/content/comparison-pages.md)
+  ...Object.fromEntries(['equipment-monitoring', 'spe'].map((s) => [s, `${s}/index.html`])), // short product pages (scripts/gen-product-short.mjs)
+  ...Object.fromEntries(['referral-program-template-rental', 'branded-texada'].map((s) => [s, `${s}/index.html`])), // campaign pages (Template 4)
+  ...Object.fromEntries(['discover-texada', 'customertrax-by-texada-redirect'].map((s) => [s, `${s}/index.html`])), // campaign pages G2 and Discover (Template 5)
+  ...Object.fromEntries(["speak-with-an-expert", "contact", "partner-portal", "rental-roi-calculator"].map((s) => [s, `${s}/index.html`])), // form and contact pages (Template 7, scripts/gen-forms.mjs)
   thankYouGeneral: 'thank-you-general/index.html', // thank-you pages, as live (scripts/gen-thank-you.mjs)
   thankYouRental: 'thank-you-rental/index.html',
   thankYouDealer: 'thank-you-dealer/index.html',
+  ...Object.fromEntries(['privacy-policy-na', 'privacy-policy', 'tpl'].map((s) => [s, `${s}/index.html`])), // legal pages (scripts/gen-legal.mjs)
 };
 
 // The CMS hubs and their items (written by scripts/gen-blog.mjs and
@@ -27,6 +38,14 @@ for (const hub of ['blog', 'news', 'case-studies', 'webinars', 'webinar', 'resou
   for (const d of existsSync(resolve(root, hub)) ? ['', ...readdirSync(resolve(root, hub))] : []) {
     const f = d ? `${hub}/${d}/index.html` : `${hub}/index.html`;
     if (!d.startsWith('._') && existsSync(resolve(root, f))) pages[`${hub}_${d}`.replace(/\W/g, '_')] = f;
+  }
+}
+
+// Customer onboarding, Texada Academy (scripts/gen-onboarding.mjs): every
+// index.html under the three programs.
+for (const program of ['equipment-crm-onboarding', 'service-management-onboarding', 'service-rental-financials-onboarding']) {
+  for (const f of existsSync(resolve(root, program)) ? readdirSync(resolve(root, program), { recursive: true }) : []) {
+    if (/(^|\/)index\.html$/.test(f)) pages[`${program}_${f}`.replace(/\W/g, '_')] = `${program}/${f}`;
   }
 }
 

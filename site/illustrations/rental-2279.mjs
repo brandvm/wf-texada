@@ -127,14 +127,16 @@ export default function rental2279(make, { scan, inventory }) {
   // AI Damage Detection: the scan finds new damage on the check-in photo.
   make('r8-damage', 'Rental', 'Damage detection card', '2279:6291', 337, 257, { T: 7.5, alt: 'New damage flagged in under 3 minutes on a check-in photo; 5% more damage found' }, (d) => {
     const P = [175.2, 136.3, 127.9, 63.3];
-    const card = d.r(166.7, 127.8, 145, 119, '#fff', { rx: 6, s: '#dfe2e6', sw: 0.66, filter: d.shadow(10.5, 40, 0.2, '#272f36', [166.7, 127.8, 145, 119]) })
+    const card = d.r(166.7, 127.8, 145, 119, '#fff', { rx: 6, s: '#dfe2e6', sw: 0.66, filter: d.shadow(8, 26, 0.18, '#272f36', [166.7, 127.8, 145, 119]) })
       + d.img('damage-telehandler.webp', ...P, 4.1)
       + scan(d, 244.4, 159.4, 39.5, 27.7, 1.6, { photo: P, rx: 1, sw: 0.6 })
       + d.a('pop', 2.1, 0.45, d.r(243.8, 145.6, 30.9, 9.6, YEL, { rx: 2.6 }) + d.t(259.25, 146.9, '< 3 min', 5.93, 700, INK, { a: 'm' }), { by: 0.5 })
       + d.a('up', 2.4, 0.5, d.r(175.2, 206.2, 14.5, 14.5, TINT, { rx: 3.1 }) + d.loop('pulse', 1.6, warn(d, 179.6, 210.9, 5.8, 0.65)) + d.t(196.3, 209, 'New damage flagged', 7.58, 600), { by: 4 })
       + d.a('up', 2.6, 0.5, d.t(175.2, 226.5, 'More damage found', 5.73, 500) + d.r(282.1, 223.1, 21, 13.8, TINT, { rx: 2.4 })
         + d.count(2.7, 0.9, [0, 1, 2, 3, 4, 5], (n) => d.t(292.6, 225.5, `+${n}%`, 7.25, 700, BLUE, { a: 'm' })), { by: 4 });
-    d.add(d.a('up', 0.1, 0.7, dmgRow(d, 178.5, 117, 122.8, 25.6, 0.91) + dmgRow(d, 171.9, 122.2, 135.9, 28.4, 1.09) + card, { by: 10 }));
+    // Raised 22 and left 4 from Figma's place, with a tighter shadow, so the
+    // shadow ends inside the picture (the photo's box clips it on the page).
+    d.add(d.at(-4, -22, d.a('up', 0.1, 0.7, dmgRow(d, 178.5, 117, 122.8, 25.6, 0.91) + dmgRow(d, 171.9, 122.2, 135.9, 28.4, 1.09) + card, { by: 10 })));
   });
 
   /* ---------------------------------------------- Fleet and billing: the windows on the photos */
@@ -203,7 +205,7 @@ export default function rental2279(make, { scan, inventory }) {
       + d.t(9, mid(167, 10.2), 'Total Charges', 10.2, 500, MUTED) + d.count(1.8, 1.3, ease(4805.57, 12), (n) => d.t(230, mid(167, 10.2), money(n), 10.2, 600, MUTED, { a: 'e' }))
       + d.only(3.2, 7.2, d.r(4, 158, 229, 18, YEL, { rx: 3, 'fill-opacity': 0.16 }))
       + d.p('M9 183H230', { s: LINE, sw: 0.7 }) + d.t(9, mid(200, 9.4), 'Trade Discount %', 9.4, 500, MUTED) + d.r(172, 191, 57, 17, '#fff', { rx: 2, s: '#dfe3e8', sw: 0.6 }) + d.t(222, mid(200, 8.6), '0', 8.6, 500, MUTED, { a: 'e' });
-    return d.a('up', 0.1, 0.7, win(d, 24, 250, 237, 233, body, { bar: 0, rx: 8, sh: [17, 44, 0.18] }), { by: 16 });
+    return d.a('up', 0.1, 0.7, win(d, 24, 250, 237, 233, body, { bar: 0, rx: 8, sh: [12, 28, 0.16] }), { by: 16 });
   });
 
   // Swaps and breakdowns: the menu search finds every contract screen.
@@ -220,7 +222,7 @@ export default function rental2279(make, { scan, inventory }) {
         + d.r(196, c - 0.5, 22.5, 11, '#e6f4ea', { rx: 1.6 }) + d.t(207.25, mid(c + 5, 6.2), 'Rent', 6.2, 600, '#2a7a45', { a: 'm' })
         + d.p(`M8 ${c + 21.6}H228`, { s: '#eef0f2', sw: 0.6 }), { by: 4 })).join('')
       + d.only(2.6, 7.2, d.r(8, 82.5, 220, 31, BLUE, { 'fill-opacity': 0.06 }));
-    return d.a('up', 0.1, 0.7, win(d, 23, 250, 238, 234, body, { bar: 0, rx: 7, sh: [14, 36, 0.18] }), { by: 16 });
+    return d.a('up', 0.1, 0.7, win(d, 23, 250, 238, 234, body, { bar: 0, rx: 7, sh: [12, 28, 0.16] }), { by: 16 });
   });
 
   // Instant quotes: the quote screens, each with its code.
@@ -264,8 +266,10 @@ export default function rental2279(make, { scan, inventory }) {
       + d.a('up', 1.3, 0.7, win(d, 260.6, 261.7, 299.4, 228.3, d.at(-3, 13, inventory(d, 0, 0, 1, 1.6), 0.926), { bar: 17.6, rx: 9.6, sh: [14, 35, 0.22] }), { by: 20 });
   });
 
-  // Billing 2, Bill on time: the list of contracts.
-  bento('r17-contract-list', 'Contracts list', '2279:7772', 'The Contracts screen: contracts 10000238 to 10000248, dates out and location 010 Guelph', (d) => {
+  // Billing 2, Bill on time: the list of contracts. The window ends under the
+  // 7th row (Figma runs it past the picture), so it and its shadow fit.
+  // The Contracts screen, in the product's pixels (880 × 900).
+  const contractsScreen = (d) => {
     const ROWS = [['10000248', '2026-11-01 22:30...', '2026-11-01'], ['10000247', '2026-11-01 01:28...', '2026-10-31'], ['10000246', '2026-10-31 03:27...', '2026-10-30'], ['10000245', '2026-10-30 17:17...', '2026-10-30'], ['10000244', '2026-10-30 15:40...', '2026-10-30'], ['10000243', '2026-10-30 04:03...', '2026-10-30'], ['10000242', '2026-10-30 03:12...', '2026-10-30'], ['10000241', '2026-10-30 03:08...', '2026-10-30'], ['10000240', '2026-10-30 02:50...', '2026-10-30'], ['10000239', '2026-10-30 02:47...', '2026-10-30'], ['10000238', '2026-10-29 00:10...', '2026-10-29']];
     const G = '#5b6570', box = (x, y, w, h) => d.r(x, y, w, h, '#fff', { rx: 6, s: '#d5dae0', sw: 1.2 });
     const cal = (x, y) => d.r(x, y, 12, 11, 'none', { rx: 1.5, s: INK, sw: 1.6 }) + d.p(`M${x} ${y + 3.5}H${x + 12}`, { s: INK, sw: 1.6 });
@@ -287,7 +291,10 @@ export default function rental2279(make, { scan, inventory }) {
       + d.only(4.7, 7.3, d.r(30, 476, 815, 55, YEL, { 'fill-opacity': 0.16 }))
       + ROWS.map(([n, cr, out], i) => { const y = 339 + i * 55;
         return d.a('up', 0.5 + i * 0.1, 0.5, d.t(45, mid(y, 16.5), n, 16.5, 500, INK) + d.t(262, mid(y, 16.5), cr, 16.5, 500, INK) + d.t(449, mid(y, 16.5), out, 16.5, 500, INK) + d.t(654, mid(y, 16.5), '010 — Guelph', 16.5, 500, INK) + d.p(`M30 ${y + 27.5}H845`, { s: '#e6e9ed', sw: 1 }), { by: 8 }); }).join('');
-    return d.a('up', 0.1, 0.8, win(d, 83.9, 160, 484.2, 493, d.at(0, 24.2, c, 0.55), { bar: 24.2, rx: 13.2, sh: [20, 48, 0.22] }), { by: 24 });
+    return c;
+  };
+  bento('r17-contract-list', 'Contracts list', '2279:7772', 'The Contracts screen: contracts 10000238 to 10000248, dates out and location 010 Guelph', (d) => {
+    return d.a('up', 0.1, 0.8, win(d, 83.9, 160, 484.2, 407.3, d.at(0, 24.2, contractsScreen(d), 0.55), { bar: 24.2, rx: 13.2, sh: [18, 44, 0.2] }), { by: 24 });
   });
 
   // Billing 3, No double entry: the service summary feeds the contract totals.
@@ -309,4 +316,96 @@ export default function rental2279(make, { scan, inventory }) {
     return d.a('up', 0.1, 0.8, win(d, 108, 238, 334, 221, d.at(0, 22, qty, 0.8), { bar: 22, rx: 12, sh: [18, 44, 0.22] }), { by: 24 })
       + d.a('up', 1.9, 0.7, win(d, 290, 170, 256, 136, d.at(0, 22, costs, 0.8), { bar: 22, rx: 12, sh: [18, 44, 0.22] }), { by: 20 });
   });
+
+  /* ---------------------------------------------- Page 14 screens (Figma 2758:*, 2026-12-16) */
+  // These three are laid out in the pixels of Figma's screenshot of each
+  // screen and scaled into their window, as service-a.mjs does for phones.
+  // Text is sized so it spans the width it has in the screenshot.
+  const fitT = (d, x, cy, str, w, weight, fill, o = {}) => { const s = o.size ?? w / textWidth(str, 1, weight); return d.t(x, mid(cy, s), str, s, weight, fill, o); };
+  const T = (d, x, cy, str, s, weight, fill, o = {}) => d.t(x, mid(cy, s), str, s, weight, fill, o);
+  const kebab = (d, x, cy, r = 2.6) => [-6.5, 0, 6.5].map((dy) => d.c(x, cy + dy, r, '#9aa3ad')).join('');
+
+  // Fleet 4, Stop losing rentals (2758:8576): rentals due back, and what comes in and goes out today.
+  bento('r20-due-back', 'Rentals due back and inventory in and out', '2758:8576', 'Open rentals due back: contracts 7 to 26, art boom 60’ platforms and an air compressor, each with its date due; inventory today: 14 products coming in, 8 going out', (d) => {
+    const ROWS = [['7', '1002-02', 'ART BOOM 60\' PLATFORM', '2019-08-28', '2019-08-29'], ['8', '1002-04', 'ART BOOM 60\' PLATFORM', '2019-08-28', '2019-08-29'], ['11', '1002-05', 'ART BOOM 60\' PLATFORM', '2019-08-28', '2019-08-29'], ['12', '1002-06', 'ART BOOM 60\' PLATFORM', '2019-08-28', '2019-08-29'], ['15', '1003-02', 'ART BOOM 60\' PLATFORM 4WD', '2019-08-28', '2019-08-29'], ['18', '2002-11', 'AIR COMPRESSOR 12 CFM GAS', '2019-09-03', '2019-09-04'], ['26', '7026-01', 'COME-A-LONG 1 3000 LB', '2019-09-25', '2019-09-26']];
+    const H = '#3b4148', S = 17;
+    // Screenshot 1106 × 698 px: the table, from its head to the 7th row.
+    const t = d.r(0, 140, 1106, 558, '#f5f6f8') + d.r(46, 162, 985, 415, '#fff', { s: '#e3e6ea', sw: 1.5 })
+      + [117, 250, 378, 682, 748, 879].map((x) => d.p(`M${x} 182V211`, { s: '#e3e6ea', sw: 1.5 })).join('')
+      + [['Contract #', 135], ['Product #', 269], ['Product Description', 397], ['Qty', 700], ['Dat...', 767], ['Date Due', 898]].map(([l, x]) => T(d, x, 196, l, S, 700, H)).join('')
+      + d.p('M836 188v16M830 194l6-6l6 6', { s: H, sw: 2 }) + d.p('M46 230H1031', { s: '#e3e6ea', sw: 1.5 })
+      + d.only(3.3, 6.8, d.r(46, 375, 985, 48, YEL, { 'fill-opacity': 0.16 }))
+      + ROWS.map(([c, p, desc, out, due], i) => { const y = 255 + i * 48;
+        return d.a('up', 0.5 + i * 0.1, 0.5, kebab(d, 84, y) + T(d, 135, y, c, S, 500, H) + T(d, 269, y, p, S, 500, H) + T(d, 397, y, desc, S, 700, H)
+          + T(d, 704, y, '1', S, 500, H) + T(d, 768, y, out, S, 500, H) + T(d, 898, y, due, S, 700, '#d9453f') + d.p(`M46 ${y + 24}H1031`, { s: '#eceef1', sw: 1.2 }), { by: 8 }); }).join('')
+      + d.r(1006, 232, 25, 320, '#f1f2f4') + d.r(1008, 258, 21, 180, '#c9ccd0', { rx: 3 });
+    return d.a('up', 0.1, 0.8, win(d, 93, 139, 343, 171, d.at(-15.9, -31.2, t, 0.3506), { bar: 17.6, rx: 9.6, sh: [14, 35, 0.22] }), { by: 24 })
+      + d.a('up', 1.3, 0.7, win(d, 260.6, 261.7, 299.4, 228.3, d.at(-3, 13, inventory(d, 0, 0, 1, 1.6), 0.926), { bar: 17.6, rx: 9.6, sh: [14, 35, 0.22] }), { by: 20 });
+  });
+
+  // Billing 2, Bill on time (2758:8283): every invoice, with what is paid and what is still owed.
+  // The Invoices screen, in the screenshot's pixels (1645 × 823).
+  const invoicesScreen = (d) => {
+    const ROWS = [['13', 'Rental Retu...', '115', '232', '2021-01-06', '2021-01-06', '16,875.00', '16,875.00', ''], ['171', 'Rental Retu...', '114', '', '2020-12-18', '2021-01-17', '115.50', '', '115.50'], ['2', 'Rental Retu...', '111', '', '2020-12-16', '2020-12-16', '4,500.00', '', '4,500.00'], ['26', 'Rental Retu...', '112', '', '2020-12-16', '2020-12-16', '954.00', '954.00', ''], ['700', 'Work Order', '106', '', '2020-12-10', '2021-01-09', '243.80', '', '243.80'], ['248', 'Rental Retu...', '104', '', '2020-12-08', '2020-12-08', '624.00', '624.00', ''], ['225', 'Rental Retu...', '97', '7548439', '2020-12-04', '2020-12-04', '334.00', '334.00', ''], ['10', 'Rental Retu...', '101', '', '2020-12-02', '2020-12-02', '12,787.50', '12,787.50', ''], ['', 'Miscellaneo...', '65', '', '2020-08-14', '2020-08-14', '6.91', '6.91', ''], ['141', 'Rental Retu...', '62', '', '2020-07-29', '2020-07-29', '125.00', '125.00', '']];
+    const H = '#3b4148', S = 17, B = '#3a9fd8', G = '#b7bdc4', R = '#e0393e';
+    const box = (x, y, w, h, o = {}) => d.r(x, y, w, h, o.f ?? '#fff', { rx: o.rx ?? 3, s: o.s ?? '#dfe3e7', sw: 1.5 });
+    const money2 = (x, r, cy, v, col, bold) => T(d, x, cy, '$', S, 500, v ? col : G) + T(d, r, cy, v || '0.00', S, bold ? 700 : 500, v ? col : G, { a: 'e' });
+    // Screenshot 1645 × 823 px.
+    const t = d.r(0, 4, 1645, 819, '#f7f8fa') + fitT(d, 18, 25, 'Invoices - All', 174, 700, H)
+      + box(18, 69, 528, 44) + d.c(39, 89, 8, 'none', { s: H, sw: 2.6 }) + d.p('M45 95l6 6', { s: H, sw: 2.6 }) + T(d, 62, 91, 'Search for invoices', 16, 500, '#a3a9b0')
+      + box(18, 126, 288, 44) + T(d, 37, 148, 'All-Time', S, 500, '#555b61') + box(306, 126, 44, 44) + d.r(318, 138, 20, 19, 'none', { rx: 2, s: H, sw: 2.2 }) + d.p('M318 144h20', { s: H, sw: 2.2 })
+      + box(363, 126, 185, 44, { s: B }) + fitT(d, 381, 148, 'Advanced Search', 150, 500, B)
+      + box(1349, 74, 273, 45, { s: B }) + d.p('M1493 74v45M1566 74v45', { s: B, sw: 1.5 }) + d.r(1566, 74, 56, 45, B, { rx: 3 })
+      + fitT(d, 1367, 97, 'Outstanding', 109, 600, B) + fitT(d, 1511, 97, 'Paid', 38, 600, B) + fitT(d, 1584, 97, 'All', 22, 600, '#fff')
+      + box(1323, 132, 300, 46) + d.p('M1336 154c4-6 8-8 12-8s8 2 12 8c-4 6-8 8-12 8s-8-2-12-8Z', { f: H }) + d.c(1348, 154, 3.5, '#fff')
+      + T(d, 1371, 145, 'Default View', 12.5, 500, '#9aa1a8') + T(d, 1371, 163, '(None Selected)', 16, 600, '#9aa1a8') + d.p('M1553 132v46', { s: '#dfe3e7', sw: 1.5 })
+      + d.r(18, 183, 1604, 538, '#fff') + d.p('M18 250H1494', { s: '#e3e6ea', sw: 1.5 })
+      + [98, 223, 367, 505, 685, 819, 961, 1057, 1201, 1345, 1489].map((x) => d.p(`M${x} 203V231`, { s: '#e3e6ea', sw: 1.5 })).join('')
+      + [['Doc #', 117], ['Source', 242], ['Invoice #', 386], ['PO #', 524], ['Inv. Date', 704], ['Due Date', 838], ['Age', 980], ['Amount', 1076], ['Paid', 1220], ['Balance', 1364]].map(([l, x]) => T(d, x, 217, l, S, 700, H)).join('')
+      + d.only(3.4, 6.8, d.r(18, 349, 1476, 48, YEL, { 'fill-opacity': 0.18 }))
+      + ROWS.map(([doc, src, inv, po, idt, due, amt, paid, bal], i) => { const y = 276 + i * 48.3;
+        return d.a('up', 0.5 + i * 0.08, 0.45, kebab(d, 56, y) + T(d, 117, y, doc, S, 500, H) + T(d, 243, y, src, S, 500, H) + T(d, 387, y, inv, S, 700, H) + T(d, 525, y, po, S, 500, H)
+          + T(d, 705, y, idt, S, 500, H) + T(d, 839, y, due, S, 500, H) + d.c(995, y, 9.5, R) + money2(1076, 1191, y, amt, H) + money2(1220, 1335, y, paid, H) + money2(1364, 1479, y, bal, R, 1)
+          + d.p(`M18 ${y + 24}H1494`, { s: '#eceef1', sw: 1.2 }), { by: 8 }); }).join('')
+      + d.r(1568, 255, 26, 465, '#f1f2f4') + d.r(1570, 280, 22, 390, '#c9ccd0', { rx: 3 }) + d.p('M1594 183V720', { s: '#e3e6ea', sw: 1.5 })
+      + T(d, 63, 780, 'Prev', S, 600, '#b7bdc4') + d.p('M45 774v12l-8-6Z', { f: '#b7bdc4' }) + d.r(128, 757, 46, 46, '#e9ebee', { rx: 3 }) + T(d, 151, 780, '1', S, 600, H, { a: 'm' })
+      + T(d, 197, 780, '2', S, 600, H, { a: 'm' }) + T(d, 242, 780, '3', S, 600, H, { a: 'm' }) + d.r(277, 757, 100, 46, '#fff', { rx: 3 }) + T(d, 293, 780, 'Next', S, 700, H) + d.p('M350 774v12l8-6Z', { f: H })
+      + T(d, 1528, 780, 'Invoices per page', S, 500, '#6b7178', { a: 'e' }) + d.r(1540, 757, 83, 46, '#fff', { rx: 3 }) + T(d, 1553, 780, '20', S, 600, H) + d.p('M1597 776l6 6l6-6', { s: H, sw: 2 });
+    return t;
+  };
+  bento('r21-invoices', 'Invoices list', '2758:8283', 'Invoices, all: invoices 115 to 62 with amount, paid and balance; three still owed, $115.50, $4,500.00 and $243.80', (d) => {
+    return d.a('up', 0.1, 0.8, win(d, 84, 200, 484, 264, d.at(-1, 21, invoicesScreen(d), 484 / 1645), { bar: 22, rx: 12, sh: [18, 44, 0.22] }), { by: 24 });
+  });
+
+  // Billing 3, No double entry (2758:8342): the payables report feeds the totals.
+  // The payables report's table, in the screenshot's pixels (2558 × 1391).
+  const payablesScreen = (d) => {
+    const ROWS = [['10/07/2026', '395873245', '61,460.00'], ['10/12/2026', '3321654', '87,880.00'], ['08/26/2025', '654321', ''], ['09/08/2025', '6519843', ''], ['09/03/2026', '65498413', '385,656.00'], ['09/08/2026', '894987987', '1,100.00'], ['12/01/2026', 'CENDTEST1', '75,500.00'], ['11/24/2025', '321986', ''], ['11/24/2025', '321986', ''], ['06/18/2026', '3463256', ''], ['09/16/2026', '34643780', '57,300.00'], ['10/30/2025', '3463637', ''], ['10/30/2025', '3463637', ''], ['01/30/2026', '6543219', ''], ['04/29/2026', '321685463', '']];
+    const H = '#2f353b', S = 15;
+    // Screenshot 2558 × 1391 px; the window shows x 554 to 1766, y 458 to 1158.
+    const t = d.r(554, 456, 1212, 704, '#f4f6f8') + d.r(554, 462, 1212, 700, '#fff')
+      + [['INV DATE', 716], ['POST DATE', 843], ['DIV', 970], ['DIVISION NAME', 1090], ['INVOICE #', 1290], ['CURRENCY', 1410]].map(([l, x]) => T(d, x, 481, l, S, 700, H)).join('')
+      + T(d, 1530, 472, 'ORIGINAL', S, 700, H) + T(d, 1530, 489, 'AMOUNT', S, 700, H) + T(d, 1650, 472, 'CURRENT', S, 700, H) + T(d, 1650, 489, 'BALANCE', S, 700, H)
+      + d.p('M554 501H1766', { s: '#e3e6ea', sw: 1.5 })
+      + d.only(3.2, 6.8, d.r(554, 677, 1212, 44, YEL, { 'fill-opacity': 0.18 }))
+      + ROWS.map(([dt, inv, amt], i) => { const y = 523 + i * 44;
+        return d.a('fade', 0.6 + i * 0.07, 0.4, T(d, 716, y, dt, S, 500, H) + T(d, 843, y, dt, S, 500, H) + T(d, 970, y, '010', S, 500, H) + T(d, 1090, y, 'Guelph', S, 500, H)
+          + T(d, 1290, y, inv, S, 500, H) + T(d, 1411, y, 'U', S, 600, '#2b6cb0') + (amt ? T(d, 1626, y, amt, S, 500, H, { a: 'e' }) + T(d, 1746, y, amt, S, 500, H, { a: 'e' }) : '')
+          + d.p(`M554 ${y + 22}H1766`, { s: '#eceef1', sw: 1.2 })); }).join('');
+    return t;
+  };
+  // The TOTALS rows of a contract, for summary().
+  const totalsRows = (d) => {
+    return [['Rentals', '$0.00', 50], ['Sales', countTo(d, 0.7, 4252.72), 71], ['Services', '$0.00', 93], ['Discounts', '$0.00', 114], ['Damage Waiver', '$0.00', 136], ['Taxes', (r, y, sz) => d.t(r - 60, y + 1.5, 'details', 10, 500, LINK, { a: 'e' }) + d.t(r, y, '$552.85', sz, 500, INK, { a: 'e' }), 157], ['HST @ 13%', '$552.85', 178, 0, 22, 10.5, GREY], ['-', 0, 191], ['Total Charges', countTo(d, 1, 4805.57, 1), 209, 1, 12, 14], ['-', 0, 228], ['Trade Discount %', (r, y) => d.r(r - 77, y - 5, 77, 23, '#f3f5f7', { rx: 3, s: '#c9cfd6', sw: 1 }) + d.t(r - 38.5, y, '0', 13, 500, INK, { a: 'm' }), 249], ['Deposits', '$0.00', 274]];
+  };
+  bento('r22-payables-totals', 'Payables report and totals', '2758:8342', 'The accounts payable activity report, invoices and checks for Guelph, and contract totals of $4,805.57', (d) => {
+    const t = payablesScreen(d), T2 = totalsRows(d);
+    return d.a('up', 0.1, 0.8, win(d, 203, 93, 366, 244, d.at(-1 - 554 * 0.297, 26 - 458 * 0.297, t, 0.297), { bar: 22, rx: 12, sh: [18, 44, 0.22] }), { by: 24 })
+      + d.a('up', 1.4, 0.7, win(d, 82, 269, 344.9, 266, d.at(0, 22.3, summary(d, 426, 'TOTALS', 30, T2, 13, 1.6), 0.809), { bar: 22.3, rx: 12.1, sh: [18, 45, 0.22] }), { by: 20 })
+      + d.only(3.6, 7.3, d.r(82, 269 + 22.3 + 200 * 0.809, 344.9, 18 * 0.809, YEL, { 'fill-opacity': 0.18 }));
+  });
+
+  // The parts, for the other Solutions pages (service-2259.mjs).
+  return { win, band, warn, dmgRow, mid, pill, menu, summary, countTo, user, contractsScreen, invoicesScreen, payablesScreen, totalsRows, fitT, T, kebab };
 }
+export { MUTED, BAR, SKY, RED, LINK, money, ease };

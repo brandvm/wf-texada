@@ -1,0 +1,112 @@
+/* AI in Texada (/ai, Figma 2782:5844). New classes and looks for this page;
+   each goes to Webflow as a class, a combo or a variant (Page Hero › Stage,
+   Feature Row's Highlights, Proof and Available In, Feature Cards › Bento,
+   the AI Story section). Rules marked repo-css stay in the repo. */
+
+/* Page Hero, look Stage: copy centred, the photo framed below it. */
+.section.hero.is-stage { justify-content: flex-start; min-height: calc(50svh + 4.875em); padding-top: 12.25em; padding-bottom: 5em; overflow: clip; background-color: var(--_colors---neutral--dark-bg); background-image: radial-gradient(circle, #ffffff14 1px, #ffffff00 1.5px), radial-gradient(40% 35% at 0% 100%, #c9a64a59, #c9a64a00), radial-gradient(45% 40% at 100% 100%, #12537fa6, #12537f00); background-position: 0 0, 0 0, 0 0; background-size: 1.25em 1.25em, 100% 100%, 100% 100%; }
+.hero-stage-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 6.5em; width: 100%; }
+.hero-copy.is-stage { align-items: center; max-width: 47.5em; text-align: center; }
+.hero-copy.is-stage .hero-actions { justify-content: center; }
+.hero-tag { display: flex; align-items: center; height: 1.75em; padding: 0 0.625em; border: 1px solid var(--_colors---alpha--white-20); border-radius: var(--_radius---pill); background-color: var(--_colors---alpha--white-10); color: var(--_colors---brand--white); }
+.hero-stage { position: relative; width: 100%; max-width: 75em; }
+.hero-stage-frame { overflow: hidden; border: 1px solid var(--_colors---alpha--white-20); border-radius: 1.25em; aspect-ratio: 1200 / 620; }
+.hero-stage-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-stage-chip { position: absolute; top: 1.3125em; left: 0.8125em; display: flex; align-items: center; grid-column-gap: 0.625em; padding: 0.5em 1em 0.5em 0.75em; border: 1px solid var(--_colors---alpha--white-20); border-radius: var(--_radius---pill); background-color: #12171cb3; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--_colors---brand--white); }
+.hero-stage-card { position: absolute; z-index: 1; pointer-events: none; } /* each drawing has room around its card: placed so the card lands where Figma has it */
+.hero-stage-card.is-right { top: -23%; left: 55.4%; width: 46.25%; }
+.hero-stage-card.is-left { top: 51.3%; left: -6.1%; width: 43.6%; }
+.hero-stage-drawing { display: block; width: 100%; height: auto; }
+
+/* AI Story: a dark card that sticks while its track (3 screens) goes by.
+   Webflow: AI Story Track (height), AI Story Sticky (sticky), the card. */
+.ai-story-track { position: relative; height: 340svh; }
+.ai-story-sticky { position: sticky; top: 0; display: flex; align-items: center; height: 100svh; padding: 4.75em 1.25em 1.25em; }
+.section.ai-story { position: relative; justify-content: space-between; grid-row-gap: 2em; width: 100%; height: 100%; max-height: 60em; margin: 0 auto; padding: 3.5em 0 0; overflow: clip; border-radius: 1.25em; background-color: var(--_colors---neutral--dark-bg); background-image: radial-gradient(circle, #ffffff12 1px, #ffffff00 1.5px), radial-gradient(35% 45% at 18% 100%, #c9a64a8c, #c9a64a00), radial-gradient(40% 55% at 100% 85%, #12537fcc, #12537f00), radial-gradient(30% 45% at 0% 75%, #12537fb3, #12537f00); background-size: 1.25em 1.25em, 100% 100%, 100% 100%, 100% 100%; }
+.ai-story-head { display: flex; flex-direction: column; align-items: center; grid-row-gap: 1.25em; width: 100%; max-width: 52em; margin: 0 auto; padding: 0 1.5em; text-align: center; }
+.ai-story-texts { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-column-gap: 0; grid-row-gap: 0; width: 100%; }
+.ai-story-intro, .ai-story-summary { grid-row-start: 1; grid-column-start: 1; transition: opacity 500ms ease, transform 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+.ai-story-intro { display: flex; flex-direction: column; align-items: center; grid-row-gap: 1.75em; opacity: 0; transform: translateY(-1em); pointer-events: none; }
+.ai-story-intro > .body-l { max-width: 40em; color: var(--_colors---paper-tint--paper-64); }
+.ai-story-summary { max-width: 52em; margin: 0 auto; }
+.ai-story-stage { position: relative; flex: none; width: 100%; height: 29em; }
+.ai-story-lines { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background-image: url("/images/ai/ai-story-lines.svg"); background-size: 100% 100%; pointer-events: none; }
+.ai-story-hub { position: absolute; top: 7.5em; left: 0; right: 0; display: flex; justify-content: center; align-items: center; height: 12.5em; }
+.ai-story-gadget { display: block; flex: none; height: 11.875em; width: auto; }
+.ai-story-link { flex: none; width: 4.375em; height: 1px; background-color: #ffc72c59; }
+.ai-story-tile { flex: none; width: 12.5em; height: 12.5em; border-radius: 3.125em; box-shadow: 0 0 2.5em 0.75em #ffc72c66, 0 0 6em 2em #12537f80; transition: box-shadow 700ms ease; }
+.ai-story-tile-img { display: block; width: 100%; height: 100%; border-radius: 3.125em; }
+.ai-story-points { position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.ai-story-point { position: absolute; display: flex; align-items: center; grid-column-gap: 0.75em; height: 2.875em; padding: 0 1.125em 0 0.9375em; border: 1px solid #ffc72c40; border-radius: 0.75em; background-color: #12171ce6; color: var(--_colors---brand--white); white-space: nowrap; transition: opacity 500ms ease, transform 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+.ai-story-point-icon { color: var(--_colors---brand--yellow); }
+.ai-story-point.is-top-left { top: 3.5em; left: 12.14%; }
+.ai-story-point.is-top-right { top: 3.5em; right: 9.3%; }
+.ai-story-point.is-bottom-left { top: 20.375em; left: 12.14%; }
+.ai-story-point.is-bottom { top: 23.875em; left: 50%; transform: translateX(-50%); }
+.ai-story-point.is-bottom-right { top: 20.375em; right: 9.3%; }
+
+/* repo-css: js-state — ai-story.ts sets is-step-1 … is-step-4 on the card
+   while the track goes by; without one the card is the finished picture. */
+.ai-story.is-step-1 .ai-story-intro { opacity: 1; transform: none; pointer-events: auto; }
+.ai-story.is-step-1 .ai-story-summary { opacity: 0; transform: translateY(1em); }
+.ai-story.is-step-1 .ai-story-tile, .ai-story.is-step-2 .ai-story-tile { box-shadow: 0 0 0 0 #ffc72c00, 0 0 6em 2em #12537f80; }
+.ai-story.is-step-1 .ai-story-point, .ai-story.is-step-2 .ai-story-point, .ai-story.is-step-3 .ai-story-point:nth-child(n+3) { opacity: 0; transform: translateY(0.75em); }
+.ai-story.is-step-1 .ai-story-point.is-bottom, .ai-story.is-step-2 .ai-story-point.is-bottom, .ai-story.is-step-3 .ai-story-point.is-bottom { transform: translate(-50%, 0.75em); }
+@media (prefers-reduced-motion: reduce) {
+  .ai-story-intro, .ai-story-summary, .ai-story-point, .ai-story-tile { transition: none; }
+}
+
+/* Feature Row options for /ai: a button under the section's head, and
+   Highlights, Proof and Available In (off on every other page). */
+.feature-rows-button { display: flex; justify-content: center; margin-top: -1.5em; }
+.feature-row-highlights { max-width: 30em; color: var(--_colors---brand--blue); }
+.feature-row-proof { max-width: 30em; color: var(--_colors---neutral--gray); }
+.available-in { display: flex; flex-wrap: wrap; align-items: center; grid-column-gap: 0.375em; grid-row-gap: 0.25em; padding: 0.375em 0.75em; border: 1px solid var(--_colors---neutral--border); border-radius: var(--_radius---pill); background-color: var(--_colors---neutral--surface); color: var(--_colors---brand--ink); }
+.available-in > .is-regular { color: var(--_colors---neutral--gray); }
+
+/* Feature Cards, look Bento, on a dark panel (Our approach). */
+.section.feature-cards-panel { margin-right: 1.25em; margin-left: 1.25em; border-radius: 1.25em; overflow: clip; background-color: var(--_colors---neutral--dark-bg); background-image: radial-gradient(circle, #ffffff12 1px, #ffffff00 1.5px), radial-gradient(40% 35% at 0% 100%, #c9a64a8c, #c9a64a00), radial-gradient(40% 40% at 100% 100%, #12537fb3, #12537f00); background-size: 1.25em 1.25em, 100% 100%, 100% 100%; }
+.feature-cards.is-bento { grid-template-columns: minmax(0, 22fr) minmax(0, 37fr); grid-template-rows: auto auto; }
+.feature-card.is-dark { min-height: 25em; border-color: var(--_colors---alpha--white-10); background-color: #ffffff05; background-image: none; }
+.feature-card.is-dark > .feature-card-text { color: var(--_colors---brand--white); }
+.feature-card.is-dark .feature-card-note { color: var(--_colors---paper-tint--paper-64); }
+.feature-card-drawing.is-fade { mask-image: linear-gradient(180deg, #00000000 0%, #000000 18%); } /* the screen's own backdrop fades into the card */
+
+/* Solution Card: a screen as its drawing keeps its own width. */
+.solution-card-drawing.is-picture { margin-top: auto; }
+
+@media screen and (max-width: 991px) {
+  .section.hero.is-stage { padding-top: 10.5em; padding-bottom: 4em; }
+  .hero-stage-w { grid-row-gap: 4.5em; }
+  .hero-stage-card.is-left { left: -1.5%; }
+  .ai-story-track { height: auto; }
+  .ai-story-sticky { position: relative; height: auto; padding: 0.75em; }
+  .section.ai-story { height: auto; max-height: none; padding-top: 4.5em; }
+  .ai-story-texts { grid-row-gap: 1.75em; }
+  .ai-story-intro, .ai-story-summary { grid-row-start: auto; }
+  .ai-story-intro { opacity: 1; transform: none; pointer-events: auto; }
+  .ai-story-stage { height: auto; padding: 2em 1.5em 3.5em; }
+  .ai-story-lines { display: none; }
+  .ai-story-hub { position: relative; top: 0; height: auto; }
+  .ai-story-gadget { height: 8em; }
+  .ai-story-link { width: 2em; }
+  .ai-story-tile { width: 9em; height: 9em; border-radius: 2.25em; }
+  .ai-story-tile-img { border-radius: 2.25em; }
+  .ai-story-points { position: relative; display: flex; flex-wrap: wrap; justify-content: center; grid-column-gap: 0.75em; grid-row-gap: 0.75em; margin-top: 3em; }
+  .ai-story-point, .ai-story-point.is-top-left, .ai-story-point.is-top-right, .ai-story-point.is-bottom-left, .ai-story-point.is-bottom, .ai-story-point.is-bottom-right { position: relative; top: auto; right: auto; left: auto; transform: none; }
+  .feature-cards.is-bento { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .section.feature-cards-panel { margin-right: 0.75em; margin-left: 0.75em; }
+}
+@media screen and (max-width: 767px) {
+  .section.hero.is-stage { padding-top: 9.5em; padding-bottom: 3em; }
+  .hero-stage-w { grid-row-gap: 3em; }
+  .hero-stage-frame { aspect-ratio: 4 / 3; border-radius: 1em; }
+  .hero-stage-photo { object-position: 45% 50%; }
+  .hero-stage-card { display: none; }
+  .hero-stage-chip { top: 0.75em; left: 0.75em; }
+  .ai-story-gadget { display: none; }
+  .ai-story-link { display: none; }
+  .ai-story-point { height: auto; min-height: 2.875em; padding-top: 0.5em; padding-bottom: 0.5em; white-space: normal; }
+  .feature-cards.is-bento { grid-template-columns: minmax(0, 1fr); }
+  .feature-card.is-dark { min-height: 0; }
+}

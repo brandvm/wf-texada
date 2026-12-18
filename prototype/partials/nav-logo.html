@@ -1,0 +1,17 @@
+  <!-- Campaign Nav: the site's navbar with the logo only, for ad and campaign
+       pages that keep visitors on the page (no strip, no menus, no buttons).
+       In Webflow the Nav component's Logo Only variant. nav.ts still turns
+       the pill into the white bar and hides the bar when scrolling down. -->
+  <div class="g-nav-w" data-component="Campaign Nav" data-nav>
+    <div class="nav-overlay" data-nav-overlay data-nav-part aria-hidden="true"></div>
+    <div class="section nav-head is-dark is-logo-only" data-nav-head>
+      <div class="nav-row" data-nav-part>
+        <div class="nav-fill" data-nav-part aria-hidden="true"></div>
+        <nav class="nav-bar" aria-label="Main" data-nav-part data-nav-bar>
+          <div class="nav-glass is-blur" data-nav-part aria-hidden="true"></div>
+          <a class="nav-logo" href="/" aria-label="Texada home"><img class="nav-logo-image" src="/images/logo-on-dark.svg" alt="" width="1200" height="200" data-nav-part><img class="nav-logo-image is-dark-logo" src="/images/logo-on-light.svg" alt="" width="1200" height="200" data-nav-part></a>
+        </nav>
+        <div class="nav-panel" id="nav-panel" data-nav-panel hidden></div>
+      </div>
+    </div>
+  </div>

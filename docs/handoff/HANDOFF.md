@@ -36,9 +36,12 @@ current during the build. Agents read it after `AGENTS.md` and `GOTCHAS.md`.
 | `/solutions/rental/` | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=867-1823 (content page; the first design was 699:12267) | Solutions template | one layout for all solution pages; built in the prototype as Rental Management |
 | Integrations (no URL in the Excel) | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=764-1389 | Solutions template | 44 of 155 text layers are still placeholder text |
 | Mega menu, 5 menus | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=775-6906 | Nav component | |
-| Loading screen, 2 options | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=726-15376 | | pick one |
+| Loading screen (Home only) | Figma Page 14, option A "Line under logo" (node 2970:13682), chosen 2026-12-17 | Page Loader component, at the top of Home's Body | first visit to Home in a browser tab only (sessionStorage), then never again in that tab; `page-loader.ts` fills the line and the count, at least 1.2 s and at most 3 s. Loader Text is a prop. The Embed inside removes it before the first paint on a repeat visit, and after 5 s if the bundle never runs |
 | Design system | Figma https://www.figma.com/design/8rsnSAWdDse8jt7xT1JyZA/Texada-Software?node-id=775-7263 | Style guide | 12 colours, 15 text styles, 16 buttons |
-| `/design/overview`, `/design/foundations`, `/design/typography`, `/design/components`, `/design/sections`, `/design/how-to-edit`, `/design/other-classes` | | Design system, 7 pages (folder `design`) | built first; one Sg Sidebar component on all 7; excluded from search |
+| `/privacy-policy-na/`, `-apac`, `-eu`, `/field-sales-tracker-privacy-policy/`, `/privacy-policy/`, `/legalentity/`, `/tpl/` | the live pages, word for word: `docs/content/legal.json` | Privacy Policy: North America (the master), then the other six; all 7 built in Webflow and on staging since 2026-12-14 | Legal Title and Legal Text. The prototype holds the master, `/privacy-policy` and `/tpl` (`prototype/scripts/gen-legal.mjs`; `--all` writes all seven, to test). `/tpl/` gets a noindex (the list of pages), the Field Sales Tracker policy keeps its live noindex |
+| `/equipment-monitoring/` (the master), `/equipment-quoting/`, `/service-agreement-quoting/`, `/texada-customer-order-to-invoice/`, `/texada-parts-service-quoter/`, `/spe/` | the live pages, word for word: `docs/content/product-short.json` | Short product pages (Template 2); all 6 built in Webflow and on staging since 2026-12-15 | Page Hero with Picture, Intro Text, Text Feature Rows, Tabs with White Tab Panels, Text Cards, Testimonials, Form Section, Resources; each page uses only the sections its live page has. The prototype holds `/equipment-monitoring` and `/spe`. `/spe/` keeps its noindex. Open questions on the live text: `docs/handoff/as-is-questions.md` |
+| `/discover-texada/` (the master), `/texada-g2-welcome/`, `/discover-texada-software-welcome-g2-feature/`, `/customertrax-by-texada-redirect/` | the live pages, word for word | Campaign pages: G2 and Discover (Template 5); all 4 built in Webflow 2026-12-16, not published yet | Page Hero with Form (Show Picture; the G2 pages send Submit Type G2Crowd and go to the G2 thank-you page), Logo Strip (with Robertson Rent-All), Text Cards, CTA, Feature Rows and Feature Rows Dark, Icon List, Thank You Quotes, Thank You Awards, Text Cards (mini footer). CustomerTRAX: Page Hero with Picture, Intro Text, no form. The Discover and G2 pages are out of the sitemap (noindex), as the sheet says. The prototype holds `/discover-texada` and `/customertrax-by-texada-redirect`. Open questions: `docs/handoff/as-is-questions.md` |
+| `/design/overview`, `/design/foundations`, `/design/typography`, `/design/components`, `/design/sections`, `/design/how-to-edit`, `/design/other-classes` | | Design system, 7 pages (folder `design`) | built first; one Sg Sidebar component on all 7; excluded from search. Every section component has a row on /design/sections; /design/how-to-edit says how to use them (both have the short product page parts since 2026-12-15; /design/sections has the campaign page looks too) |
 | `/design/menus` | | Menus (folder `design`) | a design system page (under Components): the five menus, open, at their real layout, shown at 70%; excluded from search |
 | `/design/media` | | Media (folder `design`) | only when a page plays a video; excluded from search |
 
@@ -74,7 +77,7 @@ The content collections (Blog, News, Case Studies, Webinars, eBooks, White Paper
 | G \| Footer W | every page | Text; variants Base and Top Space | |
 | Footer \| Column, Footer \| Link, Footer \| Social | in the footer | Title; Label, Link, arrow on or off; Icon, Link | columns hold links in a slot |
 | Menu \| Contact | in every menu and the phone menu | Label, Link, Phone | |
-| Logo Strip | Home, below the hero | Label; the logos come from Customer Logos | drifts, follows scroll and drag: `logo-strip.ts` |
+| Logo Strip | Home, below the hero, the campaign pages | Label; the logos come from Customer Logos; Logo Filter: left as it is, every logo with Only Where Picked off. A logo for some pages only: turn its Only Where Picked on and add its name to those pages' Logo Filter (match any) | drifts, follows scroll and drag: `logo-strip.ts` |
 | Stat Cards | Home, below the logo strip | a slot for Stat Cards \| Card | |
 | Stat Cards \| Card | in Stat Cards | Drawing (image, with its alt text), Value, Title, Text | the drawing is an animated SVG from the set (h1 to h3) |
 | Nav | every page | Width variant: Base (1200), Wide (1360: Home, on test) | `nav.ts` |
@@ -89,30 +92,63 @@ The content collections (Blog, News, Case Studies, Webinars, eBooks, White Paper
 | AI Card | in the AI Panel | Icon, Title, Stat (on/off: Label), Text, Button Label and Link, Photo, Drawing (on/off) | — |
 | Who We Serve | Home | Section Head props; two lists of Teams (CMS) | turns every 8 s from 992px up: `teams.ts` |
 | Damage Calculator | Home | Section Head props, Label, Button Label and Link, Note | works: `calc.ts`; the slider and fields are the site's |
-| Resources | Home, Rental | Section Head props, Button Label and Link; a Cards slot. Home's holds Latest Posts (the three newest Blog Posts, sorted by its Post order property). Rental's holds three cards from the Resource Cards group (Case Study, Webinar, eBook, Blog Post, News, White Paper, Infographic Card), each with a picker for its CMS item. Webinars, eBooks, White Papers and Infographics have an optional Card Photo; without one the card shows the Cover Image | — |
+| Resources | Home, Rental, the short product pages | Section Head props, Button Label and Link; a Cards slot; variant Four Cards (four in a row, two on tablets, one on phones; the short product pages, with Show Text and Show Button off). Home's holds Latest Posts (the three newest Blog Posts, sorted by its Post order property). Rental's holds three cards from the Resource Cards group (Case Study, Webinar, eBook, Blog Post, News, White Paper, Infographic Card), each with a picker for its CMS item. Webinars, eBooks, White Papers and Infographics have an optional Card Photo; without one the card shows the Cover Image | — |
 | Industries | Home | Section Head props (Wide); a slot of Industry Cards | one open at a time; a click anywhere on a closed card opens it: `industries.ts` |
 | Industry Card | in Industries | Photo, Quote (on/off: Photo, Quote, Name), Title, Brands (a slot of Chips, on/off), Text, Button Label and Link | — |
 | Chip | in Industry Cards | Label | — |
 | Support | Home | Section Head props; a slot of Support Items; the panel's photo; Form Title, Form Line, Button Label, Phone | a Webflow Form Block (MANUAL-TODO I) |
 | Support Item | in Support | Icon, Title, Line | — |
 | Integrations | Home | Section Head props; Button 1 and 2 Labels and Links; Drawing | — |
-| Testimonials | Home | three lists of Testimonials (CMS): the card's photos, the pill, the quotes | turns every 9 s; the ring is the time; the card's photo fades with its quote: `quotes.ts` |
+| Testimonials | Home | three lists of Testimonials (CMS): the card's photos, the pill, the quotes; Testimonial Filter and Order; Show Button; Show Title (Title above the card); Show Topic (the Topic field above each quote) | turns every 9 s; the ring is the time; the card's photo fades with its quote: `quotes.ts` |
 | CTA | Home, Solutions | Section Head props; Faces (on/off: two photos, in place of the tag); Button 1 and 2 Labels and Links (Button 2 on/off); Phone | — |
-| Page Hero | Solutions | Photo, Pill (Tag, Text), Title, Text, two buttons; Home's hero classes, one photo instead of scenes | the photo moves at 30% of the scroll (Interaction, as MANUAL-TODO C) |
-| Feature Rows | Solutions | a slot of Feature Rows; the tabs link to the rows' ids | the tabs stick under the nav, the row in the middle lights its tab and fills its bar, a click glides there: `feature-tabs.ts` |
-| Feature Row | in Feature Rows | Tag, Title, Text, Button Label and Link, Tour (id), Photo, Drawing, Quote (on/off); variant Media Left | Take the tour opens the Tour Popup: `tour.ts` |
+| Page Hero | Solutions, /branded-texada | Photo, Pill (Tag, Text), Title, Text, two buttons; Show Rotating Title (Title Start, Words 1 to 3 taking turns, Title End; Title keeps the whole line for search engines); Show Video (Video and Poster Address); Home's hero classes, one photo instead of scenes | the photo moves at 30% of the scroll (Interaction, as MANUAL-TODO C) |
+| Feature Rows | Solutions, the long product pages, the campaign pages | Show Tabs, Show Tag (off hides every row's tag), Show Head with Title and Show Line (a short yellow line under the title); a slot of Feature Rows; the tabs link to the rows' ids; variant Dark (a black band, for one row with a white drawing) | the tabs stick under the nav, the row in the middle lights its tab and fills its bar, a click glides there: `feature-tabs.ts` |
+| Feature Row | in Feature Rows | Tag, Title, Text, Button Label and Link, Tour (id), Tour Title (the tour's name for screen readers, such as Quote tour), Photo, Drawing, Quote (on/off); variant Media Left | Take the tour opens the Tour Popup: `tour.ts` |
 | Feature Cards | Solutions | Section Head props; a slot of Feature Cards | — |
 | Feature Card | in Feature Cards | Title, Text, Drawing; variant Bleed | — |
-| Tabs | Solutions | Section Head props; a slot of Pill Tabs and a slot of Tab Panels, in the same order | turn every 8 s from 992px up, the open pill fills with the time; a pick restarts it; arrow keys move: `tabs.ts` |
+| Tabs | Solutions, the short product pages | Section Head props; a slot of Pill Tabs and a slot of Tab Panels, in the same order; variant Dark Panel (the tabs on a dark panel, used with White Tab Panels) | turn every 8 s from 992px up, the open pill fills with the time; a pick restarts it; arrow keys move: `tabs.ts` |
 | Pill Tab | in Tabs | Icon, Label | — |
-| Tab Panel | in Tabs | Title, Text, Photo, Drawing; the drawing's place a variant (Help, Card) | — |
+| Tab Panel | in Tabs | Title, Text, Photo, Drawing (on/off); the drawing's place a variant (Help, Card); variant White (a light card, for Tabs on the Dark Panel) | — |
 | AI Features | Solutions | Section Head props; a slot of AI Feature Cards; Button Label and Link; the AI Panel's classes | — |
 | AI Feature Card | in AI Features | Photo, Drawing, Icon, Title, Stat (on/off: Label), Text | — |
 | Feature List | Solutions | Section Head props; a slot of Feature Items; Photo, Drawing; variant Media Left | the items open in turn every 8 s, as Who we serve: `teams.ts` |
 | Feature Item | in a Feature List | Icon, Title, Text, Button (on/off: Label, Link) | — |
 | FAQ | Solutions | Section Head props; a slot of FAQ Items | one open at a time, by height: `faq.ts`; the page's FAQ schema in its head code |
 | FAQ Item | in FAQ | Question, Answer | — |
+| Legal Title | the legal pages | Title (press Enter for a second line), Show Buttons, a slot of Buttons; variant Center: title and buttons in the middle of the first screen, for a page that is only a choice | — |
+| Legal Text | the legal pages | Text (rich text), Contents Title; variant No Contents: no list, the text starts under the title | the contents list makes itself from the text's H2s: `post-toc.ts` |
+| Page Hero with Picture | the short product pages | Photo, Tag, Title, Text (on/off), Button Label and Link (on/off), Picture (on/off: the product shot on the right) | — |
+| Intro Text | the short and long product pages | Text (rich text: bold words and links), Tag and Heading (each on/off), Picture (on/off: a picture under the text, with its description), Text Below (on/off: a centred line under the picture); centred under the hero; variant Dark Blue (the dark blue panel) | — |
+| Text Feature Row | in Feature Rows, the short product pages | Tag (on/off), Title, Text (rich text: lists, numbered lists, links), Picture and its description, Video Address and Title (Show Video), Button (on/off: Label, Link), Points (on/off: Small Accordion Items); variants Photo Left, Photo Right, Video Left, Top (text at the top beside a tall picture), Logo Right, Tall Tour Picture Left and Right, and Picture Right, Centred, Picture Left, Centred, Logo Right, Centred (the text in the middle beside the picture); Button 2 (on/off: Label, Link); Picture Left, Dark (inside Feature Rows Dark: white text, list with yellow checks) | the points open one at a time: `faq.ts` |
+| Text Cards | the short product pages, the campaign pages | Heading (on/off), Text (on/off: a line under the heading), Anchor ID, Quick Links (on/off: Label, a slot of buttons); a slot of Text Cards; variant White Two Columns, Dark, Two Columns and others; Long Text (on/off: a paragraph or two under the heading) | — |
+| Text Card | in Text Cards | Icon (on/off), Title, Text, Points (on/off), Button (on/off: Label, Link); variant Dark | — |
+| Form Section | the short and long product pages, comparison and campaign pages | Title, Text (formatted: bold, italics, links, paragraphs), Anchor ID, Button Label, HubSpot Form ID, Thank-you Page, Thank-you and Error Messages; the demo form | sends to HubSpot: `hubspot-form.ts` |
+| Page Hero with Form | the campaign pages | Photo, Tag (on/off), Title, Text, Anchor ID, Referral (on/off: Label, Logo and its description), the Book a Demo form: Form Title, Button Label, HubSpot Form ID, Thank-you Page, Thank-you and Error Messages; Show Department (a Department field in the form); Show Picture (a cut-out picture under the text: Picture and its description) | sends to HubSpot: `hubspot-form.ts` |
+| Icon List | the G2, Discover and CustomerTRAX pages | a slot of Icon List Items, two to a row (one on phones) | none |
+| Icon List Item | in Icon List | Icon (Phosphor class, such as ph ph-check), Title, Show Text with Text | none |
+| ROI Calculator | the campaign pages | every word of the calculator: title, text, field labels, button, results | the sums: `roi-calc.ts` |
+| Service ROI Calculator, Damage ROI Calculator | the long product pages | every word of the calculator: title, text, field labels, button, results, note | the sums: `roi-calc.ts` |
+| Demo Library Hero | the demo library pages | Tag, Title, Text (rich text: bold words), Show Button (Label, Link), Links Title; a slot of Jump Links | a click on a jump link glides to its row: `jump-links.ts` |
+| Jump Link | in Demo Library Hero | Label, Link (# and a row's Anchor ID) | — |
+| Tour Popup Full Screen | G \| Components, on the campaign pages | a slot of Tour Embeds (Tour ID, the tour's address) | a Text Feature Row with the Tour Picture look opens the one with its Tour ID; closing stops the tour and its sound: `tour.ts` |
 | Tour Popup | G \| Components, on pages with tours | one frame per tour (an Embed with the tour tool's iframe) | opens from Take the tour; Escape, backdrop or close shut it; focus kept inside and given back: `tour.ts` |
+
+### A new short product page
+
+1. Make the page with G | Page W, Nav Look Dark (the hero is dark).
+2. In its G | Main slot put Page Hero with Picture. Photo: a wide photo, darkened on the left if it is bright behind the text. Picture on only for a product shot.
+3. Then only the sections the page needs, in the live page's order, from: Intro Text, Feature Rows (with Text Feature Rows), Tabs (Pill Tabs and White Tab Panels in the same order), Text Cards, Testimonials, Form Section, Resources (pick each card's item).
+4. Text, lists and links go in the rich text properties; a link to a page of the site is a page link, not a typed address.
+5. Page settings: title, description, Open Graph. Switch indexing off if Google should not show it. Check it at 1440, 820 and 390, then publish.
+
+### A new plain text page (policy, terms, notice)
+
+1. Make the page with G | Page W and leave Nav Look on Light.
+2. In its G | Main slot put Legal Title, then Legal Text.
+3. Title: type it; press Enter for a second line. It is the page's H1.
+4. Paste the text in Legal Text. Make each section's title a Heading 2: the contents list fills itself. Contents Title is the line above that list.
+5. Short text: variant No Contents. Only a choice of buttons: Legal Title alone, variant Center, with Show Buttons on.
+6. Page settings: title and description; switch indexing off if Google should not show it. Check it on a phone, then publish.
 
 ## Modules
 
@@ -126,7 +162,7 @@ The content collections (Blog, News, Case Studies, Webinars, eBooks, White Paper
 | feature-tabs | `data-feature-rows`, `data-feature-tabs`, `data-feature-tab`, `data-feature-fill`, `data-feature-row` | Solutions: the sticky tabs of the Feature Rows, lit and filled by the scroll; a click glides to the row |
 | tabs | `data-tabs`, `data-tab`, `data-tab-panel`, `data-tab-fill` | Pill tabs: autoplay from 992px up with the time in the pill, arrow keys, inert closed panels |
 | faq | `data-faq`, `data-faq-item`, `data-faq-toggle`, `data-faq-panel` | FAQ: one open at a time |
-| tour | `data-tour`, `data-tour-open`, `data-tour-frame`, `data-tour-card`, `data-tour-close`, `data-tour-title` | The Tour Popup |
+| tour | `data-tour`, `data-tour-open`, `data-tour-frame`, `data-tour-card`, `data-tour-close`, `data-tour-title`, `data-tour-name` | The Tour Popup; the popup's name comes from the Feature Row's Tour Title (`data-tour-name`) |
 | teams | `data-teams`, `data-team`, `data-team-tab`, `data-team-panel`, `data-team-fill`, `data-team-photo`, `data-team-track` | Also runs the Solutions Feature Lists (no photos there). Who we serve: opens the teams in turn, slides the photos |
 | calc | `data-calc`, `data-calc-returns`, `data-calc-rate`, `data-calc-cost`, `data-calc-total`, `data-calc-say` | The damage calculator |
 | industries | `data-industries`, `data-industry`, `data-industry-open`, `data-industry-link` | Opens one Industry Card at a time |
@@ -204,7 +240,9 @@ The content collections (Blog, News, Case Studies, Webinars, eBooks, White Paper
 - 2026-12-04 · Home's SEO (project owner): title “Heavy Equipment Software for Rentals & Dealers | Texada Software”; meta description and the Organization schema's description “Texada Software makes heavy equipment software for rental companies and dealers. More than 350 equipment businesses across North America run on Texada.” In Webflow: page settings (title, description) and the page's head code (the JSON-LD).
 - 2026-12-04 · The Integrations hub (h19) plays its intro once, as it comes into view, then only loops: a dot along every line and rings spreading from the Texada mark (project owner). The drawing library has a play-once mode for intros (`{ once: true }`); the proof of concepts page has the same file.
 - 2026-12-04 · The yard after Challenges (Figma 737:7570) follows the owner's recording: the photo turns dark blue under a yellow scan, the headline types itself ("One connected system / for your entire rental operation", as in Figma's text layers), then Mini excavator 2041 goes Reserved → On rent (the route draws) and Excavator 2087 Returned (AI) → Billed, with the time in the top caption. It plays on scroll (project owner): the section sticks in a track three screens tall and the scroll drives it both ways. The header is at the top (project owner); on tablets and phones the yard image sits under it. White cards as in the recording, not Figma's dark ones.
-- 2026-12-11 · Several tags at once in the Tags filter, made straight in Webflow (project owner): ticking keeps the dropdown open, one chip per tag, the address keeps every tag (`?category=crm,productivity`), posts with any of them show. The look is the dropdown as it was; `data-multiple` on the select turns it on (`form-select.ts`, `list-query.ts`). /blog now; /resources when it is built. **The prototype's Tags filter is still single choice**: the prototype catches up later.
+- 2026-12-11 · Several tags at once in the Tags filter, made straight in Webflow (project owner): ticking keeps the dropdown open, one chip per tag, the address keeps every tag (`?category=crm,productivity`), posts with any of them show. The look is the dropdown as it was; `data-multiple` on the select turns it on (`form-select.ts`, `list-query.ts`). /blog now; /resources when it is built. The prototype has the same on /blog and /resources since 2026-12-11 (its own copies of `form-select.ts` and `list-query.ts`).
+- 2026-12-15 · Short product pages (project owner): `/equipment-monitoring` approved as the master, then the other five built from it. Live text word for word; sections the live page lacks are left out. Resources show three cards where the live page links items we have no CMS item for (Bobcat Central, Ohio CAT). The Parts & Service Quoter hero photo is a copy darkened on the left, so the white title reads.
+- 2026-12-14 · Legal pages (project owner): approved in the prototype. A white title like the blog posts', no photo hero; more room above it (12em); the contents list also shows on tablets and phones, above the text; `/privacy-policy` is centred both ways. A click in a contents list adds no history step, so Back leaves the page.
 - 2026-12-11 · Approved for the Webflow build (project owner): the CMS pages in the prototype, the hubs and item pages of Blog, Resources, News, Case Studies, Webinars, eBooks, White Papers and Infographics, with the CMS Import CSVs. Webflow work starts on them in its own session (rule 3).
 - 2026-12-07 · Approved for the Webflow build (project owner): the Design system (the 7 /design/ pages, the variable changes P1 to P11 in `prototype/scripts/proposed.mjs`, the classes in `prototype/CLASSES.md`), Menus, and Home. The Solutions template (/solutions/rental) is not approved yet. Webflow work starts on these in its own session (rule 3); the Design system's style guide page waits for the wf-template style guide pull request (rule 5).
 - 2026-12-04 · On test (project owner): a wider container, 1360px at 1440 (new variable Layout › Container / Max Width Wide, 85em, in P5), as S Wrapper Is Wide, on Home's hero and Logo Strip. The hero's tabs row has its own limit, so it takes Hero Scenes Is Wide with it: the copy and the tabs both sit 40px in. The Nav widens with them on Home (project owner): its Width variant, Wide, puts the strip, the pill (1342px), the full bar and the menus on 1360 (`main data-nav="wide"` in the prototype). The other sections and the design system pages stay on 1200.
@@ -234,4 +272,11 @@ The content collections (Blog, News, Case Studies, Webinars, eBooks, White Paper
 - Rental page, AI Quoting: "[What AI does for quoting at the counter: TBC with Texada]" as in Figma; no chip.
 - Rental page, CTA faces: Figma's two stock photos of support staff.
 - Links not decided in the Excel stay "#": the hero pill, See Analytics, Book a Demo, Get your full ROI estimate, Book a demo, Privacy Policy, View All Resources, the resources, See all integrations, Explore the API, Read Case Study.
+- Sales Management page (`/equipment-rental-sales-app/`), in Webflow 2026-12-17:
+  - Resources shows one card, the Field Sales Tracker blog post (project owner, 2026-12-17). The prototype's other two are not in the CMS yet: the post "Why Your Rental Reps Only Make Five Stops a Day" (not published) and "Texada's Impact at Ohio CAT" (a YouTube video, no Webinar or Case Study item). Add a Blog Post Card or Webinar Card to the Cards slot once each is in the CMS.
+  - Drive Time Calculator: the formula is ours, to confirm with Texada; "Email me my breakdown" has no target yet.
+  - Figma placeholders kept: the voice-notes picture and the GET STARTED tag.
+  - Hero photo: the original is 1676px wide, under 2x on wide screens (client).
+  - Fleet Sales list: the Scenes' photos have no description (Feature List Scene has no such property), so screen readers skip them.
+  - FAQ 2's answer names Equipment CRM Suite without the link the prototype has: add it in the Designer.
 - Yard: Figma's photo is 1672px wide, under 2x on screens over 836px; a sharper aerial photo would help (client). The cards and times are demo data.

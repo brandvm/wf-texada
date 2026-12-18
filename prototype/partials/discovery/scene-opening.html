@@ -1,0 +1,38 @@
+<!-- Opening. Scroll Scene (scroll-scene.ts, new-classes-discovery-scene.css). Words word
+     for word from live. Each Scene Step: Tag, Title, Text, Picture and its
+     switches (data-scene-tilt / -zoom / -low) and an optional highlight
+     (Left, Top, Width, Height in % of the picture).
+     Step 1 is variant Hero with Start Low (the screen waits under the heading);
+     step 2 has no caption and brings the same screen up to full size. The
+     page's first hero: data-hero, so the navbar takes its dark look. -->
+<section class="section is-dark is-top scroll-scene" id="opening" data-nav-theme="dark" data-hero data-component="Scroll Scene" data-scroll-scene>
+  <div class="s-wrapper">
+    <div class="scroll-scene-track" data-scroll-scene-track>
+      <div class="scroll-scene-sticky">
+        <div class="scroll-scene-steps">
+          <div class="slot-contents">
+              <div class="scene-step is-hero" data-component="Scene Step" data-scene-step data-scene-tilt="false" data-scene-zoom="false" data-scene-low="true">
+                <div class="scene-caption" data-prop="Show Caption" data-scene-caption>
+                  <div class="scene-caption-head"><div class="scene-tag" data-prop="Tag">Introducing Ascend</div><h1 class="scene-title d3" data-prop="Title">Modernization without compromise.</h1></div>
+                  <p class="scene-text body-m" data-prop="Text">Grow your rental, sales, service and parts business on the new Texada Platform, rebuilt from the ground up by industry experts.</p>
+                  <div class="scene-actions" data-prop="Show Actions"><div class="slot-contents"><a class="button" href="#close"><div class="button-color"><div class="button-size"><div class="button-content"><div data-prop="Button Label">Book a demo</div></div></div></div></a><a class="button" href="#branches"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size"><div class="button-content"><div data-prop="Button Label">See it in action</div><div class="button-icon"><div class="icon"><i class="icon-glyph ph ph-arrow-right" aria-hidden="true">&nbsp;</i></div></div></div></div></div></a></div></div>
+                </div>
+                <div class="scene-frame" data-scene-frame>
+                  <div class="scene-screen"><img class="scene-picture" src="/images/ascend/ascend-screen-inventory.webp" alt="Ascend rental asset record for an air compressor" width="1920" height="948" fetchpriority="high" data-prop="Picture"></div>
+                  <div class="scene-phone" data-prop="Show Phone"><img class="scene-phone-picture" src="/images/ascend/ascend-damage-detection.webp" alt="Mobile check-in showing a Damage Detected photo with the damaged area boxed" width="349" height="695" fetchpriority="high" data-prop="Phone Picture"></div>
+                  <div class="scene-notes" data-prop="Notes"><div class="slot-contents"><div class="scene-note" data-component="Scene Note"><div class="scene-note-icon"><div class="icon"><i class="icon-glyph ph ph-cube" aria-hidden="true">&nbsp;</i></div></div><div data-prop="Text">One data model</div></div><div class="scene-note is-bottom-right" data-component="Scene Note"><div class="scene-note-icon"><div class="icon"><i class="icon-glyph ph ph-camera" aria-hidden="true">&nbsp;</i></div></div><div data-prop="Text">Damage flagged at check-in</div></div></div></div>
+                </div>
+              </div>
+              <div class="scene-step" data-component="Scene Step" data-scene-step data-scene-tilt="false" data-scene-zoom="false" data-scene-low="false">
+                <!-- Show Caption off: this step only moves the picture. -->
+                <div class="scene-frame" data-scene-frame>
+                  <div class="scene-screen"><img class="scene-picture" src="/images/ascend/ascend-screen-inventory.webp" alt="Ascend rental asset record for an air compressor" width="1920" height="948" loading="lazy" data-prop="Picture"></div>
+                  <div class="scene-phone" data-prop="Show Phone"><img class="scene-phone-picture" src="/images/ascend/ascend-damage-detection.webp" alt="Mobile check-in showing a Damage Detected photo with the damaged area boxed" width="349" height="695" loading="lazy" data-prop="Phone Picture"></div>
+                </div>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
