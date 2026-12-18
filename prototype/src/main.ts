@@ -9,6 +9,7 @@ import { initChallenges } from './modules/challenges';
 import { initDemoSteps } from './modules/demo-steps';
 import { initEmptyLinks } from './modules/empty-links';
 import { initFaq } from './modules/faq';
+import { initFinsweet } from './modules/finsweet';
 import { initFeatureTabs } from './modules/feature-tabs';
 import { initFocusMode } from './modules/focus-mode';
 import { initFooterVariant } from './modules/footer-variant';
@@ -16,10 +17,13 @@ import { initFormControls } from './modules/form-controls';
 import { initFormDate } from './modules/form-date';
 import { initFormSelect } from './modules/form-select';
 import { initFormSend } from './modules/form-send';
+import { initHubspotForm } from './modules/hubspot-form';
+import { initRelatedPosts } from './modules/related-posts';
 import { initGridOverlay } from './modules/grid-overlay';
 import { initHero } from './modules/hero';
 import { initIndustries } from './modules/industries';
 import { initLeaders } from './modules/leaders';
+import { initListQuery } from './modules/list-query';
 import { initLiveValues } from './modules/live-values';
 import { initLogoFit } from './modules/logo-fit';
 import { initLogoStrip } from './modules/logo-strip';
@@ -27,6 +31,7 @@ import { initNav } from './modules/nav';
 import { initNavVariant } from './modules/nav-variant';
 import { initParallax } from './modules/parallax';
 import { initPlayInView } from './modules/play-in-view';
+import { initPostToc } from './modules/post-toc';
 import { initQuotes } from './modules/quotes';
 import { initSmoothScroll } from './modules/smooth-scroll';
 import { initStyleGuideDemos } from './modules/style-guide-demos';
@@ -58,6 +63,8 @@ function boot() {
   run('form-date', initFormDate);
   run('form-controls', initFormControls);
   run('form-send', initFormSend);
+  run('hubspot-form', initHubspotForm);
+  run('related-posts', initRelatedPosts);
   run('demo-steps', initDemoSteps);
   run('style-guide-demos', initStyleGuideDemos);
   run('live-values', initLiveValues);
@@ -83,6 +90,9 @@ function boot() {
   run('play-in-view', initPlayInView);
   run('parallax', initParallax);
   run('nav', initNav);
+  run('post-toc', initPostToc);
+  run('list-query', initListQuery);
+  run('finsweet', initFinsweet); // last: Finsweet Attributes start a microtask later (recipes/finsweet)
 }
 
 if (document.readyState === 'loading') {

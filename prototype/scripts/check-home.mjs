@@ -31,14 +31,14 @@ try {
   assert.ok(Math.abs(b.pill[1] - 520) <= 2 && // the confirmed copy (867:3391): three lines of text under the title
      Math.abs(b.cta[1] + b.cta[3] - 801) <= 1, `pill ${b.pill} buttons ${b.cta}`);
   assert.deepEqual([b.tab[2], b.tab[3], b.last[0] + b.last[2], b.tab[1] + b.tab[3]], [128, 77, b.wrap[0] + b.wrap[2], 801]);
-  // the drawing's white card starts 38 and 28 of its 396 units in
-  const k = b.card[2] / 396; assert.ok(Math.abs(b.card[0] + 38 * k - 985) <= 3 && Math.abs(b.card[1] + 28 * k - 434) <= 3, `card ${b.card}`); assert.ok(Math.abs(320 * k - 197) <= 1);
+  // the first scene's drawing (Rental period, Figma 2209:11855): its white card starts 10 and 6 of its 354 units in, 334 wide
+  const k = b.card[2] / 354; assert.ok(Math.abs(b.card[0] + 10 * k - 981) <= 3 && Math.abs(b.card[1] + 6 * k - 349) <= 3, `card ${b.card}`); assert.ok(Math.abs(334 * k - 334) <= 1);
   ok('hero at 1440: title, pill, buttons, tabs and card as in Figma, on the hero\'s container');
   // the card grows and moves with the photo, on every desktop screen
   for (const [w, h] of [[1200, 800], [1440, 700], [1680, 1050], [1920, 1080], [2560, 1440]]) {
     await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(250);
-    const c = await p.evaluate(() => { const i = document.querySelector('.hero-photo.is-active'), r = i.getBoundingClientRect(), s = Math.max(r.width / 1440, r.height / 841), k = document.querySelector('.hero-card-w.is-active').getBoundingClientRect(); return { s, w: k.width * 320 / 396, x: k.left + k.width * 38 / 396 - (r.left + r.width / 2), y: k.top + k.width * 28 / 396 - (r.top + r.height / 2), right: k.right <= innerWidth }; });
-    assert.ok(Math.abs(c.w / c.s - 197) < 4 && Math.abs(c.x / c.s - 265) < 6 && Math.abs(c.y / c.s - 13.5) < 6 && c.right, `${w} × ${h}: ${JSON.stringify(c)}`);
+    const c = await p.evaluate(() => { const i = document.querySelector('.hero-photo.is-active'), r = i.getBoundingClientRect(), s = Math.max(r.width / 1440, r.height / 841), k = document.querySelector('.hero-card-w.is-active').getBoundingClientRect(); return { s, w: k.width * 334 / 354, x: k.left + k.width * 10 / 354 - (r.left + r.width / 2), y: k.top + k.width * 6 / 354 - (r.top + r.height / 2), right: k.right <= innerWidth }; });
+    assert.ok(Math.abs(c.w / c.s - 334) < 4 && Math.abs(c.x / c.s - 261) < 6 && Math.abs(c.y / c.s + 71.5) < 6 && c.right, `${w} × ${h}: ${JSON.stringify(c)}`);
   }
   await p.setViewportSize({ width: 1440, height: 841 }); await p.waitForTimeout(200);
   ok('the card grows and moves with the photo from 1200 to 2560');
@@ -155,19 +155,20 @@ try {
   }
   ok('hero: the photos move at 30% of the scroll and the drawing card at 15%; nothing for reduced motion');
 
-  // the yard plays on scroll from 768px up; on phones it is the finished picture, and turning the phone switches it
-  const yard = (pg) => pg.evaluate(() => { const y = document.querySelector('[data-yard]'), t = y.closest('[data-yard-track]'), cs = getComputedStyle(y); const vis = (s) => [...y.querySelectorAll(s)].filter((e) => getComputedStyle(e).visibility !== 'hidden' && Number(getComputedStyle(e).opacity) > 0.5).length; return { mode: y.dataset.yard, pos: cs.position, top: cs.top, extra: Math.round(t.offsetHeight - y.offsetHeight), cards: vis('.yard-card-state'), chars: vis('.yard-char'), all: y.querySelectorAll('.yard-char').length, route: getComputedStyle(y.querySelector('.yard-route-draw')).strokeDashoffset }; });
-  p = await open({ viewport: { width: 390, height: 844 } });
-  await p.evaluate(() => document.querySelector('[data-yard]').scrollIntoView()); await p.waitForTimeout(400);
-  let y = await yard(p);
-  assert.deepEqual([y.mode, y.pos, y.top, y.extra, y.cards, y.chars === y.all, y.route], ['still', 'relative', '0px', 0, 2, true, '0px'], `phone: ${JSON.stringify(y)}`);
-  await p.setViewportSize({ width: 844, height: 390 }); await p.waitForTimeout(400);
-  y = await yard(p); assert.ok(y.mode === 'playing' && y.pos === 'sticky' && y.extra > 300, `turned: ${JSON.stringify(y)}`);
-  await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(400);
-  y = await yard(p); assert.ok(y.mode === 'still' && y.pos === 'relative' && y.top === '0px' && y.extra === 0 && y.chars === y.all, `back: ${JSON.stringify(y)}`);
-  await p.context().close();
-  p = await open(); y = await yard(p); assert.ok(y.mode === 'playing' && y.pos === 'sticky' && y.extra > 1000, `1440: ${JSON.stringify(y)}`); await p.context().close();
-  ok('yard: plays on scroll from 768px up; on phones the finished picture, no track to scroll; turning the phone switches it');
+  // the yard plays on scroll at every width: the loop draws stop to stop and closes; with reduced motion it is the finished picture
+  const yard = (pg, at) => pg.evaluate(async (at) => { const y = document.querySelector('[data-yard]'), t = y.closest('[data-yard-track]'), cs = getComputedStyle(y); if (at !== undefined) { scrollTo({ top: t.getBoundingClientRect().top + scrollY + (t.offsetHeight - y.offsetHeight) * at, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 1500)); } return { mode: y.dataset.yard ?? '', pos: cs.position, extra: Math.round(t.offsetHeight - y.offsetHeight), closed: 'yardClosed' in y.dataset, chips: [...y.querySelectorAll('.yard-chip')].map((c) => (c.classList.contains('is-done') ? 'D' : c.classList.contains('is-active') ? 'A' : '-')).join(''), lines: [...y.querySelectorAll('.yard-phrase.is-on')].length, chars: [...y.querySelectorAll('.yard-char.is-on')].length, all: [...y.querySelectorAll('.yard-char')].filter((c) => c.textContent.trim()).length }; }, at);
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    p = await open({ viewport });
+    let y = await yard(p, 0.42);
+    assert.ok(y.mode === 'playing' && y.pos === 'sticky' && y.extra > 1000 && y.chips === 'DA----' && y.lines === 1 && !y.closed, `${viewport.width} step 1: ${JSON.stringify(y)}`);
+    y = await yard(p, 0.62); assert.equal(y.chips, 'DDDA--', `${viewport.width} step 2`);
+    y = await yard(p, 0.99); assert.ok(y.closed && y.chips === 'DDDDDD' && y.chars === y.all, `${viewport.width} closed: ${JSON.stringify(y)}`);
+    y = await yard(p, 0.2); assert.ok(!y.closed && y.chips === '------', `${viewport.width} back: ${JSON.stringify(y)}`);
+    await p.context().close();
+  }
+  p = await open({ reducedMotion: 'reduce' }); const still = await yard(p);
+  assert.ok(still.mode === '' && still.pos === 'relative' && still.extra === 0, `reduced: ${JSON.stringify(still)}`); await p.context().close();
+  ok('yard: plays on scroll at 1440 and 390, stage by stage until the loop closes, and back; reduced motion is the finished picture');
 
   assert.deepEqual(errors, []);
   console.log(`${n} home checks passed`);

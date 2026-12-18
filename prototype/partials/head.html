@@ -27,8 +27,13 @@
 <link rel="stylesheet" href="/src/css/new-classes-demo.css">
 <link rel="stylesheet" href="/src/css/new-classes-about.css">
 <link rel="stylesheet" href="/src/css/new-classes-integrations.css">
+<link rel="stylesheet" href="/src/css/new-classes-blog.css">
+<link rel="stylesheet" href="/src/css/new-classes-resources.css">
 <link rel="stylesheet" href="/src/css/repo.css">
 <link rel="stylesheet" href="/src/css/prototype.css">
+<!-- PROTOTYPE-ONLY stand-in for webflow.js's ready queue: Finsweet Attributes
+     wait for Webflow.push(callback) before they start. Webflow ships it. -->
+<script>(function () { var ready = function () { var queued = Array.isArray(window.Webflow) ? window.Webflow : []; window.Webflow = { push: function (f) { f(); } }; queued.forEach(function (f) { f(); }); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready(); })();</script>
 <!-- Same safety net as the repo loader's head code: main.ts removes
      .is-loading when it boots; if it never does, the page shows after 3 s. -->
 <script>setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 3000);</script>

@@ -25,6 +25,263 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-18 · Home: loading screen over the canvas, first hero photo blank
+- Area: designer
+- Scope: template-candidate
+- Symptom: in the Designer the Home canvas was covered by the Page Loader, and the hero showed no photo.
+- Cause: the canvas runs no scripts. Page Loader is `position: fixed` at opacity 1 and is removed or faded by script on the live site. Hero Photo is `opacity: 0` and Hero Card W `visibility: hidden` until hero.ts adds Is Active. The assets were fine (checked with `get_asset`). The component description said the loader "stands as a block" on the canvas, but its class is fixed. The Page Loader's `page-loader.ts` is also not in `src/modules` yet.
+- Fix: two `canvas-preview` rules in `src/styles.css` §08 (`html:not([data-wf-domain])`): hide `.page-loader`, show the first scene's photo and card. Webflow has no "canvas only" state, so nothing in the Designer could do it. They reach the canvas only after a push. Any script-set state that hides a part needs the same, or a canvas look.
+- Status: fixed in `src/styles.css` and `dist/`, not committed or pushed (MANUAL-TODO AS)
+- Found by: claude
+
+### 2026-12-16 · An SVG in an Embed that keeps its wrapper's class is sized twice
+- Area: designer
+- Scope: template-candidate
+- Symptom: the Yard's hub mark and AI spark came out about 40% and 53% of their prototype size on staging (14 px wide instead of 35).
+- Cause: in the prototype the `<svg>` itself carried `yard-hub-logo`; in Webflow the Embed wrapper got that class (width 39%) and the pasted SVG kept it too, so the percentage applied to the wrapper and again to the SVG inside it.
+- Fix: the class goes on the Embed only; the SVG inside has none (or one that is no Webflow class) and fills the wrapper (`width="100%"`, `height: auto`). After moving an inline SVG into an Embed, search its code for class names that are Webflow classes.
+- Status: fixed in Webflow (Yard: hub logo, spark, cycle), not published
+- Found by: claude
+
+### 2026-12-14 · Deleting a collection: by hand, empty first, and its images may be shared
+- Area: mcp
+- Scope: template-candidate
+- Symptom: the API has no way to delete a collection; in the Designer, Delete Collection stayed greyed out. Two items in other collections used image files first uploaded for the old collection, and setting the same picture again gave back the old file.
+- Cause: a collection must be empty before it can go. The CMS recognises an image by its bytes, so the same picture from another address is not a new file.
+- Fix: delete the items (API), reload the Designer, then CMS › the collection › Settings › View Connections (it must say "No connections") › Delete Collection. For an image with a file of its own, change its bytes without touching the picture (a title in the WebP's XMP data), upload it as an asset, set the field from its URL, then delete the asset: the CMS keeps its copy. Whether Webflow would have removed the shared files is not known; a minute after the deletion they still loaded.
+- Status: done 2026-12-14 (Featured Resources, OK from the owner)
+- Found by: claude
+
+### 2026-12-14 · Publishing turns flex 1 1 0 into flex:0
+- Area: designer
+- Scope: template-candidate
+- Symptom: the style guide's table cells stayed at their minimum width on staging (84px), though the class reads grow 1, shrink 1, basis 0.
+- Cause: Webflow's published CSS shortens `flex: 1 1 0` with a unitless basis to `flex:0`, which means grow 0. A grow other than 1 (1.4 1 0) is kept.
+- Fix: set the basis to `0%`. Check the published stylesheet for `flex:0;`. Sg Content and Sg Row Demo have it too, but sit in a grid, where it does nothing.
+- Status: fixed in Webflow (Sg Table Cell)
+- Found by: claude
+
+### 2026-12-14 · A card that picks its CMS item: "Select items" as a component property
+- Area: designer
+- Scope: template-candidate
+- Symptom: an editor should pick what a card shows (one case study, one webinar) without opening the component. A new picker property connected to an existing list answered "[Conflict] The operation could not be applied to the component map".
+- Cause: the list's source had been changed through the API first; the Designer then refuses the connection. The same happens with a Sort property.
+- Fix: one component per collection, with a Collection List of one item. Set Items to Selected and make the property from the dot beside Select items. If it conflicts, duplicate the component: in the copy, creating and connecting work in one step. The API can't make or edit the property (not even its tooltip), but it sets an instance's pick (`selected_item_ids`) and a list's `queryMode` and `limit`. A list that shows the newest items is the same card, duplicated, with `queryMode` "dynamic", limit 3 and a Sort property.
+- Also: a photo that falls back to another field needs one image only: on its binding, "If Card Photo is set → Card Photo, Else → Cover Image". Changing a duplicated list's collection works only with an emptied item. The component's canvas can stay blank although the card renders: read the canvas iframe's DOM.
+- Status: done 2026-12-14 (group Resource Cards, in the Resources section's Cards slot)
+- Found by: claude
+
+### 2026-12-14 · Separators and order in the CMS panel
+- Area: designer
+- Scope: template-candidate
+- Symptom: the owner wanted content collections and collections that only feed sections apart in the CMS panel; Webflow has no folders there and the API has no order.
+- Cause: a Webflow limit.
+- Fix: empty collections named "—— Primary CMS ——" and "—— Section Content ——" as dividers. Order by keyboard: focus a row's handle, Space, ArrowUp or ArrowDown once per row (about 250 ms apart), Space. A divider has a template page of its own: leave it empty and without items, and check that it isn't in sitemap.xml. This replaces the "Section Content:" prefix of the 2026-12-07 entry.
+- Status: done 2026-12-14
+- Found by: human
+
+### 2026-12-13 · No list inside a list within a component
+- Area: mcp
+- Scope: template-candidate
+- Symptom: a blog card with its category tag could not be built in a section component: "Nested Collection Lists can't be inside Components".
+- Cause: a Webflow limit. A multi-reference field (Categories) can only be shown by a nested Collection List, and a component definition can't hold one.
+- Fix: either a single Reference field on the collection (it binds without a nested list), or a slot in the component with the Collection List built on the page, as on /blog (then the list does not come along when the component is dropped on a new page).
+- Update 2026-12-14: Blog Posts has a single Reference, Main Category, for the card's tag; the cards live in components and bind it.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-13 · "Example text" placeholders came back after a reload
+- Area: designer
+- Scope: template-candidate
+- Symptom: form fields from the importer showed "Example text". Cleared in the Designer, they looked empty, but the text was back after reopening it.
+- Cause: the field was focused by script and confirmed with Return, which the Designer did not save.
+- Fix: select the form field, triple-click the Placeholder box, check that it has focus (otherwise Backspace deletes the element), Backspace, then Tab. Reload the Designer and read it again; check the published HTML for "Example text".
+- Status: fixed, checked on staging
+- Found by: claude
+
+### 2026-12-13 · A list wrapped in an empty list loses its bullets
+- Area: css
+- Scope: template-candidate
+- Symptom: the white papers' highlights and the steps of one blog post had no bullets or numbers on staging.
+- Cause: the WordPress HTML held the list inside another list's only item. Our `.rich-text li:has(> ul:only-child) > ul` rule sets its padding to 0, so the markers fall outside the box, and Webflow's `.w-richtext ul` has `overflow: hidden`.
+- Fix: the outer list was taken out of the CMS field (4 items), wording unchanged. On an import, unwrap a list item that holds only a list. The `:has()` rules in `src/styles.css` don't show the markers: don't rely on them.
+- Status: fixed, checked on staging 2026-12-13
+- Found by: claude
+
+### 2026-12-13 · Lazy-loaded images in old content import as blank pictures
+- Area: mcp
+- Scope: template-candidate
+- Symptom: a broken image in the Trowelex case study.
+- Cause: the live WordPress page lazy-loads: `src` is an empty SVG and the real address is in `data-lazy-src`. The import took `src`.
+- Fix: read `data-lazy-src` (or the `<noscript>` copy) when importing. Here the original logo was uploaded and the embed in the CMS corrected. Search imported HTML for `data:image/svg+xml,%3Csvg`.
+- Status: fixed, checked on staging 2026-12-13
+- Found by: claude
+
+### 2026-12-11 · Page links on nav and footer props: the API reaches menus, not footer slots
+- Area: mcp
+- Scope: template-candidate
+- Symptom: nav, menu and footer links were typed URLs (some `#`), so a slug change would not carry over. `set_component_instance_prop_values` with `link_mode: "page"` worked on the Menu | Item, Menu | Contact and C | Button instances inside the menu and nav definitions, but every Footer | Link (an instance in a Footer | Column slot inside G | Footer W) answered "not found inside component", with the footer scope, the column scope or none.
+- Cause: the props tool can't reach an instance placed in a slot of a nested instance inside a definition (same limit as the 2026-12-07 entry). A link prop's default can't be a page either (`default_link.mode` takes url, email, phone, popover, modal only).
+- Fix: menus and nav through the API, one call per instance. Footer links in the Designer: open the component with `designer_tool open_canvas`, `select_element` each Footer | Link, then in Properties set Link › Type › Page, open the page picker (the search field takes focus) and type the page title; the picker lists static pages only. The Designer tool needs the MCP Bridge app open in the Designer tab (open the `?app=` link in that tab). The Menu | Item, Footer | Link, nav strip, logo, phone and Privacy links still carried an imported custom `href` attribute; the published page used the prop value, but the attributes were removed (`remove_attribute ["href"]`).
+- Also: the footer credit's Link setting had `openInNewTab` and `rel: noopener`, but the published `<a>` had `target="_blank"` and no `rel`. Set `rel` as a custom attribute too (`set_attributes`), then check the published HTML.
+- Status: done 2026-12-11; links with no Webflow page (/partners, /erp-integrations, partner types, events, CAT dealers, login, Academy, Knowledge Base, Customer Center, socials) stay `#`
+- Found by: claude
+
+### 2026-12-11 · Variant styles on a combo name land on another chain
+- Area: mcp
+- Scope: template-candidate
+- Symptom: the Page Hero's Hub variant (half-screen height) read back fine on "Is Dark", but News and Webinars stayed full height. The published CSS had the values on `.section.calc-panel.is-dark` and `.section.webinar-list-section.is-dark` with the variant class, and nothing on the hero.
+- Cause: `set_variant_styles` takes only a style name, with no parent chain, and resolves a common combo name like Is Dark to whichever chain it finds first. `get_variant_styles` then reads that same chain back, so the read-back looks right.
+- Fix: give the component root a combo with a unique name (an empty Page Hero on `.section.hero.is-dark`) and set the variant styles on that name. A repeated `remove_properties` on the old name cleared one stray chain per call. Check the published stylesheet for `w-variant-<id>` rules after every variant style change.
+- Status: fixed, checked on staging at 1440, 820, 667 and 390
+- Found by: claude
+
+### 2026-12-11 · CMS templates: what the API can and can't bind
+- Area: mcp
+- Scope: template-candidate
+- Symptom: on the News, Webinar, eBook, White Paper and Infographic templates, several bindings failed or looked lost. A nested Categories list came out with no source. A sort set on its own call was dropped. A CMS File field was refused as an iframe `src` ("Incompatible binding"). Bindings passed in the builder's `settings` answered "Element is not inside a CMS context".
+- Cause: a nested list's source is `{"collectionId": "<referenced>", "fieldSlug": "<multi-reference slug>"}`, not the field id. Source, sort and limit must go in one `set_settings` call. Attributes take only text-like fields, never File. Bindings work only after the element exists.
+- Fix: create the element first, then bind it with `set_settings`. The infographic PDF frame takes its address from the Download button, which can bind a File through the C | Button Link prop: `src/modules/pdf-frame.ts` (`iframe[data-pdf-frame]`, `[data-pdf-link] a`). A HubSpot form on a template takes the item's GUID from `data-hubspot-guid`, bound to the item's form-id field, and the portal from `data-hubspot-form` (`hubspot-form.ts`). Card links set to `collectionPage` still need "Current <Item>" picked in the Designer.
+- Status: worked around (code not pushed)
+- Found by: claude
+
+### 2026-12-11 · Copy and paste in the Designer keeps CMS bindings inside a component
+- Area: designer
+- Scope: template-candidate
+- Symptom: a second copy of a CMS-bound element inside a component definition (the Challenges quote on the left, a blurred copy of the Testimonials background) would need every binding set again by hand, since the API has no CMS context there.
+- Cause: none; the Designer's clipboard carries the bindings and the conditional visibility with the element.
+- Fix: in Claude in Chrome, open the component (edit icon in the Components panel), select the element (the Navigator finds elements the canvas hides), cmd+c, select the parent through the breadcrumb, cmd+v (the copy is appended). Then give the copy its combo through the API (`set_style` with the component scope) and change its visibility condition in Settings. Checked: the copies render bound text and images on staging. The API reads back no CMS bindings for either the original or the copy, so check on the canvas or the published page.
+- Also: `text-wrap-style` (balance, pretty) is accepted by `update_style` on tag styles and classes. There is no `figcaption` tag style until the Designer makes one.
+- Status: done 2026-12-11
+- Found by: claude
+
+### 2026-12-11 · A variant's transform beats a script's Is Active combo
+- Area: designer
+- Scope: template-candidate
+- Symptom: the Home hero cards needed one offset per scene (a variant each), but the script-added `.hero-card-w.is-active` moves the card with `transform` too.
+- Cause: variant styles publish as `.hero-card-w.is-right-low:where(.w-variant-<id>)`, the same specificity as the base combo and later in the stylesheet, so a variant `transform` would win over Is Active and the card would never rise.
+- Fix: put each variant's offset in the individual `translate` property (the style API takes it) and keep `transform` on Hero Card W and Is Active for the rise only. The two compose. Any variant that sets a property a script's state class also sets has the same trap.
+- Status: fixed in Webflow (Hero | Scene)
+- Found by: claude
+
+### 2026-12-11 · CMS images through the API: url is required, and the CMS makes its own copy
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `update_collection_items` with an image field `{fileId, alt}` answered "Expected value to have a 'url' field".
+- Cause: the CMS imports the file from its URL into its own asset (the read-back shows a new fileId under the CMS's folder), so a file id alone is not enough.
+- Fix: send `{fileId, url, alt}` with the asset's URL (the Data API upload URL works). To keep an image as it is, leave the field out. A changed site asset never reaches the CMS: update every CMS field that shows it.
+- Status: noted
+- Found by: claude
+
+### 2026-12-11 · A look per CMS item can't be a variant
+- Area: designer
+- Scope: template-candidate
+- Symptom: the first Challenges card has its quote top left, the others top right. The brief asked for a variant, but the cards are items of one Collection List inside the Challenges component, and a variant applies to the whole instance.
+- Cause: Webflow can't bind a class or a variant to a CMS field, and conditional visibility inside a component definition can only be set in the Designer.
+- Fix: a Switch field on the collection (Quote On Left) and the combo Challenge Quote › Is Left, both made through the API. In the Designer: copy the quote block, give the copy Is Left, and set conditional visibility on both (Quote is set, and Quote On Left on or off). The editor flips a switch, never a class.
+- Status: done 2026-12-11 (the Designer step through Claude in Chrome: copy and paste keeps every CMS binding of the copy)
+- Found by: claude
+
+### 2026-12-11 · Option field choices can't be added or renamed through the API
+- Area: mcp
+- Scope: template-candidate
+- Symptom: Home's resource cards needed the categories Case Study, Webinar and E-book; the Resources Category field has Blog, Webinars and E-books.
+- Cause: `update_collection_field` takes only the name, help text and required flag.
+- Fix: edit the choices in the CMS collection settings, then set each item's Category through the API.
+- Status: done 2026-12-11 in the collection settings (renaming a choice keeps its id, so items keep their value)
+- Found by: claude
+
+### 2026-12-11 · Webflow's default blockquote and figcaption styles reach every quote class
+- Area: designer
+- Scope: template-candidate
+- Symptom: the Testimonials quote on Home and Rental had a grey 5px bar on its left, 10px 20px padding, and its D3 came out 36px instead of 32px at 1440 (the quote 12% taller than the prototype).
+- Cause: Webflow's default stylesheet styles every `blockquote` (border-left 5px #e2e2e2, padding 10px 20px, font-size 18px, line-height 22px). The prototype's `.quote-text` only reset the margin, because a browser's own blockquote has no padding or border; an em-sized heading inside then scales from 18px.
+- Fix: Quote Text resets padding, border-left, font-size and line-height (inherit) in Webflow. The `figcaption` default (margin-top 5px, text-align center) made the quote 5px taller and centred the name: Quote Who resets both. Any class on a `blockquote`, `figure` or `figcaption` needs the same; `wf:compare` shows it as a font size off by 12.5%.
+- Status: fixed in Webflow, not published
+- Found by: claude
+
+### 2026-12-11 · Turning a text prop into Rich Text, and the p tag's em size inside it
+- Area: mcp
+- Scope: template-candidate
+- Symptom: FAQ answers and AI card texts needed inline links. A prop's type can't be changed. Inside the new Rich Text the words came out 6% smaller (14.06px instead of 15px). Adding a link inside a rich text prop's paragraph through the builder answered "Elements cannot be added to Paragraph elements", and a nested Paragraph with children left Webflow's lorem ipsum paragraph behind.
+- Cause: the `p` tag style sets its size in em, so inside a Body M box it multiplies Body M's size. The builder can't nest inline elements in a rich text paragraph, and the Designer can't select the paragraph of a rich text prop inside a component, so it can't nest a selector there either.
+- Fix: create a richText prop, add a RichText element next to the old text (`data_element_builder`), bind its `richText` setting to the prop, copy every instance's value (`set_component_instance_prop_values` type richText; check `instanceCount` against the instances found on each page), remove the old element and prop, and rename the new prop. Give the Rich Text a combo `Body M › Is Rich` with `font-size: inherit` (and `Body M › Is Regular › Is Rich`): the p's em then lands on Body M's size, checked equal at 2560, 1440, 991, 767 and 390. Setting the whole prop again with `rich_text_inner_text` clears a stray paragraph. Inline links are a Designer step: select the words, add the link.
+- Status: done 2026-12-11 (not published)
+- Found by: claude
+
+### 2026-12-11 · A component whose root is a link can't become a plain box by a switch
+- Area: mcp
+- Scope: template-candidate
+- Symptom: Hero | Pill had to be a link with an arrow on some pages and plain text on others (Rental). Building a plain version beside its root answered "Missing element"; Webflow can't change a Link's tag, and visibility binds to a switch but never to its opposite.
+- Cause: a component's root has no parent inside the definition, and Webflow has no "not" for a boolean binding.
+- Fix: build the new tree on a page (a Slot Contents div holding the Link and a plain Hero Pill Is Static div), `transform_element_to_component`, bind the link's visibility to Is Link, and hide the plain one with `.hero-pill + .hero-pill.is-static { display: none }` in `src/styles.css` (designer-cant). Then put the new instance in each parent definition (`insert_component_instance` prepend into the wrapper, since nothing goes next to an instance), bind its props to the parent's, remove the old instance, and unregister the old component once its instance count is 0. Until the bundle with the rule is on staging, the canvas and the published page show both versions where Is Link is on: push before publishing.
+- Status: done 2026-12-11 (not pushed, not published)
+- Found by: human
+
+### 2026-12-11 · Forms and select options through the importer
+- Area: mcp
+- Scope: template-candidate
+- Symptom: a WHTML import of `<div class="post-form w-form"><form class="form">` gave a Block "Post Form" holding a new Form Block with class Form on the wrapper, the `<form>` with no class, and Webflow's own success and error messages added; every `<label for>` was dropped. On /blog the Sort select's options had lost `data-query-value`, so the address said `sort=date-desc` for the default.
+- Cause: the importer makes its own Form Block around any `<form>` and moves the `w-form` div's class list one level off. Webflow keeps no attributes on select options, and the MCP can't set any.
+- Fix: move the Form Block out, give it the wrapper's class and the `<form>` its own, move the done and fail boxes into it, remove the old Block, and set each label's `for` with `set_attributes`. The submit button is a DOM `button` built with the builder, as on the Support form. `list-query.ts` treats a select's first option as its default when it carries no `data-query-value`.
+- Status: fixed on the Blog post template and /blog (code not pushed)
+- Found by: claude
+
+### 2026-12-11 · Finsweet in its own file
+- Area: perf
+- Scope: template-candidate
+- Symptom: index.js was 204 KB on every page, 111 KB of it Finsweet List, used only on the hubs.
+- Cause: the registry's dynamic `import()` is inlined, since the bundle is one classic script without splitting.
+- Fix: `src/finsweet.ts` is its own entry (`dist/finsweet.js`); `finsweet-loader.ts` in index.js adds it only when an element carries an `fs-…` attribute, from `WFC.source` with the same cache key. Modules that need the List instances use Finsweet's own queue (`window.FinsweetAttributes.push(['list', cb])`), which now waits for an attribute not started yet. index.js is 89 KB. No loader.html change.
+- Status: fixed, not pushed
+- Found by: claude
+
+### 2026-12-11 · CMS lists on the canvas, inside components and inside links
+- Area: mcp
+- Scope: template-candidate
+- Symptom: the Blog list showed "This collection does not contain any items" on the canvas; nested Categories lists in the card were refused; the card link pointed nowhere; the `fs-list-*` attributes were missing after the import.
+- Cause: (1) the canvas shows no Draft items, and every item made through the API is a Draft unless told otherwise. (2) Webflow refuses a Collection List inside a Link ("Collection List Wrapper can not be placed in a Link"). (3) `static_link {mode: "collectionPage"}` sets the type but leaves Page on "Choose a collection page", and reads back the same either way. (4) The WHTML importer drops every `fs-*` attribute (it keeps `data-*` and `aria-*`). (5) Removing a nested list's Empty State element removed the whole nested list. (6) A CMS list can't be bound inside a component definition through the API.
+- Fix: (1) set imported items `isDraft: false` (ready to publish, not live) with the owner's OK. (2) Put nested lists beside the link in the Collection Item, which takes `position: relative` (Legacy Resource Item). (3) Pick "Current <Item>" in the Designer: Settings › Page. (4) Re-add `fs-*` with `set_attributes` after every import. (5) Empty the Empty State's child instead of the Empty State. (6) Give the component a slot and build the Collection List in it on the page, where the API binds it.
+- Also: Finsweet List takes its pagination box and page buttons only from inside the Collection List Wrapper, where Webflow allows nothing of ours (\"Div Block can not be placed in a Collection List Wrapper\"); otherwise it uses Webflow's hidden native pagination and shows no page numbers. And past 100 items it needs that native Next link and page count (Show page count on). `src/modules/finsweet.ts` moves the nav into the wrapper before Finsweet starts, with the native pagination first inside it; the wrapper carries Blog List Wrap for the gap. Checked on staging: 15 pages, 129 posts.
+- Status: worked around on /blog
+- Found by: claude
+
+### 2026-12-11 · Post bullets and the first table row read Webflow variables by name
+- Area: css
+- Scope: project
+- Symptom: the prototype's accent bullets and tinted first row in post tables can't be styled in Webflow.
+- Cause: the Designer can't select `::marker`, and the tables in imported posts sit in embeds, so no row inside them can be selected.
+- Fix: two rules in `src/styles.css` §05 read `--_colors-semantic---text--accent` and `--_colors-semantic---background--surface-alt` by name, approved by the owner on 2026-12-11 (AGENTS.md CSS policy item 4). Renaming those variables in Webflow breaks only these two looks: update the names in `src/styles.css`.
+- Status: fixed, not pushed
+- Found by: human
+
+### 2026-12-11 · Rich Text tag styles: nest in the Designer, fill through the API
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `update_style` with style "figure" and parent "Rich Text" answered "Style \"Rich Text > figure\" not found"; the API can't make a nested tag selector.
+- Cause: a selector like `.rich-text h2` is made in the Designer: select the tag inside a Rich Text, pick "All H2 Headings" in the style selector, then "Nest selector inside of Rich Text".
+- Fix: nest each tag once in the Designer (a Rich Text made with `data_element_builder` type RichText arrives with Webflow's sample content: every heading, lists, link, bold, quote). Then `update_style` with `style_name` the tag and `parent_style_names: ["Rich Text"]` sets values, breakpoints, hover and `var()` links. A WHTML import of `<div class="rich-text w-richtext">` gives a plain Block, not a Rich Text. Figures need a real image in the Rich Text first.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-11 · The Current state shows only on a link to a page
+- Area: designer
+- Scope: template-candidate
+- Symptom: the state menu of a link to `#` had no Current; the API's pseudo list has none either. Finsweet List v2 marks the page button with `w--current`.
+- Cause: the Designer shows Current only for a link that points to the page being edited.
+- Fix: link the sample to its own page (`set_link` linkType page), select it: the Current chip appears on its own. Set colours with the swatch, which opens a variable search with focus. Don't type into the Custom properties value field: the click didn't take focus, and the keystrokes ran Designer shortcuts (comment mode, the Settings tab). Nothing changed, checked through the API.
+- Status: done for Blog Page
+- Found by: claude
+
+### 2026-12-11 · Which vendor properties the style API takes
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `-webkit-mask-image` and `-webkit-box-orient` were refused ("Invalid style property"); `-webkit-line-clamp` returned success but was not stored; `line-clamp` was refused.
+- Cause: the API takes only properties the Designer knows.
+- Fix: `mask-image` works unprefixed (Post Toc List › Is More). The line clamp stays in `src/styles.css` (designer-cant). After any call with an unusual property, read the style back: a success can hide a dropped property.
+- Status: noted
+- Found by: claude
+
 <!-- Add new entries here, newest first. -->
 
 ### 2026-12-08 · The "Made in Webflow" badge covered the page status pill
@@ -485,7 +742,7 @@ collected from client repos into those files.
 - Symptom: "Testimonials (Section Content)" gave the plural "Testimonials (Section Content)s" and the singular the whole name ("New Testimonials (Section Content)"); the chips can't be edited.
 - Cause: Webflow derives plural and singular from the name's last word.
 - Fix: a prefix, "Section Content: Testimonials" (plural "…Testimonials", singular "…Testimonial"); it also groups them in the CMS list. The collection URL does not change with the name.
-- Status: done for Testimonials, Challenges, Teams, Customer Logos
+- Status: done for Testimonials, Challenges, Teams, Customer Logos; the prefix was dropped on 2026-12-14 for divider collections
 - Found by: human
 
 ### 2026-12-07 · Form fields through the importer and the API
@@ -703,6 +960,15 @@ collected from client repos into those files.
 - Fix: G | Nav W variants Dark (base), Light, Wide Dark, Wide Light; G | Page W's option is Nav Look, default Light, set to Dark only on pages that open on a dark hero (Home: Wide Dark, /design/overview). A component has one variant list, so two choices (width, theme) multiply into four. The Light variants copy the Is Light combos, and switch the head's Is Dark chain to the light color mode with `set_style_variable_mode` plus `variant_id` (works on a combo chain). Variant props can't be renamed or given a new default through the API: chip › Edit settings in the Designer. The pill's background is Neutral/Dark BG, readable on both.
 - Status: fixed, published to staging 2026-12-08; the Wide Light rule in `src/styles.css` went in with it
 - Found by: human
+
+### 2026-12-08 · Reordering the Pages panel: no API, and a script drag has rules
+- Area: designer
+- Scope: template-candidate
+- Symptom: 80 top-level pages and separator folders had to go into sitemap order. The API has no order, and moving a page to a folder and back doesn't reorder it. Chrome's own drag and synthetic HTML5 drag events did nothing. Mixed mouse plus drag events moved pages, but long moves up landed rows off, and empty folders would not move up past another folder.
+- Cause: each row's drag handlers come from `captureDragEvents` and read the hovered row from plain `mousemove` events. Drag events on top of those doubled the distance. After a few dozen drags the handles (`.bem-List_DragHandle`) could disappear until a reload.
+- Fix: with the folders collapsed, use only `mouseover`/`mousemove` events in steps from the handle to the target row, then `mouseup`. Send each item in turn to the bottom of the list ("after" the last row). Moves down always land, so the list ends in the wanted order. Check the tail after every move, reload if the handles go, and compare `list_pages` parent and path before and after. A move may open a confirm box that pauses the tab: stop and ask the person.
+- Status: done, order checked after a reload. No page changed folder or URL.
+- Found by: claude
 
 ### 2026-12-10 · Copies of one animated SVG image share one animation
 - Area: js

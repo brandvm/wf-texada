@@ -355,7 +355,7 @@ the challenges beside their cards (Figma 726:14124). The
 - **Challenge Card Caption** (`.challenge-card-caption`) · JS state
 - **Challenge List W** (`.challenge-list-w`) · JS state
 ### Yard
-Reservation to return, connected (Figma 737:7570, the owner's
+One connected platform (Figma Yard story v3 · 02–07, Content
 
 - **Yard Track** (`.yard-track`)
 - **Section Yard** (`.section.yard`) · combo
@@ -363,31 +363,31 @@ Reservation to return, connected (Figma 737:7570, the owner's
 - **Yard Photo** (`.yard-photo`)
 - **Yard Tint** (`.yard-tint`)
 - **Yard Shade** (`.yard-shade`)
-- **Yard Scan** (`.yard-scan`)
-- **Yard Route** (`.yard-route`)
-- **Yard Pin** (`.yard-pin`)
-- **Yard Pin Is A** (`.yard-pin.is-a`) · combo
-- **Yard Pin Is B** (`.yard-pin.is-b`) · combo
-- **Yard Pin Dot** (`.yard-pin-dot`)
-- **Yard Pin Dot Is Ai** (`.yard-pin-dot.is-ai`) · combo
-- **Yard Pin Dots** (`.yard-pin-dots`)
-- **Yard Card** (`.yard-card`)
-- **Yard Card Is A** (`.yard-card.is-a`) · combo
-- **Yard Card Is B** (`.yard-card.is-b`) · combo
-- **Yard Card State** (`.yard-card-state`)
-- **Yard Card State Is Earlier** (`.yard-card-state.is-earlier`) · combo
-- **Yard Time Is Earlier** (`.yard-time.is-earlier`) · combo
-- **Yard Pin Dot Is Earlier** (`.yard-pin-dot.is-earlier`) · combo
-- **Yard Card Top** (`.yard-card-top`)
-- **Yard Badge** (`.yard-badge`)
-- **Yard Badge Is Ai** (`.yard-badge.is-ai`) · combo
-- **Yard Badge Dot** (`.yard-badge-dot`)
-- **Yard Card Line** (`.yard-card-line`)
-- **Yard Captions** (`.yard-captions`)
-- **Yard Times** (`.yard-times`)
-- **Yard Time** (`.yard-time`)
+- **Yard Cycle** (`.yard-cycle`)
+- **Yard Loop** (`.yard-loop`)
+- **Yard Arc** (`.yard-arc`)
+- **Yard Runner Dot** (`.yard-runner-dot`)
+- **Yard Runner Glow** (`.yard-runner-glow`)
+- **Yard Hub** (`.yard-hub`)
+- **Yard Hub Ring** (`.yard-hub-ring`)
+- **Yard Hub Ring Is Inner** (`.yard-hub-ring.is-inner`) · combo
+- **Yard Hub Mark** (`.yard-hub-mark`)
+- **Yard Hub Logo** (`.yard-hub-logo`)
+- **Yard Hub Ai** (`.yard-hub-ai`)
+- **Yard Hub Spark** (`.yard-hub-spark`)
+- **Yard Chip** (`.yard-chip`)
+- **Yard Chip Is Reservation** (`.yard-chip.is-reservation`) · combo
+- **Yard Chip Is Return** (`.yard-chip.is-return`) · combo
+- **Yard Chip Is Quote** (`.yard-chip.is-quote`) · combo
+- **Yard Chip Is Cash** (`.yard-chip.is-cash`) · combo
+- **Yard Chip Is Work Order** (`.yard-chip.is-work-order`) · combo
+- **Yard Chip Is Invoice** (`.yard-chip.is-invoice`) · combo
+- **Yard Chip Check** (`.yard-chip-check`)
+- **Yard Chip Icon** (`.yard-chip-icon`)
 - **Yard Copy** (`.yard-copy`)
 - **Yard Title** (`.yard-title`)
+- **Yard Headline** (`.yard-headline`)
+- **Yard Phrase** (`.yard-phrase`)
 - **Yard Line** (`.yard-line`)
 ### Solutions
 the solutions as a bento of cards (Figma 726:14226). Each

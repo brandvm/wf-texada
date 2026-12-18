@@ -58,8 +58,9 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 | Customer Logos | Name (plain text: the alt text), Logo (image: a white SVG cropped to the logo), Size (option: Smaller, Normal, Larger; Normal by default) | Home › Logo Strip, all items, in the collection's order. No page of its own: the collection's template page stays unpublished (project owner) |
 | Challenges | Name, Title (the card's question), Text, Photo, Drawing (image, on or off), Quote (on or off: words, name, photo) | Home › Challenges: listed twice, the entries beside and the cards, in the same order |
 | Teams | Name, Icon (a Phosphor name: briefcase, truck…), Summary, Point 1 to 3 (each hidden when empty), Button Label, Link, Photo, Order (number, the lists sort by it) | Home › Who we serve: listed twice, the open-and-shut list and the photo column. No page of its own |
-| Resources | Name, Category (option: Blog, Webinars, E-books), Thumbnail (image), Date; each item's own page (URL not decided) | Home › Resources: the three newest |
 | Testimonials | Name, Company, Quote, Photo (image, on or off: no photo shows the Initials field), Initials, Background (image: the card's photo while this quote shows), Case Study (link), Order | Home › Testimonials: listed three times, the card's photos, the photos in the pill and the quotes. No page of its own |
+
+The content collections (Blog, News, Case Studies, Webinars, eBooks, White Papers, Infographics, with Authors and Categories) come from the CSVs in `CMS Import/` outside this repo; its README gives each column's field type. Their hubs and item pages are built in the prototype (`prototype/scripts/gen-blog.mjs`, `gen-resources.mjs`). Build with them, as they are on the live site: the three thank-you pages the eBook and White Paper forms open, `/thank-you-general/`, `/thank-you-rental/` and `/thank-you-dealer/` (the last two are not in the Sitemap sheet; project owner, 2026-12-10).
 
 ## Components to make
 
@@ -80,7 +81,7 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 | Footer | every page | — | — |
 | Section Head | most sections | Tag, Title, Text; variants Center, Wide (Center with no width limits) | — |
 | Challenges | Home | Section Head props; two lists of Challenges (CMS) | the list sticks in the middle of the space below the nav when it fits: `challenges.ts` |
-| Yard | Home, after Challenges | Photo, Tag, Title, Title 2 (the second line), Caption; the cards and times are fixed demo data | from 768px up it sticks in its track and plays on scroll; on phones the finished picture: `yard.ts` |
+| Yard | Home | Photo, Tag, Title (short sentences, one per line), Title 2 (shown once the loop closes); the six stages are fixed | sticks in its track and plays on scroll at every width (phones too since Yard story v3); reduced motion and the Designer show the finished picture: `yard.ts` |
 | Solutions | Home | Section Head props; a slot of Solution Cards | — |
 | Solution Card | in Solutions | Title, Text, Link, Drawing; variants Size (Third, Wide, Side, Half) and Dark | cards wrap into rows by Size; each drawing is framed to its card |
 | AI Panel | Home | Section Head props; slots for Cert Badges and AI Cards (four on Home) | the cards stick and stack; the whole stack lands centred: `card-stack.ts` |
@@ -88,7 +89,7 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 | AI Card | in the AI Panel | Icon, Title, Stat (on/off: Label), Text, Button Label and Link, Photo, Drawing (on/off) | — |
 | Who We Serve | Home | Section Head props; two lists of Teams (CMS) | turns every 8 s from 992px up: `teams.ts` |
 | Damage Calculator | Home | Section Head props, Label, Button Label and Link, Note | works: `calc.ts`; the slider and fields are the site's |
-| Resources | Home | Section Head props, Button Label and Link; a list of Resources (CMS) | — |
+| Resources | Home, Rental | Section Head props, Button Label and Link; a Cards slot. Home's holds Latest Posts (the three newest Blog Posts, sorted by its Post order property). Rental's holds three cards from the Resource Cards group (Case Study, Webinar, eBook, Blog Post, News, White Paper, Infographic Card), each with a picker for its CMS item. Webinars, eBooks, White Papers and Infographics have an optional Card Photo; without one the card shows the Cover Image | — |
 | Industries | Home | Section Head props (Wide); a slot of Industry Cards | one open at a time; a click anywhere on a closed card opens it: `industries.ts` |
 | Industry Card | in Industries | Photo, Quote (on/off: Photo, Quote, Name), Title, Brands (a slot of Chips, on/off), Text, Button Label and Link | — |
 | Chip | in Industry Cards | Label | — |
@@ -132,7 +133,7 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 | quotes | `data-quotes`, `data-quote-bg`, `data-quote-pick`, `data-quote` | Testimonials in turn; the ring round the photo is the time; the card's photo changes with the quote |
 | form-send | `data-form-send`, `data-form-done` | Prototype only: shows the thank-you a Webflow Form Block shows |
 | play-in-view | `data-play-in-view` (on an Image) | An animated SVG with a play-once intro waits unseen and starts when a third of it is in view (the Integrations hub) |
-| yard | `data-yard-track`, `data-yard`, `data-yard-type`, `data-yard-step` (`data-yard-at`) | The yard on scroll: scan and tint, the headline typed, then the rental step by step |
+| yard | `data-yard-track`, `data-yard`, `data-yard-type` (headline, then Title 2), `data-yard-chip`, and in the Yard Cycle embed `data-yard-arc`, `data-yard-runner` | Yard story v3: tint and zoom out, the loop lays out and tilts, each headline line lights while its arc draws, the loop closes and Title 2 types itself. The script splits Title into lines (Yard Phrase) at each sentence end |
 | nav | `data-nav…` | Pill, full-width bar, menus in two steps, strip |
 | smooth-scroll | — | Lenis |
 | live-values | `data-sg-var`, `data-var`, `data-contrast` | Style guide only: prints the published variables |
@@ -195,6 +196,7 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 - 2026-12-04 · Figma's stock faces stand in for the customers without a photo (project owner): Dan Matthews and Curtis Nickason show Figma's faces 2 and 3, the placeholders faces 4 and 5. They are not those people: replace them with the customers' own photos, or clear the Photo field so the initials show, before launch. Tim Brakefield keeps his own photo.
 - 2026-12-04 · A closed Industry Card opens from a click anywhere on it, not only its + (project owner). Its button (Industry Open) covers the card, the + is its mark, and the keyboard ring is drawn inside the card's edge.
 - 2026-12-04 · Chip text is Body XS, 13px Medium as in Figma (project owner noticed it was small). Chip is the starter's class: it held the Label style, and a Body XS text inside it shrank twice (about 9.5px at 1440). The class now sets Body XS itself and takes the theme's secondary-button colours, so its label needs no text class and it reads on light and dark sections.
+- 2026-12-16 · The yard is Figma's Yard story v3 (Content page, 2667:3647 and the frames next to it), approved in the prototype at desktop, tablet and phone: the pins, cards, route, scan and captions are gone, and phones play it too (this replaces the 2026-12-04 phone decision below).
 - 2026-12-04 · The yard (One connected platform) is the finished picture on phones, 767px and below, with no animation and no track to scroll (project owner). Turning a phone across 767px switches it. A phone turned sideways that is wider than 767px (844 × 390) still plays, as the breakpoints go.
 - 2026-12-04 · The Solutions template is built from the content page's Rental Management (867:1823), not its alternatives beside it (a centred hero over product screens, rows with the tour built in). As the note there says, Take the tour opens a Tour Popup; a still of the tour (867:3263) stands in until the client's tours exist. The page reuses Home's components (Logo Strip, Damage Calculator, AI Panel's card, Testimonials, Resources, CTA, footer) and Home's motion: sticky parts under the nav, autoplay with a time bar that a pick restarts and that never pauses for the mouse, looping drawings, the hero's parallax.
 - 2026-12-04 · On the Rental page the Damage Calculator keeps Home's confirmed copy (the frame there still has the earlier "Fleet scenario" text and the internal note "Formula to confirm with Texada"). The AI section keeps the frame's own copy ("People stay in control.", Damage Detection's text, Quoting's TBC), with Home's one-line chip. Figma's "SOLUTIION" is written Solution.
@@ -202,6 +204,8 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 - 2026-12-04 · Home's SEO (project owner): title “Heavy Equipment Software for Rentals & Dealers | Texada Software”; meta description and the Organization schema's description “Texada Software makes heavy equipment software for rental companies and dealers. More than 350 equipment businesses across North America run on Texada.” In Webflow: page settings (title, description) and the page's head code (the JSON-LD).
 - 2026-12-04 · The Integrations hub (h19) plays its intro once, as it comes into view, then only loops: a dot along every line and rings spreading from the Texada mark (project owner). The drawing library has a play-once mode for intros (`{ once: true }`); the proof of concepts page has the same file.
 - 2026-12-04 · The yard after Challenges (Figma 737:7570) follows the owner's recording: the photo turns dark blue under a yellow scan, the headline types itself ("One connected system / for your entire rental operation", as in Figma's text layers), then Mini excavator 2041 goes Reserved → On rent (the route draws) and Excavator 2087 Returned (AI) → Billed, with the time in the top caption. It plays on scroll (project owner): the section sticks in a track three screens tall and the scroll drives it both ways. The header is at the top (project owner); on tablets and phones the yard image sits under it. White cards as in the recording, not Figma's dark ones.
+- 2026-12-11 · Several tags at once in the Tags filter, made straight in Webflow (project owner): ticking keeps the dropdown open, one chip per tag, the address keeps every tag (`?category=crm,productivity`), posts with any of them show. The look is the dropdown as it was; `data-multiple` on the select turns it on (`form-select.ts`, `list-query.ts`). /blog now; /resources when it is built. **The prototype's Tags filter is still single choice**: the prototype catches up later.
+- 2026-12-11 · Approved for the Webflow build (project owner): the CMS pages in the prototype, the hubs and item pages of Blog, Resources, News, Case Studies, Webinars, eBooks, White Papers and Infographics, with the CMS Import CSVs. Webflow work starts on them in its own session (rule 3).
 - 2026-12-07 · Approved for the Webflow build (project owner): the Design system (the 7 /design/ pages, the variable changes P1 to P11 in `prototype/scripts/proposed.mjs`, the classes in `prototype/CLASSES.md`), Menus, and Home. The Solutions template (/solutions/rental) is not approved yet. Webflow work starts on these in its own session (rule 3); the Design system's style guide page waits for the wf-template style guide pull request (rule 5).
 - 2026-12-04 · On test (project owner): a wider container, 1360px at 1440 (new variable Layout › Container / Max Width Wide, 85em, in P5), as S Wrapper Is Wide, on Home's hero and Logo Strip. The hero's tabs row has its own limit, so it takes Hero Scenes Is Wide with it: the copy and the tabs both sit 40px in. The Nav widens with them on Home (project owner): its Width variant, Wide, puts the strip, the pill (1342px), the full bar and the menus on 1360 (`main data-nav="wide"` in the prototype). The other sections and the design system pages stay on 1200.
 
@@ -211,6 +215,7 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 | --- | --- | --- |
 | Heading component | not built | one per level (H1 in the hero, H2, H3): size as variants on one single class, since Webflow has no property for the level |
 | Menu links to pages the Excel does not decide | "#" | project owner |
+| Webinar registration pages `/uncategorized/five-stops-to-eight-field-sales-playbook/` and `/uncategorized/equipped-qa-handle/` | left out of the CMS import | client |
 
 ## Stand-in assets and placeholders
 

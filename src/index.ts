@@ -9,6 +9,7 @@ import { initChallenges } from './modules/challenges';
 import { initEmbedFrame } from './modules/embed-frame';
 import { initEmptyLinks } from './modules/empty-links';
 import { initFaq } from './modules/faq';
+import { initFinsweetLoader } from './modules/finsweet-loader';
 import { initFeatureTabs } from './modules/feature-tabs';
 import { initFocusMode } from './modules/focus-mode';
 import { initFooterVariant } from './modules/footer-variant';
@@ -18,14 +19,19 @@ import { initFormSelect } from './modules/form-select';
 import { initFormSend } from './modules/form-send';
 import { initGridOverlay } from './modules/grid-overlay';
 import { initHero } from './modules/hero';
+import { initHubspotForm } from './modules/hubspot-form';
 import { initIndustries } from './modules/industries';
+import { initListQuery } from './modules/list-query';
 import { initLogoFit } from './modules/logo-fit';
 import { initLogoStrip } from './modules/logo-strip';
 import { initNav } from './modules/nav';
 import { initNavVariant } from './modules/nav-variant';
+import { initPdfFrame } from './modules/pdf-frame';
 import { initPlaceholders } from './modules/placeholders';
 import { initPlayInView } from './modules/play-in-view';
+import { initPostToc } from './modules/post-toc';
 import { initQuotes } from './modules/quotes';
+import { initRelatedPosts } from './modules/related-posts';
 import { initSmoothScroll } from './modules/smooth-scroll';
 import { initStyleGuideLoader } from './modules/style-guide-loader';
 import { initTabs } from './modules/tabs';
@@ -67,6 +73,9 @@ function boot() {
   run('form-date', initFormDate);
   run('form-controls', initFormControls);
   run('form-send', initFormSend);
+  run('hubspot-form', initHubspotForm);
+  run('related-posts', initRelatedPosts);
+  run('pdf-frame', initPdfFrame);
   run('grid-overlay', initGridOverlay);
   run('footer-variant', initFooterVariant);
   run('hero', initHero);
@@ -89,6 +98,10 @@ function boot() {
   run('embed-frame', initEmbedFrame);
   // /design pages only: fetches style-guide.js and style-guide.css.
   run('style-guide-loader', initStyleGuideLoader);
+  run('post-toc', initPostToc);
+  run('list-query', initListQuery);
+  // Last: Finsweet Attributes start a microtask later (recipes/finsweet).
+  run('finsweet', initFinsweetLoader);
 }
 
 if (document.readyState === 'loading') {

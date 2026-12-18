@@ -1,6 +1,7 @@
-// All 51 drawings. Numbers come from the Figma layers named in `figma`.
+// All the drawings. Numbers come from the Figma layers named in `figma`.
 // Titles and paragraphs of the cards are left out: in Webflow they are text.
 import fs from 'node:fs';
+import home2209 from './home-2209.mjs';
 import rental2279 from './rental-2279.mjs';
 import { Drawing, INK, GREY, BLUE, YEL, GREEN, AMBER, LINE, TINT, CREAM, textWidth } from './lib.mjs';
 
@@ -15,9 +16,9 @@ const cam = (d, x, y, k) => d.at(x, y, d.p('M0 1.4H2.1L3.1 0H7.9L9 1.4H11V9H0Z',
 
 /* Shared pieces */
 const scan = (d, x, y, w, h, at, o = {}) => {
-  const L = Math.min(w, h) * 0.3, sw = o.sw ?? 2, rx = o.rx ?? 6;
-  return d.a('pop', at, 0.6, d.r(x, y, w, h, YEL, { rx, 'fill-opacity': 0.15, s: YEL, sw }), { by: 1.7, ease: 'cubic-bezier(.16,1,.3,1)' })
-    + d.only(at - 0.9, at - 0.1, d.clip(d.r(...o.photo, '#000'), d.move([[at - 0.9, 0, 0], [at, 0, o.photo[3]]], d.r(o.photo[0], o.photo[1] - 1, o.photo[2], 2, YEL) + d.r(o.photo[0], o.photo[1] - 34, o.photo[2], 34, d.grad([[0, YEL, 0], [1, YEL, 0.35]])))));
+  const L = Math.min(w, h) * 0.3, sw = o.sw ?? 2, rx = o.rx ?? 6, C = o.c ?? YEL;
+  return d.a('pop', at, 0.6, d.r(x, y, w, h, C, { rx, 'fill-opacity': o.fo ?? 0.15, s: C, sw }), { by: 1.7, ease: 'cubic-bezier(.16,1,.3,1)' })
+    + d.only(at - 0.9, at - 0.1, d.clip(d.r(...o.photo, '#000'), d.move([[at - 0.9, 0, 0], [at, 0, o.photo[3]]], d.r(o.photo[0], o.photo[1] - 1, o.photo[2], 2, C) + d.r(o.photo[0], o.photo[1] - 34, o.photo[2], 34, d.grad([[0, C, 0], [1, C, 0.35]])))));
 };
 const wave = (d, x0, cy, hs, pitch, bw, on, colorOn, colorOff, at, dur) => {
   const bar = (i, c) => d.r(x0 + i * pitch, cy - hs[i] / 2, bw, hs[i], c, { rx: bw / 2 });
@@ -43,7 +44,7 @@ make('h2-security', 'Home', 'Security list', '726:14066', 278, 190, { T: 8, alt:
     (x, y) => d.at(x, y + 0.3, d.r(0, 4.8, 9.5, 6.8, 'none', { rx: 1.4, s: BLUE, sw: 1.4 }) + d.p('M2 4.8V2.7A2.7 2.7 0 0 1 7.5 2.7V4.8', { s: BLUE, sw: 1.4 })),
     (x, y) => d.at(x - 1.2, y + 2, d.p('M2 7.8H8.8C9.6 7.8 10.3 7.6 10.8 7.1C11.3 6.6 11.7 5.9 11.7 5.2C11.8 4.5 11.5 3.8 11 3.3C10.6 2.7 9.9 2.4 9.2 2.3C8.8 1.5 8.2.9 7.4.5C6.7 0 5.8 0 4.9 0C4 .1 3.2.5 2.6 1.1C2 1.8 1.6 2.6 1.4 3.4C1 3.6.5 3.9.3 4.4C0 4.8 0 5.3 0 5.8C0 6.4.3 6.8.7 7.2C1 7.5 1.5 7.7 2 7.8Z', { s: BLUE, sw: 1.4 })),
   ];
-  const rows = [['SOC 2 Type II', 'SECURITY REPORT', 0], ['ISO/IEC 27001:2022', 'INFORMATION SECURITY', 1], ['Hosted on ...', 'CLOUD', 2]];
+  const rows = [['SOC 2 Type II', 'SECURITY REPORT', 0], ['ISO/IEC 27001:2022', 'INFORMATION SECURITY', 1], ['Cloud hosted', 'HOSTING AND UPGRADES', 2]];
   const row = (y, i, at) => d.a('up', at, 0.7, d.card(14, y, 250, 50, 11, { sh: [2.2, 9, 0.07] }) + d.r(24.9, y + 9.8, 30.4, 30.4, TINT, { rx: 6.5 }) + icons[i](35.3, y + 18.9) + d.t(66.2, y + 10.9, rows[i][0], 13, 600) + d.t(66.2, y + 29.1, rows[i][1], 8.15, 500, GREY, { ls: 0.06 })
     + d.a('pop', at + 0.5, 0.45, d.c(242.1, y + 25, 10.9, CREAM)) + d.draw(at + 0.85, 0.35, `M239.1 ${y + 25.2}l2 2l4-4.1`, { st: { s: BLUE, sw: 1.2 } }), { by: 40 });
   d.add(d.mask(d.r(-100, 0, 478, 290, d.grad([[0, '#fff', 0], [0.22, '#fff', 1]])), row(7, 0, 0.3) + row(64.6, 1, 0.9) + row(122.2, 2, 1.5)));
@@ -108,7 +109,7 @@ const contracts = (d, w, at, rows) => d.r(0, 22, w, 265, '#f6f8fa') + d.r(0, 0, 
   + d.r(17, 181, 479, 110, '#fff') + [['Contract#', 26], ['Created', 153], ['Date Out', 263.5], ['Location', 384]].map(([s, x]) => d.t(x, 189.5, s, 10.5, 600) + [0, 4].map((dx) => [0, 4, 8].map((dy) => d.c(x + textWidth(s, 10.5, 600) + 12 + dx, 191.5 + dy, 1, '#b9c1ca')).join('')).join('')).join('')
   + d.p('M17 210.5H496', { s: LINE }) + rows.map((r, i) => d.a('up', at + 0.6 + i * 0.35, 0.6, d.t(26, 220.5 + i * 32.5, r[0], 10, 500, '#4a5560') + d.t(153, 220.5 + i * 32.5, r[1], 10, 500, '#4a5560') + d.t(263.5, 220.5 + i * 32.5, r[2], 10, 500, '#4a5560') + d.t(384, 220.5 + i * 32.5, r[3], 10, 500, '#4a5560') + d.p(`M17 ${243 + i * 32.5}H496`, { s: LINE }))).join('')
   + d.r(496, 181, 18, 110, '#f1f3f6') + [0, 3.5, 7].map((x) => d.r(500.5 + x, 205, 2.4, 7, '#a3acb6')).join('') + `<g transform="translate(502 220) rotate(90)">${d.t(0, -7, 'Columns', 9.5, 500, '#a3acb6')}</g>`;
-const ROWS = [['10000248', '2026-11-01 22:30...', '2026-11-01', '010 — Guelph'], ['10000247', '2026-11-01 01:28...', '2026-10-31', '010 — Guelph']];
+const ROWS = [['10000248', '2026-11-01 22:30', '2026-11-01', '010 — Guelph'], ['10000247', '2026-11-01 01:28', '2026-10-31', '010 — Guelph']];
 make('h9-rental', 'Home', 'Rental Management', '726:14245', 766, 371, { pad: [0, 2, 32, 0], T: 8, alt: 'Contracts list with an inventory card on top' }, (d) => d.add(
   d.a('up', 0.2, 0.8, d.card(33, 83, 536, 288, 10, { sh: [8, 30, 0.12] }) + d.clip(d.r(33, 83, 536, 288, '#000', { rx: 10 }), d.at(33, 83, contracts(d, 536, 0.6, ROWS))), { by: 40 }),
   d.a('pop', 2.1, 0.6, d.loop('float', 4, inventory(d, 521.5, 32, 0.6, 2.4), { by: 4 }), { by: 0.8 })));
@@ -176,8 +177,11 @@ make('h15-ascend', 'Home', 'Ascend AI', '726:14487', 540, 272, { pad: [0, 8, 26,
   d.a('right', 3, 0.5, d.t(307, 161, 'New damage flagged', 11.5, 600, '#fff', { o: 0.92 }), { by: 10 }), d.t(307, 185, 'More damage found', 10.5, 500, '#fff', { o: 0.55 }), d.count(3.2, 0.7, [0, 1, 2, 3, 4, 5], (v) => d.t(501, 185, `+${v}%`, 11, 700, YEL, { a: 'e' })),
   d.r(307, 208, 194, 28, YEL, { rx: 7 }), d.t(404, 215, 'Bill damage', 11.5, 600, INK, { a: 'm' }), d.only(4.8, 5.15, d.r(307, 208, 194, 28, INK, { rx: 7, 'fill-opacity': 0.16 }))));
 
-make('h16-stack', 'Home', 'Damage card stack', '726:14679', 232, 78, { T: 6, alt: 'New damage cards dealt to the front of a stack' }, (d) => {
-  const card = (o) => d.card(0, 14.5, 200, 41.7, 8.7, { s: '#dfe2e6', sw: 0.9, sh: [1.7, 7, 0.07] }) + d.r(9.6, 23.1, 24.3, 24.3, TINT, { rx: 5.2 }) + warn(d, 16.8, 31, 9.8, 1.1) + d.t(42.6, 24.5, 'New damage', 9.57, 600) + d.t(42.6, 38.2, 'IN UNDER 3 MINUTES', 6.5, 500, GREY, { ls: 0.06 }) + d.r(135, 28.2, 55.5, 14.2, CREAM, { rx: 7 }) + d.tick(142.8, 34.2, 3.5, BLUE, 1) + d.t(152.3, 30.8, 'Flagged', 7.4, 600);
+// A stack of three row cards on a photo: the front card drops away and the
+// others step forward. All four AI Card stacks share one width (SW), so one
+// CSS width fits all of them.
+const SW = 340;
+const stack = (d, card) => {
   const T = d.T;
   // Three places: back, middle, front. The front card drops away, the rest step forward.
   const B = [18.3, -14.5 + 2.6, 0.817, 1], M = [9.6, -6, 0.905, 1], F = [0, 0, 1, 1], OUT = [0, 16, 1, 0], IN = [26, -17, 0.73, 0];
@@ -189,9 +193,9 @@ make('h16-stack', 'Home', 'Damage card stack', '726:14679', 232, 78, { T: 6, alt
   };
   const base = [B, M, F];
   // Paint order cannot change in CSS, so each turn has its own order.
-  d.add(`<g transform="translate(16 12)">`, [0, 1, 2].map((i) => `<g transform="translate(${base[i][0]} ${base[i][1]}) scale(${base[i][2]})" opacity="${base[i][3]}">${card()}</g>`).join(''), '</g>');
+  d.add(`<g transform="translate(16 12)">`, [0, 1, 2].map((i) => `<g transform="translate(${base[i][0]} ${base[i][1]}) scale(${base[i][2]})" opacity="${base[i][3]}">${card(i)}</g>`).join(''), '</g>');
   const still = d.body; d.body = '';
-  const moving = [0, 1, 2].map((i) => `<g class="${track(i)}">${card()}</g>`);
+  const moving = [0, 1, 2].map((i) => `<g class="${track(i)}">${card(i)}</g>`);
   // The order changes while the leaving card is invisible, so it comes back behind.
   const S = 1.705, on = (f, t) => (f === 0 ? `0%,${d.pc(S)}{opacity:1}${d.pc(S + 0.001)},${d.pc(4 + S)}{opacity:0}${d.pc(4 + S + 0.001)},100%{opacity:1}` : `0%,${d.pc(f)}{opacity:0}${d.pc(f + 0.001)},${d.pc(t)}{opacity:1}${d.pc(t + 0.001)},100%{opacity:0}`);
   const show = (k) => d.rule(on(k ? (k - 1) * 2 + S : 0, (k - 1) * 2 + S + 2), T);
@@ -199,7 +203,37 @@ make('h16-stack', 'Home', 'Damage card stack', '726:14679', 232, 78, { T: 6, alt
   const orders = [[0, 1, 2], [2, 0, 1], [1, 2, 0]];
   d.add('<g transform="translate(16 12)">', orders.map((o, k) => `<g class="${show(k)}"${k ? ' opacity="0"' : ''}>${o.map((i) => moving[i]).join('')}</g>`).join(''), '</g>');
   d.stillBody = still;
+};
+const AI_IC = {
+  mic: '<path d="M6.5 1.08C7.4 1.08 8.12 1.81 8.12 2.71V5.96C8.12 6.86 7.4 7.58 6.5 7.58C5.6 7.58 4.87 6.86 4.87 5.96V2.71C4.87 1.81 5.6 1.08 6.5 1.08Z" stroke="#125380" stroke-width="1.09" fill="none"/><path d="M2.71 5.42V5.96C2.71 6.96 3.11 7.93 3.82 8.64C4.53 9.35 5.49 9.75 6.5 9.75M6.5 9.75C7.51 9.75 8.47 9.35 9.18 8.64C9.89 7.93 10.29 6.96 10.29 5.96V5.42M6.5 9.75V11.92M6.5 11.92H4.33M6.5 11.92H8.67" stroke="#125380" stroke-width="1.09" stroke-linecap="round" fill="none"/>',
+  help: '<path d="M11.38 6.5C11.37 7.35 11.14 8.18 10.72 8.91C10.29 9.65 9.69 10.26 8.95 10.69C8.22 11.11 7.39 11.34 6.54 11.35C5.69 11.35 4.86 11.14 4.12 10.73L1.63 11.38L2.28 8.88C1.9 8.23 1.68 7.51 1.63 6.76C1.59 6.01 1.71 5.26 2 4.57C2.29 3.88 2.74 3.26 3.3 2.77C3.87 2.28 4.54 1.93 5.27 1.74C5.99 1.55 6.75 1.53 7.48 1.68C8.22 1.83 8.91 2.15 9.5 2.61C10.09 3.07 10.57 3.66 10.89 4.33C11.22 5.01 11.38 5.75 11.38 6.5Z" stroke="#125380" stroke-width="1.09" stroke-linejoin="round" fill="none"/><path d="M5.2 5.04C5.32 4.75 5.53 4.52 5.81 4.37C6.08 4.23 6.39 4.18 6.7 4.24C7 4.29 7.27 4.45 7.48 4.69C7.68 4.92 7.79 5.22 7.8 5.53C7.8 6.45 6.5 6.72 6.5 7.31" stroke="#125380" stroke-width="1.09" stroke-linecap="round" fill="none"/><circle cx="6.5" cy="8.99" r=".6" fill="#125380"/>',
+  chart: '<path d="M1.63 1.63V11.38H11.38" stroke="#125380" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M3.79 8.13L5.96 5.96L7.58 7.58L10.29 4.33" stroke="#125380" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M10.02 1.35L10.4 2.33L11.38 2.71L10.4 3.09L10.02 4.06L9.64 3.09L8.67 2.71L9.64 2.33Z" fill="#FCCB30"/>',
+};
+// One row card per item: [title, caption, badge]. The badge is cream (a draft)
+// or green (a good answer). Every card of a stack has the widest item's width.
+const rows = (d, ic, items, green) => {
+  const bw = (b) => textWidth(b, 7.4, 600) + 12.4;
+  const tw = Math.max(...items.map(([a, b]) => Math.max(textWidth(a, 9.57, 600), textWidth(b, 6.5, 500, 0.06))));
+  const W = 42.6 + tw + 10 + Math.max(...items.map(([, , c]) => bw(c))) + 9.5;
+  return (i) => { const [a, b, c] = items[i % items.length], w = bw(c), x = W - 9.5 - w;
+    return d.card(0, 14.5, W, 41.7, 8.7, { s: '#dfe2e6', sw: 0.9, sh: [1.7, 7, 0.07] }) + d.r(9.6, 23.1, 24.3, 24.3, TINT, { rx: 5.2 }) + `<g transform="translate(15.25 28.75)">${AI_IC[ic]}</g>`
+      + d.t(42.6, 24.5, a, 9.57, 600) + d.t(42.6, 38.2, b, 6.5, 500, GREY, { ls: 0.06 })
+      + (green ? d.r(x, 28.2, w, 14.2, GREEN, { rx: 7, 'fill-opacity': 0.16 }) + d.t(x + 6.2, 30.8, c, 7.4, 600, GREEN) : d.r(x, 28.2, w, 14.2, CREAM, { rx: 7 }) + d.t(x + 6.2, 30.8, c, 7.4, 600)); };
+};
+
+make('h16-stack', 'Home', 'Damage card stack', '726:14679', SW, 78, { T: 6, alt: 'New damage cards dealt to the front of a stack' }, (d) => {
+  const card = () => d.card(0, 14.5, 200, 41.7, 8.7, { s: '#dfe2e6', sw: 0.9, sh: [1.7, 7, 0.07] }) + d.r(9.6, 23.1, 24.3, 24.3, TINT, { rx: 5.2 }) + warn(d, 16.8, 31, 9.8, 1.1) + d.t(42.6, 24.5, 'New damage', 9.57, 600) + d.t(42.6, 38.2, 'IN UNDER 3 MINUTES', 6.5, 500, GREY, { ls: 0.06 }) + d.r(135, 28.2, 55.5, 14.2, CREAM, { rx: 7 }) + d.tick(142.8, 34.2, 3.5, BLUE, 1) + d.t(152.3, 30.8, 'Flagged', 7.4, 600);
+  stack(d, card);
 });
+
+make('h31-voice-stack', 'Home', 'Voice note stack', '2209:13762', SW, 78, { T: 6, alt: 'Voice notes turned into drafted work orders, one after another' }, (d) => stack(d, rows(d, 'mic', [
+  ['Voice note \u2192 work order', 'HANDS-FREE \u00b7 WO #1974', 'Drafted'], ['Voice note \u2192 work order', 'HANDS-FREE \u00b7 WO #1975', 'Drafted'], ['Voice note \u2192 work order', 'HANDS-FREE \u00b7 WO #1976', 'Drafted']])));
+
+make('h32-help-stack', 'Home', 'Help answer stack', '2209:13920', SW, 78, { T: 6, alt: 'Questions about Texada answered from its guides, with sources' }, (d) => stack(d, rows(d, 'help', [
+  ['Why is the Multiple Tags box greyed out?', 'ANSWER FROM TEXADA GUIDES', 'Sources'], ['How do I split a rental invoice?', 'ANSWER FROM TEXADA GUIDES', 'Sources'], ['Where do I set a damage waiver?', 'ANSWER FROM TEXADA GUIDES', 'Sources']], true)));
+
+make('h33-insight-stack', 'Home', 'Fleet insight stack', '2209:14080', SW, 78, { T: 6, alt: 'Answers from live data: fleet utilization, idle units and time on rent' }, (d) => stack(d, rows(d, 'chart', [
+  ['Fleet utilization \u00b7 July: 78%', 'FROM LIVE DATA \u00b7 OPEN ROWS \u2192', '+3.4%'], ['Idle units \u00b7 Branch 010: 12', 'FROM LIVE DATA \u00b7 OPEN ROWS \u2192', '\u22124'], ['Days on rent \u00b7 July: 21.6', 'FROM LIVE DATA \u00b7 OPEN ROWS \u2192', '+1.2']], true)));
 
 make('h17-calculator', 'Home', 'Damage calculator', '726:14871', 1000, 360, { pad: [0, 14, 0, 16], T: 8, dark: true, alt: 'Damage you could bill each year, rising to 151,200 dollars as the slider moves' }, (d) => {
   const X = (v) => 20 + ((v - 50) / 1950) * 960, vals = [60, 100, 140, 180, 220, 260, 300, 340, 380, 420], end = X(420) , g = d.grad([[0, '#fff', 1], [1, '#fff', 0.35]], { gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0, y1: 40, y2: 170 });
@@ -215,10 +249,10 @@ make('h18-faces', 'Home', 'Team faces', '736:7425', 262, 112, { pad: [0, 4, 6, 2
   + d.a('pop', 1.4, 0.6, d.loop('pulse', 2.4, d.c(221.3, 66.7, 20.3, d.grad([[0, '#333d47'], [1, INK]]), { filter: d.shadow(6.8, 15, 0.3) }) + d.mark(221.3 - 7.53, 56.7, 20)), { by: 0.3 }))));
 
 // The intro plays once (the drawing is made with { once: true }); then only
-// the loops run: a dot along every line, data in from the left and out to the
-// right, and rings that spread from the Texada mark. Still: the finished hub.
+// the loops run: a dot along every line, data in to Texada from the three
+// systems on each side, and rings that spread from the Texada mark. Still: the finished hub.
 make('h19-hub', 'Home', 'Integration hub', '726:15140', 966, 430, { pad: [2, 40, 4, 40], T: 2.4, once: true, dark: true, alt: 'Texada in the middle, with no trade-off: deep equipment workflows, industry-specific features and breadth across the business from legacy systems; cloud-native, AI-ready and easy to learn from new entrants' }, (d) => {
-  const P = ['M95.8 64H277.5C289.5 64 299.5 68 307.5 76L422.5 168.2', 'M185.8 214.5H407.5', 'M95.8 364H277.5C289.5 364 299.5 360 307.5 352L422.5 259.8', 'M548.6 168.2L663.5 76C671.5 68 681.5 64 693.5 64H875.2', 'M563.5 214H782.7', 'M548.6 259.8L663.5 352C671.5 360 681.5 364 693.5 364H875.7'];
+  const P = ['M95.8 64H277.5C289.5 64 299.5 68 307.5 76L422.5 168.2', 'M185.8 214.5H407.5', 'M95.8 364H277.5C289.5 364 299.5 360 307.5 352L422.5 259.8', 'M875.2 64H693.5C681.5 64 671.5 68 663.5 76L548.6 168.2', 'M782.7 214H563.5', 'M875.7 364H693.5C681.5 364 671.5 360 663.5 352L548.6 259.8'];
   const N = [[65.5, 64], [155.5, 214], [65.5, 364], [906, 64], [815.5, 214], [905.5, 364]];
   const H = [485.5, 214], LOOP = 2.2; // the hub; when the loops start
   // What each side brings (Figma 874:10881): Texada has both, no trade-off.
@@ -231,15 +265,17 @@ make('h19-hub', 'Home', 'Integration hub', '726:15140', 966, 430, { pad: [2, 40,
     [150, 112, 78].map((r, i) => d.a('pop', 0.1 + (2 - i) * 0.1, 0.8, d.c(...H, r, '#fff', { 'fill-opacity': [0, 0.03, 0.04][i], s: '#fff', 'stroke-opacity': [0.06, 0.07, 0.1][i] }), { by: 0.85 })).join(''),
     // loops: rings that spread from the hub, one after another, for good
     [0, 1, 2].map((k) => d.loop('ripple', 3.6, d.c(...H, 48, BLUE, { 'fill-opacity': 0.12, s: '#fff', 'stroke-opacity': 0.3 }), { by: 4.2, delay: LOOP - 0.4 + k * 1.2 })).join(''),
-    // intro: the lines draw out, from the outer nodes in and from the hub out
+    // intro: the lines draw in, from every outer node to the hub
     P.map((p, i) => d.draw(0.5 + (i % 3) * 0.15, 0.9, p, { st: { s: '#fff', 'stroke-opacity': 0.18 } })).join(''),
-    // loops: a dot along every line
+    // loops: a dot along every line, from its system in to the hub
     P.map((p, i) => d.follow(p, 3.2, LOOP + i * 0.5, d.c(0, 0, 6, YEL, { 'fill-opacity': 0.25 }) + d.c(0, 0, 2.5, YEL), { travel: 62 })).join(''),
     N.map(([x, y], i) => d.a('pop', 0.9 + (i % 3) * 0.15, 0.6, d.c(x, y, 30, fill, { s: '#fff', 'stroke-opacity': 0.18, filter: d.shadow(10, 26, 0.3, '#000') }) + ic[i](x, y)) + d.a('fade', 1.3 + (i % 3) * 0.15, 0.5, d.t(x, y + 43, NAMES[i], 14, 400, '#fff', { a: 'm' }))).join(''),
     d.a('pop', 0.2, 0.7, d.c(...H, 48, fill, { s: '#fff', 'stroke-opacity': 0.18, filter: d.shadow(16, 40, 0.5, '#000') }) + d.loop('pulse', 3, d.mark(H[0] - 16.57, 192, 44), { delay: LOOP })),
     d.a('fade', 1.2, 0.6, d.t(H[0], H[1] + 62, 'NO TRADE-OFF', 14, 500, '#fff', { a: 'm', ls: 0.04 })),
     d.a('fade', 1.4, 0.6, d.t(64.5, 0, 'LEGACY SYSTEMS', 11, 'mono', YEL, { a: 'm', ls: 0.06 }) + d.t(906, 0, 'NEW ENTRANTS', 11, 'mono', YEL, { a: 'm', ls: 0.06 })));
 });
+
+home2209(make, { scan });
 
 /* ------------------------------------------------ Solutions */
 const tour = (id, name, figma, title, lines, btn, alt) => make(id, 'Solutions', name, figma, 452, 274, { T: 6, alt }, (d) => d.add(d.a('pop', 0.2, 0.7, d.card(26, 18, 398, 221, 10, { s: LINE, sh: [8, 28, 0.1] }) + d.t(225, 46, title, 23, 700, '#1b1545', { a: 'm' }) + lines.map(([s, w], i) => d.a('up', 0.6 + i * 0.15, 0.5, d.t(225, 90 + i * 22, s, 14.2, w, '#1b1545', { a: 'm' }))).join(''), { by: 0.9, ease: 'cubic-bezier(.16,1,.3,1)' }),
@@ -289,22 +325,22 @@ make('s10-calendar', 'Solutions', 'Fleet calendar', '699:13077', 552, 528, { T: 
 
 make('s11-contracts', 'Solutions', 'Contracts window', '699:13082', 600, 350, { T: 7, alt: 'A window with a list of contracts' }, (d) => d.add(d.at(32, 22, d.r(-6, -6, 547, 297, '#33343f', { rx: 14, filter: d.shadow(10, 30, 0.14) }) + d.clip(d.r(0, 0, 535, 285, '#000', { rx: 9 }), contracts(d, 535, 0.2, ROWS) + d.only(2.4, 5.6, d.move([[2.4, 0, 0], [3.6, 0, 0], [4, 0, 32.5], [5.6, 0, 32.5]], d.r(17, 211, 479, 32, BLUE, { 'fill-opacity': 0.08 })))))));
 
-/* ------------------------------------------------ Hero cards */
-const hero = (d, s) => d.add(d.at(36, 26, d.card(0, 0, 320, 260, 18, { sh: [20, 50, 0.1] }) + s));
-const heroHead = (d, a, b, w, label, color) => d.t(24, 22, a, 12, 400, GREY) + d.t(24, 40, b, 16, 700) + d.r(296 - w, 24, w, 18, color, { rx: 9, 'fill-opacity': 0.12 }) + d.loop('blink', 1.8, d.c(296 - w + 11, 33, 3, color)) + d.t(296 - w + 19, 27, label, 10, 600, color);
 
 // Rental Management, Figma 2279 (2026-12-10): the cards on the field, AI, fleet and billing photos.
 rental2279(make, { scan, inventory });
 
+/* ------------------------------------------------ Hero cards */
+const hero = (d, s) => d.add(d.at(36, 26, d.card(0, 0, 320, 260, 18, { sh: [20, 50, 0.1] }) + s));
+const heroHead = (d, a, b, w, label, color) => d.t(24, 22, a, 12, 400, GREY) + d.t(24, 40, b, 16, 700) + d.r(296 - w, 24, w, 18, color, { rx: 9, 'fill-opacity': 0.12 }) + d.loop('blink', 1.8, d.c(296 - w + 11, 33, 3, color)) + d.t(296 - w + 19, 27, label, 10, 600, color);
 make('c1-availability', 'Hero cards', 'Availability card', '775:7859', 392, 336, { pad: [2, 2, 4, 2], T: 7, alt: 'Two telehandlers available at branch B' }, (d) => hero(d, heroHead(d, 'Telehandler 10K', 'Availability', 50, 'LIVE', GREEN) + d.count(0.8, 0.7, [0, 1, 2], (v) => d.t(24, 86, String(v), 56, 700)) + d.a('up', 1.4, 0.6, d.t(24, 160, 'units at Branch B · 12 km', 12, 500, GREY)) + d.a('right', 2.4, 0.6, d.t(24, 180, '↗ Quote sent', 12, 600, BLUE), { by: 10 })
   + d.p('M190 196H300M190 148H300', { s: LINE, 'stroke-dasharray': '3 4' }) + d.a('growY', 0.4, 0.6, d.r(194, 190, 24, 6, LINE, { rx: 3 })) + d.a('growY', 0.6, 0.9, d.r(233, 118, 24, 78, YEL, { rx: 8 })) + d.a('growY', 0.8, 0.7, d.r(272, 158, 24, 38, '#d3e0ea', { rx: 8 })) + d.a('pop', 1.4, 0.5, d.loop('ping', 2, d.c(245, 118, 6, INK)) + d.c(245, 118, 5, '#fff', { s: INK, sw: 2 }))
-  + d.t(206, 212, 'A', 11, 500, GREY, { a: 'm' }) + d.t(245, 212, 'B', 11, 600, INK, { a: 'm' }) + d.t(284, 212, 'C', 11, 500, GREY, { a: 'm' }) + d.t(24, 232, '00:42 · demo data', 10, 400, GREY, { o: 0.8 })));
+  + d.t(206, 212, 'A', 11, 500, GREY, { a: 'm' }) + d.t(245, 212, 'B', 11, 600, INK, { a: 'm' }) + d.t(284, 212, 'C', 11, 500, GREY, { a: 'm' }) + d.t(24, 232, '00:42 · Updated live', 10, 400, GREY, { o: 0.8 })));
 make('c2-close-out', 'Hero cards', 'Job close-out ring', '775:7879', 392, 336, { pad: [2, 2, 4, 2], T: 7.5, alt: 'A job closed out: photos and signature done, hour meter next' }, (d) => hero(d, heroHead(d, 'Contract close-out', 'Closed out on the job', 69, 'MOBILE', AMBER) + d.c(84, 152, 48, 'none', { s: '#eef1f4', sw: 12 })
   + d.draw(0.5, 2.4, 'M84 104A48 48 0 1 1 42.4 176', { st: { s: YEL, sw: 12 } }) + d.draw(2.6, 0.5, 'M71 153L80 162L98 143', { st: { s: INK, sw: 4 } })
-  + [['Photos', 117, 1], ['Signature', 151, 1.8]].map(([s, y, at]) => d.p(ring(177, y, 7.5), { s: '#c9ced4', 'stroke-dasharray': '2 2' }) + d.a('pop', at, 0.45, d.c(177, y, 8, INK)) + d.draw(at + 0.3, 0.3, `M173.5 ${y + 0.2}l2.3 2.3l4.6-4.8`, { st: { s: '#fff', sw: 1.6 } }) + d.t(194, y - 8.5, s, 13, 600)).join('') + d.loop('spin', 9, d.c(177, 185, 7.5, 'none', { s: '#c9ced4', 'stroke-dasharray': '2.4 2.3' })) + d.t(194, 176, 'Hour meter', 13, 500, GREY) + d.t(24, 232, 'demo data', 10, 400, GREY, { o: 0.8 })));
-make('c3-damage', 'Hero cards', 'Damage flagged', '775:7901', 392, 336, { pad: [2, 2, 4, 2], T: 7, alt: 'New damage flagged on a return photo in under 3 minutes' }, (d) => hero(d, heroHead(d, 'Return inspection', 'New damage flagged', 38, 'AI', AMBER) + d.img('tele-272.webp', 24, 80, 272, 116, 12) + scan(d, 177, 121, 72, 52, 1.6, { photo: [24, 80, 272, 116] }) + d.a('pop', 2, 0.45, d.r(176, 94, 58, 21, YEL, { rx: 6 }) + d.t(184, 98, '< 3 min', 11, 700)) + d.r(24, 210, 99, 29, INK, { rx: 8 }) + d.t(36, 217, 'Bill damage', 12, 600, '#fff') + d.only(3.4, 3.8, d.r(24, 210, 99, 29, '#fff', { rx: 8, 'fill-opacity': 0.25 })) + d.t(296, 219, 'demo data', 10, 400, GREY, { a: 'e', o: 0.8 })));
+  + [['Photos', 117, 1], ['Signature', 151, 1.8]].map(([s, y, at]) => d.p(ring(177, y, 7.5), { s: '#c9ced4', 'stroke-dasharray': '2 2' }) + d.a('pop', at, 0.45, d.c(177, y, 8, INK)) + d.draw(at + 0.3, 0.3, `M173.5 ${y + 0.2}l2.3 2.3l4.6-4.8`, { st: { s: '#fff', sw: 1.6 } }) + d.t(194, y - 8.5, s, 13, 600)).join('') + d.loop('spin', 9, d.c(177, 185, 7.5, 'none', { s: '#c9ced4', 'stroke-dasharray': '2.4 2.3' })) + d.t(194, 176, 'Hour meter', 13, 500, GREY) + d.t(24, 232, 'Synced to the office', 10, 400, GREY, { o: 0.8 })));
+make('c3-damage', 'Hero cards', 'Damage flagged', '775:7901', 392, 336, { pad: [2, 2, 4, 2], T: 7, alt: 'New damage flagged on a return photo in under 3 minutes' }, (d) => hero(d, heroHead(d, 'Return inspection', 'New damage flagged', 38, 'AI', AMBER) + d.img('tele-272.webp', 24, 80, 272, 116, 12) + scan(d, 177, 121, 72, 52, 1.6, { photo: [24, 80, 272, 116] }) + d.a('pop', 2, 0.45, d.r(176, 94, 58, 21, YEL, { rx: 6 }) + d.t(184, 98, '< 3 min', 11, 700)) + d.r(24, 210, 99, 29, INK, { rx: 8 }) + d.t(36, 217, 'Bill damage', 12, 600, '#fff') + d.only(3.4, 3.8, d.r(24, 210, 99, 29, '#fff', { rx: 8, 'fill-opacity': 0.25 })) + d.t(296, 219, 'Contract 10000248', 10, 400, GREY, { a: 'e', o: 0.8 })));
 const HV = [10, 26, 34, 22, 30, 40, 18, 36, 44, 24, 30, 16, 38, 46, 28, 20, 34, 42, 26, 14, 32, 40, 22, 30, 18, 36, 26];
-make('c4-voice', 'Hero cards', 'Voice note to clean note', '775:7915', 392, 336, { pad: [2, 2, 4, 2], T: 7.5, alt: 'A voice note becomes a clean written note' }, (d) => hero(d, heroHead(d, 'Work order', 'Voice note → clean note', 38, 'AI', AMBER) + d.loop('pulse', 1.4, d.c(35, 112, 11, YEL) + d.p('M32.5 107.5V116.5L39.5 112Z', { f: INK })) + wave(d, 56, 112, HV, 8.5, 4, 15, INK, '#d5dae0', 0.4, 2.6) + d.count(0.4, 2.6, [0, 3, 6, 9, 12, 15, 18], (v) => d.t(296, 146, `0:${String(v).padStart(2, '0')}`, 11, 600, GREY, { a: 'e' })) + d.r(24, 168, 272, 44, '#f7f8fa', { rx: 10 }) + d.a('growX', 3, 0.7, d.r(38, 181, 190, 6, '#c9ced4', { rx: 3 })) + d.a('growX', 3.5, 0.5, d.r(38, 193, 130, 6, '#e1e5ea', { rx: 3 })) + d.a('pop', 4, 0.45, d.c(274, 190, 9, INK)) + d.draw(4.3, 0.3, 'M270.2 190.2l2.6 2.6l4.8-5', { st: { s: '#fff', sw: 1.6 } }) + d.t(24, 232, 'Goes on the invoice · demo data', 10, 400, GREY, { o: 0.8 })));
+make('c4-voice', 'Hero cards', 'Voice note to clean note', '775:7915', 392, 336, { pad: [2, 2, 4, 2], T: 7.5, alt: 'A voice note becomes a clean written note' }, (d) => hero(d, heroHead(d, 'Work order', 'Voice note → clean note', 38, 'AI', AMBER) + d.loop('pulse', 1.4, d.c(35, 112, 11, YEL) + d.p('M32.5 107.5V116.5L39.5 112Z', { f: INK })) + wave(d, 56, 112, HV, 8.5, 4, 15, INK, '#d5dae0', 0.4, 2.6) + d.count(0.4, 2.6, [0, 3, 6, 9, 12, 15, 18], (v) => d.t(296, 146, `0:${String(v).padStart(2, '0')}`, 11, 600, GREY, { a: 'e' })) + d.r(24, 168, 272, 44, '#f7f8fa', { rx: 10 }) + d.type(3, 1, 38, 175, 'Faulty relay replaced,', 11, 500, INK, { hold: 0.2 }) + d.type(4, 0.7, 38, 190, 'wiring repaired.', 11, 500, INK, { hold: 0.2 }) + d.a('pop', 4.8, 0.45, d.c(274, 190, 9, INK)) + d.draw(5.1, 0.3, 'M270.2 190.2l2.6 2.6l4.8-5', { st: { s: '#fff', sw: 1.6 } }) + d.t(24, 232, 'Goes on the work order', 10, 400, GREY, { o: 0.8 })));
 
 /* ------------------------------------------------ Integrations */
 // Traced logo files in img/ (one or two flat colours), placed by their viewBox.
@@ -338,7 +374,7 @@ make('i1-partners', 'Integrations', 'Partner tiles', '2106:6201', 523, 523, { pa
 
 // The checklist on the ERP photo, one per connector (the tab's name → Texada).
 const checklist = (id, name, figma) => make(id, 'Integrations', `Connector checklist (${name})`, figma, 280, 200, { T: 6, alt: `${name} to Texada: three things that sync` }, (d) => { const ax = 25 + textWidth(name, 11, 500, 0.02) + 9;
-  d.add(d.at(12, 10, d.card(0, 0, 256, 168, 16, { s: LINE, sh: [6, 18, 0.07] }) + d.t(25, 25, name, 11, 500, BLUE, { ls: 0.02 }) + d.a('right', 0.4, 0.6, d.t(ax, 25, '→', 11, 500, BLUE), { by: 10 }) + d.t(ax + 20, 25, 'TEXADA', 11, 500, BLUE, { ls: 0.02 }) + ['Lorem ipsum dolor', 'Sit amet consectetur', 'Adipiscing elit sed'].map((s, i) => d.a('pop', 0.7 + i * 0.6, 0.45, d.c(35, 61.5 + i * 35, 8.3, YEL)) + d.draw(1 + i * 0.6, 0.3, `M31.4 ${61.7 + i * 35}l2.7 2.6l4.9-5`, { st: { s: INK, sw: 1.7 } }) + d.a('right', 0.8 + i * 0.6, 0.5, d.t(55, 50 + i * 35, s, 15, 500, INK, { ls: -0.03, lh: 23 }), { by: 10 })).join(''))); });
+  d.add(d.at(12, 10, d.card(0, 0, 256, 168, 16, { s: LINE, sh: [6, 18, 0.07] }) + d.t(25, 25, name, 11, 500, BLUE, { ls: 0.02 }) + d.a('right', 0.4, 0.6, d.t(ax, 25, '→', 11, 500, BLUE), { by: 10 }) + d.t(ax + 20, 25, 'TEXADA', 11, 500, BLUE, { ls: 0.02 }) + ['Customers and accounts', 'Equipment and units', 'Invoices and payments'].map((s, i) => d.a('pop', 0.7 + i * 0.6, 0.45, d.c(35, 61.5 + i * 35, 8.3, YEL)) + d.draw(1 + i * 0.6, 0.3, `M31.4 ${61.7 + i * 35}l2.7 2.6l4.9-5`, { st: { s: INK, sw: 1.7 } }) + d.a('right', 0.8 + i * 0.6, 0.5, d.t(55, 50 + i * 35, s, 15, 500, INK, { ls: -0.03, lh: 23 }), { by: 10 })).join(''))); });
 checklist('i2-checklist', 'DBS', '2106:6354');
 checklist('i2-dynamics', 'DYNAMICS', '2106:6354');
 checklist('i2-cat', 'CAT', '2106:6354');
@@ -351,7 +387,7 @@ make('i3-steps', 'Integrations', 'Setup steps', '764:1631', 1200, 60, { T: 9, al
   d.add(d.only(at + 0.4, 8.2, d.a('growX', at + 0.4, 1.1, d.r(x + 52, 29, 233, 2, YEL)))); }));
 
 make('i4-code', 'Integrations', 'API code window', '764:1679', 568, 292, { T: 8.5, alt: 'An API request typed in a code window' }, (d) => {
-  const L = [['GET /api/[endpoint]  [TBC]', YEL, 1, 28], ['{', '#fff', 0.9, 28], ['"lorem": "ipsum",', '#fff', 0.9, 41.2], ['"dolor": "sit amet",', '#fff', 0.9, 41.2], ['"consectetur": [', '#fff', 0.9, 41.2], ['"adipiscing", "elit"', '#fff', 0.9, 54.4], [']', '#fff', 0.9, 41.2], ['}', '#fff', 0.9, 28], ['// API documentation link TBC', '#8b959e', 1, 28]];
+  const L = [['GET /api/rental-products/2005-03', YEL, 1, 28], ['{', '#fff', 0.9, 28], ['"product": "2005-03",', '#fff', 0.9, 41.2], ['"description": "Air compressor 185 CFM",', '#fff', 0.9, 41.2], ['"on_hand": [', '#fff', 0.9, 41.2], ['{ "branch": "Guelph", "units": 1 }', '#fff', 0.9, 54.4], [']', '#fff', 0.9, 41.2], ['}', '#fff', 0.9, 28], ['// Texada open API', '#8b959e', 1, 28]];
   d.add(d.r(0, 0, 568, 292, '#12171c', { rx: 20 }), d.p('M0 46V20Q0 0 20 0H548Q568 0 568 20V46Z', { f: '#fff', 'fill-opacity': 0.04 }), [25, 43, 61].map((x) => d.c(x, 23, 5, '#fff', { 'fill-opacity': 0.2 })).join(''), d.t(87.5, 16, 'request.json', 11, 'mono', '#fff', { o: 0.6 }));
   let t = 0.4; const stops = [];
   L.forEach(([s, c, o, x], i) => { const y = 70 + i * 22, w = s.length * 6.6, dur = Math.max(0.2, s.length * 0.03), id = d.uid('c');
@@ -367,8 +403,8 @@ const synced = (d, x, y, at) => { const w = 8 + 6 + 5 + textWidth('Synced', 13, 
 make('i5-connectors', 'Integrations', 'ERP connectors list', '2106:6382', 330, 300, { T: 7, pad: WPAD, alt: 'DBS, Microsoft Dynamics, CAT and AGCO, each synced with Texada' }, (d) => ['DBS', 'Microsoft Dynamics', 'CAT', 'AGCO'].forEach((s, i) => { const y = 62 + i * 58;
   d.add(d.a('up', 0.3 + i * 0.3, 0.6, d.card(9, y, 310, 48, 12, { sh: SH }) + d.r(21, y + 10, 28, 28, '#f4f5f7', { rx: 8 }) + d.t(59, y + 16.1, s, 13, 600, INK)), synced(d, 307, y + 10.85, 1.7 + i * 0.35)); }));
 make('i6-api', 'Integrations', 'API response card', '2106:6417', 330, 300, { T: 7, pad: WPAD, alt: 'A GET request to the API answered 200 OK, with its JSON' }, (d) => { const x = 34, y = 42, w = 260, gw = textWidth('GET', 11, 'mono') + 16, ok = textWidth('200 OK', 13, 500) + 16;
-  const L = [['{', GREY], ['  "lorem": "ipsum",', INK], ['  "dolor": "sit amet",', INK], ['  "status": "synced"', INK], ['}', GREY]];
-  d.add(d.a('up', 0.3, 0.6, d.card(x, y, w, 177.5, 12, { sh: SH }) + d.clip(d.r(x, y, w, 177.5, '#fff', { rx: 12 }), d.r(x, y, w, 50, '#f4f5f7')) + d.r(x + 14, y + 15, gw, 20.3, BLUE, { rx: 6 }) + d.t(x + 22, y + 18, 'GET', 11, 'mono', '#fff') + d.t(x + 22 + gw, y + 18, '/api/[endpoint]', 11, 'mono', INK)),
+  const L = [['{', GREY], ['  "contract": "10000248",', INK], ['  "branch": "Guelph",', INK], ['  "status": "synced"', INK], ['}', GREY]];
+  d.add(d.a('up', 0.3, 0.6, d.card(x, y, w, 177.5, 12, { sh: SH }) + d.clip(d.r(x, y, w, 177.5, '#fff', { rx: 12 }), d.r(x, y, w, 50, '#f4f5f7')) + d.r(x + 14, y + 15, gw, 20.3, BLUE, { rx: 6 }) + d.t(x + 22, y + 18, 'GET', 11, 'mono', '#fff') + d.t(x + 22 + gw, y + 18, '/api/contracts', 11, 'mono', INK)),
     d.a('pop', 1.3, 0.45, d.r(x + w - 14 - ok, y + 12, ok, 26.3, GREEN, { rx: 13.15, 'fill-opacity': 0.12 }) + d.t(x + w - 14 - ok / 2, y + 15, '200 OK', 13, 500, GREEN, { a: 'm', lh: 20.3 })),
     L.map(([s, c], i) => d.a('right', 1.7 + i * 0.25, 0.45, d.t(x + 14, y + 64 + i * 20.3, s, 11, 'mono', c), { by: 8 })).join('')); });
 make('i7-custom', 'Integrations', 'Custom connector flow', '2106:6438', 330, 300, { T: 7, pad: WPAD, alt: 'Your system connects to Texada through a custom connector' }, (d) => { const cx = 164;
