@@ -1372,9 +1372,10 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
     justify-self: end;
     position: sticky;
     top: max(calc(var(--nav-bottom, 6em) + 1.5em), calc(50svh - 17.5em + var(--nav-bottom, 6em) / 2));
-    margin-top: calc(var(--story-card-h, 30em) / 2);
+    height: var(--story-card-h, 30em);
+    justify-content: center;
     margin-bottom: var(--story-tail, 0px);
-    transform: translate(calc(100% + 0.5em), -50%);
+    transform: translateX(calc(100% + 0.5em));
     z-index: 2;
     pointer-events: none;
   }
