@@ -1369,6 +1369,22 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
   }
 }
 
+/* Book a Demo, step 4: our own calendar or HubSpot's (demo-booking.ts).
+   With Use Our Calendar on and a booking address, the HubSpot frame waits
+   hidden; the step gets Is Fallback if
+   the booking service doesn't answer. The Designer canvas shows both.
+   repo-css: designer-cant — a selector on a property's published value;
+   js-state — Is Fallback. */
+html:not(.wf-design-mode) [data-own-calendar="true" i]:not([data-booking-endpoint=""]):not(.is-fallback) [data-meeting-frame] {
+  display: none;
+}
+/* Our calendar block is hidden by its class (Demo Booking Time) until the
+   script adds Is Shown; the canvas shows it so it can be edited.
+   repo-css: canvas-preview */
+.wf-design-mode .demo-booking-time {
+  display: flex;
+}
+
 /* ============================================================
    06. UTILITIES
    ============================================================ */

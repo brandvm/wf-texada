@@ -11,10 +11,14 @@
 //                              name, email, company and phone, so they don't type them again
 //   [data-steps-done]          shown once the calendar says the meeting is
 //                              booked; [data-summary="<field name>"] filled
+// With Use Our Calendar on (and a booking address), step 4 is our own calendar
+// instead (demo-booking.ts); if the booking service doesn't answer, the
+// HubSpot frame shows as before (the step gets Is Fallback).
 // Sending is hubspot-form.ts's job (dry run on staging). Every word, the form
 // id and the calendar link are properties of the Webflow component; this only
 // moves between steps and writes the label from each step's data-step.
 import { glideTo } from './glide';
+import { bookingWanted, startBooking } from './demo-booking';
 
 export function initDemoSteps() {
   document.querySelectorAll<HTMLFormElement>('form[data-steps]').forEach((form) => {
@@ -90,6 +94,17 @@ export function initDemoSteps() {
 
     // After the send: the calendar step, with the visitor's name and email.
     const toCalendar = () => {
+      const i = steps.findIndex((s) => !form.contains(s));
+      const step = i >= 0 ? steps[i] : null;
+      if (step && bookingWanted(step)) {
+        const data = new FormData(form);
+        const visitor: Record<string, string> = {};
+        ['firstname', 'lastname', 'email', 'company', 'phone'].forEach((k) => { visitor[k] = String(data.get(k) ?? '').trim(); });
+        startBooking(step, visitor, (when) => finish(when)).then((ok) => { if (!ok) { step.classList.add('is-fallback'); hubspot(); } });
+      } else hubspot();
+      if (i >= 0) show(i);
+    };
+    const hubspot = () => {
       if (frame && calendar) {
         const data = new FormData(form);
         const url = new URL(calendar, location.href);
@@ -102,8 +117,6 @@ export function initDemoSteps() {
         }
         frame.src = url.href;
       }
-      const i = steps.findIndex((s) => !form.contains(s));
-      if (i >= 0) show(i);
     };
     if (sent) {
       new MutationObserver(() => {
@@ -118,17 +131,24 @@ export function initDemoSteps() {
     window.addEventListener('message', (e) => {
       let host = '';
       try { host = new URL(e.origin).hostname; } catch { return; }
-      if (!/(^|\.)hubspot\.com$/.test(host) || !(e.data as { meetingBookSucceeded?: boolean })?.meetingBookSucceeded || !done) return;
+      if (!/(^|\.)hubspot\.com$/.test(host) || !(e.data as { meetingBookSucceeded?: boolean })?.meetingBookSucceeded) return;
+      finish();
+    });
+
+    // Booked (HubSpot's frame or our calendar): the summary.
+    function finish(when = '') {
+      if (!done) return;
       const data = new FormData(form);
       done.querySelectorAll<HTMLElement>('[data-summary]').forEach((out) => {
-        out.textContent = data.getAll(out.dataset.summary!).map(String).filter(Boolean).join(', ') || '—';
+        const key = out.dataset.summary!;
+        out.textContent = key === 'when' ? when || out.textContent : data.getAll(key).map(String).filter(Boolean).join(', ') || '—';
       });
       steps.forEach((s) => s.classList.remove('is-active'));
       done.classList.add('is-active');
       if (progress) progress.style.display = 'none';
       lift();
       done.focus({ preventScroll: true });
-    });
+    }
 
     show(0, false);
   });
