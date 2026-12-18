@@ -24,6 +24,7 @@ import { initGridOverlay } from './modules/grid-overlay';
 import { initHero } from './modules/hero';
 import { initIndustries } from './modules/industries';
 import { initIntegrationRoll } from './modules/integration-roll';
+import { initScrollStory } from './modules/scroll-story';
 import { initLeaders } from './modules/leaders';
 import { initListQuery } from './modules/list-query';
 import { initLiveValues } from './modules/live-values';
@@ -92,6 +93,7 @@ function boot() {
   run('hero', initHero);
   run('logo-strip', initLogoStrip);
   run('integration-roll', initIntegrationRoll);
+  run('scroll-story', initScrollStory);
   run('logo-fit', initLogoFit);
   run('challenges', initChallenges);
   run('yard', initYard);

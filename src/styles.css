@@ -1312,6 +1312,62 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
   }
 }
 
+/* Scroll Story: Feature Rows with its Scroll Story switch on (scroll-story.ts).
+   On desktop the rows' copy scrolls on the left and one card stays pinned on
+   the right; the Is Active row's drawing shows in it, the other rows' copy
+   dims. Below 992px, and on the Designer canvas, the rows stand as they are.
+   repo-css: designer-cant — a grid across the nested Feature Row roots
+   (display: contents), drawings stacked in one sticky cell; js-state — Is Active. */
+@media screen and (min-width: 992px) {
+  html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 35em;
+    grid-template-rows: auto;
+    grid-auto-rows: auto;
+    grid-column-gap: 2.5em;
+    grid-row-gap: 0;
+  }
+  html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) .feature-row {
+    display: contents;
+  }
+  /* Anything else in the list (the More Banner, in Webflow inside the Rows slot) goes full width under the rows. */
+  html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) > :not(.feature-row, .slot-contents, .feature-tabs),
+  html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) > .slot-contents > :not(.feature-row) {
+    grid-column: 1 / -1;
+    margin-top: 1.5em;
+  }
+  html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) .feature-row-copy {
+    grid-column: 1;
+    justify-content: center;
+    min-height: 75svh;
+    padding-top: 2.5em;
+    padding-bottom: 2.5em;
+    opacity: 0.18;
+    transition: opacity 500ms ease;
+  }
+  html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) .feature-visual {
+    grid-column: 2;
+    grid-row: 1 / span var(--story-rows, 3);
+    align-self: start;
+    position: sticky;
+    top: max(calc(var(--nav-bottom, 6em) + 1.5em), calc(50svh - 17.5em + var(--nav-bottom, 6em) / 2));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 600ms ease;
+  }
+  html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) .feature-row.is-active .feature-row-copy,
+  html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) .feature-row.is-active .feature-visual {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-story] .feature-row-copy,
+  [data-scroll-story] .feature-visual {
+    transition: none;
+  }
+}
+
 /* ============================================================
    06. UTILITIES
    ============================================================ */
