@@ -9,7 +9,8 @@
 // instead and takes turns while it is in view: the step, its line and its
 // picture ([data-step-picture]) are active, the others not. A pointer over
 // the row or focus inside it holds the turn. With reduced motion the first
-// step stays on (its picture shows) and nothing turns.
+// step stays on (its picture shows) and nothing turns. A click (or Enter or
+// Space) on a step shows it; links inside a step keep working.
 const GAP = 1100;
 const TURN = 6000;
 
@@ -28,7 +29,7 @@ export function initSteps() {
     if (row.hasAttribute('data-steps-rotate')) {
       const show = (i: number) => steps.forEach((s, n) => marks(s, MARKS).forEach((el) => el.classList.toggle('is-active', n === i)));
       show(0);
-      if (calm || steps.length < 2) return;
+      if (steps.length < 2) return;
       let at = 0;
       let timer = 0;
       let seen = false;
@@ -36,10 +37,20 @@ export function initSteps() {
       const stop = () => { clearTimeout(timer); timer = 0; };
       const go = () => {
         stop();
-        if (!seen || held) return;
+        if (calm || !seen || held) return;
         timer = window.setTimeout(() => { at = (at + 1) % steps.length; show(at); go(); }, TURN);
       };
       const hold = (on: boolean) => { held = on; go(); };
+      steps.forEach((s, n) => {
+        s.tabIndex = 0;
+        const pick = (e: Event) => {
+          if ((e.target as HTMLElement).closest('a, button')) return;
+          if (e instanceof KeyboardEvent) { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); }
+          at = n; show(n); go();
+        };
+        s.addEventListener('click', pick);
+        s.addEventListener('keydown', pick);
+      });
       row.addEventListener('pointerenter', () => hold(true));
       row.addEventListener('pointerleave', () => hold(row.contains(document.activeElement)));
       row.addEventListener('focusin', () => hold(true));
