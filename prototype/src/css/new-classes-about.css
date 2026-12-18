@@ -168,7 +168,7 @@
 
 /* CTA with a drawing under its copy (Banneker): the variant Drawing */
 .section.cta.is-drawing { justify-content: flex-start; min-height: 0; padding-bottom: 0; overflow: clip; background-image: url("/images/home/cta-dots.svg"), radial-gradient(ellipse 60% 55% at 50% 88%, #12537f8c, #12537f00); background-position: 50% 0%, 50% 100%; background-size: 100% 100%, 100% 100%; }
-.cta-drawing { display: block; width: calc(100% + 5em); max-width: none; height: auto; margin: 2.5em -2.5em 0; -webkit-mask-image: linear-gradient(180deg, #000 60%, #0000); mask-image: linear-gradient(180deg, #000 60%, #0000); }
+.cta-drawing { display: block; width: calc(100% + 5em); max-width: none; height: auto; margin: 2.5em -2.5em 0; -webkit-mask-image: linear-gradient(180deg, #0000, #000 28%, #000 60%, #0000); mask-image: linear-gradient(180deg, #0000, #000 28%, #000 60%, #0000); }
 
 /* Careers: a photo with a window of open jobs, beside the copy */
 .careers { display: flex; align-items: center; justify-content: space-between; grid-column-gap: var(--_spacing---48); grid-row-gap: var(--_spacing---40); width: 100%; }
