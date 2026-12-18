@@ -1620,3 +1620,12 @@ collected from client repos into those files.
 - Fix: keep Webflow (MCP) work going and hold every repo step (build, checks, commit, push) until the drive is back. Before committing, run `git status` and the checks again: a drop mid-write can leave a half-written file. A steady cable or port stops it.
 - Status: open
 - Found by: claude
+
+### 2026-12-18 · Field Sales Tracker: a second phone screen that fades in on the last stat
+- Area: designer
+- Scope: template-candidate
+- Symptom: the Figma shows the phone screen changing with the stats; Product Stats had one Picture prop.
+- Cause: one image per component, and the phone is a grid item whose width is set per breakpoint.
+- Fix: the phone image went into a wrapper (Stats Phone W, relative; width 14em at small) and a second image (Stats Phone Alt, absolute, opacity 0, fade in Webflow; combo Is Active = 1) sits on it, bound to props Show Second Picture (off by default), Second Picture and its alt text. `product-stats.ts` only toggles `is-active` on `[data-stats-screen]` while the last stat is lit. Mapping used: stats 1–2 Alamo map, stat 3 Cowtown route (Figma 2970:28491 shows one state only).
+- Status: done, pushed and published 2026-12-18
+- Found by: claude
