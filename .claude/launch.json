@@ -1,0 +1,36 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "proof-of-concepts",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "site/node_modules/astro/bin/astro.mjs",
+        "dev",
+        "--root",
+        "site",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "5318"
+      ],
+      "port": 5318,
+      "url": "http://localhost:5318"
+    },
+    {
+      "name": "prototype",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "prototype/node_modules/vite/bin/vite.js",
+        "prototype",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "5317",
+        "--strictPort"
+      ],
+      "port": 5317,
+      "url": "http://localhost:5317"
+    }
+  ]
+}
