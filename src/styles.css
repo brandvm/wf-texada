@@ -1332,7 +1332,7 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
     display: contents;
   }
   /* Anything else in the list (the More Banner, in Webflow inside the Rows slot) goes full width under the rows. */
-  html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) > :not(.feature-row, .slot-contents, .feature-tabs),
+  html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) > :not(.feature-row, .slot-contents, .feature-tabs, .story-dots),
   html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) > .slot-contents > :not(.feature-row) {
     grid-column: 1 / -1;
     margin-top: 1.5em;
@@ -1355,6 +1355,26 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
     opacity: 0;
     pointer-events: none;
     transition: opacity 600ms ease;
+    /* The card stops where the rows end: a sticky item is held by the whole
+       grid, banner included, so it reserves the height of what follows the
+       rows (--story-tail, written by scroll-story.ts). */
+    margin-bottom: var(--story-tail, 0px);
+  }
+  /* The step dots (Story Dots in Feature Rows): decorative, no clicks, they
+     follow the pinned card and show which row is in view (scroll-story.ts). */
+  html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) .story-dots {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1 / span var(--story-rows, 3);
+    align-self: start;
+    justify-self: end;
+    position: sticky;
+    top: calc(max(calc(var(--nav-bottom, 6em) + 1.5em), calc(50svh - 17.5em + var(--nav-bottom, 6em) / 2)) + 1em);
+    margin-top: 1em;
+    margin-right: 1em;
+    margin-bottom: var(--story-tail, 0px);
+    z-index: 2;
+    pointer-events: none;
   }
   html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) .feature-row.is-active .feature-row-copy,
   html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) .feature-row.is-active .feature-visual {
@@ -1364,7 +1384,8 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-scroll-story] .feature-row-copy,
-  [data-scroll-story] .feature-visual {
+  [data-scroll-story] .feature-visual,
+  [data-scroll-story] .story-dot {
     transition: none;
   }
 }

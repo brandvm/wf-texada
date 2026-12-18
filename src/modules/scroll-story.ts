@@ -9,6 +9,11 @@
 //   [data-scroll-story]   Feature Rows' root; Webflow publishes the bound
 //                         switch as "True"/"False", so "false" (any case) is off
 //   .feature-row          one step: its copy and its drawing
+//   [data-story-dots]     decorative step dots (aria-hidden, no clicks): the
+//                         dot of the row in view is Is Active; dots are added
+//                         or dropped to match the number of rows
+// The pinned card also stops where the rows end: --story-tail is the height of
+// whatever follows the rows in the grid (the More Banner), measured here.
 const ON = 'is-active';
 
 export function initScrollStory() {
@@ -17,6 +22,23 @@ export function initScrollStory() {
     const rows = [...root.querySelectorAll<HTMLElement>('.feature-row')];
     if (rows.length < 2) return;
     root.style.setProperty('--story-rows', String(rows.length)); // the pinned card spans the rows only
+    const dotsBox = root.querySelector<HTMLElement>('[data-story-dots]');
+    if (dotsBox && dotsBox.children.length) {
+      while (dotsBox.children.length < rows.length) dotsBox.appendChild(dotsBox.lastElementChild!.cloneNode(true));
+      while (dotsBox.children.length > rows.length) dotsBox.lastElementChild!.remove();
+    }
+    const tail = () => {
+      let h = 0;
+      root.querySelectorAll<HTMLElement>(':scope > :not(.feature-row, .slot-contents, .feature-tabs, .story-dots), :scope > .slot-contents > :not(.feature-row)').forEach((el) => {
+        h += el.offsetHeight + (parseFloat(getComputedStyle(el).marginTop) || 0);
+      });
+      root.style.setProperty('--story-tail', `${h}px`);
+    };
+    tail();
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(tail);
+      root.querySelectorAll<HTMLElement>(':scope > :not(.feature-row, .slot-contents, .feature-tabs, .story-dots), :scope > .slot-contents > :not(.feature-row)').forEach((el) => ro.observe(el));
+    }
     const copy = (row: HTMLElement) => row.querySelector<HTMLElement>('.feature-row-copy') ?? row;
     let cur = -1;
     const pick = () => {
@@ -31,6 +53,7 @@ export function initScrollStory() {
       if (best === cur) return;
       cur = best;
       rows.forEach((row, i) => row.classList.toggle(ON, i === best));
+      if (dotsBox) [...dotsBox.children].forEach((d, i) => d.classList.toggle(ON, i === best));
     };
     let queued = false;
     const onScroll = () => {
