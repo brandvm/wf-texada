@@ -1360,8 +1360,10 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
        rows (--story-tail, written by scroll-story.ts). */
     margin-bottom: var(--story-tail, 0px);
   }
-  /* The step dots (Story Dots in Feature Rows): decorative, no clicks, they
-     follow the pinned card and show which row is in view (scroll-story.ts). */
+  /* The step dots (Story Dots in Feature Rows): decorative, no clicks. They
+     stand outside the pinned card's right edge, centred on the card's height
+     (--story-card-h, written by scroll-story.ts), and show which row is in
+     view. */
   html:not(.wf-design-mode) [data-scroll-story]:not([data-scroll-story="false" i]) .story-dots {
     display: flex;
     grid-column: 2;
@@ -1369,10 +1371,10 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
     align-self: start;
     justify-self: end;
     position: sticky;
-    top: calc(max(calc(var(--nav-bottom, 6em) + 1.5em), calc(50svh - 17.5em + var(--nav-bottom, 6em) / 2)) + 1em);
-    margin-top: 1em;
-    margin-right: 1em;
+    top: max(calc(var(--nav-bottom, 6em) + 1.5em), calc(50svh - 17.5em + var(--nav-bottom, 6em) / 2));
+    margin-top: calc(var(--story-card-h, 30em) / 2);
     margin-bottom: var(--story-tail, 0px);
+    transform: translate(calc(100% + 0.5em), -50%);
     z-index: 2;
     pointer-events: none;
   }

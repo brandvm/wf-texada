@@ -34,9 +34,15 @@ export function initScrollStory() {
       });
       root.style.setProperty('--story-tail', `${h}px`);
     };
+    const cardH = () => {
+      const card = rows[0].querySelector<HTMLElement>('.feature-visual');
+      if (card) root.style.setProperty('--story-card-h', `${card.offsetHeight}px`);
+    };
     tail();
+    cardH();
     if ('ResizeObserver' in window) {
-      const ro = new ResizeObserver(tail);
+      const ro = new ResizeObserver(() => { tail(); cardH(); });
+      rows.forEach((r) => { const c = r.querySelector<HTMLElement>('.feature-visual'); if (c) ro.observe(c); });
       root.querySelectorAll<HTMLElement>(':scope > :not(.feature-row, .slot-contents, .feature-tabs, .story-dots), :scope > .slot-contents > :not(.feature-row)').forEach((el) => ro.observe(el));
     }
     const copy = (row: HTMLElement) => row.querySelector<HTMLElement>('.feature-row-copy') ?? row;
