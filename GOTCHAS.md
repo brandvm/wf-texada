@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-18 · A picked CMS item that gets archived drops its card without a sound
+- Area: designer
+- Scope: template-candidate
+- Symptom: on staging /solutions/ecommerce and /solutions/financial-management the Resources section showed two cards, not three. Their Blog Post Card and Webinar Card still read as set in the Designer and through the API.
+- Cause: a "Select items" card keeps the item's id when the item is archived (the eCommerce blog post "Empower Your Equipment Rental Experience…", the Texada Pay webinar). The published list leaves archived items out, so the card is simply gone. Many webinars are archived (13 of 19 at the check).
+- Fix: none yet, the owner decides the replacement (see the report). Check hand-picked Resource Cards against `isArchived`/`isDraft` in the collection (`list_collection_items`, pages of 100) before a publish, and read the card count on staging.
+- Status: open
+- Found by: claude
+
 ### 2026-12-18 · Home: loading screen over the canvas, first hero photo blank
 - Area: designer
 - Scope: template-candidate
