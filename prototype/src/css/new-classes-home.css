@@ -143,13 +143,16 @@ body { text-decoration-skip-ink: none; }
    Stat Cards | Card component in the section's slot. The card's own text
    sits on elements of its own, so the text classes stay as they are. On
    tablets a card lies on its side (text left, drawing right); on phones
-   it stands. */
-.stat-cards-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; grid-column-gap: var(--_layout---grid--gap); grid-row-gap: var(--_layout---grid--gap); width: 100%; }
-.stat-card { display: flex; flex-direction: column; justify-content: space-between; grid-row-gap: 1.5em; min-height: 21.625em; padding: 1.75em 1.75em 1.6875em; overflow: hidden; border: 1px solid var(--_colors---neutral--border); border-radius: var(--_radius---12); background-color: var(--_colors-semantic---background--surface-alt); }
+   it stands. The list fills its row with two, three or four cards
+   (auto-fit, 14em at least), and the colours are semantic variables, so
+   the Dark variant (new-classes-discovery-stats.css) needs no card values of
+   its own; on a light section both read as before. */
+.stat-cards-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(14em, 1fr)); grid-template-rows: auto; grid-column-gap: var(--_layout---grid--gap); grid-row-gap: var(--_layout---grid--gap); width: 100%; }
+.stat-card { display: flex; flex-direction: column; justify-content: space-between; grid-row-gap: 1.5em; min-height: 21.625em; padding: 1.75em 1.75em 1.6875em; overflow: hidden; border: 1px solid var(--_colors-semantic---border--subtle); border-radius: var(--_radius---12); background-color: var(--_colors-semantic---background--surface-alt); }
 .stat-card-drawing { display: flex; justify-content: center; align-items: flex-start; height: 10em; }
 .stat-card-image { display: block; width: auto; max-width: 100%; height: 100%; object-fit: contain; object-position: 50% 0%; }
 .stat-card-text { display: flex; flex-direction: column; grid-row-gap: 0.5em; color: var(--_colors-semantic---text--primary); }
-.stat-card-value { color: var(--_colors---brand--blue); }
+.stat-card-value { color: var(--_colors-semantic---text--accent); }
 .stat-card-note { color: var(--_colors-semantic---text--primary); opacity: 0.72; }
 @media screen and (max-width: 991px) {
   .stat-cards-list { grid-template-columns: minmax(0, 1fr); }

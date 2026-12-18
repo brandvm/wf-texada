@@ -1,0 +1,106 @@
+<!-- Book it before the customer hangs up (live #rental): the /platform/ Stage Ring (reservation, rates, dispatch, fleet and service alert cards), with live's caption for Contract and live's three At the counter chips (Stage Chips pick stages 1 to 3 by order; live's chips are static). Tabs with one panel and no tab row: tabs.ts leaves it alone (fewer than two tabs). The panel's own intro (Title, Text) is left out and the Tabs Section Head carries the live h2 and text: in Webflow the panel needs its intro switched off (no such switch yet, see report). -->
+<section class="section" id="rental" data-component="Tabs">
+  <div class="s-wrapper">
+    <div class="tabs-w">
+      <div class="section-head is-center" data-component="Section Head"><div class="section-head-text"><div class="section-head-title"><h2 class="d2" data-prop="Title">Book it before the customer hangs up</h2></div><div class="section-head-intro"><p class="body-l" data-prop="Text">Availability at every branch, full customer history and live pricing, from the first call to the final invoice. Tap each stage around the loop.</p></div></div></div>
+      <div class="tab-panels">
+        <div class="tab-panel team-panel is-active" data-component="Stage Ring">
+                <div class="team-demo">
+                  <div class="stage-ring" data-stage-ring>
+                    <div class="ring-loop">
+                      <svg class="ring-svg" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="none" stroke="#f4f5f7" stroke-width="14"/><circle cx="200" cy="200" r="150" fill="none" stroke="#fccb30" stroke-width="14" stroke-linecap="round" stroke-dasharray="942.48" stroke-dashoffset="942.48" transform="rotate(-90 200 200)" data-ring-progress/><circle cx="200" cy="50" r="8" fill="#272f36" stroke="#ffffff" stroke-width="3" data-ring-dot/></svg>
+                      <div class="ring-center"><div class="body-xs team-muted" data-prop="Center Label">Rental loop</div><div class="d4" data-ring-state aria-live="polite">Book it fast</div><button class="ring-next" type="button" data-ring-next><span class="body-s" data-prop="Next Label">Next stage</span><span class="icon w-variant-d345939b-019f-e2df-81ad-4ea069bff178"><i class="icon-glyph ph ph-caret-right" aria-hidden="true">&nbsp;</i></span></button></div>
+                    </div>
+
+                    <div class="ring-stage" data-ring-stage data-component="Ring Stage">
+                      <button class="ring-node is-active" type="button" aria-current="step" data-ring-node><div class="ring-node-mark"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-calendar-check" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="ring-node-text"><div class="body-xs is-bold" data-prop="Label">Reserve</div><div class="body-xs ring-node-sub" data-ring-sub data-prop="Sub-label">Book it fast</div></div></button>
+                      <div class="ring-panel is-active" data-ring-panel>
+                        <p class="body-l" data-prop="Caption">Reservations become contracts in minutes, so units are staged before pickup.</p>
+                        <div class="stage-card" data-component="Reservation Card">
+                          <div class="stage-card-head"><div class="body-xs is-semibold" data-prop="Title">Reservation RES-1042</div><div class="stage-pill" data-demo-status data-done="Contract created"><div class="body-xs is-bold" data-demo-status-text data-prop="Status">Reserved</div></div></div>
+                          <div class="stage-row" data-component="Card Row"><div class="stage-row-icon"><div class="icon w-variant-5d98fcb5-a6a5-151f-a201-b059ea992cef"><i class="icon-glyph ph ph-scissor-lift" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="stage-row-text"><div class="body-m is-bold" data-prop="Title">19 ft electric scissor lift</div><div class="body-xs team-muted" data-prop="Text">Pickup Tuesday 7:00 · Branch A</div></div></div>
+                          <div class="stage-row" data-component="Card Row"><div class="stage-row-icon"><div class="icon w-variant-5d98fcb5-a6a5-151f-a201-b059ea992cef"><i class="icon-glyph ph ph-users" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="stage-row-text"><div class="body-m is-bold" data-prop="Title">Customer history at a glance</div><div class="body-xs team-muted" data-prop="Text">14 rentals this year · on account · no open disputes</div></div></div>
+                          <div class="stage-card-actions"><button class="button" type="button" data-demo-convert><div class="button-color"><div class="button-size"><div class="button-content"><div data-prop="Button Label">Convert to contract</div></div></div></div></button></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ring-stage" data-ring-stage data-component="Ring Stage">
+                      <button class="ring-node" type="button" data-ring-node><div class="ring-node-mark"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-currency-circle-dollar" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="ring-node-text"><div class="body-xs is-bold" data-prop="Label">Contract</div><div class="body-xs ring-node-sub" data-ring-sub data-prop="Sub-label">Price it right</div></div></button>
+                      <div class="ring-panel" data-ring-panel inert>
+                        <p class="body-l" data-prop="Caption">Contracts auto-fill with real-time pricing and availability.</p>
+                        <div class="stage-card" data-component="Rates Card" data-rates>
+                          <div class="stage-card-head"><div class="body-xs is-semibold" data-prop="Title">Contract CON-20931</div><div class="stage-pill is-ok"><div class="body-xs is-bold" data-prop="Status">6 available</div></div></div>
+                          <div class="rate-options">
+                            <button class="rate-option" type="button" aria-pressed="false" data-rate data-component="Rate Option"><span class="body-s team-muted" data-prop="Label">Day</span><span class="d4" data-rate-price data-prop="Price">$185</span></button>
+                            <button class="rate-option is-active" type="button" aria-pressed="true" data-rate data-component="Rate Option"><span class="body-s team-muted" data-prop="Label">Week</span><span class="d4" data-rate-price data-prop="Price">$520</span></button>
+                            <button class="rate-option" type="button" aria-pressed="false" data-rate data-component="Rate Option"><span class="body-s team-muted" data-prop="Label">Month</span><span class="d4" data-rate-price data-prop="Price">$1,240</span></button>
+                          </div>
+                          <div class="rate-total"><div class="body-l" data-prop="Total Label">Rental total</div><div class="d3" data-rate-total aria-live="polite">$520</div></div>
+                          <div class="rate-special"><div class="rate-special-icon"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-users" aria-hidden="true">&nbsp;</i></div></div><div class="body-xs is-semibold" data-prop="Special">Special rates apply for certain customers.</div></div>
+                          <p class="body-xs stage-note" data-prop="Note">Rates pulled from live inventory. Illustrative pricing.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ring-stage" data-ring-stage data-component="Ring Stage">
+                      <button class="ring-node" type="button" data-ring-node><div class="ring-node-mark"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-truck" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="ring-node-text"><div class="body-xs is-bold" data-prop="Label">Dispatch</div><div class="body-xs ring-node-sub" data-ring-sub data-prop="Sub-label">Move it</div></div></button>
+                      <div class="ring-panel" data-ring-panel inert>
+                        <p class="body-l" data-prop="Caption">Drag-and-drop dispatching assigns pickups and deliveries in seconds.</p>
+                        <div class="stage-card" data-component="Dispatch Board" data-dispatch data-msg-pick="Now tap a truck." data-msg-assigned="Assigned to {lane}. Driver notified." data-msg-pool="Back in the unassigned queue.">
+                          <div class="dispatch-board">
+                            <div class="dispatch-lane is-pool" data-lane data-component="Dispatch Lane"><div class="dispatch-lane-head"><div class="body-xs is-bold" data-lane-name data-prop="Label">Unassigned</div></div><div class="dispatch-lane-tickets" data-lane-tickets>
+                              <div class="dispatch-ticket" role="button" tabindex="0" draggable="true" data-ticket data-component="Dispatch Ticket"><div class="body-xs dispatch-ticket-kind" data-prop="Kind">Delivery</div><div class="body-xs" data-prop="Text">Scissor lift → Mesa jobsite</div></div>
+                              <div class="dispatch-ticket" role="button" tabindex="0" draggable="true" data-ticket data-component="Dispatch Ticket"><div class="body-xs dispatch-ticket-kind" data-prop="Kind">Pickup</div><div class="body-xs" data-prop="Text">Telehandler ← Riverside</div></div>
+                              <div class="dispatch-ticket" role="button" tabindex="0" draggable="true" data-ticket data-component="Dispatch Ticket"><div class="body-xs dispatch-ticket-kind" data-prop="Kind">Delivery</div><div class="body-xs" data-prop="Text">Light tower → Hwy 10 site</div></div>
+                            </div></div>
+                            <div class="dispatch-lane" data-lane data-component="Dispatch Lane"><button class="dispatch-lane-head" type="button" data-lane-pick><span class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-truck" aria-hidden="true">&nbsp;</i></span><span class="body-xs is-bold" data-lane-name data-prop="Label">Truck 12 · Dave</span></button><div class="dispatch-lane-tickets" data-lane-tickets></div></div>
+                            <div class="dispatch-lane" data-lane data-component="Dispatch Lane"><button class="dispatch-lane-head" type="button" data-lane-pick><span class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-truck" aria-hidden="true">&nbsp;</i></span><span class="body-xs is-bold" data-lane-name data-prop="Label">Truck 7 · Priya</span></button><div class="dispatch-lane-tickets" data-lane-tickets></div></div>
+                          </div>
+                          <p class="body-xs stage-note" data-dispatch-note aria-live="polite" data-prop="Note">Drag a ticket onto a truck, or tap a ticket and then a truck.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ring-stage" data-ring-stage data-component="Ring Stage">
+                      <button class="ring-node" type="button" data-ring-node><div class="ring-node-mark"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-map-pin" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="ring-node-text"><div class="body-xs is-bold" data-prop="Label">Track</div><div class="body-xs ring-node-sub" data-ring-sub data-prop="Sub-label">See the fleet</div></div></button>
+                      <div class="ring-panel" data-ring-panel inert>
+                        <p class="body-l" data-prop="Caption">Live status, location, and visibility into missed bookings.</p>
+                        <div class="stage-card" data-component="Fleet Card">
+                          <div class="stage-card-head"><div class="body-xs is-semibold" data-prop="Title">Fleet right now</div><div class="stage-pill is-warn"><div class="body-xs is-bold" data-prop="Status">3 missed bookings this week</div></div></div>
+                          <div class="fleet-grid" role="img" aria-label="24 units: 16 on rent, 5 available, 3 in service">
+                            <div class="fleet-unit" data-component="Fleet Unit" title="Unit 4400"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4401"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4402"></div><div class="fleet-unit is-available" data-component="Fleet Unit" title="Unit 4403"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4404"></div><div class="fleet-unit is-service" data-component="Fleet Unit" title="Unit 4405"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4406"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4407"></div><div class="fleet-unit is-available" data-component="Fleet Unit" title="Unit 4408"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4409"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4410"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4411"></div>
+                            <div class="fleet-unit is-service" data-component="Fleet Unit" title="Unit 4412"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4413"></div><div class="fleet-unit is-available" data-component="Fleet Unit" title="Unit 4414"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4415"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4416"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4417"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4418"></div><div class="fleet-unit is-available" data-component="Fleet Unit" title="Unit 4419"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4420"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4421"></div><div class="fleet-unit is-service" data-component="Fleet Unit" title="Unit 4422"></div><div class="fleet-unit" data-component="Fleet Unit" title="Unit 4423"></div>
+                          </div>
+                          <div class="fleet-legend"><div class="fleet-legend-item"><div class="fleet-key"></div><div class="body-xs team-muted" data-prop="On Rent Label">On rent</div></div><div class="fleet-legend-item"><div class="fleet-key is-available"></div><div class="body-xs team-muted" data-prop="Available Label">Available</div></div><div class="fleet-legend-item"><div class="fleet-key is-service"></div><div class="body-xs team-muted" data-prop="In Service Label">In service</div></div></div>
+                          <p class="body-xs stage-note" data-prop="Note">Illustrative.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ring-stage" data-ring-stage data-component="Ring Stage">
+                      <button class="ring-node" type="button" data-ring-node><div class="ring-node-mark"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-wrench" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="ring-node-text"><div class="body-xs is-bold" data-prop="Label">Maintain</div><div class="body-xs ring-node-sub" data-ring-sub data-prop="Sub-label">Keep it rent ready</div></div></button>
+                      <div class="ring-panel" data-ring-panel inert>
+                        <p class="body-l" data-prop="Caption">Preventive maintenance scheduling and service alerts keep every unit rent ready.</p>
+                        <div class="stage-card" data-component="Service Alerts">
+                          <div class="stage-card-head"><div class="body-xs is-semibold" data-prop="Title">Service alerts</div></div>
+                          <div class="service-alert" data-alert data-component="Service Alert"><div class="stage-row-text"><div class="body-m is-bold" data-prop="Title">Unit 4417 · 250-hour service</div><div class="body-xs team-muted" data-prop="Text">Due in 12 engine hours</div></div><button class="button" type="button" data-alert-button data-done="Scheduled"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-alert-label data-prop="Button Label">Schedule</div></div></div></div></button></div>
+                          <div class="service-alert" data-alert data-component="Service Alert"><div class="stage-row-text"><div class="body-m is-bold" data-prop="Title">Unit 4433 · Annual inspection</div><div class="body-xs team-muted" data-prop="Text">Due in 6 days</div></div><button class="button" type="button" data-alert-button data-done="Scheduled"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-alert-label data-prop="Button Label">Schedule</div></div></div></div></button></div>
+                          <div class="service-alert" data-alert data-component="Service Alert"><div class="stage-row-text"><div class="body-m is-bold" data-prop="Title">Unit 4408 · Tire wear flagged</div><div class="body-xs team-muted" data-prop="Text">From last check-in</div></div><button class="button" type="button" data-alert-button data-done="Scheduled"><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-alert-label data-prop="Button Label">Schedule</div></div></div></div></button></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="stage-chips" role="group" aria-label="What the counter gets at each stage">
+                      <div class="stage-chips-label"><div class="body-xs is-bold" data-prop="Chips Label">At the counter</div></div>
+                      <button class="stage-chip is-active" type="button" aria-pressed="true" data-ring-chip data-component="Stage Chip"><span class="body-xs" data-prop="Label">Customer history at a glance</span></button>
+                      <button class="stage-chip" type="button" aria-pressed="false" data-ring-chip data-component="Stage Chip"><span class="body-xs" data-prop="Label">Swap units and adjust contracts instantly</span></button>
+                      <button class="stage-chip" type="button" aria-pressed="false" data-ring-chip data-component="Stage Chip"><span class="body-xs" data-prop="Label">Accurate quotes from live inventory</span></button>
+                    </div>
+                  </div>
+                </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

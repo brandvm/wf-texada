@@ -1,0 +1,125 @@
+/* Scroll Scene (/ascend-discovery/: the opening, "Everything about a rental
+   asset on one screen", the Help, Journeys and AI Damage Detection scenes).
+   A dark section that holds the screen while app pictures move as you
+   scroll, with a tag, title and text that change per step.
+
+   In Webflow components:
+     Scroll Scene   slot Steps; variant Caption Left (base: Caption Below)
+     Scene Step     Tag, Show Tag, Title, Title Tag (h2; h1 on a hero),
+                    Text, Show Caption, Show Actions + slot Actions,
+                    Picture, Picture Alt, Show Phone, Phone Picture, Phone
+                    Alt, Tilt, Zoom to Highlight, Start Low, Show Highlight,
+                    Highlight Left / Top / Width / Height (% of the picture),
+                    Show Highlight Label, Highlight Label, slot Notes;
+                    variants Screen (base), Phones, Hero
+     Scene Note     Icon, Text; variants Top Left (base), Bottom Right
+   Switches and highlight numbers are bound to data attributes
+   (data-scene-tilt, data-scene-zoom, data-scene-low; data-left/top/width/
+   height on the highlight), which scroll-scene.ts reads.
+
+   Without the script (the Designer canvas, phones, reduced motion) every
+   step is a plain block: its caption, then its picture with its highlight.
+   Everything that needs the script is in the repo-css section at the end.
+   Sizes are the live page's at 1440, in em of 16px. */
+
+.section.scroll-scene { overflow: clip; }
+.scroll-scene-track { position: relative; width: 100%; }
+.scroll-scene-sticky { display: flex; flex-direction: column; width: 100%; }
+.scroll-scene-steps { display: flex; flex-direction: column; grid-row-gap: 4.5em; width: 100%; }
+
+/* A step: caption, then the picture. */
+.scene-step { display: flex; flex-direction: column; grid-row-gap: 2em; width: 100%; }
+.scene-caption { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 0.875em; max-width: 52em; }
+.scene-caption-head { display: flex; flex-wrap: wrap; align-items: center; grid-column-gap: 1em; grid-row-gap: 0.75em; }
+.scene-tag { display: inline-flex; align-items: center; padding: 0.375em 0.875em; border: 1px solid var(--_colors---brand--yellow); border-radius: var(--_radius---pill); background-color: #fccb301a; color: var(--_colors---brand--yellow); font-size: 0.75em; line-height: 1.2; font-weight: var(--_typography-scale---weight--bold); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.scene-title { color: var(--_colors-semantic---text--primary); }
+.scene-text { max-width: 46em; color: var(--_colors-semantic---text--secondary); }
+.scene-text:empty { display: none; }
+.scene-actions { display: flex; flex-wrap: wrap; justify-content: center; grid-column-gap: 1.25em; grid-row-gap: 1em; margin-top: 1.25em; }
+
+/* The picture: a screen (rounded, the image from its top), an optional
+   phone over its bottom right, notes, and the highlight box. Highlight
+   and notes are placed in % of the frame, so they stay on the same spot of
+   the picture at every size. */
+.scene-frame { position: relative; flex: none; width: 100%; aspect-ratio: 1920 / 948; }
+.scene-screen { position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow: clip; border-radius: 1.125em; background-color: #f4f5f7; box-shadow: 0 3.75em 7.5em #00000099, 0 0 0 1px #ffffff1a; }
+.scene-picture { display: block; width: 100%; height: auto; }
+.scene-phone { position: absolute; right: -1.5%; bottom: -9%; width: 20%; aspect-ratio: 428 / 868; overflow: clip; border: 0.5em solid #010101; border-radius: 2.25em; background-color: #9d9a9d; box-shadow: 0 2.5em 5em #00000099; }
+.scene-phone-picture { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+.scene-notes { position: absolute; z-index: 2; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; }
+.scene-note { position: absolute; top: -4%; left: 3%; display: flex; align-items: center; grid-column-gap: 0.5em; padding: 0.625em 1em; border: 1px solid #fccb3080; border-radius: var(--_radius---pill); background-color: #272f36d9; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--_colors---brand--white); font-size: 0.875em; line-height: 1.2; font-weight: var(--_typography-scale---weight--bold); white-space: nowrap; box-shadow: 0 0.75em 2em #0000004d; }
+.scene-note-icon { display: flex; color: var(--_colors---brand--yellow); font-size: 1.25em; }
+.scene-note.is-bottom-right { top: auto; left: auto; right: 14%; bottom: 8%; }
+.scene-mark { position: absolute; z-index: 2; border: 2px solid var(--_colors---brand--yellow); border-radius: 0.625em; box-shadow: 0 0 0 0.25em #fccb3033, 0 0 1.5em #fccb3059; pointer-events: none; }
+.scene-mark-label { position: absolute; top: calc(100% + 0.75em); left: 50%; display: flex; align-items: center; grid-column-gap: 0.5em; padding: 0.5em 0.875em; border: 1px solid #fccb3080; border-radius: var(--_radius---pill); background-color: #272f36f2; color: var(--_colors---brand--white); font-size: 0.875em; line-height: 1.2; font-weight: var(--_typography-scale---weight--bold); white-space: nowrap; transform: translateX(-50%); }
+
+/* Variant Phones: two phones side by side (live's 1100 × 960 artboard). The
+   Picture is the front phone, the Phone Picture the one behind it. */
+.scene-step.is-phones .scene-frame { aspect-ratio: 1100 / 960; width: min(100%, 34em); align-self: center; }
+.scene-step.is-phones .scene-screen, .scene-step.is-phones .scene-phone { top: 4.8%; bottom: auto; width: 38.9%; height: 90.4%; aspect-ratio: auto; border: 0.6em solid #010101; border-radius: 2.75em; box-shadow: 0 0 0 1px #342c3f, 0 2.5em 5em #00000080; }
+.scene-step.is-phones .scene-screen { z-index: 1; left: 47.3%; right: auto; background-color: #9d9a9d; }
+.scene-step.is-phones .scene-phone { left: 13.6%; right: auto; background-color: #fffcff; }
+.scene-step.is-phones .scene-picture, .scene-step.is-phones .scene-phone-picture { width: 100%; height: auto; }
+
+/* Variant Hero: the opening. Kicker in yellow, the title at display size
+   (in Webflow the variant switches the D3 class's Typography Role mode, as
+   the Logo Panel does), everything centred. */
+.scene-step.is-hero .scene-caption { align-items: center; align-self: center; max-width: 64em; text-align: center; }
+.scene-step.is-hero .scene-caption-head { flex-direction: column; grid-row-gap: 0.625em; }
+.scene-step.is-hero .scene-tag { padding: 0; border: 0; background-color: transparent; font-size: 1.625em; font-weight: var(--_typography-scale---weight--semibold); letter-spacing: -0.01em; text-transform: none; }
+.scene-step.is-hero .scene-title { --_typography-styles---size: var(--_typography-role---size--display-m); --_typography-styles---line-height: 1; --_typography-styles---letter-spacing: -0.045em; max-width: 12ch; }
+.scene-step.is-hero .scene-text { max-width: 44em; color: var(--_colors---paper-tint--paper-64); font-size: 1.375em; }
+
+/* Variant Caption Left (the damage scene): caption beside the phones. */
+.scroll-scene.is-caption-left .scene-caption { max-width: 26em; }
+
+@media screen and (max-width: 991px) {
+  .scene-step.is-hero .scene-title { --_typography-styles---size: var(--_typography-role---size--display-s); }
+  .scene-step.is-hero .scene-text { font-size: 1.125em; }
+}
+@media screen and (max-width: 767px) {
+  .scroll-scene-steps { grid-row-gap: 3.5em; }
+  .scene-step { grid-row-gap: 1.5em; }
+  .scene-screen { border-radius: 0.625em; }
+  .scene-phone { border-width: 0.3125em; border-radius: 1.25em; }
+  .scene-note, .scene-mark-label { padding: 0.375em 0.625em; font-size: 0.6875em; }
+  .scene-step.is-hero .scene-title { --_typography-styles---size: 3em; }
+  .scene-step.is-hero .scene-tag { font-size: 1.125em; }
+  .scene-step.is-hero .scene-frame { margin-bottom: 1.5em; }
+}
+
+/* repo-css: js-state — scroll-scene.ts adds is-pinned to the section (wide,
+   tall enough and no reduced motion), --scene-steps (the number of steps),
+   is-active on the step in view, and the camera on the section: --scene-x,
+   --scene-y (%), --scene-s (scale), --scene-rx, --scene-ry (tilt), plus
+   is-zoomed when the step zooms to its highlight. The pinned layout reads
+   svh, which the Designer has no unit for. */
+.scroll-scene.is-pinned { --scene-ease: cubic-bezier(0.16, 1, 0.3, 1); padding-top: 0; padding-bottom: 0; }
+.scroll-scene.is-pinned .scroll-scene-track { height: calc(100svh + var(--scene-steps, 2) * 75svh); }
+.scroll-scene.is-pinned .scroll-scene-sticky { position: sticky; top: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "stage" "caption"; grid-column-gap: 0; grid-row-gap: 2em; height: 100svh; padding: 6em 0 2.5em; }
+.scroll-scene.is-pinned .scroll-scene-steps, .scroll-scene.is-pinned .scene-step { display: contents; }
+.scroll-scene.is-pinned .scene-caption { position: relative; z-index: 2; grid-area: caption; align-self: end; opacity: 0; transform: translateY(1em); transition: opacity 500ms ease, transform 700ms var(--scene-ease); pointer-events: none; }
+.scroll-scene.is-pinned .scene-step.is-active .scene-caption { opacity: 1; transform: none; transition-delay: 150ms; pointer-events: auto; }
+.scroll-scene.is-pinned .scene-frame { z-index: 1; grid-area: stage; align-self: center; justify-self: center; width: min(100%, (100svh - 19em) * 2.0253); opacity: 0; transform: perspective(2400px) translate(var(--scene-x, 0%), var(--scene-y, 0%)) scale(var(--scene-s, 1)) rotateX(var(--scene-rx, 0deg)) rotateY(var(--scene-ry, 0deg)); transition: transform 1100ms var(--scene-ease), opacity 700ms ease; }
+.scroll-scene.is-pinned .scene-step.is-active .scene-frame { opacity: 1; }
+.scroll-scene.is-pinned .scene-step.is-phones .scene-frame { width: min(100%, (100svh - 9em) * 1.1458); }
+.scroll-scene.is-pinned .scene-mark { transition: box-shadow 700ms ease; }
+.scroll-scene.is-pinned.is-zoomed .scene-step.is-active .scene-mark { box-shadow: 0 0 0 0.25em #fccb3033, 0 0 1.5em #fccb3059, 0 0 0 200vmax #12171cbf; }
+/* The hero: its caption sits over the top of the stage, the picture under it. */
+.scroll-scene.is-pinned .scene-step.is-hero .scene-caption { grid-area: stage; align-self: start; justify-self: center; padding-top: 2em; }
+/* Caption Left: caption beside the stage. */
+.scroll-scene.is-pinned.is-caption-left .scroll-scene-sticky { grid-template-columns: minmax(0, 26em) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-template-areas: "caption stage"; grid-column-gap: 4em; padding-bottom: 2em; }
+.scroll-scene.is-pinned.is-caption-left .scene-caption { align-self: center; }
+@media screen and (max-width: 991px) {
+  .scroll-scene.is-pinned .scene-frame { width: min(100%, (100svh - 22em) * 2.0253); }
+  .scroll-scene.is-pinned.is-caption-left .scroll-scene-sticky { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "stage" "caption"; grid-row-gap: 1.5em; }
+  .scroll-scene.is-pinned .scene-step.is-phones .scene-frame { width: min(100%, (100svh - 20em) * 1.1458); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-scene.is-pinned .scene-caption, .scroll-scene.is-pinned .scene-frame { transition: none; }
+}
+
+/* repo-css: designer-cant — :has(). Stacked, a step with Show Caption off
+   (one that only moves the camera when pinned) would repeat the picture
+   before it, so it is left out. */
+.scroll-scene:not(.is-pinned) .scene-step:not(:has(.scene-caption)) { display: none; }

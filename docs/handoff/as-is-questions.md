@@ -141,3 +141,8 @@ Questions", 2026-12-15) and are not repeated here.
 - /welcome-to-equipped26/ — last feature row, button "LET ME KNOW WHEN OUR 2027 LOCATION IS LIVE" links to "#End", which is on no section, so the button does nothing. Kept as it is; where should it go (a sign-up form, an email)?
 - /welcome-to-equipped26/ — hero button "TEAM TRAINING" links to "#academy", but the live page has no section with that id, so it doesn't move. Ours lands on the "Share the Knowledge with Your Team" row.
 - /welcome-to-equipped26/ — Photo Gallery, fifth photo's title: "Nothstar Rentals wins big at the customer awards" (Northstar).
+
+## /ascend-discovery/, 2026-12-17
+
+- /ascend-discovery/ — closing section, "Book a demo" goes to the home page (https://www.texadasoftware.com) in a new tab, not to the demo request page.
+- /ascend-discovery/ — "Book it before the customer hangs up", Contract stage: "Contracts auto-fill with real-time pricing and availability." (the /platform/ page says "Contracts fill in with real-time pricing and availability.").

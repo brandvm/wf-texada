@@ -19,6 +19,7 @@ const pages = {
   'erp-integrations': 'erp-integrations/index.html', // Integrations & APIs (Figma 2106:6156), at its URL in the list of pages
   ai: 'ai/index.html', // AI in Texada (/ai/, redesigned, Figma 2782:5844)
   platform: 'platform/index.html', // Texada Ascend (/platform/, Keep as is): the live page's words, built from components
+  'ascend-discovery': 'ascend-discovery/index.html', // Ascend Storyteller (/ascend-discovery/, Keep as is, noindex): built from components
   texadaVsPointOfRental: 'texada-vs-point-of-rental/index.html', // Comparison template, master page (docs/content/comparison-pages.md)
   ...Object.fromEntries(['equipment-monitoring', 'spe'].map((s) => [s, `${s}/index.html`])), // short product pages (scripts/gen-product-short.mjs)
   ...Object.fromEntries(['referral-program-template-rental', 'branded-texada'].map((s) => [s, `${s}/index.html`])), // campaign pages (Template 4)

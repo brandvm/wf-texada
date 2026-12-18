@@ -1,0 +1,52 @@
+<!-- Dictation Demo (dictation.ts, new-classes-discovery-dictation.css): "Give
+     mechanics their wrench time back", words word for word from live.
+     Every text of every state is here; the script only shows and hides:
+       Play dictation  shows What the mechanic said word by word (the
+                       filler words are in italics in the Said Note)
+       Enhance         strikes the fillers out, then shows the Enhanced Note
+                       under its own title, and Show what was said
+       Show what was said / Show the enhanced note   switches between them
+     In Webflow components:
+       Dictation Demo  Section Head (Title, Text), Said Title, Enhanced
+                       Title, Hint, Said Note (rich text; italics = filler),
+                       Enhanced Note, Play Label, Enhance Label, Show Said
+                       Label, Show Enhanced Label, slot Cards (Text Cards),
+                       Show Result, Result Label, Result Title, Result Text,
+                       Footnote -->
+<section class="section is-alt dictation" id="dictate" data-component="Dictation Demo">
+  <div class="s-wrapper">
+    <div class="dictation-w">
+      <div class="section-head is-center" data-component="Section Head"><div class="section-head-text"><div class="section-head-title"><h2 class="d2" data-prop="Title">Give mechanics their wrench time back</h2></div><div class="section-head-intro"><p class="body-l" data-prop="Text">Mechanics talk through the repair with their gloves on and get a clean, professional work order note back. Review it, edit it or redo it in seconds.</p></div></div></div>
+      <div class="dictation-pane" data-dictation>
+        <div class="dictation-top">
+          <h3 class="dictation-title body-m is-bold"><span class="dictation-said-title" data-prop="Said Title">What the mechanic said</span><span class="dictation-enhanced-title" data-prop="Enhanced Title">Enhanced note, ready for review</span></h3>
+          <div class="dictation-wave" aria-hidden="true"><div class="dictation-wave-bar"></div><div class="dictation-wave-bar"></div><div class="dictation-wave-bar"></div><div class="dictation-wave-bar"></div><div class="dictation-wave-bar"></div><div class="dictation-wave-bar"></div><div class="dictation-wave-bar"></div><div class="dictation-wave-bar"></div><div class="dictation-wave-bar"></div><div class="dictation-wave-bar"></div></div>
+        </div>
+        <div class="dictation-notes" aria-live="polite" data-dictation-notes>
+          <p class="dictation-hint body-l" data-prop="Hint">Press Play dictation to see a typical end-of-job note.</p>
+          <div class="dictation-said body-l" data-prop="Said Note" data-dictation-said><p><em>um </em><em>so </em>unit 4417, the <em>uh </em>scissor lift came back, customer said it won’t go up all the way, <em>um </em>checked it and the hydraulic fluid was low, <em>like really low </em>and there’s a leak at the <em>uh the </em>lift cylinder fitting, so I tightened it, replaced the o-ring, topped off <em>like </em>two quarts of AW32, ran it up and down <em>like </em>ten times, no leak. <em>And also </em>the left rear tire is wearing <em>kinda </em>bad, we should flag that for next time. Took about <em>uh </em>an hour and a half.</p></div>
+          <p class="dictation-enhanced body-l" data-prop="Enhanced Note">Unit 4417 (scissor lift) returned with the platform not reaching full height. Hydraulic fluid was low due to a leak at the lift cylinder fitting. Tightened the fitting, replaced the O-ring and topped off with 2 qt AW32. Cycled the platform 10 times with no leak observed. Left rear tire shows uneven wear; flag for next service. Labor: 1.5 hr.</p>
+        </div>
+        <div class="dictation-actions">
+          <button class="button" type="button" data-dictation-play><div class="button-color"><div class="button-size"><div class="button-content"><div class="button-icon"><div class="icon"><i class="icon-glyph ph ph-microphone" aria-hidden="true">&nbsp;</i></div></div><div data-prop="Play Label">Play dictation</div></div></div></div></button>
+          <button class="button" type="button" disabled data-dictation-enhance><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size"><div class="button-content"><div data-prop="Enhance Label">Enhance</div></div></div></div></button>
+          <button class="button dictation-switch" type="button" data-dictation-switch><div class="button-color w-variant-e13de0db-430f-b667-aee3-d545b7e6faea"><div class="button-size"><div class="button-content"><div class="dictation-switch-said" data-prop="Show Said Label">Show what was said</div><div class="dictation-switch-enhanced" data-prop="Show Enhanced Label">Show the enhanced note</div></div></div></div></button>
+        </div>
+      </div>
+      <div class="dictation-cards">
+        <!-- Slot: Cards (the site's Text Card). -->
+        <div class="slot-contents">
+          <div class="badge-card" data-component="Text Card"><div class="badge-icon"><div class="icon"><i class="icon-glyph ph ph-microphone" aria-hidden="true">&nbsp;</i></div></div><h3 class="d4" data-prop="Title">Hands-free voice input</h3><div class="card-text body-m" data-prop="Text"><p>Mechanics speak naturally, without removing gloves or typing on a small screen.</p></div></div>
+          <div class="badge-card" data-component="Text Card"><div class="badge-icon"><div class="icon"><i class="icon-glyph ph ph-lightning" aria-hidden="true">&nbsp;</i></div></div><h3 class="d4" data-prop="Title">Clean, professional notes</h3><div class="card-text body-m" data-prop="Text"><p>Removes filler words, fixes run-on phrasing and formats a standard record.</p></div></div>
+          <div class="badge-card" data-component="Text Card"><div class="badge-icon"><div class="icon"><i class="icon-glyph ph ph-check" aria-hidden="true">&nbsp;</i></div></div><h3 class="d4" data-prop="Title">Complete human control</h3><div class="card-text body-m" data-prop="Text"><p>Review, edit or regenerate the note in seconds before it reaches customer billing.</p></div></div>
+        </div>
+        <div class="dictation-result" data-prop="Show Result">
+          <div class="dictation-result-label body-xs is-semibold" data-prop="Result Label">Built for shops that can’t hire</div>
+          <h3 class="d3" data-prop="Result Title">More work orders closed per shift</h3>
+          <p class="body-m" data-prop="Result Text">Faster documentation lets the same team do more, without adding headcount.</p>
+        </div>
+      </div>
+      <p class="dictation-foot body-s" data-prop="Footnote">Example note for illustration.</p>
+    </div>
+  </div>
+</section>

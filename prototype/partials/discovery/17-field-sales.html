@@ -1,0 +1,46 @@
+<!-- Quote it, sell it and get it out the door (live #fieldsales): the /platform/ Route Map with live's words. The note's link (How Field Sales Tracker and Texada Ascend work together) is left out: live has none. Tabs with one panel and no tab row: tabs.ts leaves it alone (fewer than two tabs). The panel's own intro (Title, Text) is left out and the Tabs Section Head carries the live h2 and text: in Webflow the panel needs its intro switched off (no such switch yet, see report). -->
+<section class="section" id="fieldsales" data-component="Tabs">
+  <div class="s-wrapper">
+    <div class="tabs-w">
+      <div class="section-head is-center" data-component="Section Head"><div class="section-head-text"><div class="section-head-title"><h2 class="d2" data-prop="Title">Quote it, sell it and get it out the door</h2></div><div class="section-head-intro"><p class="body-l" data-prop="Text">Sell equipment and parts from the same customer record and live inventory your counter uses. On the road? Add Field Sales Tracker.</p></div></div></div>
+      <div class="tab-panels">
+        <div class="tab-panel team-panel is-active" data-component="Route Map">
+                <div class="team-demo">
+                  <div class="route-map-w" data-route-map data-start-x="40" data-start-y="250">
+                    <div class="route-card">
+                      <div class="route-map">
+                        <svg class="route-map-svg" viewBox="0 0 400 300" role="img" aria-label="Route map"><path d="M0 210 C 120 190 180 250 400 230 M60 0 C 90 120 70 200 120 300 M0 90 C 150 110 260 60 400 80 M260 0 C 240 120 300 200 280 300" fill="none" stroke="#ffffff" stroke-width="10"/><path d="" fill="none" stroke="#12537f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" data-route-line/><g data-route-pins></g><circle cx="40" cy="250" r="9" fill="#272f36"/></svg>
+                        <div class="route-start-label"><div class="body-xs is-bold" data-prop="Start Label">Branch</div></div>
+                      </div>
+                      <div class="route-head"><div class="route-head-text"><div class="body-xs team-muted" data-prop="List Label">Today’s route</div><div class="d5" data-route-sub data-text="{n} stops" data-text-optimized="{n} stops, optimized">4 stops</div></div><button class="button" type="button" data-route-optimize data-reset="Reset"><div class="button-color"><div class="button-size w-variant-59642798-b49d-486d-53fd-1f7e1042710d"><div class="button-content"><div data-route-optimize-label data-prop="Optimize Label">Optimize route</div></div></div></div></button></div>
+                      <ol class="route-stops" role="list">
+                        <li class="route-stop" data-route-stop data-x="330" data-y="60" data-component="Route Stop"><span class="route-stop-num" aria-hidden="true"><span class="body-xs is-bold" data-route-num>1</span></span><span class="route-stop-text"><span class="body-s is-bold" data-prop="Name">Riverside Builders</span><span class="body-xs team-muted" data-prop="Text">Key account · follow-up due</span></span></li>
+                        <li class="route-stop" data-route-stop data-x="120" data-y="150" data-component="Route Stop"><span class="route-stop-num" aria-hidden="true"><span class="body-xs is-bold" data-route-num>2</span></span><span class="route-stop-text"><span class="body-s is-bold" data-prop="Name">Mesa jobsite</span><span class="body-xs team-muted" data-prop="Text">Active jobsite · near a unit pickup</span></span></li>
+                        <li class="route-stop" data-route-stop data-x="360" data-y="250" data-component="Route Stop"><span class="route-stop-num" aria-hidden="true"><span class="body-xs is-bold" data-route-num>3</span></span><span class="route-stop-text"><span class="body-s is-bold" data-prop="Name">Hwy 10 project</span><span class="body-xs team-muted" data-prop="Text">New project · spotted in territory</span></span></li>
+                        <li class="route-stop" data-route-stop data-x="180" data-y="40" data-component="Route Stop"><span class="route-stop-num" aria-hidden="true"><span class="body-xs is-bold" data-route-num>4</span></span><span class="route-stop-text"><span class="body-s is-bold" data-prop="Name">North yard pickup</span><span class="body-xs team-muted" data-prop="Text">Equipment pickup · check next job</span></span></li>
+                      </ol>
+                      <div class="route-foot"><div class="body-xs is-bold" data-route-drive data-text="Drive time {h}h {mm}m">Drive time 2h 42m</div><div class="body-xs route-foot-note" data-prop="Note">Illustrative</div></div>
+                      <div class="route-voice">
+                        <button class="button" type="button" data-route-voice><div class="button-color"><div class="button-size"><div class="button-content"><div class="button-icon"><div class="icon"><i class="icon-glyph ph ph-microphone" aria-hidden="true">&nbsp;</i></div></div><div data-prop="Voice Label">Log a voice note</div></div></div></div></button>
+                        <div class="route-voice-out" data-route-voice-out aria-live="polite">
+                          <div class="route-said"><div class="route-wave" data-route-wave aria-hidden="true"><span class="route-wave-bar"></span><span class="route-wave-bar"></span><span class="route-wave-bar"></span><span class="route-wave-bar"></span><span class="route-wave-bar"></span></div><p class="body-s" data-route-said data-prop="Said">Talked to Dave at Mesa, they need two more telehandlers next week, call him Monday.</p></div>
+                          <div class="route-task" data-route-task><div class="route-task-icon"><div class="icon w-variant-d9b45e0b-d9ad-95e4-d5c6-8074032e905f"><i class="icon-glyph ph ph-check" aria-hidden="true">&nbsp;</i></div></div><div class="stage-row-text"><div class="body-s is-bold" data-prop="Task Title">Follow-up logged: Mesa jobsite</div><div class="body-xs team-muted" data-prop="Task Text">2 telehandlers next week · call Dave · due Monday</div></div></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="route-side">
+                      <div class="team-features">
+                        <div class="team-feature" data-component="Team Feature"><div class="team-feature-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-path" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="team-feature-text"><h4 class="d6" data-prop="Title">Sell more, drive less</h4><p class="body-s team-muted" data-prop="Text">Route planning sequences the day’s stops around active jobsites and equipment pickups.</p></div></div>
+                        <div class="team-feature" data-component="Team Feature"><div class="team-feature-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-map-pin" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="team-feature-text"><h4 class="d6" data-prop="Title">See the whole territory</h4><p class="body-s team-muted" data-prop="Text">Maps active customer sites and pickups, not just addresses.</p></div></div>
+                        <div class="team-feature" data-component="Team Feature"><div class="team-feature-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-microphone" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="team-feature-text"><h4 class="d6" data-prop="Title">Voice notes become follow-ups</h4><p class="body-s team-muted" data-prop="Text">Reps talk instead of type, and notes turn into follow-up tasks automatically.</p></div></div>
+                        <div class="team-feature" data-component="Team Feature"><div class="team-feature-icon"><div class="icon w-variant-7bce87e3-ab9e-6f63-a957-78d54b4abbad"><i class="icon-glyph ph ph-link" data-prop="Icon" aria-hidden="true">&nbsp;</i></div></div><div class="team-feature-text"><h4 class="d6" data-prop="Title">Connected to the Texada Platform</h4><p class="body-s team-muted" data-prop="Text">Field activity flows straight into the platform, so managers see it all without chasing anyone.</p></div></div>
+                      </div>
+                      <div class="team-note" data-prop="Note"><p class="body-m"><span class="team-note-title" data-prop="Note Title">Lightweight by design:</span> <span data-prop="Note Text">field-grade sales tools without the complexity.</span></p></div>
+                    </div>
+                  </div>
+                </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

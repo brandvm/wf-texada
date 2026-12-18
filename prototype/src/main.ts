@@ -60,6 +60,9 @@ import { initInsightDemo } from './modules/insight-demo';
 import { initStageRing } from './modules/stage-ring';
 import { initWorkOrder } from './modules/work-order';
 import { initRouteMap } from './modules/route-map';
+import { initScrollScene } from './modules/scroll-scene';
+import { initDictation } from './modules/dictation';
+import { initChapterLinks } from './modules/chapter-links';
 
 function run(name: string, init: () => void) {
   try {
@@ -124,6 +127,9 @@ function boot() {
   run('onboarding', initOnboarding);
   run('play-in-view', initPlayInView);
   run('parallax', initParallax);
+  run('scroll-scene', initScrollScene);
+  run('dictation', initDictation);
+  run('chapter-links', initChapterLinks);
   run('nav', initNav);
   run('post-toc', initPostToc);
   run('jump-links', initJumpLinks);

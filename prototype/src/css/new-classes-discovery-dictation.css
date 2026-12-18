@@ -1,0 +1,87 @@
+/* Dictation Demo (/ascend-discovery/ #dictate, "Give mechanics their wrench
+   time back"): a centred Section Head, the dark "What the mechanic said"
+   card with Play dictation / Enhance / Show what was said, three Text Cards
+   and a dark result card, then a footnote. dictation.ts plays it; every
+   text is in the markup. In Webflow components: Dictation Demo (see the
+   partial for its props), cards in its Cards slot are the site's Text Card.
+   Sizes are the live page's at 1440, in em of 16px. */
+
+.dictation-w { display: flex; flex-direction: column; align-items: center; grid-row-gap: 3.5em; width: 100%; }
+
+/* The dark card. In Webflow the class takes the Is Dark colour mode (the
+   variables below are that mode's values), as Insight Demo's cards do. */
+.dictation-pane {
+  --_colors-semantic---text--primary: var(--_colors---brand--white);
+  --_colors-semantic---text--secondary: var(--_colors---paper-tint--paper-64);
+  --_colors-semantic---border--subtle: var(--_colors---alpha--white-20);
+  --_colors-semantic---background--surface: var(--_colors---alpha--white-10);
+  --_colors-semantic---button--background: var(--_colors---brand--yellow);
+  --_colors-semantic---button--text: var(--_colors---brand--ink);
+  --_colors-semantic---button--background-hover: var(--_colors---state--yellow-hover);
+  --_colors-semantic---button--secondary-background: var(--_colors---alpha--white-10);
+  --_colors-semantic---button--secondary-text: var(--_colors---brand--white);
+  --_colors-semantic---button--secondary-border: var(--_colors---alpha--white-20);
+  --_colors-semantic---button--secondary-background-hover: var(--_colors---alpha--white-20);
+  --_colors-semantic---button--secondary-pressed: var(--_colors---alpha--white-20);
+  --_colors-semantic---form--focus: var(--_colors---brand--yellow);
+  display: flex; flex-direction: column; grid-row-gap: 1.5em; width: 100%; max-width: 51.25em; min-height: 23.75em; padding: 1.875em 2em; border-radius: 1.75em; background-color: var(--_colors---neutral--dark-bg); color: var(--_colors-semantic---text--primary);
+}
+.dictation-top { display: flex; justify-content: space-between; align-items: center; grid-column-gap: 0.75em; }
+.dictation-title { margin: 0; }
+.dictation-enhanced-title { display: none; }
+.dictation-wave { display: flex; align-items: center; grid-column-gap: 3px; height: 1.625em; }
+.dictation-wave-bar { width: 4px; height: 6px; border-radius: 2px; background-color: var(--_colors---brand--yellow); }
+.dictation-notes { flex: 1; }
+.dictation-hint { color: var(--_colors---paper-tint--paper-64); }
+.dictation-said, .dictation-enhanced { display: none; color: #ffffffeb; }
+.dictation-said p { margin: 0; }
+.dictation-said em { font-style: normal; transition: color 400ms ease, opacity 400ms ease; }
+.dictation-actions { display: flex; flex-wrap: wrap; grid-column-gap: 0.625em; grid-row-gap: 0.625em; }
+.dictation-actions .button:disabled { opacity: 0.45; cursor: default; pointer-events: none; }
+.dictation-switch { display: none; }
+.dictation-switch-enhanced { display: none; }
+
+/* The cards: three Text Cards and the dark result card. */
+.dictation-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr); grid-template-rows: auto; grid-column-gap: 1.125em; grid-row-gap: 1.125em; width: 100%; }
+.dictation-result { display: flex; flex-direction: column; align-items: flex-start; grid-row-gap: 0.75em; padding: 2em; border-radius: 1.25em; background-color: var(--_colors---brand--ink); color: var(--_colors---brand--white); }
+.dictation-result-label { color: var(--_colors---brand--yellow); }
+.dictation-result > .body-m { color: var(--_colors---paper-tint--paper-64); }
+.dictation-foot { color: var(--_colors-semantic---text--secondary); text-align: center; }
+
+@media screen and (max-width: 991px) {
+  .dictation-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 767px) {
+  .dictation-w { grid-row-gap: 2.5em; }
+  .dictation-pane { min-height: 20em; padding: 1.5em 1.25em; border-radius: 1.25em; }
+  .dictation-cards { grid-template-columns: minmax(0, 1fr); }
+  .dictation-result { padding: 1.5em; }
+}
+
+/* repo-css: js-state — dictation.ts sets these on .dictation-pane:
+   has-said (the said note is out), is-playing (the wave moves, words come
+   one by one: is-shown on each word span it wraps), is-marked (fillers
+   struck), is-enhanced (the enhanced note in its place), is-done (the
+   switch button shows). @keyframes for the wave and caret: designer-cant. */
+.dictation-pane.has-said .dictation-hint { display: none; }
+.dictation-pane.has-said .dictation-said { display: block; }
+.dictation-pane.is-playing .dictation-word { opacity: 0; }
+.dictation-pane.is-playing .dictation-word.is-shown { opacity: 1; }
+.dictation-pane.is-marked .dictation-said em { color: var(--_colors---state--red-light); text-decoration: line-through; opacity: 0.75; }
+.dictation-pane.is-enhanced .dictation-said, .dictation-pane.is-enhanced .dictation-said-title { display: none; }
+.dictation-pane.is-enhanced .dictation-enhanced, .dictation-pane.is-enhanced .dictation-enhanced-title { display: block; }
+.dictation-pane.is-enhanced .dictation-enhanced { color: var(--_colors---brand--white); animation: dictation-in 400ms ease; }
+.dictation-pane.is-done .dictation-switch { display: inline-flex; }
+.dictation-pane.is-done:not(.is-enhanced) .dictation-switch-said { display: none; }
+.dictation-pane.is-done:not(.is-enhanced) .dictation-switch-enhanced { display: block; }
+.dictation-pane.is-fading .dictation-notes { opacity: 0; transition: opacity 300ms ease; }
+.dictation-pane.is-playing .dictation-wave-bar { animation: dictation-wave 900ms ease-in-out infinite; }
+.dictation-pane.is-playing .dictation-wave-bar:nth-child(2n) { animation-delay: -300ms; }
+.dictation-pane.is-playing .dictation-wave-bar:nth-child(3n) { animation-delay: -550ms; }
+.dictation-caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; vertical-align: -0.15em; background-color: var(--_colors---brand--yellow); animation: dictation-blink 1s steps(1) infinite; }
+@keyframes dictation-wave { 0%, 100% { height: 6px; } 50% { height: 22px; } }
+@keyframes dictation-blink { 50% { opacity: 0; } }
+@keyframes dictation-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .dictation-pane.is-playing .dictation-wave-bar, .dictation-caret, .dictation-pane.is-enhanced .dictation-enhanced { animation: none; }
+}
