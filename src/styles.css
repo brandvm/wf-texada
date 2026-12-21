@@ -1442,6 +1442,60 @@ html:not(.wf-design-mode) [data-step].is-own [data-meeting-frame] {
   display: flex;
 }
 
+/* ---- /ascend-discovery/: Scroll Scene and Chapter Links
+   (scroll-scene.ts, chapter-links.ts; prototype
+   new-classes-discovery-scene.css and -chapters.css). The stacked layout
+   (canvas, phones, reduced motion) is all in Webflow; this is only what
+   the scripts switch on. Webflow publishes a component variant as a
+   w-variant-<id> class on the inner elements, so the variant rules below
+   select the variant attribute it puts on the instance's root
+   (data-wf--scene-step--variant, data-wf--scroll-scene--variant).
+
+   repo-css: js-state — scroll-scene.ts adds is-pinned to the section (from
+   768px wide and 560px tall, no reduced motion), --scene-steps (the number
+   of steps), is-active on the step in view, and the camera on the section:
+   --scene-x, --scene-y (%), --scene-s (scale), --scene-rx, --scene-ry
+   (tilt), plus is-zoomed when the step zooms to its highlight. The pinned
+   layout reads svh and custom properties inside transforms, which the
+   Designer can't set. */
+.scroll-scene.is-pinned { --scene-ease: cubic-bezier(0.16, 1, 0.3, 1); padding-top: 0; padding-bottom: 0; }
+.scroll-scene.is-pinned .scroll-scene-track { height: calc(100svh + var(--scene-steps, 2) * 75svh); }
+.scroll-scene.is-pinned .scroll-scene-sticky { position: sticky; top: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "stage" "caption"; grid-column-gap: 0; grid-row-gap: 2em; height: 100svh; padding: 6em 0 2.5em; }
+.scroll-scene.is-pinned .scroll-scene-steps,
+.scroll-scene.is-pinned .scene-step { display: contents; }
+.scroll-scene.is-pinned .scene-caption { position: relative; z-index: 2; grid-area: caption; align-self: end; opacity: 0; transform: translateY(1em); transition: opacity 500ms ease, transform 700ms var(--scene-ease); pointer-events: none; }
+.scroll-scene.is-pinned .scene-step.is-active .scene-caption { opacity: 1; transform: none; transition-delay: 150ms; pointer-events: auto; }
+.scroll-scene.is-pinned .scene-frame { z-index: 1; grid-area: stage; align-self: center; justify-self: center; width: min(100%, (100svh - 19em) * 2.0253); opacity: 0; transform: perspective(2400px) translate(var(--scene-x, 0%), var(--scene-y, 0%)) scale(var(--scene-s, 1)) rotateX(var(--scene-rx, 0deg)) rotateY(var(--scene-ry, 0deg)); transition: transform 1100ms var(--scene-ease), opacity 700ms ease; }
+.scroll-scene.is-pinned .scene-step.is-active .scene-frame { opacity: 1; }
+.scroll-scene.is-pinned .scene-step[data-wf--scene-step--variant="phones"] .scene-frame { width: min(100%, (100svh - 9em) * 1.1458); }
+.scroll-scene.is-pinned .scene-mark { transition: box-shadow 700ms ease; }
+.scroll-scene.is-pinned.is-zoomed .scene-step.is-active .scene-mark { box-shadow: 0 0 0 0.25em #fccb3033, 0 0 1.5em #fccb3059, 0 0 0 200vmax #12171cbf; }
+/* Hero: its caption sits over the top of the stage, the picture under it. */
+.scroll-scene.is-pinned .scene-step[data-wf--scene-step--variant="hero"] .scene-caption { grid-area: stage; align-self: start; justify-self: center; padding-top: 2em; }
+/* Caption Left: caption beside the stage. */
+.scroll-scene.is-pinned[data-wf--scroll-scene--variant="caption-left"] .scroll-scene-sticky { grid-template-columns: minmax(0, 26em) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-template-areas: "caption stage"; grid-column-gap: 4em; padding-bottom: 2em; }
+.scroll-scene.is-pinned[data-wf--scroll-scene--variant="caption-left"] .scene-caption { align-self: center; }
+@media screen and (max-width: 991px) {
+  .scroll-scene.is-pinned .scene-frame { width: min(100%, (100svh - 22em) * 2.0253); }
+  .scroll-scene.is-pinned[data-wf--scroll-scene--variant="caption-left"] .scroll-scene-sticky { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "stage" "caption"; grid-row-gap: 1.5em; }
+  .scroll-scene.is-pinned .scene-step[data-wf--scene-step--variant="phones"] .scene-frame { width: min(100%, (100svh - 20em) * 1.1458); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-scene.is-pinned .scene-caption,
+  .scroll-scene.is-pinned .scene-frame { transition: none; }
+}
+
+/* repo-css: designer-cant — :has(). Stacked, a step with Show Caption off
+   (one that only moves the camera when pinned) would repeat the picture
+   before it, so it is left out. */
+.scroll-scene:not(.is-pinned) .scene-step:not(:has(.scene-caption)) { display: none; }
+
+/* repo-css: js-state — Chapter Links stick under the nav, at --nav-bottom,
+   which nav.ts writes (as [data-feature-tabs] above). From 992px only. */
+@media screen and (min-width: 992px) {
+  [data-chapter-links] { position: sticky; top: var(--nav-bottom, 0px); }
+}
+
 /* ============================================================
    06. UTILITIES
    ============================================================ */

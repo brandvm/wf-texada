@@ -35,6 +35,9 @@ import { initHubspotForm } from './modules/hubspot-form';
 import { initIndustries } from './modules/industries';
 import { initIntegrationRoll } from './modules/integration-roll';
 import { initScrollStory } from './modules/scroll-story';
+import { initScrollScene } from './modules/scroll-scene';
+import { initDictation } from './modules/dictation';
+import { initChapterLinks } from './modules/chapter-links';
 import { initListQuery } from './modules/list-query';
 import { initLeaders } from './modules/leaders';
 import { initLogoFit } from './modules/logo-fit';
@@ -136,6 +139,10 @@ function boot() {
   run('insight-demo', initInsightDemo);
   run('tour', initTour);
   run('play-in-view', initPlayInView);
+  // /ascend-discovery/: pinned scenes, the dictation demo, the chapter strip.
+  run('scroll-scene', initScrollScene);
+  run('dictation', initDictation);
+  run('chapter-links', initChapterLinks);
   // Last: it measures where the nav ends once everything above has run.
   run('nav', initNav);
   run('embed-frame', initEmbedFrame);
