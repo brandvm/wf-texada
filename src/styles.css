@@ -1427,8 +1427,12 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
    hidden; the step gets Is Fallback if
    the booking service doesn't answer. The Designer canvas shows both.
    repo-css: designer-cant — a selector on a property's published value;
-   js-state — Is Fallback. */
+   js-state — Is Fallback, and Is Own once our calendar shows (also the
+   staging preview with sample times). */
 html:not(.wf-design-mode) [data-own-calendar="true" i]:not([data-booking-endpoint=""]):not(.is-fallback) [data-meeting-frame] {
+  display: none;
+}
+html:not(.wf-design-mode) [data-step].is-own [data-meeting-frame] {
   display: none;
 }
 /* Our calendar block is hidden by its class (Demo Booking Time) until the

@@ -17,7 +17,9 @@
 // Words are the component's properties; only the dates, times and the time
 // zone (data from HubSpot and the browser) are written here.
 // If the switch is off, the address is empty or the service doesn't answer,
-// start() returns false and the HubSpot frame is used as before.
+// startBooking() resolves false and the HubSpot frame is used as before.
+// Preview With Sample Times (staging only) shows the calendar with made-up
+// times for review; Confirm then opens the done step and sends nothing.
 
 type Slot = { start: number; end: number };
 type Visitor = Record<string, string>;
@@ -40,9 +42,36 @@ const icon = (name: string) => {
   return w;
 };
 
+const PREVIEW = 'preview';
+const STAGING = /(^|\.)(webflow\.io|github\.io)$|^localhost$|^127\./;
+const isTrue = (el: HTMLElement, name: string) => (el.getAttribute(name) ?? '').toLowerCase() === 'true';
+
+// The booking service's address; "preview" for sample times; "" for HubSpot.
+// Preview With Sample Times works on staging only (webflow.io, github.io,
+// localhost): the live site keeps HubSpot's calendar whatever the switch says.
 export function bookingWanted(step: HTMLElement | null): string {
-  if (!step || (step.getAttribute('data-own-calendar') ?? '').toLowerCase() !== 'true') return '';
-  return (step.getAttribute('data-booking-endpoint') ?? '').trim().replace(/\/+$/, '');
+  if (!step) return '';
+  const endpoint = (step.getAttribute('data-booking-endpoint') ?? '').trim().replace(/\/+$/, '');
+  if (isTrue(step, 'data-own-calendar') && endpoint) return endpoint;
+  if (isTrue(step, 'data-booking-preview') && STAGING.test(location.hostname)) return PREVIEW;
+  return '';
+}
+
+// Sample free times for the preview: weekdays for three weeks from the day
+// after tomorrow, a few times each morning and afternoon. Not HubSpot's.
+function sampleSlots(): Slot[] {
+  const slots: Slot[] = [];
+  const first = plus(day(Date.now()), 2);
+  for (let d = 0; d < 21; d++) {
+    const date = plus(first, d);
+    if (date.getDay() === 0 || date.getDay() === 6) continue;
+    [9, 9.5, 10.5, 11, 13, 14, 15.5].forEach((h, i) => {
+      if ((d + i) % 4 === 3) return; // some times already taken, as in a real week
+      const start = new Date(date.getFullYear(), date.getMonth(), date.getDate(), Math.floor(h), (h % 1) * 60).getTime();
+      slots.push({ start, end: start + 30 * 60e3 });
+    });
+  }
+  return slots;
 }
 
 // Shows our calendar for the step. Resolves false when the service can't be
@@ -58,7 +87,9 @@ export async function startBooking(step: HTMLElement, visitor: Visitor, booked: 
 
   let slots: Slot[] = [];
   let duration = 0;
+  const preview = endpoint === PREVIEW;
   const load = async () => {
+    if (preview) { slots = sampleSlots(); duration = 30 * 60e3; return; }
     const r = await fetch(`${endpoint}/availability?timezone=${encodeURIComponent(zone)}`, { headers: { accept: 'application/json' } });
     if (!r.ok) throw new Error(`availability ${r.status}`);
     const data = (await r.json()) as { slots?: Slot[]; duration?: number };
@@ -208,6 +239,7 @@ export async function startBooking(step: HTMLElement, visitor: Visitor, booked: 
     confirm.disabled = true;
     const slot = picked.slot;
     try {
+      if (preview) { booked(`${long(day(slot.start))} at ${time(slot.start)}`); return; } // preview: nothing is sent
       const r = await fetch(`${endpoint}/book`, {
         method: 'POST',
         headers: { 'content-type': 'application/json', accept: 'application/json' },
@@ -232,5 +264,6 @@ export async function startBooking(step: HTMLElement, visitor: Visitor, booked: 
   draw();
   drawTimes();
   box.classList.add('is-shown');
+  step.classList.add('is-own');
   return true;
 }
