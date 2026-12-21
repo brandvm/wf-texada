@@ -654,6 +654,10 @@ html.wf-design-mode .post-form-done { display: block; }
    "False", so it is matched without case. */
 .section[data-top-space="false" i] { padding-top: 0; }
 
+/* repo-css: designer-cant — :has(). A Pill Tab whose Icon prop is left
+   empty keeps no room for it, so its label sits in the middle of the pill. */
+.pill-tab-icon:has(.icon-glyph[class="icon-glyph"]) { display: none; }
+
 /* ---- Texada Academy lessons (src/modules/onboarding.ts) ---- */
 /* repo-css: js-state — lesson-setup.ts marks the panels, tabs.ts adds Is
    Active. Until then only the first one shows. On the canvas, where no script
