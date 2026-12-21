@@ -629,6 +629,31 @@ html:not(.wf-design-mode) .demo-done:not(.is-active) { display: none; }
 .tour-popup.is-open .tour-popup-card { transform: none; }
 [data-tour-frame]:not(.is-active) { display: none; }
 
+/* repo-css: canvas-preview — the Designer runs no script, so every state
+   above would stay closed there and could not be seen or edited. On the
+   canvas: the Tour Popup stands in the page with all its frames, FAQ
+   answers, Team and Feature Item panels and Challenge texts stand open,
+   Industry Card words show, the Calc Note's waiting line shows, and a
+   post form's thank-you line (form-send.ts shows it after sending) shows. */
+html.wf-design-mode .tour-popup { position: relative; inset: auto; z-index: auto; opacity: 1; visibility: visible; }
+html.wf-design-mode .tour-popup-card { transform: none; }
+html.wf-design-mode [data-tour-frame] { display: flex; }
+html.wf-design-mode [data-faq-panel],
+html.wf-design-mode [data-team-panel],
+html.wf-design-mode [data-challenge-more] { grid-template-rows: 1fr; visibility: visible; }
+html.wf-design-mode [data-industry] .industry-card-blur,
+html.wf-design-mode [data-industry] .industry-card-body,
+html.wf-design-mode [data-industry] .industry-quote { opacity: 1; visibility: visible; }
+html.wf-design-mode .calc-note.is-wait { display: block; }
+html.wf-design-mode .post-form-done { display: block; }
+
+/* repo-css: designer-cant — the Designer cannot style by attribute. A
+   section component's Top Space switch (data-top-space) turned off drops
+   its top padding, for a section under one with the same background, so
+   the space between them is not doubled. Webflow writes the value as
+   "False", so it is matched without case. */
+.section[data-top-space="false" i] { padding-top: 0; }
+
 /* ---- Texada Academy lessons (src/modules/onboarding.ts) ---- */
 /* repo-css: js-state — lesson-setup.ts marks the panels, tabs.ts adds Is
    Active. Until then only the first one shows. On the canvas, where no script
