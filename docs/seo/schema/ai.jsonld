@@ -1,0 +1,35 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "AI in Texada",
+      "description": "How Texada uses AI in the daily work: AI Damage Detection finds new damage at check-in and Service Tech Assistant writes service notes.",
+      "url": "https://texadasoftware.com/ai",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://texadasoftware.com/#organization",
+        "name": "Texada Software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://texadasoftware.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI in Texada",
+          "item": "https://texadasoftware.com/ai"
+        }
+      ]
+    }
+  ]
+}

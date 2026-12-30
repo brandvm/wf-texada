@@ -1,0 +1,32 @@
+# Icons to keep in the font although no published page shows them yet.
+# `pnpm phosphor --subset regular fill --from https://wf-texada.webflow.io`
+# keeps these, the names in src/** and every icon on a published page.
+# Picking a new icon in Webflow: add its name here, run that command,
+# then pnpm build and push. Until then the new icon shows nothing.
+arrows-split
+barcode
+bulldozer
+check-square
+crane-tower
+database
+engine
+file
+gas-pump
+gear
+hammer
+hard-hat
+house
+image
+list-checks
+magnifying-glass-plus
+minus
+note
+number-circle-one
+number-circle-two
+number-circle-three
+puzzle-piece
+tractor
+trend-up
+truck-trailer
+upload-simple
+x-circle

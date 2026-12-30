@@ -8,7 +8,11 @@ kept in this repo as the source of truth.
 
 ## Status
 
-<Date> — <what is done, what is next, what waits on the client.>
+2026-12-30 — titles, descriptions and schema are written in Webflow for
+every page except the four that wait for approval (`/solutions/insight-action`,
+`/equipment-rental-software-rental-management`, `/equipment-dealership-software`,
+`/construction-equipment-fleet-management-software`). Next: publish to
+staging and check every page. Waiting on the client: the list at the end.
 
 ## What staging outputs today
 
@@ -17,12 +21,12 @@ the page settings.
 
 | Tag | Webflow does it? | Now |
 | --- | --- | --- |
-| `<title>`, meta description | Yes, page settings (templates: bound fields) | |
-| `og:title`, `og:description`, `twitter:*` | Yes, page settings ("same as SEO") | |
-| `og:image` | Yes, page settings (upload, or bind an image field on templates) | |
+| `<title>`, meta description | Yes, page settings (templates: bound fields) | Written; the 7 templates bind Meta Title and Meta Description |
+| `og:title`, `og:description`, `twitter:*` | Yes, page settings ("same as SEO") | On |
+| `og:image` | Yes, page settings (upload, or bind an image field on templates) | Templates: Cover Image, from head code (the API can't bind it). Static pages: none until the share image is approved |
 | `<link rel="canonical">` | Yes, once Site settings › SEO › Global canonical URL is set | Not on staging |
 | `og:site_name`, `og:locale`, `twitter:site` | No: head code in `loader.html` | |
-| JSON-LD schema | No: page settings › custom code, from `docs/seo/schema/` | |
+| JSON-LD schema | No: page settings › custom code, from `docs/seo/schema/` | Written; see the table below |
 | `lang` | Yes, from the primary locale | |
 | `sitemap.xml`, `robots.txt` | Yes, Site settings › SEO (sitemap controls need a site plan) | |
 
@@ -57,12 +61,14 @@ the page settings.
 
 | Page(s) | Types | Key data |
 | --- | --- | --- |
-| Home | `Organization` (or `LocalBusiness` / `ProfessionalService` with an address), `WebSite` | name, logo, url, address, phone, email, hours, sameAs (socials) |
-| About | `AboutPage`, referring to the Organization `@id` | |
-| Contact | `ContactPage` + `ContactPoint` | phone, email, hours |
-| <Collection> template | <`Service`, `BlogPosting`, `Article`, `Place`…>, `BreadcrumbList` | <fields bound> |
-| Listing pages | `CollectionPage`, `BreadcrumbList` | |
-| Legal, 404 | none (`seo.noSchemaOk` in the config) | |
+| Home | `Organization`, `WebSite` | `home.jsonld`; no postal address until the client confirms it |
+| Rental, Service, Financial, Sales, eCommerce, Integrations, AI | `SoftwareApplication`, `BreadcrumbList` | one file per page; in head code, because the page's schema field already holds its `FAQPage` |
+| About, Request a Demo | `BreadcrumbList` | `about.jsonld`, `request-demo.jsonld` |
+| Blog template | `BlogPosting`, `BreadcrumbList` | `templates.md` |
+| News template | `NewsArticle`, `BreadcrumbList` | `templates.md` |
+| Case Studies template | `Article`, `BreadcrumbList` | `templates.md` |
+| Webinars, eBooks, White Papers, Infographics templates | `BreadcrumbList` | `templates.md` |
+| As-is pages with a FAQ | `FAQPage` | as on the live site |
 
 Rules that cost time before:
 - Every item points at the one Organization by `@id`
@@ -77,7 +83,10 @@ Rules that cost time before:
 
 ## Needed from the client
 
-- [ ] The official name, address, phone, email and hours for the schema.
-- [ ] Social profile URLs (`sameAs`) and the X handle, if any.
-- [ ] The production domain, www or apex, for canonicals.
-- [ ] Approval of the default share image and the drafted meta copy.
+- [ ] The official address: Contact and Legal Entity show different ones.
+- [ ] The official phone: the live site's schema and the header differ.
+- [ ] Social profile URLs besides LinkedIn, and the X handle, if any.
+- [ ] Approval of the new titles and descriptions, and a 1200×630 share image.
+- [x] The production domain: `https://texadasoftware.com`, without www (live
+      redirects www to it). Webflow's global canonical still says www: change
+      it in Site settings › SEO at launch.

@@ -1,0 +1,35 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "eCommerce and Customer Portal",
+      "description": "An equipment rental website builder with a live online catalog, online booking and payment, and a customer portal for your renters.",
+      "url": "https://texadasoftware.com/solutions/ecommerce",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://texadasoftware.com/#organization",
+        "name": "Texada Software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://texadasoftware.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "eCommerce and Customer Portal",
+          "item": "https://texadasoftware.com/solutions/ecommerce"
+        }
+      ]
+    }
+  ]
+}

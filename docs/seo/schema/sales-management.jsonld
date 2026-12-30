@@ -1,0 +1,35 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Sales Management",
+      "description": "Field sales software built for equipment dealers and rental companies. Log visits, plan routes and manage your CRM from the road.",
+      "url": "https://texadasoftware.com/equipment-rental-sales-app",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://texadasoftware.com/#organization",
+        "name": "Texada Software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://texadasoftware.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sales Management",
+          "item": "https://texadasoftware.com/equipment-rental-sales-app"
+        }
+      ]
+    }
+  ]
+}

@@ -1750,6 +1750,17 @@ html:not(.wf-design-mode) [data-step].is-own [data-meeting-frame] {
    08. EDITOR & DEV SUPPORTS
    ============================================================ */
 
+/* repo-css: designer-cant — the highlights on the ebook and white paper pages
+   are H2 for the page outline (they were H5 and H6), but keep the small size
+   they are designed at; a tag inside one Rich Text can't be styled apart from
+   the same tag in the articles, which share the Rich Text class. */
+.gated-copy .rich-text h2 {
+  font-size: 1.125em;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 0.5em;
+}
+
 /* repo-css: canvas-preview — Designer canvas and editor escape hatches */
 
 /* Optional class for code-only embeds that should occupy no layout space. */

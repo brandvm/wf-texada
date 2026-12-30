@@ -1,0 +1,35 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Financial Management",
+      "description": "Equipment rental billing software that handles invoicing, payments, damage charges, accounting and tax for heavy equipment rental.",
+      "url": "https://texadasoftware.com/solutions/financial-management",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://texadasoftware.com/#organization",
+        "name": "Texada Software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://texadasoftware.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Financial Management",
+          "item": "https://texadasoftware.com/solutions/financial-management"
+        }
+      ]
+    }
+  ]
+}
