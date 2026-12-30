@@ -12,6 +12,13 @@
         "width": 512,
         "height": 512
       },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1 Robert Speck Parkway, Suite 950",
+        "addressLocality": "Mississauga",
+        "addressRegion": "ON",
+        "addressCountry": "CA"
+      },
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "sales",

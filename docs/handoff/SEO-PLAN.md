@@ -97,7 +97,7 @@ the page settings.
 
 | Page(s) | Types | Key data |
 | --- | --- | --- |
-| Home | `Organization`, `WebSite` | `home.jsonld`; no postal address until the client confirms it |
+| Home | `Organization`, `WebSite` | `home.jsonld`; head office address without a postal code (see the list at the end) |
 | Rental, Service, Financial, Sales, eCommerce, Integrations, AI | `SoftwareApplication`, `BreadcrumbList` | one file per page; in head code, because the page's schema field already holds its `FAQPage` |
 | About, Request a Demo | `BreadcrumbList` | `about.jsonld`, `request-demo.jsonld` |
 | Blog template | `BlogPosting`, `BreadcrumbList` | `templates.md` |
@@ -121,17 +121,19 @@ Rules that cost time before:
 
 - [ ] Global canonical URL without www (see the production domain below).
 - [ ] Redirect `blog.texadasoftware.com` in DNS; Webflow's list can't.
+- [ ] The font preload in the head code still matches the font's `@font-face` URL.
 - [ ] `pnpm wf:seo --live --canonical`, the speed test and Google's Rich
       Results Test on the real domain.
 
 ## Needed from the client
 
-- [ ] The official address: Contact and Legal Entity show different ones.
-- [ ] The official phone: the live site's schema and the header differ.
+- [ ] The head office postal code: live's Contact page says L4Z 2G5, its footer
+      L4Z 3M3. The rest of the address is from live.
+- [x] The phone: 1-888-583-9232, as in live's header, footer and Contact page.
 - [ ] Social profile URLs besides LinkedIn, and the X handle, if any.
 - [ ] Which wording is final for the Home, Rental, Service, Financial and About
       titles and descriptions: Figma's (in use) or the copy document's.
-- [ ] Approval of the general share image (1200×630), in use on staging.
+- [x] The general share image: one from the Webflow assets (2026-12-30).
 - [ ] Approval of the four pages above; some redirects already point to them.
 - [x] The production domain: `https://texadasoftware.com`, without www (live
       redirects www to it). Webflow's global canonical still says www: change
