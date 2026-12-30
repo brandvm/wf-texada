@@ -1140,18 +1140,20 @@ form[data-hs-adapt="pending"] [data-hs-role="phone"] { display: none; }
 
 /* repo-css: js-state — counter-story.ts sets each tag's tone (data-tone),
    moves the truck, books the re-rent and hides steps until their time.
-   The bold words sit inside text properties, where no class can reach. */
+   The bold words sit inside text properties, where no class can reach.
+   The words are a shade darker than the Status colours, for 4.5:1 on their
+   own tints. */
 .counter-tag[data-tone="amber"] {
   background-color: #fccb3038;
-  color: #b45309;
+  color: #a94e08;
 }
 .counter-tag[data-tone="green"] {
   background-color: #1a7f4b29;
-  color: #1a7f4b;
+  color: #156b3e;
 }
 .counter-tag[data-tone="red"] {
   background-color: #c6282824;
-  color: #c62828;
+  color: #b42318;
 }
 .counter-panel.w-variant-16514757-a1af-4e93-2bef-53cea0231037 .counter-tag[data-tone="amber"] {
   color: #fbbf24;
