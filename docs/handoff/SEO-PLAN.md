@@ -8,11 +8,47 @@ kept in this repo as the source of truth.
 
 ## Status
 
-2026-12-30 — titles, descriptions and schema are written in Webflow for
-every page except the four that wait for approval (`/solutions/insight-action`,
+2026-12-30 — done, published to staging and checked on all 307 pages:
+title, description, matching Open Graph text and an image on every page;
+schema; no skipped heading levels; `llms.txt`; 394 redirects.
+
+Four pages wait for client approval (`/solutions/insight-action`,
 `/equipment-rental-software-rental-management`, `/equipment-dealership-software`,
-`/construction-equipment-fleet-management-software`). Next: publish to
-staging and check every page. Waiting on the client: the list at the end.
+`/construction-equipment-fleet-management-software`). They have a title and
+description, but no H1 or schema until they are built.
+
+Next: the "At launch" list below. Waiting on the client: the list at the end.
+
+### Where the titles and descriptions come from
+
+- **As-is pages** (static and CMS): the live site's wording, exactly. About
+  100 live descriptions are long page text that WordPress filled in; rewrite
+  them later if the client wants. Exceptions: the live site has none for
+  `/case-studies`, stray CSS for 4 news posts, and no page at the same
+  address for 6 blog posts, so those keep ours. CMS fields use "and" for
+  "&", because "&" comes out as `&amp;` in the schema.
+- **Redesigned pages**: the text beside each page in Figma. The client's copy
+  document words Home, Rental, Service, Financial and About differently:
+  confirm which is final.
+- `/request-demo` has no text in Figma, so it uses the live site's.
+
+### Headings
+
+The level is separate from the look: set the tag, keep the class. Text Card,
+Office Card and Thank You | Quote Card have a **Title Tag** property (h3 by
+default; h2 when no section heading comes before the cards). Rich Text in blog
+and news posts is styled by tag, so start its subheadings at H2. `/ascend-discovery`
+and `/branded-texada` hold extra H1s for other variants; they are hidden
+(`display: none`), so only one shows.
+
+### Redirects
+
+394 in Site settings › Publishing › 301 redirects, each tested on staging:
+318 from the sitemap sheet, 72 for content that isn't migrated (to `/blog`,
+`/news` or `/webinars`; approved 2026-12-30) and 4 PDFs. To add more, import
+a CSV (old path, new path) and choose "Add to existing redirects"; "Replace
+all" deletes the rest. They work after a publish. Webflow removes a trailing
+slash itself.
 
 ## What staging outputs today
 
@@ -23,7 +59,7 @@ the page settings.
 | --- | --- | --- |
 | `<title>`, meta description | Yes, page settings (templates: bound fields) | Written; the 7 templates bind Meta Title and Meta Description |
 | `og:title`, `og:description`, `twitter:*` | Yes, page settings ("same as SEO") | On |
-| `og:image` | Yes, page settings (upload, or bind an image field on templates) | Templates: Cover Image, from head code (the API can't bind it). Static pages: none until the share image is approved |
+| `og:image` | Yes, page settings (upload, or bind an image field on templates) | Templates: Cover Image, from head code (the API can't bind it). Static pages: one general image, `texada-share-image.jpg` in Webflow assets |
 | `<link rel="canonical">` | Yes, once Site settings › SEO › Global canonical URL is set | Not on staging |
 | `og:site_name`, `og:locale`, `twitter:site` | No: head code in `loader.html` | |
 | JSON-LD schema | No: page settings › custom code, from `docs/seo/schema/` | Written; see the table below |
@@ -81,12 +117,22 @@ Rules that cost time before:
 - No `Review` or `AggregateRating` about the business itself (not
   eligible); `FAQPage` only where the content really is a FAQ.
 
+## At launch
+
+- [ ] Global canonical URL without www (see the production domain below).
+- [ ] Redirect `blog.texadasoftware.com` in DNS; Webflow's list can't.
+- [ ] `pnpm wf:seo --live --canonical`, the speed test and Google's Rich
+      Results Test on the real domain.
+
 ## Needed from the client
 
 - [ ] The official address: Contact and Legal Entity show different ones.
 - [ ] The official phone: the live site's schema and the header differ.
 - [ ] Social profile URLs besides LinkedIn, and the X handle, if any.
-- [ ] Approval of the new titles and descriptions, and a 1200×630 share image.
+- [ ] Which wording is final for the Home, Rental, Service, Financial and About
+      titles and descriptions: Figma's (in use) or the copy document's.
+- [ ] Approval of the general share image (1200×630), in use on staging.
+- [ ] Approval of the four pages above; some redirects already point to them.
 - [x] The production domain: `https://texadasoftware.com`, without www (live
       redirects www to it). Webflow's global canonical still says www: change
       it in Site settings › SEO at launch.

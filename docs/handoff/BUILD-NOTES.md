@@ -28,11 +28,9 @@ who approved them.
 
 ## Redirect map
 
-Every old URL → its closest new page, from the crawl saved in discovery.
-
-| Old URL | New URL | Status |
-| --- | --- | --- |
-| | | 301 |
+The 394 redirects live in Webflow (Site settings › Publishing › 301
+redirects). How they were chosen and how to add more: SEO-PLAN.md ›
+Redirects.
 
 ## Known issues
 

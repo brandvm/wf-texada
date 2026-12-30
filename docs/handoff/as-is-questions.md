@@ -124,7 +124,7 @@ Questions", 2026-12-15) and are not repeated here.
 - /customertrax-by-texada-redirect/ — "Read MORE ABOUT CUSTOMERTRAX BY TEXADA HERE" links to blog.texadasoftware.com. Ours links to /news/customertrax-acquisition/, the same article on the new site.
 - /customertrax-by-texada-redirect/ — "Speak with a texada expert" (small t; the live button shows it in capitals).
 - All four — open to Google on the live site (robots index); the sheet hides the Discover and G2 pages. Ours follows the sheet: CustomerTRAX stays in search, the other three don't.
-- All four — the share picture (OG image) is the old Chevron.png. Ours has none yet.
+- All four — the share picture (OG image) is the old Chevron.png. Ours is the general share image (2026-12-30).
 
 ## Demo libraries and Equipped24 (Templates 8 and 9), 2026-12-16
 
